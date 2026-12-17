@@ -227,16 +227,16 @@
     {
       "bytes": 527,
       "mode": "100644",
-      "output_sha256": "5c6ec2da5f18ca86047d66c8b4fcd8acb68413dec86eb8f188c8181fad105de5",
+      "output_sha256": "f7285b6981c456f5cfa8e02430b89f3d074d908c8ebbe857b709ff17df55997e",
       "path": ".github/dependabot.yml",
-      "source_sha256": "5c6ec2da5f18ca86047d66c8b4fcd8acb68413dec86eb8f188c8181fad105de5"
+      "source_sha256": "f7285b6981c456f5cfa8e02430b89f3d074d908c8ebbe857b709ff17df55997e"
     },
     {
-      "bytes": 7122,
+      "bytes": 7149,
       "mode": "100644",
-      "output_sha256": "4a3f49f0a4410a301405c57bb45f32e9776ae23c3ae717024a99fcdaf6168b24",
+      "output_sha256": "0310b95648f3892a6ca8658753ff7f313ee19821fb10eba24acbbb7651acd80b",
       "path": ".github/workflows/ci.yml",
-      "source_sha256": "4a3f49f0a4410a301405c57bb45f32e9776ae23c3ae717024a99fcdaf6168b24"
+      "source_sha256": "0310b95648f3892a6ca8658753ff7f313ee19821fb10eba24acbbb7651acd80b"
     },
     {
       "bytes": 1841,
@@ -330,11 +330,11 @@
       "source_sha256": "9218d285a53879592e00d17e8d0924fef720f1fa817675c00871d652fda51f92"
     },
     {
-      "bytes": 67528,
+      "bytes": 67779,
       "mode": "100644",
-      "output_sha256": "c40d01a8259543eda762e47858558450413634ba3cc636698bac596aa066a023",
+      "output_sha256": "4a76d7e9685512f14081d4468c9153d615563b8efb15ca63173ccba43581aaf7",
       "path": "Deploy-Shield.ps1",
-      "source_sha256": "c40d01a8259543eda762e47858558450413634ba3cc636698bac596aa066a023"
+      "source_sha256": "4a76d7e9685512f14081d4468c9153d615563b8efb15ca63173ccba43581aaf7"
     },
     {
       "bytes": 31935,
@@ -463,11 +463,11 @@
       "source_sha256": "e2e502e3d1764b8dda74fd375acb630234606a7b57250d265a1d2db2d23db44d"
     },
     {
-      "bytes": 27386,
+      "bytes": 27572,
       "mode": "100644",
-      "output_sha256": "bb19fa2f1634fdd7aba48cccc004c30d0f3f3599506bd7161fb216d41814886e",
+      "output_sha256": "e47c2e9e4f41fdc3bbd178b921731184c7c4cb369ece3724a8c91cb319cf1b8a",
       "path": "Setup-AnisGuard.ps1",
-      "source_sha256": "bb19fa2f1634fdd7aba48cccc004c30d0f3f3599506bd7161fb216d41814886e"
+      "source_sha256": "e47c2e9e4f41fdc3bbd178b921731184c7c4cb369ece3724a8c91cb319cf1b8a"
     },
     {
       "bytes": 663,
@@ -1179,7 +1179,7 @@
     {
       "bytes": 201388,
       "mode": "100644",
-      "output_sha256": "c955a1a51ef807a7bb3f965180ab178bccd8c1faed899634946244e311faf35d",
+      "output_sha256": "cacae1bce1539127bebaddfb2115bce00b26f6933665e36dd82e409af6da76de",
       "path": "capability_ledger.json",
       "source_sha256": "4ed4aa19b73ff7a8fce1078ddece3efc6e4e597cbf5ee4cb659573caf8eb90da"
     },
@@ -1352,11 +1352,11 @@
       "source_sha256": "61e9b5314bc41c9e3a6e7caf659b8f24726bb86842aefacc1d09f62f3a5f7a96"
     },
     {
-      "bytes": 23116,
+      "bytes": 23129,
       "mode": "100644",
-      "output_sha256": "c87a4678dda6d80e2204c2154e7391a8011fd5e6812a4899201aa5980ae5e010",
+      "output_sha256": "e1f7c861abc5e028487f5e124bc3204f13edce5554b9bc10ddd8314dc721c9bf",
       "path": "docs/ANISGUARD_LOCAL_LIAISON_HOST.md",
-      "source_sha256": "c87a4678dda6d80e2204c2154e7391a8011fd5e6812a4899201aa5980ae5e010"
+      "source_sha256": "e1f7c861abc5e028487f5e124bc3204f13edce5554b9bc10ddd8314dc721c9bf"
     },
     {
       "bytes": 27698,
@@ -1368,7 +1368,7 @@
     {
       "bytes": 28181,
       "mode": "100644",
-      "output_sha256": "182027921e18c54437e625753c9f758df0e1b2a54846a0bc77dcd857800c3148",
+      "output_sha256": "0e162ffefc1aba6f9702faf41834d14b9eeb985b31d3f4306f0936b8a335505d",
       "path": "docs/ANISGUARD_MASTER_TODO.md",
       "source_sha256": "2cadd928b4efe48ddb431ada9f82eb249fb185497fc113c0d6d0a279e7f3f71f"
     },
@@ -1410,7 +1410,7 @@
     {
       "bytes": 28374,
       "mode": "100644",
-      "output_sha256": "3701e00c63b8830cdbedf2e39576110eaeea12ca18f08a0a796f75cddb969d6f",
+      "output_sha256": "78d4f46e4bd254c8cbb08a2d65bbb8126b13e1d105173b1d35c4bc4f47e43a3b",
       "path": "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md",
       "source_sha256": "5a7552211e1c118551babab016bae06144318ee986e7bf35ee0aa73b574d6848"
     },
@@ -1912,11 +1912,11 @@
       "source_sha256": "8823610649eacfeabbf841cb1966efd03326b1c21a443526f7a434f00ca75eed"
     },
     {
-      "bytes": 1068348,
+      "bytes": 1069555,
       "mode": "100644",
-      "output_sha256": "42f58bfe30f8df2957cb7042d946cb6dce958bf17a466d266948d3a9a761a055",
+      "output_sha256": "c298c99170a1830225bf722a8dd72b02d78c2d1d76454f8151fe1451515514ce",
       "path": "gem-core.cpp",
-      "source_sha256": "42f58bfe30f8df2957cb7042d946cb6dce958bf17a466d266948d3a9a761a055"
+      "source_sha256": "c298c99170a1830225bf722a8dd72b02d78c2d1d76454f8151fe1451515514ce"
     },
     {
       "bytes": 4068,
@@ -2087,11 +2087,11 @@
       "source_sha256": "ea25c50b6708d657432d65dfdf9bc66241c1a45ab3d56cf25a4f21bc5396b0e9"
     },
     {
-      "bytes": 119,
+      "bytes": 139,
       "mode": "100644",
-      "output_sha256": "81f3483f8aeb01ed63036a4b8c8b2af6d05ee63dbe80454582104745d1c9f37c",
+      "output_sha256": "b6acbc6866cfd37e5be8a2f1f4c27a36a60fecc289e5764e2100abb23fa4f2fe",
       "path": "requirements-dev.txt",
-      "source_sha256": "81f3483f8aeb01ed63036a4b8c8b2af6d05ee63dbe80454582104745d1c9f37c"
+      "source_sha256": "b6acbc6866cfd37e5be8a2f1f4c27a36a60fecc289e5764e2100abb23fa4f2fe"
     },
     {
       "bytes": 164,
@@ -2290,11 +2290,11 @@
       "source_sha256": "61ea02b46e6b1dd37cfe6b0a3d4e0746e316fd268832defa39512e5ed67ceecc"
     },
     {
-      "bytes": 11792,
+      "bytes": 11924,
       "mode": "100755",
-      "output_sha256": "156e6ff5cd692b24e1f8e03505b94fe66b76e42dedb6e84addff7e5fa72e0cb3",
+      "output_sha256": "e5d89cae59485b885f290e2ed9ee063a617ce7ae9eb2581a95c6f8659a1320d7",
       "path": "scripts/ci.sh",
-      "source_sha256": "156e6ff5cd692b24e1f8e03505b94fe66b76e42dedb6e84addff7e5fa72e0cb3"
+      "source_sha256": "e5d89cae59485b885f290e2ed9ee063a617ce7ae9eb2581a95c6f8659a1320d7"
     },
     {
       "bytes": 11605,
@@ -2304,11 +2304,11 @@
       "source_sha256": "401352443ecb7da367050183c8f7d168569d94c23ff30ac95c7b9073210b22b5"
     },
     {
-      "bytes": 48498,
+      "bytes": 48708,
       "mode": "100644",
-      "output_sha256": "a73c8da2e981ed0f2fadc642ef246a685c729e6b377db274b94407601f1f269c",
+      "output_sha256": "cf1f445fb080805f58f170ecde280cca268751d0585b9c89f8dd2da2c8184874",
       "path": "scripts/compaction_guard.py",
-      "source_sha256": "a73c8da2e981ed0f2fadc642ef246a685c729e6b377db274b94407601f1f269c"
+      "source_sha256": "cf1f445fb080805f58f170ecde280cca268751d0585b9c89f8dd2da2c8184874"
     },
     {
       "bytes": 6685,
@@ -2535,11 +2535,11 @@
       "source_sha256": "266feacd78e6ed2507f080f1e72699f5311fe67a9630745e03c2418914d296c7"
     },
     {
-      "bytes": 122113,
+      "bytes": 122323,
       "mode": "100644",
-      "output_sha256": "a682756037333d5348863c941c1cdc74959461e43f405569bad19ab46f9e8a9f",
+      "output_sha256": "de63ccfdfd932ecc2a2ed61ccb99a361772e267ef367e3bf2b0f025564225e6f",
       "path": "scripts/ordinary_chat_context.py",
-      "source_sha256": "a682756037333d5348863c941c1cdc74959461e43f405569bad19ab46f9e8a9f"
+      "source_sha256": "de63ccfdfd932ecc2a2ed61ccb99a361772e267ef367e3bf2b0f025564225e6f"
     },
     {
       "bytes": 33390,
@@ -3172,11 +3172,11 @@
       "source_sha256": "03449efe68c6af15335cd28e3d061ceabe2fdb55efb699207d6317375f7f9b92"
     },
     {
-      "bytes": 48099,
+      "bytes": 49075,
       "mode": "100644",
-      "output_sha256": "de49cf39b99e2ef9c0c58f81441740036765b07bd1ab2fa89220530851c95815",
+      "output_sha256": "bf97277a75176337a7eba905a9cab28c1460f74d2e2aad83a2dd4f9ccb294605",
       "path": "tests/test_c3_true_hybrid_hooks.py",
-      "source_sha256": "de49cf39b99e2ef9c0c58f81441740036765b07bd1ab2fa89220530851c95815"
+      "source_sha256": "bf97277a75176337a7eba905a9cab28c1460f74d2e2aad83a2dd4f9ccb294605"
     },
     {
       "bytes": 22278,
@@ -3214,11 +3214,11 @@
       "source_sha256": "62c8f0083f75d814f7a4431c3fa80cba2b584b3dbc9b232d8fc37f680291408a"
     },
     {
-      "bytes": 19813,
+      "bytes": 20886,
       "mode": "100644",
-      "output_sha256": "8a2273c20ae8fd6c01d487a8f4d3050aa150dff7e866f3684be229cd30c97446",
+      "output_sha256": "2cade258f30a613b92f9f54fdeba64f13505d4d7f9325e2a7ae8e4d20b5ff525",
       "path": "tests/test_chaos_and_adversarial.py",
-      "source_sha256": "8a2273c20ae8fd6c01d487a8f4d3050aa150dff7e866f3684be229cd30c97446"
+      "source_sha256": "2cade258f30a613b92f9f54fdeba64f13505d4d7f9325e2a7ae8e4d20b5ff525"
     },
     {
       "bytes": 7971,
@@ -3732,11 +3732,11 @@
       "source_sha256": "739ddd2224d41b450757d7b4c61c2a340d4b8a85867129b09cfc684d48b5079d"
     },
     {
-      "bytes": 19625,
+      "bytes": 19676,
       "mode": "100644",
-      "output_sha256": "ea8d1837d66141784ee53f1d53b67a49e76147f3fbc8753c3139b0598411c7f5",
+      "output_sha256": "5a943719632edaac392b5192c78528a57113f0b2a3e16736149bf503f8c1443a",
       "path": "tests/test_extractive_compression.py",
-      "source_sha256": "ea8d1837d66141784ee53f1d53b67a49e76147f3fbc8753c3139b0598411c7f5"
+      "source_sha256": "5a943719632edaac392b5192c78528a57113f0b2a3e16736149bf503f8c1443a"
     },
     {
       "bytes": 10601,
@@ -4313,11 +4313,11 @@
       "source_sha256": "acb2cf37fe1e3e7b7a797d21084384b59c1eb06a37722f9add23cdcf9e3c7b23"
     },
     {
-      "bytes": 22433,
+      "bytes": 22527,
       "mode": "100644",
-      "output_sha256": "5aa63b86063421571c310bbf43eb1a9251b47c91d803da0a8dc5048b2414dd4b",
+      "output_sha256": "d3e30e08186d3475116bedbb17717cc3db25d37ff4e7231ea357097eb874e5bb",
       "path": "tests/test_programme.py",
-      "source_sha256": "5aa63b86063421571c310bbf43eb1a9251b47c91d803da0a8dc5048b2414dd4b"
+      "source_sha256": "d3e30e08186d3475116bedbb17717cc3db25d37ff4e7231ea357097eb874e5bb"
     },
     {
       "bytes": 16106,
@@ -4558,11 +4558,11 @@
       "source_sha256": "a05d8b54bcb0360b3242dee7980b9a570611b21108403daf67a96897348bf61b"
     },
     {
-      "bytes": 200367,
+      "bytes": 200543,
       "mode": "100644",
-      "output_sha256": "b0b4678270bb4f9448357dcda5e614741de1f7ec133fb0776d327897716d9479",
+      "output_sha256": "fe8e51597a38a34cc6e600f8807ba693f2f7b863091f222c39ad1527e6d4acdb",
       "path": "tests/test_server.py",
-      "source_sha256": "b0b4678270bb4f9448357dcda5e614741de1f7ec133fb0776d327897716d9479"
+      "source_sha256": "fe8e51597a38a34cc6e600f8807ba693f2f7b863091f222c39ad1527e6d4acdb"
     },
     {
       "bytes": 27698,
@@ -4656,11 +4656,11 @@
       "source_sha256": "cb8de0bdb195fad122fe65360bf128eaebb6fc102ba93e82ad0e5b8ebe28a9bf"
     },
     {
-      "bytes": 16679,
+      "bytes": 17235,
       "mode": "100644",
-      "output_sha256": "5d5a0e0fc169ae3766bc99455c6aee2c6fdf5ab39bf4ffca0bf53c316cbb7c6a",
+      "output_sha256": "61bbc4c21ba40d96a2f53ae8969be6b39780cef7fef6aaec5841c21beee7b0bb",
       "path": "tests/test_sprint2_subsystems_chaos.py",
-      "source_sha256": "5d5a0e0fc169ae3766bc99455c6aee2c6fdf5ab39bf4ffca0bf53c316cbb7c6a"
+      "source_sha256": "61bbc4c21ba40d96a2f53ae8969be6b39780cef7fef6aaec5841c21beee7b0bb"
     },
     {
       "bytes": 16044,
@@ -4796,11 +4796,11 @@
       "source_sha256": "1283bd54676cd179342cde25b197f0bced91222532a712aaeecafa5ece108aa6"
     },
     {
-      "bytes": 13715,
+      "bytes": 16796,
       "mode": "100644",
-      "output_sha256": "c39d1efec4cc2c09e11252d653d56b1d12405b0330637a6acb66d383f653654b",
+      "output_sha256": "e4f954e28eee3858b80227b3c6004007a3dcb32c03458fde5cff4e7500a6b079",
       "path": "tests/test_v18_cognitive_router.py",
-      "source_sha256": "c39d1efec4cc2c09e11252d653d56b1d12405b0330637a6acb66d383f653654b"
+      "source_sha256": "e4f954e28eee3858b80227b3c6004007a3dcb32c03458fde5cff4e7500a6b079"
     },
     {
       "bytes": 15072,
@@ -4817,11 +4817,11 @@
       "source_sha256": "779cfa59759cd0a2591d6f02f709edbd8eae29b1247495384a3afd62763bf7b0"
     },
     {
-      "bytes": 5332,
+      "bytes": 5667,
       "mode": "100644",
-      "output_sha256": "81163e1b95d2e0e9bda3fd96170ff72234f579977e4dd92d124fcf678cdacdec",
+      "output_sha256": "2b10bd049bff4a3edce4a3a40b77ac90c7d1b3830a15f963e78a3d74d71763d6",
       "path": "tests/test_verify.py",
-      "source_sha256": "81163e1b95d2e0e9bda3fd96170ff72234f579977e4dd92d124fcf678cdacdec"
+      "source_sha256": "2b10bd049bff4a3edce4a3a40b77ac90c7d1b3830a15f963e78a3d74d71763d6"
     },
     {
       "bytes": 15858,
@@ -6309,7 +6309,7 @@
     },
     {
       "bytes": 28181,
-      "output_sha256": "182027921e18c54437e625753c9f758df0e1b2a54846a0bc77dcd857800c3148",
+      "output_sha256": "0e162ffefc1aba6f9702faf41834d14b9eeb985b31d3f4306f0936b8a335505d",
       "path": "docs/ANISGUARD_MASTER_TODO.md"
     },
     {
@@ -6503,7 +6503,7 @@
   "privacy_boundary": "local candidate only; no independent credential or comprehensive PII clearance",
   "redaction_map_sha256": "a600ff9476d1bbcd658e13eec6d8845ab5c92bd47e97a18724e27ae77250948a",
   "schema_version": 1,
-  "source_commit": "f5d226cb16c86279383d11db0374c86cd45cf41d",
+  "source_commit": "ea63dd5b0cf83e0406d8ea0e4b83e7edc347ba40",
   "source_state": "tracked_worktree_overlay_plus_exact_untracked_includes",
   "transformations": [
     {

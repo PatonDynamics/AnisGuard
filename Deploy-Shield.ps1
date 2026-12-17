@@ -831,6 +831,10 @@ if ($NonInteractive) {
 Write-Host "`n[3/4] Deploying Guardrails & Cognitive Memory...`n" -ForegroundColor Cyan
 
 $gemCoreBin = Join-Path $PSScriptRoot "gem-core.exe"
+if (-not ($env:OS -eq 'Windows_NT') -and -not (Test-Path -LiteralPath $gemCoreBin -PathType Leaf)) {
+    $posixGemCore = Join-Path $PSScriptRoot "gem-core"
+    if (Test-Path -LiteralPath $posixGemCore -PathType Leaf) { $gemCoreBin = $posixGemCore }
+}
 
 # Preflight the entire selection before project/global-memory writes. Each
 # write reads again; a full drift-bound deployment transaction remains separate.

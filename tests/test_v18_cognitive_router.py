@@ -45,6 +45,81 @@ def test_cognitive_gear_classification_and_readonly_override() -> None:
 def test_skill_vault_zero_false_positives_and_true_domain_routing(
     tmp_path: Path,
 ) -> None:
+    from anisguard.core import skill_vault
+
+    fake_home = tmp_path / "home"
+    plugins = fake_home / ".gemini" / "config" / "plugins"
+    for plugin, name, desc, body in (
+        (
+            "chemistry",
+            "rdkit-descriptors",
+            "Compute RDKit molecular descriptors such as cLogP, TPSA, and SMILES properties for drug molecules like aspirin.",
+            "# RDKit Descriptors\nUse RDKit MolFromSmiles for cLogP, TPSA, and aspirin SMILES.\n",
+        ),
+        (
+            "flutter",
+            "flutter-fix-layout-issues",
+            "Fixes Flutter layout errors including RenderFlex overflow and unbounded constraints in widget trees.",
+            "# Flutter Fix Layout\nInspect Flutter RenderFlex overflow layout bugs.\n",
+        ),
+        (
+            "robotics",
+            "ros2-control",
+            "Configure ROS2 URDF kinematics, actuators, and Gazebo controllers for robotics simulation.",
+            "# ROS2 Control\nLoad URDF into Gazebo.\n",
+        ),
+        (
+            "biophysics",
+            "gromacs-md",
+            "Set up GROMACS molecular dynamics trajectories, force-field topology, and docking analysis.",
+            "# GROMACS MD\nPrepare topology with pdb2gmx.\n",
+        ),
+        (
+            "neuroscience",
+            "nwb-eeg",
+            "Analyze EEG, MEG, and spike trains stored in NWB neuroscience datasets.",
+            "# NWB EEG\nInspect electrophysiology trials.\n",
+        ),
+        (
+            "google-maps-platform",
+            "places-api",
+            "Architect Google Maps Platform geocoding, Places API autocomplete, and geofencing features.",
+            "# Google Maps Places\nConfigure geocoding and Places API.\n",
+        ),
+        (
+            "android-cli-plugin",
+            "compose-preview",
+            "Render Jetpack Compose @Preview functions with android preview render.",
+            "# Compose Preview\nRun android preview render.\n",
+        ),
+        (
+            "arize-skills",
+            "arize-trace",
+            "Export and inspect Arize Phoenix LLM spans and trace telemetry.",
+            "# Arize Trace\nExport Arize AX spans.\n",
+        ),
+        (
+            "data-agent-kit-plugin",
+            "federate-lakehouse-catalog",
+            "Configure Google Cloud BigQuery Lakehouse Iceberg REST catalogs.",
+            "# Lakehouse Catalog\nConfigure Iceberg REST catalogs.\n",
+        ),
+        (
+            "earth-engine",
+            "sentinel2-ndvi",
+            "Compute Sentinel-2 satellite imagery NDVI composites in Google Earth Engine.",
+            "# Sentinel-2 NDVI\nFilter cloud-free Sentinel-2 bands.\n",
+        ),
+    ):
+        sdir = plugins / plugin / "skills" / name
+        sdir.mkdir(parents=True)
+        (sdir / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: {desc}\n---\n{body}",
+            encoding="utf-8",
+        )
+    idx_path = tmp_path / "skill-vault-index.json"
+    skill_vault.rebuild_vault_index(home_dir=fake_home, index_path=idx_path)
+
     # Ordinary prompts must emit ZERO skill noise
     for ordinary in (
         "fix the warm socket timeout in server.py",
@@ -53,34 +128,39 @@ def test_skill_vault_zero_false_positives_and_true_domain_routing(
         "Give me a prompt to check both anis guard and super pleb outside of the repo with gemini using any open repos we used before",
     ):
         trace = turn_router.route_turn(
-            tmp_path, ordinary, session_id="s-ord", read_only=True
+            tmp_path,
+            ordinary,
+            session_id="s-ord",
+            read_only=True,
+            home_dir=fake_home,
+            skill_index_path=idx_path,
         )
         assert trace["recommended_skills"] == [], (
             f"Unexpected skill noise for {ordinary!r}"
         )
 
-    # Domain prompts against the live home Skill Vault index must surface matching skills
-    home_idx = Path.home() / ".anisguard" / "skill-vault-index.json"
-    if home_idx.is_file():
-        chem = turn_router.route_turn(
-            tmp_path,
-            "compute RDKit cLogP and TPSA for aspirin SMILES",
-            session_id="s-chem",
-            read_only=True,
-        )
-        assert any(
-            s["skill_id"].startswith("chemistry:") for s in chem["recommended_skills"]
-        )
+    # Domain prompts against the Skill Vault index must surface matching skills
+    chem = turn_router.route_turn(
+        tmp_path,
+        "compute RDKit cLogP and TPSA for aspirin SMILES",
+        session_id="s-chem",
+        read_only=True,
+        home_dir=fake_home,
+        skill_index_path=idx_path,
+    )
+    assert any(
+        s["skill_id"].startswith("chemistry:") for s in chem["recommended_skills"]
+    )
 
-        flut = turn_router.route_turn(
-            tmp_path,
-            "fix Flutter RenderFlex overflow layout bug",
-            session_id="s-flut",
-            read_only=True,
-        )
-        assert any(
-            s["skill_id"].startswith("flutter:") for s in flut["recommended_skills"]
-        )
+    flut = turn_router.route_turn(
+        tmp_path,
+        "fix Flutter RenderFlex overflow layout bug",
+        session_id="s-flut",
+        read_only=True,
+        home_dir=fake_home,
+        skill_index_path=idx_path,
+    )
+    assert any(s["skill_id"].startswith("flutter:") for s in flut["recommended_skills"])
 
 
 def test_proactive_cold_archive_fires_only_on_historical_cues(tmp_path: Path) -> None:

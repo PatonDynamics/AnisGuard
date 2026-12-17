@@ -446,9 +446,10 @@ The backend uses a bounded context contract.
         assert "8489 is the primary server port" in result
 
     def test_detect_scope_returns_repo_name(self):
-        """_detect_scope() must return 'workspace-shield' for this repo."""
+        """_detect_scope() must return the active checkout directory name."""
         scope = mcp._detect_scope()
-        assert scope == "workspace-shield", f"Scope detection wrong: {scope!r}"
+        expected = os.path.basename(_ROOT)
+        assert scope == expected, f"Scope detection wrong: {scope!r} != {expected!r}"
 
     def test_fallback_no_crash_on_malformed_score(self):
         """Malformed Relevance Score field must not crash the pipeline."""

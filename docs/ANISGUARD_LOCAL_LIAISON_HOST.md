@@ -277,7 +277,7 @@ origin receipt (archived local recovery record: `.codex/recovery/20261009T-antig
 and board acceptance (archived local recovery record: `.codex/recovery/20261009T-antigravity-origin-review/board-acceptance.json`).
 No raw conversation or private reasoning was retained or promoted.
 
-The [qualification bundle](../drafts/anisguard-antigravity-reverse-2026-10-09/README.md)
+The archived local qualification bundle (`drafts/anisguard-antigravity-reverse-2026-10-09/README.md`)
 now contains a completed one-shot run; its IDs and run directory must not be
 reused. Reporting cleared the claim, and the host process stopped. The originating
 session is still owned by its Antigravity starter and expires at

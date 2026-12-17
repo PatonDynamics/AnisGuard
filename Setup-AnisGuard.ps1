@@ -240,6 +240,9 @@ function Get-SetupShortcutFailure($Exception) {
     if ((Get-FileHash -LiteralPath $shortcutScript -Algorithm SHA256).Hash -ine $shortcutHelperHash) {
         throw 'Shortcut failure helper drift; receipt link refused.'
     }
+    if ([string]::IsNullOrWhiteSpace($shortcutApplicationData) -or [string]::IsNullOrWhiteSpace($shortcutDesktop)) {
+        throw 'Shortcut failure receipt location unavailable.'
+    }
     $fullPath = [IO.Path]::GetFullPath($path)
     $directory = [IO.Path]::GetDirectoryName($fullPath)
     $expectedRoot = [IO.Path]::GetFullPath((Join-Path $shortcutApplicationData 'AnisGuard/shortcut-recovery'))

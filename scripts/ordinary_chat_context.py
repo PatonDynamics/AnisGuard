@@ -3379,7 +3379,11 @@ def main(argv=None):
         wparser.add_argument("--warm-client-id", default=CLIENT)
         wargs = wparser.parse_args(raw_argv)
         verified_runtime = _canonical(wargs.runtime)
-        if not verify(verified_runtime, wargs.runtime_id):
+        try:
+            if not _RUNTIME_ID_HEX_RE.fullmatch(wargs.runtime_id):
+                raise ValueError("invalid runtime id")
+            verify(verified_runtime, expected_runtime_id=wargs.runtime_id)
+        except (ValueError, KeyError, OSError, TypeError):
             sys.stderr.write(
                 "[ordinary_chat_context] warm socket refused unverified runtime\n"
             )

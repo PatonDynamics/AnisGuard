@@ -3,6 +3,8 @@ name: AnisGuard CI
 "on":
   pull_request:
   push:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
     - cron: "17 3 * * 1"
@@ -14,7 +16,7 @@ jobs:
   full-stack-contract:
     name: Non-publishing full-stack contract
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout source

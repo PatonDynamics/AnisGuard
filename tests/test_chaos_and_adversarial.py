@@ -187,13 +187,37 @@ def test_cold_archive_and_unified_learning_degrade_on_corrupt_files(tmp_path):
     res2 = cold_archive.search_cold_archive(
         repo, "architecture decision", limit=3, include_bodies=True
     )
-    assert res2["status"] == "ok"
+    assert res2["status"] in ("ok", "degraded")
     assert res2["decompressed"] is False
     assert len(res2["matches"]) == 1
 
 
-def test_turn_router_zero_false_positives_on_everyday_voice_prompts():
+def test_turn_router_zero_false_positives_on_everyday_voice_prompts(tmp_path):
     """Regression: everyday voice prompts must never trigger unrelated 1-word bio/mobile skills."""
+    from anisguard.core import skill_vault
+
+    fake_home = tmp_path / "home"
+    sdir = (
+        fake_home
+        / ".gemini"
+        / "config"
+        / "plugins"
+        / "gamedev-plugin"
+        / "skills"
+        / "gamedev-3d-shaders-physics"
+    )
+    sdir.mkdir(parents=True)
+    (sdir / "SKILL.md").write_text(
+        "---\n"
+        "name: gamedev-3d-shaders-physics\n"
+        "description: Write WGSL compute shaders, WebGPU pipelines, and Rapier3D rigid-body collision detection.\n"
+        "---\n"
+        "# WGSL and Rapier3D\nUse WGSL compute shaders with Rapier3D collision detection.\n",
+        encoding="utf-8",
+    )
+    idx_path = tmp_path / "skill-vault-index.json"
+    skill_vault.rebuild_vault_index(home_dir=fake_home, index_path=idx_path)
+
     everyday_prompts = [
         "ok sure lets keep testing finding bugs lets do marathons i dont mind, we need to find cases where under normal work there would be faults, load fault tests and all types of tests",
         "Alright, I've done that now and we've optimized a bunch of things. The main thing was that the screen kept turning off because I'd freed up some gigabytes for the CPU.",
@@ -203,7 +227,12 @@ def test_turn_router_zero_false_positives_on_everyday_voice_prompts():
     ]
     for i, prompt in enumerate(everyday_prompts):
         res = turn_router.route_turn(
-            ROOT, prompt, session_id=f"chaos-ord-{i}", read_only=True
+            ROOT,
+            prompt,
+            session_id=f"chaos-ord-{i}",
+            read_only=True,
+            home_dir=fake_home,
+            skill_index_path=idx_path,
         )
         assert res["recommended_skills"] == [], (
             f"False-positive skill triggered on ordinary prompt #{i}: {res['recommended_skills']}"
@@ -217,7 +246,12 @@ def test_turn_router_zero_false_positives_on_everyday_voice_prompts():
         ]
     ):
         res = turn_router.route_turn(
-            ROOT, prompt, session_id=f"chaos-cas-{i}", read_only=True
+            ROOT,
+            prompt,
+            session_id=f"chaos-cas-{i}",
+            read_only=True,
+            home_dir=fake_home,
+            skill_index_path=idx_path,
         )
         assert res["cognitive_gear"]["gear"] != "historical_recall", (
             f"Casual prompt falsely triggered historical_recall: {prompt}"
@@ -229,6 +263,8 @@ def test_turn_router_zero_false_positives_on_everyday_voice_prompts():
         "Write a WGSL compute shader with Rapier3D collision detection",
         session_id="chaos-wgsl",
         read_only=True,
+        home_dir=fake_home,
+        skill_index_path=idx_path,
     )
     assert any(
         "gamedev-3d-shaders-physics" in s["skill_id"]

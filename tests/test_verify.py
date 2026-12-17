@@ -4,11 +4,17 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 from scripts import generate_capability_docs, verify
 
 
 def test_research_execution_and_complete_register_remain_visible():
     ledger = json.loads((verify.ROOT / "capability_ledger.json").read_text())
+    if "completion_programme" not in ledger:
+        pytest.skip(
+            "private owner completion_programme omitted in developer-source export"
+        )
     research = ledger["completion_programme"]["research_hybrid_execution"]
     step = research["steps"][0]
     step["status"] = "source_verified_owner_acceptance_unmeasured"
@@ -127,6 +133,10 @@ def test_verification_plans_contain_no_publication_command() -> None:
 
 def test_owner_next_action_is_visible_and_comes_from_canonical_programme():
     ledger = json.loads((verify.ROOT / "capability_ledger.json").read_text())
+    if "completion_programme" not in ledger:
+        pytest.skip(
+            "private owner completion_programme omitted in developer-source export"
+        )
     programme = ledger["completion_programme"]
     programme["owner_next_action"] = "Review failed gates before another upgrade."
     rendered = generate_capability_docs.render_todo(ledger)

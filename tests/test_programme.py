@@ -567,4 +567,6 @@ def test_programme_http_is_read_only_and_fallback_honest(backend, ledger, monkey
     )
     with pytest.raises(urllib.error.HTTPError) as error:
         urllib.request.urlopen(request, timeout=10)
-    assert error.value.code == 404
+    assert error.value.code == 400
+    body = json.loads(error.value.read().decode("utf-8"))
+    assert body["success"] is False

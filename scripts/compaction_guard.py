@@ -495,6 +495,10 @@ def _record_ranges(lines: list[str], summary: str) -> list[tuple[int, int]]:
 
 
 def _read_record(text: str, path: Path, start: int, end: int) -> dict[str, str]:
+    open_tag = "<untrusted_workspace_data>\n"
+    close_tag = "\n</untrusted_workspace_data>"
+    if text.startswith(open_tag) and text.endswith(close_tag):
+        text = text[len(open_tag) : -len(close_tag)]
     header = f"### File chunk: `{path}` (lines {start}-{end})\n```\n"
     if not text.startswith(header) or not text.endswith("```"):
         raise GuardError("readback is not a provenance-bound file chunk")

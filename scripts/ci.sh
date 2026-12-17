@@ -108,7 +108,11 @@ run_python() {
             --compiler "${CXX:-g++}"
     fi
     "$PYTHON" -m pip_audit -r requirements.txt
-    "$PYTHON" -m pytest -q
+    if "$PYTHON" -c "import xdist" >/dev/null 2>&1; then
+        "$PYTHON" -m pytest -q -n auto --dist loadfile
+    else
+        "$PYTHON" -m pytest -q
+    fi
     "$PYTHON" scripts/evaluate_conversation_continuity.py
 }
 

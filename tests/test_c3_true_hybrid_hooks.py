@@ -782,6 +782,34 @@ def test_c3_real_warm_socket_daemon_roundtrip_on_temp_repo(
     if not gem_core.is_file():
         pytest.skip("gem-core binary not compiled yet")
 
+    from scripts import prepare_context_runtime as pcr
+
+    sealed_rt = tmp_path / "sealed-runtime"
+    sealed_rt.mkdir()
+    files_manifest: dict[str, dict[str, object]] = {}
+    for rel, raw in pcr.code_closure(ROOT).items():
+        dst = sealed_rt / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(raw)
+        files_manifest[rel] = {"bytes": len(raw), "sha256": pcr.sha(raw)}
+    native_bytes = gem_core.read_bytes()
+    native_dst = sealed_rt / "gem-core"
+    native_dst.write_bytes(native_bytes)
+    native_dst.chmod(0o755)
+    files_manifest["gem-core"] = {
+        "bytes": len(native_bytes),
+        "sha256": pcr.sha(native_bytes),
+    }
+    identity = {
+        "schema": 1,
+        "entries": list(pcr.ENTRIES),
+        "files": files_manifest,
+    }
+    runtime_id = pcr.sha(pcr.encoded(identity))
+    (sealed_rt / pcr.MANIFEST).write_bytes(
+        pcr.encoded({**identity, "runtime_id": runtime_id})
+    )
+
     repo = _make_hybrid_repo(
         tmp_path,
         config={"startup_packet_mode": "adaptive_lod", "context_limit_percent": 50},
@@ -798,15 +826,15 @@ def test_c3_real_warm_socket_daemon_roundtrip_on_temp_repo(
             "-E",
             "-s",
             "-B",
-            str(ROOT / "scripts" / "ordinary_chat_context.py"),
+            str(sealed_rt / "scripts" / "ordinary_chat_context.py"),
             "--serve-warm-socket",
             str(sock_path),
             "--repo",
             str(repo),
             "--runtime",
-            str(ROOT),
+            str(sealed_rt),
             "--runtime-id",
-            "0" * 64,
+            runtime_id,
             "--compact-source-snapshot",
         ],
         env=env,
@@ -824,8 +852,8 @@ def test_c3_real_warm_socket_daemon_roundtrip_on_temp_repo(
 
         args = occ._build_controller_arguments(
             repo,
-            ROOT,
-            "0" * 64,
+            sealed_rt,
+            runtime_id,
             "codex",
             "warm-rt-sess",
             "t2",

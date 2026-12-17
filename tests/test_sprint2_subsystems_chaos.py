@@ -361,6 +361,23 @@ def test_warm_socket_survives_abrupt_eof_corrupt_utf8_and_bad_json(tmp_path):
         "    return {'closed': True}\n",
         encoding="utf-8",
     )
+    from scripts import prepare_context_runtime as pcr
+
+    stub_bytes = (fake_rt / "context_controller_host.py").read_bytes()
+    identity = {
+        "schema": 1,
+        "entries": ["context_controller_host.py"],
+        "files": {
+            "context_controller_host.py": {
+                "bytes": len(stub_bytes),
+                "sha256": pcr.sha(stub_bytes),
+            }
+        },
+    }
+    runtime_id = pcr.sha(pcr.encoded(identity))
+    (fake_rt / pcr.MANIFEST).write_bytes(
+        pcr.encoded({**identity, "runtime_id": runtime_id})
+    )
     sock_path = tmp_path / "warm.sock"
     proc = subprocess.Popen(
         [
@@ -376,7 +393,7 @@ def test_warm_socket_survives_abrupt_eof_corrupt_utf8_and_bad_json(tmp_path):
             "--runtime",
             str(fake_rt),
             "--runtime-id",
-            "test-rt",
+            runtime_id,
             "--warm-client-id",
             "test:chaos",
         ],

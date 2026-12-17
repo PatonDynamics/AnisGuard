@@ -4808,9 +4808,43 @@ std::string neutralizeUntrustedClosingTags(std::string body) {
     return body;
 }
 
+std::string neutralizeWorkspaceClosingTag(std::string body) {
+    size_t pos = 0;
+    while ((pos = body.find("</", pos)) != std::string::npos) {
+        size_t nameStart = pos + 2;
+        while (nameStart < body.size() &&
+               std::isspace(static_cast<unsigned char>(body[nameStart]))) {
+            ++nameStart;
+        }
+        std::string lowerTag;
+        lowerTag.reserve(32);
+        for (size_t i = nameStart; i < body.size() && lowerTag.size() < 28; ++i) {
+            const unsigned char ch = static_cast<unsigned char>(body[i]);
+            if (std::isalnum(ch) || ch == '_' || ch == '-') {
+                lowerTag.push_back(static_cast<char>(std::tolower(ch)));
+            } else {
+                break;
+            }
+        }
+        if (lowerTag == "untrusted_workspace_data") {
+            body.replace(pos, 2, "<\\/");
+            pos += 3;
+        } else {
+            pos += 2;
+        }
+    }
+    return body;
+}
+
 std::string wrapUntrustedWorkspacePayload(std::string body) {
     return "<untrusted_workspace_data>\n" +
         neutralizeUntrustedClosingTags(std::move(body)) +
+        "\n</untrusted_workspace_data>";
+}
+
+std::string wrapStructuredUntrustedWorkspacePayload(std::string body) {
+    return "<untrusted_workspace_data>\n" +
+        neutralizeWorkspaceClosingTag(std::move(body)) +
         "\n</untrusted_workspace_data>";
 }
 
@@ -15748,7 +15782,7 @@ std::string renderPreparedPlannedEvidenceContext(
     );
     return planned.selectionEnvelope + "\n" + planned.planEnvelope + "\n" +
         evidenceGapPlanEnvelope(planned.gapPlan, stats, planned.compactGap, planned.transportCompact) +
-        "\n" + evidence;
+        "\n" + neutralizeUntrustedClosingTags(evidence);
 }
 
 // Both native transports use the same byte reservation and metadata choice.
@@ -19588,7 +19622,7 @@ void runMcpServer(
                         std::string body = renderPreparedPlannedEvidenceContext(
                             *queryIndex, preparedEvidence, renderBudget, &supplementalRendering
                         );
-                        return wrapUntrustedWorkspacePayload(std::move(body));
+                        return wrapStructuredUntrustedWorkspacePayload(std::move(body));
                     };
                     resultPayload = renderEvidencePacket(0);
                     queryAnnotationStart = resultPayload.size();

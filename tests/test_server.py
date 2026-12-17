@@ -2856,6 +2856,10 @@ class TestBackendParityContract:
             encoding="utf-8"
         )
 
+        if "completion_programme" not in ledger:
+            pytest.skip(
+                "private owner completion_programme omitted in developer-source export"
+            )
         programme = ledger["completion_programme"]
         current = programme["current_task"]
         assert current in {task["id"] for task in ledger["tasks"]}
