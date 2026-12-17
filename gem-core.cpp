@@ -2077,7 +2077,7 @@ public:
             offset += written;
         }
         const bool ready = offset == content.size() && FlushFileBuffers(staged);
-        const bool saved = ready && current() && publishWindowsStage(staged, graph.filename());
+        const bool saved = ready && current() && publishWindowsStage(staged, graph);
         if (!saved) {
             FILE_DISPOSITION_INFO disposition{TRUE};
             SetFileInformationByHandle(staged, FileDispositionInfo, &disposition, sizeof(disposition));
@@ -2147,14 +2147,14 @@ private:
     HANDLE parent_ = INVALID_HANDLE_VALUE;
     HANDLE file_ = INVALID_HANDLE_VALUE;
     OVERLAPPED range_{};
-    bool publishWindowsStage(HANDLE stage, const fs::path& filename) const {
-        const std::wstring& name = filename.native();
+    bool publishWindowsStage(HANDLE stage, const fs::path& targetPath) const {
+        const std::wstring& name = targetPath.native();
         const size_t nameBytes = name.size() * sizeof(wchar_t);
         const size_t bytes = sizeof(FILE_RENAME_INFO) + nameBytes;
         auto buffer = std::make_unique<unsigned char[]>(bytes);
         auto* rename = new (buffer.get()) FILE_RENAME_INFO{};
         rename->ReplaceIfExists = TRUE;
-        rename->RootDirectory = parent_;
+        rename->RootDirectory = nullptr;
         rename->FileNameLength = static_cast<DWORD>(nameBytes);
         std::memcpy(rename->FileName, name.data(), nameBytes);
         return SetFileInformationByHandle(stage, FileRenameInfo, rename, static_cast<DWORD>(bytes)) != 0;
