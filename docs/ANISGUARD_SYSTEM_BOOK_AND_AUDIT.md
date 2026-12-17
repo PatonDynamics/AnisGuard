@@ -11,7 +11,7 @@ checked against current source when implementing changes.
 
 This developer-source candidate intentionally omits private owner programme, progress and closure records, diaries, and owner acceptance evidence. No accepted outcome count, completed-task count, or owner-completion score is asserted here. The retained task register is descriptive engineering input and does not replace the missing owner evidence.
 
-Source commit: `d1d336c689171a27a609e23fc1dc122e4e1fc5a1`. This local candidate is not a publication or licence clearance.
+Source commit: `eebb9c12f4f1bdd1331b589f75d6c7f084eece25`. This local candidate is not a publication or licence clearance.
 
 ## 2. Architecture and what remains to prove
 

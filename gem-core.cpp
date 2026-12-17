@@ -11337,9 +11337,11 @@ std::vector<std::pair<double, size_t>> rankChunks(
                     const double docLen = static_cast<double>(index.chunks[docId].tokenCount());
                     const double numerator = tf * (k1 + 1.0);
                     const double denominator = tf + k1 * (1.0 - b + b * (docLen / activeAvgDocLen));
-                    scores[docId] += (weightMult == 1.0)
-                        ? (idf * (numerator / denominator))
-                        : (weightMult * idf * (numerator / denominator));
+                    if (weightMult == 1.0) {
+                        scores[docId] += idf * (numerator / denominator);
+                    } else {
+                        scores[docId] += weightMult * idf * (numerator / denominator);
+                    }
                     if (!touched[docId]) {
                         touched[docId] = 1;
                         candidateIds.push_back(docId);
@@ -11356,9 +11358,11 @@ std::vector<std::pair<double, size_t>> rankChunks(
                         const double docLen = static_cast<double>(index.chunks[docId].tokenCount());
                         const double numerator = tf * (k1 + 1.0);
                         const double denominator = tf + k1 * (1.0 - b + b * (docLen / activeAvgDocLen));
-                        scores[docId] += (weightMult == 1.0)
-                            ? (idf * (numerator / denominator))
-                            : (weightMult * idf * (numerator / denominator));
+                        if (weightMult == 1.0) {
+                            scores[docId] += idf * (numerator / denominator);
+                        } else {
+                            scores[docId] += weightMult * idf * (numerator / denominator);
+                        }
                         if (!touched[docId]) {
                             touched[docId] = 1;
                             candidateIds.push_back(docId);
@@ -11413,9 +11417,11 @@ std::vector<std::pair<double, size_t>> rankChunks(
                 const double docLen = static_cast<double>(index.chunks[docId].tokenCount());
                 const double numerator = tf * (k1 + 1.0);
                 const double denominator = tf + k1 * (1.0 - b + b * (docLen / index.avgDocLen));
-                scores[docId] += (weightMult == 1.0)
-                    ? (idf * (numerator / denominator))
-                    : (weightMult * idf * (numerator / denominator));
+                if (weightMult == 1.0) {
+                    scores[docId] += idf * (numerator / denominator);
+                } else {
+                    scores[docId] += weightMult * idf * (numerator / denominator);
+                }
                 if (!touched[docId]) {
                     touched[docId] = 1;
                     candidateIds.push_back(docId);
