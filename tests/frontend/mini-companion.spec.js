@@ -413,9 +413,9 @@ test("displays live Engine & Brain telemetry strip and preserves 2m-24h hook obs
           clients: {
             status: "ok",
             aligned_runtime_root:
-              "/path/to/your/checkout/runtime/releases/anisguard-v3.3.4-20261130",
+              "/home/developer/workspace-shield/runtime/releases/anisguard-v3.3.4-20261130",
             distinct_runtimes: [
-              "/path/to/your/checkout/runtime/releases/anisguard-v3.3.4-20261130",
+              "/home/developer/workspace-shield/runtime/releases/anisguard-v3.3.4-20261130",
             ],
             recovery_clients: [],
           },

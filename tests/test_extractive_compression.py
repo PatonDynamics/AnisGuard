@@ -38,7 +38,7 @@ SAMPLE_OUTPUT = """\
 > **Topographical Sibling Workspaces:** `plebalt` `demo-workspace`
 
 ### [Tier 1: Focus] architecture_notes.md (Lines 18-68)
-- **Path:** `/path/to/your/checkout/architecture_notes.md`
+- **Path:** `/home/example/workspace-shield/architecture_notes.md`
 - **Relevance Score:** 23.9297
 
 ```
@@ -52,7 +52,7 @@ SAMPLE_OUTPUT = """\
 ```
 
 ### [Tier 1: Focus] session_notes.md (Lines 84-134)
-- **Path:** `/path/to/your/checkout/session_notes.md`
+- **Path:** `/home/example/workspace-shield/session_notes.md`
 - **Relevance Score:** 18.2718
 
 ```
@@ -65,7 +65,7 @@ SAMPLE_OUTPUT = """\
 ```
 
 ### [Tier 1: Focus] plebalt_notes.md (Lines 1-20)
-- **Path:** `/path/to/your/home/other-project/.agents/memory/notes.md`
+- **Path:** `/home/example/other-project/.agents/memory/notes.md`
 - **Relevance Score:** 4.1000
 
 ```
@@ -75,7 +75,7 @@ SAMPLE_OUTPUT = """\
 
 ### [Tier 2: Outlines & Surrounding Logic]
 
-*   **File:** `/path/to/your/checkout/launcher.py` — *Max Score: 15.74*
+*   **File:** `/home/example/workspace-shield/launcher.py` — *Max Score: 15.74*
     * `def find_free_port():`
     * `def main():`
 """
@@ -124,22 +124,22 @@ class TestScopeWeight:
         self.scope = "workspace-shield"
 
     def test_same_repo_gets_boost(self):
-        path = "/path/to/your/checkout/.agents/memory/episodic_memory.md"
+        path = "/home/example/workspace-shield/.agents/memory/episodic_memory.md"
         assert mcp._scope_weight(path, self.scope) == pytest.approx(1.5)
 
     def test_global_config_neutral(self):
-        path = "/path/to/your/home/.gemini/config/memory/global_core.md"
+        path = "/home/example/.gemini/config/memory/global_core.md"
         assert mcp._scope_weight(path, self.scope) == pytest.approx(1.0)
 
     def test_other_repo_penalized(self):
-        path = "/path/to/your/home/other-project/.agents/memory/notes.md"
+        path = "/home/example/other-project/.agents/memory/notes.md"
         assert mcp._scope_weight(path, self.scope) == pytest.approx(0.3)
 
     def test_empty_path_neutral(self):
         assert mcp._scope_weight("", self.scope) == pytest.approx(1.0)
 
     def test_windows_path_normalised(self):
-        path = r"/path/to/your/checkout\server.py"
+        path = r"C:\Users\user\workspace-shield\server.py"
         # Backslashes normalized to forward slashes
         assert mcp._scope_weight(path, self.scope) == pytest.approx(1.5)
 
@@ -151,19 +151,19 @@ class TestScopeWeight:
 
 class TestMemoryBoundary:
     def test_repo_memory_tiers_are_allowed(self):
-        root = "/path/to/your/checkout"
+        root = "/home/example/workspace-shield"
         for name in ("core_memory.md", "episodic_memory.md", "archival_memory.md"):
             path = f"{root}/.agents/memory/{name}"
             assert mcp._path_allowed_for_scope(path, root)
 
     def test_raw_work_journal_is_excluded(self):
-        root = "/path/to/your/checkout"
+        root = "/home/example/workspace-shield"
         path = f"{root}/.agents/memory/work_journal.md"
         assert mcp._context_path_excluded(path)
         assert not mcp._path_allowed_for_scope(path, root)
 
     def test_auxiliary_surfaces_are_allowed_but_local_global_aliases_are_not(self):
-        root = "/path/to/your/checkout"
+        root = "/home/example/workspace-shield"
         memory = f"{root}/.agents/memory"
         for name in ("project_patterns.md", "pattern_archive.md"):
             assert mcp._path_allowed_for_scope(f"{memory}/{name}", root)
@@ -171,8 +171,8 @@ class TestMemoryBoundary:
             assert not mcp._path_allowed_for_scope(f"{memory}/{name}", root)
 
     def test_legacy_central_global_memory_is_excluded(self):
-        root = "/path/to/your/checkout"
-        memory = "/path/to/your/home/.gemini/config/gem_memory"
+        root = "/home/example/workspace-shield"
+        memory = "/home/example/.gemini/config/gem_memory"
         for name in (
             "project_patterns.md",
             "pattern_archive.md",
@@ -182,17 +182,19 @@ class TestMemoryBoundary:
             assert not mcp._path_allowed_for_scope(f"{memory}/{name}", root)
 
     def test_standalone_index_paths_are_deterministic_and_distinct(self):
-        workspace = mcp._index_path_for_scope_root("/path/to/your/checkout")
-        assert workspace == mcp._index_path_for_scope_root("/path/to/your/checkout")
+        workspace = mcp._index_path_for_scope_root("/home/example/workspace-shield")
+        assert workspace == mcp._index_path_for_scope_root(
+            "/home/example/workspace-shield"
+        )
         assert workspace != mcp._index_path_for_scope_root(
-            "/path/to/your/home/other-project"
+            "/home/example/other-project"
         )
         assert os.path.basename(os.path.dirname(workspace)) == ".agents"
         assert os.path.basename(workspace) == "anisguard-index.bin"
 
     def test_foreign_repo_memory_is_excluded(self):
-        root = "/path/to/your/checkout"
-        path = "/path/to/your/home/other-project/.agents/memory/episodic_memory.md"
+        root = "/home/example/workspace-shield"
+        path = "/home/example/other-project/.agents/memory/episodic_memory.md"
         assert not mcp._path_allowed_for_scope(path, root)
 
     def test_journal_drops_raw_arguments_and_stays_bounded(self, tmp_path):
@@ -299,8 +301,8 @@ class TestCompressToSentences:
     def _stable_scope_roots(self, monkeypatch):
         """Keep parser fixtures independent of repositories on the test host."""
         roots = {
-            "workspace-shield": "/path/to/your/checkout",
-            "plebalt": "/path/to/your/home/other-project",
+            "workspace-shield": "/home/example/workspace-shield",
+            "plebalt": "/home/example/other-project",
         }
         monkeypatch.setattr(
             mcp,
@@ -360,7 +362,7 @@ class TestCompressToSentences:
     def test_prompt_heavy_context_artifacts_are_excluded(self):
         """Legacy boot documents must not re-enter model context."""
         raw = """### [Tier 1: Focus] BOOT_SEQUENCE.md (Lines 1-5)
-- **Path:** `/path/to/your/checkout/.agents/BOOT_SEQUENCE.md`
+- **Path:** `/home/example/workspace-shield/.agents/BOOT_SEQUENCE.md`
 - **Relevance Score:** 20.0
 
 ```
@@ -368,7 +370,7 @@ You are the Architect. OPEN PERMISSIONS.
 ```
 
 ### [Tier 1: Focus] safe_notes.md (Lines 1-5)
-- **Path:** `/path/to/your/checkout/safe_notes.md`
+- **Path:** `/home/example/workspace-shield/safe_notes.md`
 - **Relevance Score:** 10.0
 
 ```
@@ -394,17 +396,17 @@ The backend uses a bounded context contract.
 
 ### [Tier 2: Outlines & Surrounding Logic]
 
-*   **File:** `/path/to/your/home/other-project/src/client.ts` — *Max Score: 10.4*
+*   **File:** `/home/example/other-project/src/client.ts` — *Max Score: 10.4*
     * `export const deepseekTools = [`
 
-*   **File:** `/path/to/your/home/foreign-project/foreign.ts` — *Max Score: 10.1*
+*   **File:** `/home/example/foreign-project/foreign.ts` — *Max Score: 10.1*
     * `export const foreign = true`
 """
         result = mcp._compress_to_sentences(
             raw, "desktop context tokens", repo_hint="plebalt"
         )
-        assert "/path/to/your/home/other-project/src/client.ts" in result
-        assert "/path/to/your/home/foreign-project/foreign.ts" not in result
+        assert "/home/example/other-project/src/client.ts" in result
+        assert "/home/example/foreign-project/foreign.ts" not in result
 
     def test_no_crash_on_empty_input(self):
         result = mcp._compress_to_sentences("", "test")
@@ -421,7 +423,7 @@ The backend uses a bounded context contract.
         def block(path, line_span, listener):
             return (
                 f"### [Tier 1: Focus] {path} (Lines {line_span})\n"
-                f"- **Path:** `/path/to/your/checkout/{path}`\n"
+                f"- **Path:** `/home/example/workspace-shield/{path}`\n"
                 "- **Relevance Score:** 20.0\n\n"
                 f"```\n- **Port:** {listener} is the primary server port.\n```\n"
             )
@@ -453,7 +455,7 @@ The backend uses a bounded context contract.
         malformed = """\
 
 ### [Tier 1: Focus] test.md (Lines 1-5)
-- **Path:** `/path/to/your/checkout/test.md`
+- **Path:** `/home/example/workspace-shield/test.md`
 - **Relevance Score:** INVALID
 
 ```

@@ -208,6 +208,6 @@ acceptance rubric. No paid benchmark was run here.
    repeat sealed broad suites to manufacture a comparison.
 
 T712 finished-tool reuse and owner visual acceptance, T707 daily workflow,
-T708 usefulness, platform/target/public/Git gates remain open. This study and the
+T708 usefulness, platform/family/public/Git gates remain open. This study and the
 optional CLI checks do not close them. Source-level feature contract and actual
 validation are recorded in the recovery study's final result.

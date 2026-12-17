@@ -51,7 +51,7 @@ def test_genesis_drift_withholds_only_the_handoff_and_reaccounts_history():
 
 def test_history_evidence_requires_history_source_locator_and_body():
     marker = "history-only-unique-marker"
-    transcript = "/isolated/path/to/your/home/sessions/rollout-fixture-id.jsonl"
+    transcript = "/isolated/home/.codex/sessions/rollout-fixture-id.jsonl"
     packet = json.dumps(
         {
             "sections": [
@@ -103,7 +103,7 @@ def test_history_evidence_requires_history_source_locator_and_body():
 @pytest.mark.parametrize("kind", ["unstructured", "foreign_source", "metadata_only"])
 def test_history_evidence_refuses_marker_cooccurrence_without_matching_source(kind):
     marker = "history-only-unique-marker"
-    transcript = "/isolated/path/to/your/home/sessions/rollout-fixture-id.jsonl"
+    transcript = "/isolated/home/.codex/sessions/rollout-fixture-id.jsonl"
     if kind == "unstructured":
         packet = marker + " fixture-id locator"
     else:

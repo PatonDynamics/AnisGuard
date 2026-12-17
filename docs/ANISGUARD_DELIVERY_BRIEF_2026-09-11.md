@@ -1,6 +1,6 @@
-# AnisGuard target delivery brief — 11 September 2026
+# AnisGuard family delivery brief — 11 September 2026
 
-This is the owner's delivery brief and acceptance design, not another task-state registry. Current task state and ordering live in `capability_ledger.json` under `completion_programme`. Read this brief to understand the outcome; use that programme to resume work. Target: a usable target build by 18 September 2026 AEST, subject to the explicit acceptance gates below. Do not report completion merely because the deadline arrives.
+This is the owner's delivery brief and acceptance design, not another task-state registry. Current task state and ordering live in `capability_ledger.json` under `completion_programme`. Read this brief to understand the outcome; use that programme to resume work. Target: a usable family build by 18 September 2026 AEST, subject to the explicit acceptance gates below. Do not report completion merely because the deadline arrives.
 
 ## The product we are finishing
 
@@ -127,7 +127,7 @@ The [6 October primary-source review](research/anisguard-hybrid-research-2026-10
 
 The owner's Codex/Antigravity committee request adds a local, exact-workspace MCP task/evidence exchange. Cooperative file claims prevent conflicting accepted claims within that exchange; they do not intercept arbitrary shell writes or authenticate a client label. Reported completion and caller-reviewed acceptance remain distinct. The host initiates tool calls; an installed config, protocol fixture or shared memory ping is not proof of automatic IDE messaging or idle polling. No Antigravity OAuth relay or separate model spending is part of this local route.
 
-The ledger's current task remains the single execution authority. T708 proceeds first, with T707's unaccepted recovery/settings gates visible; real Windows upgrade and target acceptance remain T709/T710. The original 18 September allocation is historical and has elapsed. A new schedule requires a dated remaining-work estimate and actual host/target acceptance evidence, not another interpretation of the old notes.
+The ledger's current task remains the single execution authority. T708 proceeds first, with T707's unaccepted recovery/settings gates visible; real Windows upgrade and family acceptance remain T709/T710. The original 18 September allocation is historical and has elapsed. A new schedule requires a dated remaining-work estimate and actual host/target acceptance evidence, not another interpretation of the old notes.
 
 ## Sequential delivery gates
 
@@ -139,7 +139,7 @@ The ledger owns statuses. These are the exit criteria, not a second checklist of
 4. **T709 — Windows AnisGuard upgrade.** Complete `WINDOWS_AI_UPGRADE_RUNBOOK.md` with the exact candidate archive/hash, supported client and target paths. Inventory existing processes, bindings, schedules, shortcuts, configuration, memory and conversations; preserve exact user-state preimages; detach only ownership-proven stale runtime entries; stage and verify the new build; then offer explicit cleanup of the exact superseded AnisGuard installation, archive and owned modules. Never purge user containers or guess what is obsolete. Test first install, upgrade, cleanup, mixed state and interrupted recovery through the real installer path. Antigravity upgrade procedure remains a separate external-application workflow.
 5. **T710 — Family acceptance and USB handoff.** Run one full phase gate, build new dated artifacts once, compare packaged hashes, verify the exact runbook and rollback instructions are inside, and make the preservation-safe USB transfer only to the owner's selected mounted target. On real Windows, prove installation, fresh-client scope, a useful recall task, adjustment/restart, reopen and reverse. Retain Linux parity and report unsupported client evidence honestly. Public release is a later decision.
 
-Suggested allocation: day 1 groundwork; days 2–3 settings; day 4 useful context; day 5 upgrade; days 6–7 package and target acceptance. These are planning allocations, not promises that untested work is complete. Report a failed gate and its next concrete remedy promptly. Do not spend the week repeatedly auditing unchanged phases.
+Suggested allocation: day 1 groundwork; days 2–3 settings; day 4 useful context; day 5 upgrade; days 6–7 package and family acceptance. These are planning allocations, not promises that untested work is complete. Report a failed gate and its next concrete remedy promptly. Do not spend the week repeatedly auditing unchanged phases.
 
 ## Working agreement for this delivery
 
@@ -170,7 +170,7 @@ narrative as a second status list.
 | Settings and recovery | Saved/applied/running state, editor controls, deployment/index/rotation recovery and bounded maintenance work through their real consumers on supported platforms. | T707, T608 |
 | Coordination and providers | Existing liaison reservations, adapters, execution, evidence return and recovery support the selected installed provider/model. Manual Codex/Antigravity cooperation can deliver the earlier outcomes now. | T711 |
 | Catalogue and navigation | Provenance-aware catalogue, specifically selected licensed activation/pack work and the authorised Source Lens explorer repair remain useful, readable and source-linked. The full station retains its existing dependencies. | T502, T504, T506, T712 |
-| Current product and family target | Source/inclusion review, launcher/package/runbook consistency and the preservation-safe Windows/target/selected-USB path agree with the exact product build. Actual target acceptance remains distinct from local preparation. | T715, T707, T709, T710 |
+| Current product and family target | Source/inclusion review, launcher/package/runbook consistency and the preservation-safe Windows/family/selected-USB path agree with the exact product build. Actual target acceptance remains distinct from local preparation. | T715, T707, T709, T710 |
 
 These deliveries cover the existing unfinished work; they are not nine new master
 tasks, nine scored stages or a replacement denominator. T707-T710 retain the four

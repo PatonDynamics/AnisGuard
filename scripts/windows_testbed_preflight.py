@@ -53,7 +53,7 @@ SECRET_FILENAME_PATTERNS = (
     ),
 )
 
-ABSOLUTE_HOME_PATTERN = re.compile(r"(/path/to/your/home/|[A-Za-z]:\\Users\\)")
+ABSOLUTE_HOME_PATTERN = re.compile(r"(/home/[A-Za-z0-9._-]+/|[A-Za-z]:\\Users\\)")
 
 REQUIRED_GITIGNORE_TOKENS = (
     ".agents/*",
@@ -195,15 +195,15 @@ _HOME_SCAN_IGNORE_EXACT = frozenset(
     }
 )
 _HOME_SCAN_PLACEHOLDERS = (
-    "/path/to/your/home",
-    "/path/to/your/home",
-    "/path/to/your/home",
-    "/path/to/your/home",
-    "/path/to/your/home",
+    "/home/user",
+    "/home/dev",
+    "/home/alice",
+    "/home/stranger",
+    "/home/you",
     "/home/<",
-    "/path/to/your/home",
-    "/path/to/your/home",
-    "/path/to/your/home",
+    "/home/.codex",
+    "/Users/user",
+    "/Users/you",
     "/Users/<",
     "C:\\Users\\$env:USERNAME",
     "C:\\Users\\...",

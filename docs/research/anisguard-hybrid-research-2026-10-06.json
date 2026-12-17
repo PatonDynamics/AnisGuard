@@ -256,7 +256,7 @@
     "Wire and test existing frontend controls through real backend consumers, including saved/applied/running truth and unavailable boundaries.",
     "Run conversation-only corrected-decision and cooperative-task acceptance on fresh supported clients.",
     "Close remaining T707 recovery/editor/control gates without replaying sealed work.",
-    "Stage dated personal-build candidate and complete T709/T710 exact target-Windows/target acceptance."
+    "Stage dated personal-build candidate and complete T709/T710 exact target-Windows/family acceptance."
   ],
   "schedule_boundary": {
     "historical_target": "2026-09-18 UTC",

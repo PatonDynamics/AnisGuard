@@ -360,7 +360,7 @@ Today:
   automatic cross-repository sync would violate the current separate-memory
   planes and explicit-review contract;
 - `scripts/run_all_tests.py`, `test_shield_deployment.ps1`, and
-  `docs/JAMIES_WINDOWS_GUIDE.md` are referenced by memory but absent;
+  `docs/PORTABLE_WINDOWS_GUIDE.md` are referenced by memory but absent;
 - memory says `MAX_OUTBOUND_LEN` became 8,000 while the current Python gateway
   uses 3,000 and native MCP retrieval uses mode-specific 1,800/3,400/4,400/
   4,600-byte evidence caps.

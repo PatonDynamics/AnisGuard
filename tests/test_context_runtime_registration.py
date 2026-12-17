@@ -658,7 +658,7 @@ def test_unified_registration_applies_and_reverses_antigravity_plugin(
         json.dumps(
             {
                 "isolation_policies": {
-                    "blocked_directories": ["/path/to/your/home/plebalt"]
+                    "blocked_directories": ["/home/developer/plebalt"]
                 },
                 "mcpServers": {
                     "anisguard-memory": {
@@ -750,7 +750,7 @@ def test_unified_registration_applies_and_reverses_antigravity_plugin(
 
     updated_global = json.loads(global_mcp.read_text(encoding="utf-8"))
     assert updated_global["isolation_policies"] == {
-        "blocked_directories": ["/path/to/your/home/plebalt"]
+        "blocked_directories": ["/home/developer/plebalt"]
     }
     assert updated_global["mcpServers"]["other-repo"]["command"] == other_repo_cmd
     assert updated_global["mcpServers"]["anisguard-memory"]["command"] == str(

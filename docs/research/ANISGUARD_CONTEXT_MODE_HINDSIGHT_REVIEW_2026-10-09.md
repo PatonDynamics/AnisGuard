@@ -209,6 +209,6 @@ or dependency is adopted by this plan.
 This research review is complete at the source/documentation level. Return to
 T711: qualify an actual Antigravity-originated local Codex task through an
 approved host route, then live cancellation/reconnect. Preserve the accepted
-local proofs and all open usefulness/target gates. Paired machines, Windows,
+local proofs and all open usefulness/family gates. Paired machines, Windows,
 reusable installation, provider-model identity and polished viewer acceptance
 remain separate evidence boundaries.

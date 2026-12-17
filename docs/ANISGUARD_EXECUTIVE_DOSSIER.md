@@ -136,9 +136,9 @@ Most people build software using Python or JavaScript. While easy to write, they
 
 ---
 
-### Function 4: The "Jamie Test" (Total Offline Portability)
-A foundational design rule of this project is called the **"Jamie Test"**:
-> *Could you put this entire application on a cheap USB thumb drive, hand it to a friend named Jamie who has an ordinary computer with no special software and NO internet connection, and have it boot up and work instantly?*
+### Function 4: The "Offline Portability Test" (Total Offline Portability)
+A foundational design rule of this project is called the **"Offline Portability Test"**:
+> *Could you put this entire application on a cheap USB thumb drive, hand it to a friend named Alex who has an ordinary computer with no special software and NO internet connection, and have it boot up and work instantly?*
 
 **Yes.** AnisGuard requires zero cloud subscriptions, zero heavy artificial neural network downloads, and zero external servers to run its indexing and safety checks. It is self-contained and private.
 

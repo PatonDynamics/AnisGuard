@@ -549,9 +549,9 @@ class TestBase64FalsePositiveResistance:
 
     def test_file_path_not_corrupted(self):
         """File paths containing long alphanumeric segments must not be decoded."""
-        path = "/path/to/your/checkout/.agents/memory/core_memory.md"
+        path = "/home/example/workspace-shield/.agents/memory/core_memory.md"
         result = mcp_mod._normalize_text(path)
-        assert "/path/to/your/home" in result, (
+        assert "/home/example" in result, (
             f"File path was corrupted by B64 decoder: {result!r}"
         )
 
@@ -848,6 +848,16 @@ class TestRepositoryBinding:
             ),
             encoding="utf-8",
         )
+        orig_exists = mcp_mod.os.path.exists
+        monkeypatch.setattr(
+            mcp_mod.os.path,
+            "exists",
+            lambda p: (
+                True
+                if os.path.basename(str(p)) in ("gem-core", "gem-core.exe")
+                else orig_exists(p)
+            ),
+        )
         monkeypatch.setattr(
             mcp_mod, "_ensure_index_fresh", lambda *_args: (True, "fresh")
         )
@@ -920,6 +930,16 @@ class TestRepositoryBinding:
             "retrieval path direct-bm25; matched question "
             "question-0123456789abcdef)\n```\n1 | architecture evidence\n```\n"
         )
+        orig_exists = mcp_mod.os.path.exists
+        monkeypatch.setattr(
+            mcp_mod.os.path,
+            "exists",
+            lambda p: (
+                True
+                if os.path.basename(str(p)) in ("gem-core", "gem-core.exe")
+                else orig_exists(p)
+            ),
+        )
         monkeypatch.setattr(
             mcp_mod, "_ensure_index_fresh", lambda *_args: (True, "fresh")
         )
@@ -977,6 +997,16 @@ class TestRepositoryBinding:
             captured["args"] = args
             return SimpleNamespace(returncode=0, stdout="safe native packet", stderr="")
 
+        orig_exists = mcp_mod.os.path.exists
+        monkeypatch.setattr(
+            mcp_mod.os.path,
+            "exists",
+            lambda p: (
+                True
+                if os.path.basename(str(p)) in ("gem-core", "gem-core.exe")
+                else orig_exists(p)
+            ),
+        )
         monkeypatch.setattr(
             mcp_mod, "_ensure_index_fresh", lambda *_args: (True, "fresh")
         )

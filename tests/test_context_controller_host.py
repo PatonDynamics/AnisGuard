@@ -1065,7 +1065,7 @@ def test_failure_diagnostics_preserve_only_bounded_relative_source_drift_paths()
     error.source_drift_paths = (
         "src/engine.py",
         "../outside.py",
-        "/path/to/your/home/private.py",
+        "/home/owner/private.py",
         "src/engine.py",
         "\\absolute\\windows.py",
         "tests/test_engine.py",

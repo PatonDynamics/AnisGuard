@@ -48,7 +48,7 @@ python-linux:
       - PYTHON_VERSION: ["3.11", "3.12", "3.13", "3.14"]
   before_script:
     - apt-get update
-    - apt-get install --yes --no-install-recommends g++
+    - apt-get install --yes --no-install-recommends g++ libcairo2-dev pkg-config
     - python -m pip install --upgrade pip
     - python -m pip install -r requirements-dev.txt
   script:
@@ -73,7 +73,7 @@ python-linux-arm64:
     - saas-linux-small-arm64
   before_script:
     - apt-get update
-    - apt-get install --yes --no-install-recommends g++
+    - apt-get install --yes --no-install-recommends g++ libcairo2-dev pkg-config
     - python -m pip install --upgrade pip
     - python -m pip install -r requirements-dev.txt
   script:

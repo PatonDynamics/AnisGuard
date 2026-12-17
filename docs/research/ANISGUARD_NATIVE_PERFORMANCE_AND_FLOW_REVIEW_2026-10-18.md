@@ -207,7 +207,7 @@ retained. Add a whole-flow diagnosis before choosing a larger migration:
    only when the trace or maintenance evidence justifies that alternative.
 4. Advance the winning result to actual-host answer use and personal acceptance.
    Improve the feature layout/help around verified behavior, preserve the source
-   explorer donor request, and finish the retained platform/target gates.
+   explorer donor request, and finish the retained platform/family gates.
 
 This is a concrete evolution of the execution architecture, with room for a
 replacement where evidence warrants one. The result sought is a fast, coherent

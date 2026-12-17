@@ -37,7 +37,7 @@ When Linux (`Machine A`) and Windows (`Machine B`) both contribute to the same r
 | Layer | Examples | Synced via Git? | Why |
 | :--- | :--- | :--- | :--- |
 | **Shared Tracked Algorithm & Contracts** | Source code (`gem-core.cpp`, `server.py`, `server.ps1`, `ui/`), tests, `capability_ledger.json`, curated `.agents/skills/**`, curated `.agents/agents/**`, docs | **Yes** | Both machines improve the exact same codebase and review each other's changes through normal Git commits/branches. |
-| **Machine-Local Runtime & Generated State** | `.agents/index/`, `.agents/library/repository.sqlite3`, `.agents/anisguard-hela-state-v2.txt`, `.agents/shield_config.json`, `.agents/hooks.json`, `.agents/mcp_config.json`, `.codex/config.toml`, `runtime/releases/` | **Never** (gitignored) | Prevents `/path/to/your/home vs `/path/to/your/home conflicts, avoids clobbering each PC's local HeLa co-activation counts, and lets each PC rebuild its own native index cleanly after `git pull`. |
+| **Machine-Local Runtime & Generated State** | `.agents/index/`, `.agents/library/repository.sqlite3`, `.agents/anisguard-hela-state-v2.txt`, `.agents/shield_config.json`, `.agents/hooks.json`, `.agents/mcp_config.json`, `.codex/config.toml`, `runtime/releases/` | **Never** (gitignored) | Prevents `/home/...` vs `C:\Users\...` conflicts, avoids clobbering each PC's local HeLa co-activation counts, and lets each PC rebuild its own native index cleanly after `git pull`. |
 | **Reviewed Durable Memory Promotions (Optional, Explicit)** | Reviewed rules/patterns intentionally promoted into tracked docs or reviewed shared templates | **Only by explicit owner commit** | Raw session episodes stay private per machine in `.agents/memory/episodic_memory.md`; only owner-reviewed durable knowledge crosses machines. |
 
 Automated proof of this boundary runs locally in [tests/test_two_machine_sync_contract.py](tests/test_two_machine_sync_contract.py) using a real bare Git repo + two independent machine clones + native `gem-core` MCP indexing.
@@ -100,7 +100,7 @@ Do **not** push until you complete every step below deliberately:
    python3 scripts/windows_testbed_preflight.py --strict
    ```
 2. **Untrack any flagged machine-local config without deleting it on disk:**
-   For example, if `.codex/config.toml` is flagged because it contains local `/path/to/your/home paths:
+   For example, if `.codex/config.toml` is flagged because it contains local `/home/...` paths:
    ```bash
    git rm --cached .codex/config.toml
    echo "/.codex/config.toml" >> .gitignore

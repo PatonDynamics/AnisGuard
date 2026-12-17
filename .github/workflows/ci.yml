@@ -35,7 +35,7 @@ jobs:
       - name: Install portable build tools
         run: |
           sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends g++ g++-mingw-w64-x86-64 shellcheck
+          sudo apt-get install --yes --no-install-recommends g++ g++-mingw-w64-x86-64 shellcheck libcairo2-dev pkg-config python3-dev
 
       - name: Build shared current-source controller test engine
         env:
@@ -128,7 +128,7 @@ jobs:
           Import-Module (Join-Path $installation "Common7\Tools\Microsoft.VisualStudio.DevShell.dll")
           Enter-VsDevShell -VsInstallPath $installation -SkipAutomaticLocation -DevCmdArguments "-arch=x64 -host_arch=x64"
           New-Item -ItemType Directory -Force release-bundle | Out-Null
-          cl.exe /nologo /std:c++17 /EHsc /O2 /W4 /permissive- gem-core.cpp /Fe:release-bundle\gem-core-ci.exe
+          cl.exe /nologo /std:c++17 /utf-8 /EHsc /O2 /W4 /permissive- gem-core.cpp /Fe:release-bundle\gem-core-ci.exe
           if ($LASTEXITCODE -ne 0) { throw "Native Windows compilation failed." }
           Get-FileHash release-bundle/gem-core-ci.exe -Algorithm SHA256
 

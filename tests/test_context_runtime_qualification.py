@@ -228,7 +228,7 @@ def test_real_stdio_qualification_proves_fixture_isolation_and_default_route(
         ).read_text()
     )
     assert receipt["request_id"] == first_episode["request"]["request_id"]
-    transcript = next((output / "fixture/path/to/your/home/sessions").rglob("*.jsonl"))
+    transcript = next((output / "fixture/home/.codex/sessions").rglob("*.jsonl"))
     conversation = [json.loads(line) for line in transcript.read_text().splitlines()]
     history_text = conversation[1]["payload"]["content"][0]["text"]
     marker = next(

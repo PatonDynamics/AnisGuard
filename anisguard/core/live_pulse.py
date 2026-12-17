@@ -266,6 +266,9 @@ def _resolve_native_binary(
     if APP_ROOT != repo:
         for name in exe_names:
             search_order.append((APP_ROOT / name, "app_root_binary"))
+    env_core = os.environ.get("ANISGUARD_EXPERIMENTAL_CORE", "").strip()
+    if env_core:
+        search_order.append((Path(env_core), "env_experimental_core"))
     for candidate, origin in search_order:
         if candidate.is_file():
             return candidate, origin

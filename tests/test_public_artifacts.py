@@ -18,9 +18,9 @@ def test_source_does_not_hardcode_personal_markers():
     # Ensure personal usernames/phrases stay outside tracked source.
     for retired in (
         "developer",
-        "jamie's",
-        "hey bro",
-        "windows-son-edition",
+        "alex's",
+        "casual-greeting",
+        "windows-personal-edition",
     ):
         assert retired not in source.lower()
 
@@ -28,15 +28,15 @@ def test_source_does_not_hardcode_personal_markers():
 @pytest.mark.parametrize(
     ("payload", "expected_fragment"),
     [
-        (b'{"root": "/path/to/your/home/project"}', "/path/to/your/home"),
-        (b"url = file:///path/to/your/home/.config/app.toml\n", "/path/to/your/home"),
-        (b"export WORK=/path/to/your/home/repo\n", "/path/to/your/home"),
-        (b"docs = /path/to/your/home/docs\n", "/path/to/your/home"),
-        (b'{"mac": "/path/to/your/home/Workspace"}', "/path/to/your/home"),
-        (rb"/path/to/your/home\Documents\secret.txt", r"/path/to/your/home"),
+        (b'{"root": "/home/alice/project"}', "/home/alice"),
+        (b"url = file:///home/bob/.config/app.toml\n", "/home/bob"),
+        (b"export WORK=/home/user-custom/repo\n", "/home/user-custom"),
+        (b"docs = /home/user.local/docs\n", "/home/user.local"),
+        (b'{"mac": "/Users/Alice/Workspace"}', "/Users/Alice"),
+        (rb"C:\Users\Alice\Documents\secret.txt", r"C:\Users\Alice"),
         (b'{"win": "C:\\\\Users\\\\Bob\\\\repo"}', r"C:\\Users\\Bob"),
-        (b"path = C:/path/to/your/home/repo\n", "C:/path/to/your/home"),
-        (b"wsl = /mnt/c/path/to/your/home/repo\n", "/mnt/c/path/to/your/home"),
+        (b"path = C:/Users/Carol/repo\n", "C:/Users/Carol"),
+        (b"wsl = /mnt/c/Users/Dave/repo\n", "/mnt/c/Users/Dave"),
         (
             b"-----BEGIN OPENSSH PRIVATE KEY-----\nAAAA\n",
             "-----BEGIN OPENSSH PRIVATE KEY-----",
@@ -56,15 +56,15 @@ def test_generic_personal_leak_detectors_reject_personal_paths_and_keys(
 @pytest.mark.parametrize(
     "payload",
     [
-        b"Run from /path/to/your/checkout or /path/to/your/home/work/repo.\n",
-        b"macOS placeholder: /path/to/your/checkout and /path/to/your/home/work.\n",
-        rb"Windows placeholders: /path/to/your/home\repo /path/to/your/home\repo /path/to/your/home\App /path/to/your/home\App",
-        rb"PowerShell env var: /path/to/your/home\Projects and %USERNAME%",
-        b'{"synthetic_transcript": "fixture/path/to/your/home/sessions"}',
+        b"Run from /home/user/workspace-shield or /home/runner/work/repo.\n",
+        b"macOS placeholder: /Users/user/workspace-shield and /Users/runner/work.\n",
+        rb"Windows placeholders: C:\Users\user\repo C:\Users\username\repo C:\Users\Public\App C:\Users\Default\App",
+        rb"PowerShell env var: C:\Users\$env:USERNAME\Projects and %USERNAME%",
+        b'{"synthetic_transcript": "fixture/home/.codex/sessions"}',
         "Keyboard: ↑/↓/PgUp/PgDn/Home/End on dialog\n".encode("utf-8"),
-        b'if ($btxt -match "/path/to/your/home") {}',
-        b"Placeholder ellipsis: /path/to/your/home and C:\\Users\\...\n",
-        b"REST URL: https://example.com/path/to/your/home and api/users/profile\n",
+        b'if ($btxt -match "/home/[a-zA-Z0-9._-]+") {}',
+        b"Placeholder ellipsis: /home/... and C:\\Users\\...\n",
+        b"REST URL: https://example.com/Users/123 and api/users/profile\n",
     ],
 )
 def test_generic_personal_leak_detectors_allow_placeholders_and_benign_text(
@@ -143,16 +143,14 @@ def test_archive_member_path_leaks_are_rejected(tmp_path: Path):
     zip_path = tmp_path / "candidate.zip"
     with zipfile.ZipFile(zip_path, "w") as archive:
         archive.writestr("AnisGuard-Release/codename-falcon/data.bin", b"\x00\x01\x02")
-        archive.writestr(
-            "AnisGuard-Release//path/to/your/home/data.bin", b"\x00\x01\x02"
-        )
+        archive.writestr("AnisGuard-Release//home/alice/data.bin", b"\x00\x01\x02")
 
     problems = check_public_artifacts.inspect_archives(
         (zip_path,), markers_file=markers_file
     )
     assert len(problems) == 2
     assert any("codename-falcon" in problem for problem in problems)
-    assert any("/path/to/your/home" in problem for problem in problems)
+    assert any("/home/alice" in problem for problem in problems)
 
 
 def test_invalid_external_markers_file_fails_closed(tmp_path: Path):

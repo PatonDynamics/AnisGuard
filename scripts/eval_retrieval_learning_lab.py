@@ -257,7 +257,7 @@ def _build_literature_corpus(repo: Path) -> None:
         encoding="utf-8",
     )
     (repo / "chapters" / "ch07_auction.md").write_text(
-        "# Chapter 7: The UTC Dockside Auction\n\n"
+        "# Chapter 7: The Harborport Dockside Auction\n\n"
         "Three years later, Lot 44 was held aloft beneath the corrugated awning at Hamilton Wharf: "
         "a tarnished brass compass-watch with a cracked enamel face and no inscription at all. "
         "Declan leaned over and whispered to Mara that this brass timepiece could not be hers—"

@@ -927,7 +927,7 @@ def qualify(
         "fixture": {
             "repo": "fixture/repo",
             "home": "fixture/home",
-            "synthetic_transcript": "fixture/path/to/your/home/sessions",
+            "synthetic_transcript": "fixture/home/.codex/sessions",
         },
         "failure": failure,
     }

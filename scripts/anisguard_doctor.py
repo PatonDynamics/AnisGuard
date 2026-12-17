@@ -45,9 +45,7 @@ def redact_text(text: str) -> str:
         out = out.replace(home, "~")
         out = out.replace(home.replace("\\", "/"), "~")
     out = re.sub(
-        r"(/path/to/your/home/path/to/your/home/path/to/your/home/\\\s\"']+",
-        r"\1<user>",
-        out,
+        r"(/home/|/Users/|C:\\\\Users\\\\|C:/Users/)[^/\\\s\"']+", r"\1<user>", out
     )
     return secret_guard.redact_text(out, include_pii=True)
 

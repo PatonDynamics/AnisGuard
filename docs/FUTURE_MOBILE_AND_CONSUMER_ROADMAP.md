@@ -6,7 +6,7 @@
 
 ## 1. Desktop Packaging: Tauri vs. Portable Go/C++
 
-When packaging AnisGuard for everyday users (the "Jamie Test"), the app must be a **zero-install, standalone application** that requires no terminal, no Python installation, and no complex configuration.
+When packaging AnisGuard for everyday users (the "Offline Portability Test"), the app must be a **zero-install, standalone application** that requires no terminal, no Python installation, and no complex configuration.
 
 ### The Stargate Connection: Why "Tauri"?
 In the *Stargate* universe, the *Tau'ri* are the humans of Earth—resourceful, adaptable, taking advanced alien technologies and building practical, reliable engineering around them. In modern software, **Tauri** is a framework that reflects that exact philosophy: it takes web frontend technologies and wraps them in a hyper-optimized, low-overhead native shell.

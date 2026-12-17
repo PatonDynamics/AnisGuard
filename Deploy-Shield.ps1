@@ -300,15 +300,15 @@ if (-not [string]::IsNullOrWhiteSpace($WorkflowConfigFile)) {
 if ($NonInteractive) {
     $targetDir = $TargetDirectory
     if ([string]::IsNullOrWhiteSpace($targetDir)) {
-        $targetDir = "/path/to/your/home"
+        $targetDir = "C:\Users\$env:USERNAME"
     }
     if (-Not [string]::IsNullOrWhiteSpace($AiKeywords)) {
         $keywordsArray = $AiKeywords.Split(',').Trim()
     }
 } else {
-    $targetDir = Read-Host "Enter the path to scan for repositories (Press Enter to default to /path/to/your/home"
+    $targetDir = Read-Host "Enter the path to scan for repositories (Press Enter to default to C:\Users\$env:USERNAME)"
     if ([string]::IsNullOrWhiteSpace($targetDir)) {
-        $targetDir = "/path/to/your/home"
+        $targetDir = "C:\Users\$env:USERNAME"
     }
 
     $aiKeywords = Read-Host "Enter keywords for AI harness repos (comma separated, or leave blank to skip Identity Firewall)"

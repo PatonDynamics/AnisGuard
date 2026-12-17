@@ -52,7 +52,7 @@ control implementation.
 The migration does not pretend the product is finished. The remaining
 high-priority work is:
 
-1. Sample Project and other large repositories need previewable index-exclusion
+1. Mason Island and other large repositories need previewable index-exclusion
    policy; their existing client ignore files do not automatically prove native
    gem-core exclusion.
 2. Repository-type descriptors and instruction-pack deployment need a

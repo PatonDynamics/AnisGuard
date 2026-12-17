@@ -7,7 +7,7 @@ acceptance and must not be inferred from source arrows.
 
 ## Research and choice
 
-These GitHub star counts were observed on 18 October 2026 in UTC. They
+These GitHub star counts were observed on 18 October 2026 in Harborport. They
 measure popularity, not engineering quality. This is a focused comparison of
 eight relevant projects, not a proof of the best tool on all of GitHub.
 

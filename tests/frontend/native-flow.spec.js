@@ -565,30 +565,30 @@ test("project controls stay reachable with keyboard and scrolling at short and n
 test("recent folders cycle to top, home root persists, Previous Folder reverts, and manual path switches cleanly", async ({
   page,
 }) => {
-  await install(page, { savedProject: "/path/to/your/home" });
+  await install(page, { savedProject: "/home/demo" });
   await page.goto("http://native-flow.test/");
   await expect(page.locator("#active-project-select")).toHaveValue(
-    "/path/to/your/home",
+    "/home/demo",
   );
-  await expect(page.locator("#active-project-input")).toHaveValue("/path/to/your/home");
+  await expect(page.locator("#active-project-input")).toHaveValue("/home/demo");
   await scan(page);
   await page.locator("#active-project-select").selectOption(B);
   await expect(page.locator("#active-project-select")).toHaveValue(B);
   await expect(page.locator("#active-project-input")).toHaveValue(B);
 
-  // Previous folder (/path/to/your/home cycles right to the top behind the current selection
+  // Previous folder (/home/demo) cycles right to the top behind the current selection
   const topValues = await page
     .locator("#active-project-select option")
     .evaluateAll((nodes) => nodes.slice(0, 3).map((node) => node.value));
   expect(topValues[0]).toBe(B);
-  expect(topValues[1]).toBe("/path/to/your/home");
+  expect(topValues[1]).toBe("/home/demo");
 
   // One-click PREVIOUS FOLDER jumps straight back
   const backButton = page.locator("#btn-active-project-back");
   await expect(backButton).toBeEnabled();
   await backButton.click();
   await expect(page.locator("#active-project-select")).toHaveValue(
-    "/path/to/your/home",
+    "/home/demo",
   );
 
   // Manual path typing + Enter switches directly and remembers previous folder
@@ -599,7 +599,7 @@ test("recent folders cycle to top, home root persists, Previous Folder reverts, 
   const afterManual = await page
     .locator("#active-project-select option")
     .evaluateAll((nodes) => nodes.slice(0, 2).map((node) => node.value));
-  expect(afterManual).toEqual([A, "/path/to/your/home"]);
+  expect(afterManual).toEqual([A, "/home/demo"]);
 });
 
 test("Memory Health auto-refreshes on expand/switch and Transparency targets active project instead of scan root", async ({

@@ -1,6 +1,6 @@
 # Using AnisGuard, from setup to everyday work
 
-Reviewed against canonical source on 11 September 2026. This is a process guide, not an installation approval or a second task ledger. [The capability ledger](../capability_ledger.json) owns availability and task status; [the target delivery brief](ANISGUARD_DELIVERY_BRIEF_2026-09-11.md) defines the finish line.
+Reviewed against canonical source on 11 September 2026. This is a process guide, not an installation approval or a second task ledger. [The capability ledger](../capability_ledger.json) owns availability and task status; [the family delivery brief](ANISGUARD_DELIVERY_BRIEF_2026-09-11.md) defines the finish line.
 
 AnisGuard helps your coding AI work in the right project, recover useful decisions, choose relevant local evidence, follow your working preferences, and apply supported editor and recovery controls. You keep chatting in your AI app. AnisGuard does not supply a replacement chat window. Applied project/settings files remain when the panel closes; retrieval belongs to the connected client process, and scheduled work has its own lifecycle.
 
@@ -149,7 +149,7 @@ PowerShell uses `-TargetDirectory`, `-ReverseReceipt`, `-PlanFile` and
 
 **Source-traced:** The process mappings above follow the current UI, Python, PowerShell and named consumers. They were not exercised against the user's installed editor profiles or another PC during this documentation pass. Earlier accepted behavior is recorded in the ledger and delivery evidence.
 
-**Pending:** Target Windows installation, fresh-client loading from the latest package, real editor behavior, actual scheduler/process state, restart behavior, and useful recall still need their actual acceptance evidence. Broader phase acceptance is recorded separately in the delivery evidence. Linux Playwright and PowerShell running on Linux do not substitute for a native Windows check. This guide does not mark the target build finished.
+**Pending:** Target Windows installation, fresh-client loading from the latest package, real editor behavior, actual scheduler/process state, restart behavior, and useful recall still need their actual acceptance evidence. Broader phase acceptance is recorded separately in the delivery evidence. Linux Playwright and PowerShell running on Linux do not substitute for a native Windows check. This guide does not mark the family build finished.
 
 The following is a process-gap map, not a replacement for ledger task ownership. Named owners denote the current implementation responsibility.
 

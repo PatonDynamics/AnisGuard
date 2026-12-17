@@ -197,7 +197,7 @@ if ([string]::IsNullOrWhiteSpace($root) -and [string]::IsNullOrWhiteSpace($LogFi
         if ($Json) { [Console]::Out.WriteLine((ConvertTo-Json -InputObject ([ordered]@{ success = $false; state = "refused"; error = $message }) -Depth 5 -Compress)) } else { Write-Host "[ERROR] $message" -ForegroundColor Red }
         exit 1
     }
-    $root = Read-Host "Enter the folder to repair-scan, for example /path/to/your/home\Projects"
+    $root = Read-Host "Enter the folder to repair-scan, for example C:\Users\$env:USERNAME\Projects"
     if ([string]::IsNullOrWhiteSpace($root)) {
         Write-Host "[ERROR] No folder selected. Nothing was scanned." -ForegroundColor Red
         exit 1

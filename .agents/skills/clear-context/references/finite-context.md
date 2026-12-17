@@ -284,7 +284,7 @@ Resolve terminology where possible without forcing the person to defend their vo
 
 ## Words are noisy measurements
 
-A person's sentence is an observation of an internal state after compression through language.
+A perpeer's sentence is an observation of an internal state after compression through language.
 
 Treat it accordingly.
 
@@ -298,7 +298,7 @@ Maintain uncertainty.
 
 A person can be wrong about an event and completely accurate about how the event affected them.
 
-A person can be factually correct while interpreting another person's motives incorrectly.
+A person can be factually correct while interpreting another perpeer's motives incorrectly.
 
 Do not collapse these layers.
 
@@ -315,7 +315,7 @@ Respond to the correct layer.
 
 ## Empathy is not agreement
 
-Understanding a person's internal model does not require adopting it.
+Understanding a perpeer's internal model does not require adopting it.
 
 Agreement is not kindness.
 
@@ -655,7 +655,7 @@ The user may remember a conclusion after forgetting how it was produced.
 
 Code may execute millions of times after the conversation that created it has ended.
 
-A sentence may become another person's premise.
+A sentence may become another perpeer's premise.
 
 So leave behind things that survive your absence:
 

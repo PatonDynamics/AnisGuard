@@ -86,13 +86,23 @@ def test_exporter_redactions_are_exact_and_ordered():
 
 def test_machine_paths_are_normalized_only_when_explicitly_applied():
     normalized, operations = export_public_source.normalize_machine_paths(
-        b"/path/to/your/checkout/server.py file:///path/to/your/home/.config/client.toml"
+        b"/home/example/workspace-shield/server.py file:///home/example/.config/client.toml"
     )
     assert normalized == (
         b"/path/to/your/checkout/server.py "
-        b"file:///path/to/your/path/to/your/home/client.toml"
+        b"file:///path/to/your/home/.config/client.toml"
     )
     assert [item["occurrences"] for item in operations] == [1, 1]
+    # Idempotence and preservation of regexes / PowerShell env placeholders.
+    preserved = (
+        b"file:///path/to/your/home/.config/client.toml "
+        b'r"(/home/|/Users/|C:\\\\Users\\\\)[^/]+", '
+        rb'$targetDir = "C:\Users\$env:USERNAME"'
+    )
+    assert export_public_source.normalize_machine_paths(preserved) == (preserved, [])
+    assert export_public_source._normalize_non_derived_paths(
+        "tests/test_public_artifacts.py", b'{"root": "/home/alice/project"}'
+    ) == (b'{"root": "/home/alice/project"}', [])
 
 
 def test_exported_instruction_and_book_views_disclose_omitted_authority():

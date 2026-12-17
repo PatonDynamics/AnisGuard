@@ -5,6 +5,7 @@ import re
 from hashlib import sha256
 from pathlib import Path
 
+import pytest
 import tomllib
 
 import context_controller_host
@@ -53,6 +54,10 @@ def _native_binding(server: dict, index_name: str) -> None:
 
 def test_canonical_source_does_not_mask_the_absolute_user_host_binding():
     path = ROOT / ".codex" / "config.toml"
+    if not path.is_file():
+        pytest.skip(
+            "local .codex/config.toml is absent in clean developer-source checkouts"
+        )
     with path.open("rb") as handle:
         config = tomllib.load(handle)
     text = path.read_text(encoding="utf-8")
@@ -68,9 +73,15 @@ def test_canonical_source_does_not_mask_the_absolute_user_host_binding():
 
 
 def test_antigravity_and_vscode_bindings_use_native_repo_local_indexes():
-    with (ROOT / ".agents" / "mcp_config.json").open(encoding="utf-8") as handle:
+    ag_cfg = ROOT / ".agents" / "mcp_config.json"
+    vs_cfg = ROOT / ".vscode" / "mcp.json"
+    if not ag_cfg.is_file() or not vs_cfg.is_file():
+        pytest.skip(
+            "local client MCP configs are absent in clean developer-source checkouts"
+        )
+    with ag_cfg.open(encoding="utf-8") as handle:
         antigravity = json.load(handle)["mcpServers"]["anisguard-memory"]
-    with (ROOT / ".vscode" / "mcp.json").open(encoding="utf-8") as handle:
+    with vs_cfg.open(encoding="utf-8") as handle:
         vscode = json.load(handle)["servers"]["anisguard-memory"]
     _native_binding(antigravity, "anisguard-antigravity-index.bin")
     _verified_runtime_binary(vscode["command"], vscode["env"]["ANISGUARD_RUNTIME_ROOT"])
@@ -112,7 +123,19 @@ def test_runtime_entrypoints_keep_native_indexes_inside_each_repository():
 
 
 def test_antigravity_workspace_plugin_and_tool_names_fit_64_char_limit():
+    name_re = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
+    memory_tools = [tool.name for tool in mcp_server.get_registered_tools()]
+    controller_tools = [tool["name"] for tool in context_controller_host.TOOLS]
+    assert memory_tools
+    assert controller_tools
+
     plugin_dir = ROOT / ".agents" / "plugins" / "anisguard-workspace"
+    if not (plugin_dir / "plugin.json").is_file():
+        for tool_name in memory_tools:
+            assert name_re.fullmatch(f"mcp_anisguard_memory_{tool_name}")
+        for tool_name in controller_tools:
+            assert name_re.fullmatch(f"mcp_anisguard_controller_{tool_name}")
+        return
     manifest = json.loads((plugin_dir / "plugin.json").read_text(encoding="utf-8"))
     mcp_cfg = json.loads((plugin_dir / "mcp_config.json").read_text(encoding="utf-8"))
 
@@ -148,12 +171,6 @@ def test_antigravity_workspace_plugin_and_tool_names_fit_64_char_limit():
     assert ctrl_args[ctrl_args.index("--client-id") + 1] == expected_client_id
     _verified_runtime_binary(ctrl_args[ctrl_args.index("--native") + 1], runtime_root)
     assert Path(controller_server["cwd"]).resolve() == ROOT
-
-    name_re = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
-    memory_tools = [tool.name for tool in mcp_server.get_registered_tools()]
-    controller_tools = [tool["name"] for tool in context_controller_host.TOOLS]
-    assert memory_tools
-    assert controller_tools
 
     for tool_name in memory_tools:
         prefixed = f"mcp_{manifest['name']}_memory_{tool_name}"

@@ -275,17 +275,23 @@ def normalize_machine_paths(data: bytes) -> tuple[bytes, list[dict[str, Any]]]:
     text = data.decode("utf-8")
     counts: dict[str, int] = {}
     patterns = (
-        (r"(?P<uri>file://)?/path/to/your/checkout(?=/|\b)", "checkout"),
+        (r"(?P<uri>file://)?/path/to/your/home/workspace-shield(?=/|\b)", "checkout"),
         (
-            r"(?P<uri>file://)?/(?:home|Users)/[^/\s\"'<>]+/workspace-shield(?=/|\b)",
+            r"(?P<uri>file://)?(?<!/path/to/your)/(?:home|Users)/[A-Za-z0-9][A-Za-z0-9._-]*/workspace-shield(?=/|\b)",
             "checkout",
         ),
-        (r"(?P<uri>file://)?/(?:home|Users)/[^/\s\"'<>]+", "home"),
         (
-            r"(?i)(?P<uri>file:///)?[A-Z]:\\Users\\[^\\\s\"'<>]+\\workspace-shield(?=\\|\b)",
+            r"(?P<uri>file://)?(?<!/path/to/your)/(?:home|Users)/[A-Za-z0-9][A-Za-z0-9._-]*",
+            "home",
+        ),
+        (
+            r"(?i)(?P<uri>file:///)?[A-Z]:\\Users\\[A-Za-z0-9][A-Za-z0-9._-]*\\workspace-shield(?=\\|\b)",
             "checkout",
         ),
-        (r"(?i)(?P<uri>file:///)?[A-Z]:\\Users\\[^\\\s\"'<>]+", "home"),
+        (
+            r"(?i)(?P<uri>file:///)?[A-Z]:\\Users\\[A-Za-z0-9][A-Za-z0-9._-]*",
+            "home",
+        ),
     )
     for pattern, category in patterns:
 
@@ -659,7 +665,7 @@ def _transform_derived_document(
     if path_transforms:
         transforms.append({"path": relative, "operations": path_transforms})
     if re.search(
-        rb"(?i)(?<!/path/to/your)(?:/path/to/your/home/\s]+|/path/to/your/home/\s]+|[A-Z]:\\Users\\[^\\\s]+)",
+        rb"(?i)(?<!/path/to/your)(?:/home/[^/\s]+|/Users/[^/\s]+|[A-Z]:\\Users\\[^\\\s]+)",
         data,
     ):
         raise ValueError(
@@ -668,12 +674,17 @@ def _transform_derived_document(
     return data, transforms
 
 
+PROSE_PATH_NORMALIZATION_EXTENSIONS = {".md", ".txt", ".json", ".rst"}
+
+
 def _normalize_non_derived_paths(
     relative: str, data: bytes
 ) -> tuple[bytes, list[dict[str, Any]]]:
+    suffix = Path(relative).suffix.lower()
     if (
         relative in POLICY_FIXTURES
-        or Path(relative).suffix.lower() in BINARY_EXTENSIONS
+        or suffix in BINARY_EXTENSIONS
+        or suffix not in PROSE_PATH_NORMALIZATION_EXTENSIONS
     ):
         return data, []
     try:

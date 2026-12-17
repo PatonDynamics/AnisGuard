@@ -88,11 +88,11 @@ END_TEST
 
 TEST(PortableUserPathExpansion)
     ASSERT_EQ(
-        expandUserPath("~/.anisguard/memory/global", "/path/to/your/home").generic_string(),
-        "/path/to/your/home/.anisguard/memory/global"
+        expandUserPath("~/.anisguard/memory/global", "/home/test-owner").generic_string(),
+        "/home/test-owner/.anisguard/memory/global"
     );
     ASSERT_EQ(
-        expandUserPath("/srv/anisguard/global", "/path/to/your/home").generic_string(),
+        expandUserPath("/srv/anisguard/global", "/home/test-owner").generic_string(),
         "/srv/anisguard/global"
     );
     ASSERT_TRUE(expandUserPath("~/.anisguard/memory/global", "").empty());
@@ -1167,8 +1167,8 @@ TEST(CuratedMemoryBoundary)
     ASSERT_TRUE(shouldSkipFile("/repo/.agents/memory/global_core.md"));
     ASSERT_TRUE(shouldSkipFile("/repo/.agents/memory/global_archival.md"));
     ASSERT_TRUE(shouldSkipFile("/repo/.agents/memory/work_journal.md"));
-    ASSERT_TRUE(shouldSkipFile("/path/to/your/home/.gemini/config/gem_memory/global_core.md"));
-    ASSERT_TRUE(shouldSkipFile("/path/to/your/home/.gemini/config/gem_memory/global_archival.md"));
+    ASSERT_TRUE(shouldSkipFile("/home/user/.gemini/config/gem_memory/global_core.md"));
+    ASSERT_TRUE(shouldSkipFile("/home/user/.gemini/config/gem_memory/global_archival.md"));
     ASSERT_TRUE(isMemoryNoiseChunk(
         "/repo/.agents/memory/episodic_memory.md",
         "### [CSM COMPACTION] Automated Experience Packet"

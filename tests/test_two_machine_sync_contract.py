@@ -107,8 +107,8 @@ def test_two_machines_contribute_to_one_shared_repo_without_clobbering_local_sta
 
     # Give each machine distinct machine-local configs and local episodic memory.
     for machine, label, home_path in (
-        (machine_a, "linux-host", "/path/to/your/checkout"),
-        (machine_b, "windows-vm", r"/path/to/your/checkout"),
+        (machine_a, "linux-host", "/home/owner/workspace-shield"),
+        (machine_b, "windows-vm", r"C:\Users\Owner\workspace-shield"),
     ):
         (machine / ".codex").mkdir(exist_ok=True)
         (machine / ".codex" / "config.toml").write_text(
@@ -165,10 +165,10 @@ def test_two_machines_contribute_to_one_shared_repo_without_clobbering_local_sta
     assert "windows-vm" in (machine_b / ".agents/memory/core_memory.md").read_text(
         encoding="utf-8"
     )
-    assert "/path/to/your/home/" in (machine_a / ".codex/config.toml").read_text(
+    assert "/home/owner/" in (machine_a / ".codex/config.toml").read_text(
         encoding="utf-8"
     )
-    assert r"/path/to/your/home" in (machine_b / ".codex/config.toml").read_text(
+    assert r"C:\Users\Owner" in (machine_b / ".codex/config.toml").read_text(
         encoding="utf-8"
     )
 
@@ -234,7 +234,7 @@ def test_preflight_flags_tracked_machine_local_config_and_secrets(
     _init_machine_git_identity(repo, "Test", "test@local.test")
     (repo / ".codex").mkdir()
     (repo / ".codex" / "config.toml").write_text(
-        'cwd = "/path/to/your/home/project"\n', encoding="utf-8"
+        'cwd = "/home/alice/project"\n', encoding="utf-8"
     )
     (repo / ".env").write_text("SECRET_TOKEN=example\n", encoding="utf-8")
     _git(repo, "add", ".codex/config.toml", ".env")

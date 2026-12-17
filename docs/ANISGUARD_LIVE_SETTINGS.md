@@ -143,7 +143,7 @@ Actual Windows desktop fingerprint/restart behavior remains unqualified.
 
 Source/protocol and rendered fixture results are recorded in
 `.codex/recovery/20261013T-live-settings/RESULT.md`. The canonical task state remains
-T707 in `capability_ledger.json`; actual owner editor/window and Windows/target
+T707 in `capability_ledger.json`; actual owner editor/window and Windows/family
 acceptance are separate gates.
 
 The 22 October repair and its current verification are recorded in

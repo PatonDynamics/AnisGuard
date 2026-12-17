@@ -101,6 +101,12 @@ ensure_experimental_test_core() {
 run_python() {
     run_fast
     ensure_experimental_test_core
+    if [[ -f "$(dirname -- "$ANISGUARD_EXPERIMENTAL_CORE")/gem-core-controller.build.json" ]]; then
+        "$PYTHON" scripts/ci_test_engine.py stage-runtime \
+            --source "$ROOT/gem-core.cpp" \
+            --binary "$ANISGUARD_EXPERIMENTAL_CORE" \
+            --compiler "${CXX:-g++}"
+    fi
     "$PYTHON" -m pip_audit -r requirements.txt
     "$PYTHON" -m pytest -q
     "$PYTHON" scripts/evaluate_conversation_continuity.py

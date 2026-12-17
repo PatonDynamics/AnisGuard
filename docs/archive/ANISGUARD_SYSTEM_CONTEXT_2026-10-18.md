@@ -279,7 +279,7 @@ These are separate measurements, not interchangeable scores or proof of overall 
 
 | Work | Verified result | What remains unproven |
 |---|---|---|
-| Active project / UI inspection | Explicit saved project and delayed-response guards; checkbox API fanout 10 -> 0; explicit scan fanout 9 -> 9 | Automatic editor-workspace tracking, whole-app performance and owner/target acceptance |
+| Active project / UI inspection | Explicit saved project and delayed-response guards; checkbox API fanout 10 -> 0; explicit scan fanout 9 -> 9 | Automatic editor-workspace tracking, whole-app performance and owner/family acceptance |
 | C++ index preparation | Current index parsed/opened once instead of twice; 54 retained native checks; preparation fixture median 155.9 -> 83.1 ms in that earlier comparison | Full-task causal speedup; shared-host timing is not a universal benchmark |
 | Profile/keeper controls | Python/PowerShell profile drift refusal; reviewed continuous-worker restart/stop and truthful status/help | Target-Windows/owner behavior and remaining optimizer/help parity |
 | New native Saver packet repair | Final 57 native checks; 31 fresh-root assertions; fresh tight excerpts 1 -> 5; retained development excerpts 7 -> 10; tested normal-budget packets byte-identical | Full retrieval/answer quality; 13 bound development queries still have no initial excerpt |
@@ -302,7 +302,7 @@ The initial rules-only lexical smoke scored 24/24. Before any model inference, t
 
 ## 11. Remaining work and the decision to make
 
-The canonical register retains **64 master tasks**: 46 done, 11 in progress, 3 todo and 4 deferred. Current umbrella: **T707**, with T708/T714 retrieval usefulness and later platform/target gates preserved. The full refinement audit has 28 findings; 3 are source-qualified and 25 remain unresolved. Completing this bounded native/model tranche does not close those umbrella tasks.
+The canonical register retains **64 master tasks**: 46 done, 11 in progress, 3 todo and 4 deferred. Current umbrella: **T707**, with T708/T714 retrieval usefulness and later platform/family gates preserved. The full refinement audit has 28 findings; 3 are source-qualified and 25 remain unresolved. Completing this bounded native/model tranche does not close those umbrella tasks.
 
 The retained retrieval completion path has four distinct stages:
 

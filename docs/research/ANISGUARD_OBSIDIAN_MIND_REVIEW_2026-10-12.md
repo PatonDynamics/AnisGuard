@@ -22,7 +22,7 @@ The current chat's scoped begin_session response independently confirms AnisGuar
 
 ## What Obsidian Mind does
 
-It is an Obsidian Markdown vault for a person's working knowledge: goals, projects, decisions, people, meetings, incidents, useful patterns and performance evidence. Notes have readable homes and links to related notes. Agent commands capture and organize content; deterministic TypeScript code handles indexes, routing hints, validation and lifecycle context. See the pinned [README](https://github.com/breferrari/obsidian-mind/blob/682a50c189738b53e00adf614d0e3069583abf88/README.md) and [architecture](https://github.com/breferrari/obsidian-mind/blob/682a50c189738b53e00adf614d0e3069583abf88/ARCHITECTURE.md).
+It is an Obsidian Markdown vault for a perpeer's working knowledge: goals, projects, decisions, people, meetings, incidents, useful patterns and performance evidence. Notes have readable homes and links to related notes. Agent commands capture and organize content; deterministic TypeScript code handles indexes, routing hints, validation and lifecycle context. See the pinned [README](https://github.com/breferrari/obsidian-mind/blob/682a50c189738b53e00adf614d0e3069583abf88/README.md) and [architecture](https://github.com/breferrari/obsidian-mind/blob/682a50c189738b53e00adf614d0e3069583abf88/ARCHITECTURE.md).
 
 A small initial briefing provides orientation; detailed notes are retrieved on demand. The om MCP server adds scoped memory recall, note search, graph expansion, capture and additional reasoning. Optional QMD supplies lexical/vector retrieval and reranking. Its separate reason tool starts another Claude CLI session, so it adds model work rather than serving as free retrieval.
 

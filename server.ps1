@@ -6061,7 +6061,7 @@ function ConvertTo-AnisGuardRedactedText([string]$text) {
     if ($userRoot -and $userRoot.Length -gt 3) {
         $out = $out.Replace($userRoot, '~').Replace($userRoot.Replace('\', '/'), '~')
     }
-    $out = [regex]::Replace($out, '(/path/to/your/home/path/to/your/home/path/to/your/home/\\\s"'']+', '$1<user>')
+    $out = [regex]::Replace($out, '(/home/|/Users/|C:\\Users\\|C:/Users/)[^/\\\s"'']+', '$1<user>')
     $out = [regex]::Replace($out, '(?i)\b(api[_-]?key|secret|token|password)\s*[:=]\s*[''"]?[A-Za-z0-9._~+/=-]{10,}[''"]?', '$1=[REDACTED]')
     $out = [regex]::Replace($out, '\b(?:sk-[A-Za-z0-9_-]{16,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{20,})\b', '[REDACTED]')
     return $out

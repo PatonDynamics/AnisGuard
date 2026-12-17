@@ -477,16 +477,16 @@ test("Learning Lab forwards ?dir= to backend and shows explicit refusal for non-
       contentType: "application/json",
       body: JSON.stringify({
         state: "refused",
-        repo_scope: "/path/to/your/home",
+        repo_scope: "/home/demo",
         reason:
           "Learning Lab requires a project repository folder, not your home or root directory.",
       }),
     });
   });
   await page.goto(
-    `${origin}/learning-lab.html?dir=${encodeURIComponent("/path/to/your/home")}`,
+    `${origin}/learning-lab.html?dir=${encodeURIComponent("/home/demo")}`,
   );
-  await expect(page.locator("#scope")).toHaveText("/path/to/your/home");
+  await expect(page.locator("#scope")).toHaveText("/home/demo");
   await expect(page.locator("#connection")).toHaveText(
     "Project folder required",
   );

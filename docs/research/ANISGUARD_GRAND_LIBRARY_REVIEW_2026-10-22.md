@@ -88,7 +88,7 @@ flowchart LR
 ## The literal learning algorithm
 
 The useful part of Instagram's approach is an event-to-recommendation loop:
-retain a person's recent and lasting signals, retrieve plausible candidates,
+retain a perpeer's recent and lasting signals, retrieve plausible candidates,
 rank them for the current situation, and update from outcomes. Meta documents
 [multi-stage Instagram Explore retrieval and ranking](https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/)
 and [ordered behavioural event modelling](https://engineering.fb.com/2024/11/19/data-infrastructure/sequence-learning-personalized-ads-recommendations/).
@@ -473,7 +473,7 @@ close any master task, or replace the existing owner outcomes.
 | 6. Verify and maintain | Retrieve the imported idea, its applicable correction and original evidence through ordinary coding and library views. On later runs process only new/changed source versions, invalidate stale derived records and preserve supersession/history. | Restart and retry are idempotent; changed sources, duplicate exports and selective reversal are covered. Report context usefulness and source fidelity separately from throughput and storage health. |
 
 Only prerequisites that protect the selected path are required. An unrelated
-Windows/target release gate or full learned model is not an invented prerequisite
+Windows/family release gate or full learned model is not an invented prerequisite
 for designing or qualifying this importer on a supported platform. Conditional
 learning remains its own existing step; imported records are not training
 examples merely because the population job accepted or retrieved them.
@@ -684,7 +684,7 @@ point is touched rather than creating an unrelated parallel framework.
    keep broad T606 paused until its required causal task is eligible.
 5. Qualify useful ordinary work before default adoption or personal-build closure.
    Preserve existing packet/depth controls, frozen runtime rollback, platform and
-   target gates. Historical bulk population and public release remain deferred.
+   family gates. Historical bulk population and public release remain deferred.
 
 This ordering is implementation guidance, not new accepted stages or a renamed
 finish line. The dated Delivery1 review remains evidence at

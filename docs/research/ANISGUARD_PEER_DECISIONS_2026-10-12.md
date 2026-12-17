@@ -6,7 +6,7 @@ recognize corrections and missing information, and take the right next action.
 Relevant context and correct outcomes come before minimum token counts.
 
 The owner requested this assessment before the Source Lens repair. That repair
-and installation are delivered; they were a prerequisite, not the comparison's
+and installation are delivered; they were a prerequisite, not the comparipeer's
 completion. This document completes the decision assessment. Live task and
 implementation state belong only to [the ledger](../../capability_ledger.json)
 and its [generated planner](../ANISGUARD_MASTER_TODO.md). This dated assessment
@@ -49,7 +49,7 @@ savings. Exact identities, commands, reports and limitations are in the
 | Preserve static analysis usefulness | Source Lens now contains actual pinned REA static extraction and C++/Rust/Python adapters. Full REA graph/runtime/binary workflows remain separate. | **Retain the repaired tool with coverage disclosure.** | Follow decisive source paths and use focused windows when caps omit them. Static calls/imports do not prove execution, security, algorithm correctness or parity with every REA workflow. |
 | Understand what Shield protects | Editor telemetry settingsS10, optional continuous settings guard and separate AutoShield schedulerS11 remain present. | **Retain the features; state their exact protection.** | Setting drift protection and scoped recovery are useful. They do not filter all network/provider/extension traffic. Qualify actual profile locations, platform support and running enforcement separately. |
 | Make daily operation dependable | Atomic JSON replacement prevents partial writes but concurrent read/merge/write can lose an acknowledged preference. | **Repair the accounted writers first.** | Prove concurrent disjoint/same-key saves, unknown-key preservation, failure/reopen/readback and platform boundaries through actual handlers. Thread locking and cross-process coordination are separate decisions. |
-| Make professional public delivery manageable | Source checkpoint captured; current-client, natural continuity, real Windows/target, clean-machine/privacy and release gates remain open. | **Finish the existing delivery gates before broad expansion.** | One supported platform/client with an honest prerelease is preferable to unsupported claims. Preserve private state outside artifacts/history; complete licensing/notices, dependencies, packaged links, security reporting and bounded support expectations. |
+| Make professional public delivery manageable | Source checkpoint captured; current-client, natural continuity, real Windows/family, clean-machine/privacy and release gates remain open. | **Finish the existing delivery gates before broad expansion.** | One supported platform/client with an honest prerelease is preferable to unsupported claims. Preserve private state outside artifacts/history; complete licensing/notices, dependencies, packaged links, security reporting and bounded support expectations. |
 | Make instructions easier to follow | Clear Context already preserves the full doctrine and separate evidence states. STE-inspired stable words and a small template preserve a synthetic brief's essential fields. | **Use the optional glossary/template for new material. Retain originals.** | No rigid word cap, copied controlled dictionary, compliance checker or automatic memory rewrite. Human comprehension, token benefit and aliases require separate measurement. |
 
 ## Ranked implementation sequence
@@ -76,7 +76,7 @@ or turn audit recommendations into completed source changes.
    retrieval according to the remaining failure.
 5. **Qualify install/recovery and public delivery — T709/T710, then T801-T804.**
    Repair relevant quality/package/privacy/link/dependency failures, build one
-   dated candidate, observe actual Linux and intended Windows/target flows and
+   dated candidate, observe actual Linux and intended Windows/family flows and
    clean-machine stranger use. Publication/signing are their own decisions.
 
 The small communication pilot is delivered alongside this assessment. Broader
@@ -130,4 +130,4 @@ remains usable; the automatic controller is detached and unqualified.
 The comparison and pilot are delivered. The settings and retrieval defects are
 identified, reproduced within stated controls and recorded for repair; they
 remain unfixed by this assessment. Natural usefulness, the owner's live-client
-workflow, actual Windows/target acceptance and public readiness remain open.
+workflow, actual Windows/family acceptance and public readiness remain open.

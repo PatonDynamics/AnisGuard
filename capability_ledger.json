@@ -632,7 +632,7 @@
     {
       "path": "docs/ANISGUARD_DELIVERY_BRIEF_2026-09-11.md",
       "role": "current_plan",
-      "purpose": "Owner-authorized full-product teaching map, workspace-first control contract and sequential target acceptance design.",
+      "purpose": "Owner-authorized full-product teaching map, workspace-first control contract and sequential family acceptance design.",
       "state_authority": "Acceptance design and operating instructions only; current task and capability state remains in capability_ledger.json."
     },
     {
@@ -765,7 +765,7 @@
       "path": "docs/WINDOWS_TESTING_FRAMEWORK.md",
       "role": "current_specialist_contract",
       "purpose": "Native Windows source/package harness, CI role and visible manual target-machine acceptance requirements.",
-      "state_authority": "Testing procedure only; Linux PowerShell/source/package fixtures and versioned example names are not current native Windows/target acceptance."
+      "state_authority": "Testing procedure only; Linux PowerShell/source/package fixtures and versioned example names are not current native Windows/family acceptance."
     },
     {
       "path": "docs/research/ANISGUARD_PEER_DECISIONS_2026-10-12.md",
@@ -4660,7 +4660,7 @@
     },
     {
       "id": "T710",
-      "title": "Accept the exact target build and USB handoff",
+      "title": "Accept the exact family build and USB handoff",
       "tranche": "Family delivery — 11 to 18 September 2026",
       "state": "done",
       "capabilities": [
@@ -4678,7 +4678,7 @@
       "acceptance": "Run the phase verification gate, build a new dated candidate, compare packaged hashes and included instructions, and preserve prior USB artifacts at an owner-selected target. Observe real Windows install, fresh-client exact scope, useful corrected-decision recall, setting adjustment/restart, panel close/reopen and recovery. Retain Linux evidence and supported capability reachability. Do not claim public release, billing savings or target behavior from local package tests.",
       "execution": {
         "disposition": "done",
-        "next_action": "Complete the real target acceptance checks on the target Windows PC using the verified dated USB payload and plain-English AI setup instructions.",
+        "next_action": "Complete the real family acceptance checks on the target Windows PC using the verified dated USB payload and plain-English AI setup instructions.",
         "target": "Owner-selected Windows 10/11 x64 family PC and USB destination, with candidate hash supplied by T709."
       }
     },
@@ -4753,7 +4753,7 @@
       "depends_on": [
         "T713"
       ],
-      "acceptance": "Reconcile the 2/6 October module/hybrid research and 9/12 October Context Mode/Hindsight/Obsidian Mind recommendations in one canonical long view. Implement supported contained changes through existing native/Python/expansion/evaluation paths: compact evidence with decisive snippets, exact record/source/correction locators, full response/error bounds and visible degradation; one scoped inspection artifact and bounded continuation/typed record view; optional sourced event/record-time and freshness-aware derived-view behavior. Compare changed-only delivery only with successful-delivery/reset proof. Keep question coverage, symbol navigation, explicit preferences, prose compression and semantic retrieval as separately frozen one-variable experiments, with simple/native baselines and measured owner-hardware overhead. Versioned quality fixtures must retain corrected decisions, required multi-hop facts, errors/negation, numbers/units, unknown abstention and foreign-scope refusal before accepting context reduction. Preserve all prior upgrades, existing defaults/ranking/caps, three-plus-three tiers, original history and receipts. Natural owner answer use, actual changed-client/Windows and T707-T710 target acceptance remain explicit; no universal interception, hook activation, automatic T711 continuation, visual redesign, upstream runtime, learned/default promotion, publication or foreign configuration/memory writes.",
+      "acceptance": "Reconcile the 2/6 October module/hybrid research and 9/12 October Context Mode/Hindsight/Obsidian Mind recommendations in one canonical long view. Implement supported contained changes through existing native/Python/expansion/evaluation paths: compact evidence with decisive snippets, exact record/source/correction locators, full response/error bounds and visible degradation; one scoped inspection artifact and bounded continuation/typed record view; optional sourced event/record-time and freshness-aware derived-view behavior. Compare changed-only delivery only with successful-delivery/reset proof. Keep question coverage, symbol navigation, explicit preferences, prose compression and semantic retrieval as separately frozen one-variable experiments, with simple/native baselines and measured owner-hardware overhead. Versioned quality fixtures must retain corrected decisions, required multi-hop facts, errors/negation, numbers/units, unknown abstention and foreign-scope refusal before accepting context reduction. Preserve all prior upgrades, existing defaults/ranking/caps, three-plus-three tiers, original history and receipts. Natural owner answer use, actual changed-client/Windows and T707-T710 family acceptance remain explicit; no universal interception, hook activation, automatic T711 continuation, visual redesign, upstream runtime, learned/default promotion, publication or foreign configuration/memory writes.",
       "execution": {
         "disposition": "completed",
         "next_action": "Advance to T608 (schedule bounded memory maintenance with preview and health reporting) or T502 (catalogue provenance metadata and body-free frontend filters).",
@@ -4775,7 +4775,7 @@
       "depends_on": [
         "T713"
       ],
-      "acceptance": "Assess recurring loss of place using current Git/source/runtime/client/doc/feature evidence, not cosmetic folder counts. Strengthen the existing owner guide and live generated next-action display, classify maintained guidance, repair proven bounded check/navigation inconsistencies, and finish with a self-contained portable reasoning review pack. Preserve code/features/themes/dirty work/history and prior upgrades. Subsequent cleanup follows the recorded order: current-state/retrieval classification, coherent reviewed source tracking, small format/lint/type/complexity repairs, public-source/navigation/privacy alignment and platform/client acceptance, then approved filing moves only when they improve ownership and behavior. Every consequential move requires exact destinations, hashes, caller/package checks, preview/receipt/reversal and relevant regressions. No mass formatting/rewrite, blanket ignore changes, increased complexity baselines, automatic hooks/T711, publication or foreign state writes. Owner follow-up delivery gates (12 October): capture the working build; daily operation coherence; useful real-task continuity; Linux and intended Windows/target installation/recovery; then public delivery. Current implementation step is source classification and reviewed checkpoint preparation. Collect the named existing authority/verification/dependency files with source identity, exact status and dated reports for reasoning review. A historical full-verification pass must retain its date and never qualify the current checkout. Access controls, path/command validation, concurrent writes, schema upgrades and dependency reproducibility are unestablished review areas until specific source evidence resolves them. Checkpoint-candidate follow-up: exact path/hash/Git-state/purpose/inclusion classification; local imports, called scripts, native includes, UI assets, generated contracts and test fixtures accounted for; approved T713 full-path migration mapping retained, including colliding filenames and later authorized amendments; isolated source verification with tool versions, commands, exit codes, missing dependencies and known failures. Export the candidate manifest and requested focused sources/excerpts only after classification. No missing private binding is fabricated for a green result. Capture and green acceptance are separate milestones; no broad refactor, staging, commit or publication. Adopted follow-up: bounded original-owner intent audit and full-stack/organisation matrix with exact read/unread/export limits; reconcile the overall completion map before contained implementation. Finish exact interrupted IDs in bounded batches and retain real failures. Correct stale rotation apply requests and verify actual preservation/refusal/reversal rather than bypassing guards. Present one exact current Git checkpoint proposal; no staging/commit, filing move, installation or publication follows from this audit.",
+      "acceptance": "Assess recurring loss of place using current Git/source/runtime/client/doc/feature evidence, not cosmetic folder counts. Strengthen the existing owner guide and live generated next-action display, classify maintained guidance, repair proven bounded check/navigation inconsistencies, and finish with a self-contained portable reasoning review pack. Preserve code/features/themes/dirty work/history and prior upgrades. Subsequent cleanup follows the recorded order: current-state/retrieval classification, coherent reviewed source tracking, small format/lint/type/complexity repairs, public-source/navigation/privacy alignment and platform/client acceptance, then approved filing moves only when they improve ownership and behavior. Every consequential move requires exact destinations, hashes, caller/package checks, preview/receipt/reversal and relevant regressions. No mass formatting/rewrite, blanket ignore changes, increased complexity baselines, automatic hooks/T711, publication or foreign state writes. Owner follow-up delivery gates (12 October): capture the working build; daily operation coherence; useful real-task continuity; Linux and intended Windows/family installation/recovery; then public delivery. Current implementation step is source classification and reviewed checkpoint preparation. Collect the named existing authority/verification/dependency files with source identity, exact status and dated reports for reasoning review. A historical full-verification pass must retain its date and never qualify the current checkout. Access controls, path/command validation, concurrent writes, schema upgrades and dependency reproducibility are unestablished review areas until specific source evidence resolves them. Checkpoint-candidate follow-up: exact path/hash/Git-state/purpose/inclusion classification; local imports, called scripts, native includes, UI assets, generated contracts and test fixtures accounted for; approved T713 full-path migration mapping retained, including colliding filenames and later authorized amendments; isolated source verification with tool versions, commands, exit codes, missing dependencies and known failures. Export the candidate manifest and requested focused sources/excerpts only after classification. No missing private binding is fabricated for a green result. Capture and green acceptance are separate milestones; no broad refactor, staging, commit or publication. Adopted follow-up: bounded original-owner intent audit and full-stack/organisation matrix with exact read/unread/export limits; reconcile the overall completion map before contained implementation. Finish exact interrupted IDs in bounded batches and retain real failures. Correct stale rotation apply requests and verify actual preservation/refusal/reversal rather than bypassing guards. Present one exact current Git checkpoint proposal; no staging/commit, filing move, installation or publication follows from this audit.",
       "execution": {
         "disposition": "completed",
         "next_action": "Advance to T711 (optional local Codex liaison execution) or T712 (client and memory system map / standalone Mermaid viewer).",
@@ -4936,6 +4936,6 @@
     "kind": "developer_source",
     "owner_programme": "omitted_private",
     "acceptance_evidence": "not_distributed",
-    "source_commit": "b69e5f8eb7cfc3e4ada8968a62bd6f04f73600c9"
+    "source_commit": "f5d226cb16c86279383d11db0374c86cd45cf41d"
   }
 }

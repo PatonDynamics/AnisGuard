@@ -150,7 +150,7 @@ The complete local REA engine has its own pinned setup and notices documented
 in [the Source Lens guide](../tools/source-lens/README.md).
 
 This implementation qualifies safe source access on Linux. The PowerShell
-fallback explicitly returns unavailable. Windows source access, Windows/target
+fallback explicitly returns unavailable. Windows source access, Windows/family
 acceptance and fresh package installation remain separate gates.
 
 ## HTTP and command entry points

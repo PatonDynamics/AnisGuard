@@ -140,7 +140,7 @@ try {
     $BatFiles = @(Get-ChildItem -Path $RootDir -Filter "*.bat" -File)
     foreach ($bf in $BatFiles) {
         $btxt = Get-Content -LiteralPath $bf.FullName -Raw
-        if ($btxt -match "/path/to/your/home") {
+        if ($btxt -match "/home/[a-zA-Z0-9._-]+") {
             $Failures.Add("Private Linux home path found inside Windows launcher $($bf.Name).")
         }
     }
