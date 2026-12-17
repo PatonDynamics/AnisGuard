@@ -3646,6 +3646,7 @@ const FEATURE_STORAGE_KEY = "anisguard_feature_config";
 let continuityPreferenceEdited = false;
 
 let workflowContract = null;
+let workflowControlsProject = null;
 let codexContextContract = null;
 const workflowOverrideIds = new Set();
 let globalContextContract = null;
@@ -5297,7 +5298,7 @@ async function applySavedLiveSettings(binding) {
       setLiveSettingsStatus(
         `Project .agents/shield_config.json updated for ${binding.scope}. Managed instructions, checkpoint hooks, client startup bindings, and processes were not changed. Review required bindings and verify a fresh client before claiming loading or actual use.`,
       );
-      void loadWorkflowContract();
+      void loadWorkflowContract({ preserveControls: true });
       void loadSettingsState();
       void loadLiveSettings();
     }
@@ -5894,10 +5895,11 @@ function renderWorkflowEvidence(states) {
     )} / ${formatEvidenceState(states.behavior_accepted)}`;
 }
 
-async function loadWorkflowContract() {
+async function loadWorkflowContract({ preserveControls = false } = {}) {
   const target = selectedActiveProject();
   const read = beginProjectRead("workflow", target);
   if (!target) return;
+  const workflowRevision = preferenceSaveRevisions.get("workflow") || 0;
   const cardStatus = document.getElementById("workflow-card-status");
   try {
     const response = await fetch(
@@ -5908,38 +5910,71 @@ async function loadWorkflowContract() {
     const payload = await response.json();
     if (!read.current()) return;
     workflowContract = payload.contract;
-    const slider = document.getElementById("slider-workflow-depth");
-    slider.min = workflowContract.depth.minimum;
-    slider.max = workflowContract.depth.maximum;
-    slider.value = payload.preference.depth;
-    slider.disabled = false;
-    renderWorkflowAdvancedControls(payload.preference);
+    const controlsContainer = document.getElementById(
+      "workflow-advanced-controls",
+    );
     const presets = document.getElementById("workflow-preset-buttons");
-    presets?.replaceChildren();
-    workflowContract.profiles.forEach((profile) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "workflow-preset-button";
-      button.dataset.profileId = profile.id;
-      button.setAttribute("aria-pressed", "false");
-      button.textContent = profile.label.toUpperCase();
-      button.addEventListener("click", () => {
-        slider.value = profile.preset_value;
-        // A named preset means the canonical generated settings, not the
-        // previous profile plus invisible advanced overrides.
-        renderWorkflowAdvancedControls({
-          depth: Number(profile.preset_value),
-          overrides: {},
+    const hasRenderedControls =
+      workflowContract.controls.length > 0 &&
+      controlsContainer?.childElementCount === workflowContract.controls.length;
+    const hasRenderedPresets =
+      workflowContract.profiles.length > 0 &&
+      presets?.childElementCount === workflowContract.profiles.length;
+    const editingControls = Boolean(
+      controlsContainer &&
+      document.activeElement &&
+      controlsContainer.contains(document.activeElement),
+    );
+    const newerSaveStarted =
+      workflowRevision !== (preferenceSaveRevisions.get("workflow") || 0);
+    const keepExistingControls =
+      workflowControlsProject === target &&
+      hasRenderedControls &&
+      hasRenderedPresets &&
+      (preserveControls || editingControls || newerSaveStarted);
+    if (!keepExistingControls) {
+      const slider = document.getElementById("slider-workflow-depth");
+      slider.min = workflowContract.depth.minimum;
+      slider.max = workflowContract.depth.maximum;
+      slider.value = payload.preference.depth;
+      slider.disabled = false;
+      renderWorkflowAdvancedControls(payload.preference);
+      presets?.replaceChildren();
+      workflowContract.profiles.forEach((profile) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "workflow-preset-button";
+        button.dataset.profileId = profile.id;
+        button.setAttribute("aria-pressed", "false");
+        button.textContent = profile.label.toUpperCase();
+        button.addEventListener("click", () => {
+          slider.value = profile.preset_value;
+          // A named preset means the canonical generated settings, not the
+          // previous profile plus invisible advanced overrides.
+          renderWorkflowAdvancedControls({
+            depth: Number(profile.preset_value),
+            overrides: {},
+          });
+          slider.dispatchEvent(new Event("input"));
+          slider.dispatchEvent(new Event("change"));
         });
-        slider.dispatchEvent(new Event("input"));
-        slider.dispatchEvent(new Event("change"));
+        presets?.append(button);
       });
-      presets?.append(button);
-    });
+      workflowControlsProject = target;
+    }
     updateWorkflowDisplay();
     renderEvidencePacketContract();
     renderWorkflowEvidence(payload.evidence_states);
-    renderGuidedWorkflowControls();
+    const guidedPresets = document.getElementById("guided-workflow-presets");
+    if (
+      keepExistingControls &&
+      workflowContract.profiles.length > 0 &&
+      guidedPresets?.childElementCount === workflowContract.profiles.length
+    ) {
+      syncGuidedWorkflowControls();
+    } else {
+      renderGuidedWorkflowControls();
+    }
     const scopePill = document.getElementById("workflow-scope-pill");
     if (scopePill) {
       const repoCfg = payload.evidence_states?.repository_config;
@@ -5960,6 +5995,7 @@ async function loadWorkflowContract() {
     }
   } catch (error) {
     if (!read.current() || error.name === "AbortError") return;
+    workflowControlsProject = null;
     if (cardStatus) {
       cardStatus.textContent = "CONTRACT UNAVAILABLE";
       cardStatus.className = "feature-card-status status-backend";
@@ -6552,7 +6588,7 @@ async function saveWorkflowPreferenceOnly() {
         payload.live_apply,
         "Working style",
       );
-    void loadWorkflowContract();
+    void loadWorkflowContract({ preserveControls: true });
     void loadSettingsState();
   } catch (error) {
     if (revision !== preferenceSaveRevisions.get("workflow")) return;

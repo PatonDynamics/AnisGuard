@@ -3797,6 +3797,85 @@ test("workflow depth loads generated presets and saves real overrides independen
     .toMatchObject({ workflow: { depth: 30 } });
 });
 
+test("workflow override edits survive a delayed post-save contract refresh", async ({
+  page,
+}) => {
+  await installOfflineApi(page, false);
+  await page.goto(pageUrl, { waitUntil: "domcontentloaded" });
+
+  await expect(page.locator("#workflow-card-status")).toHaveText(
+    "CONTRACT LOADED",
+  );
+  await page.locator("#card-workflow .feature-card-header").click();
+  await page.getByRole("button", { name: "RESEARCH", exact: true }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.__workflowRequests.at(-1)))
+    .toMatchObject({ workflow: { depth: 90, overrides: {} } });
+
+  await page.locator("#workflow-profile-overrides summary").click();
+  await page.evaluate(() => {
+    const original = window.fetch;
+    window.__releaseWorkflowRefreshes = [];
+    window.__restoreWorkflowFetch = () => {
+      window.fetch = original;
+    };
+    window.fetch = async (url, options) => {
+      if (String(url).includes("/api/workflow-contract")) {
+        const response = await original(url, options);
+        return new Promise((resolve) => {
+          window.__releaseWorkflowRefreshes.push(() => resolve(response));
+        });
+      }
+      return original(url, options);
+    };
+  });
+
+  const branchesToggle = page.locator(
+    '[data-workflow-override="query_branches"]',
+  );
+  const branchesInput = page.locator(
+    '[data-workflow-control="query_branches"]',
+  );
+  await branchesToggle.check();
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.__releaseWorkflowRefreshes.length > 0),
+    )
+    .toBe(true);
+
+  await branchesInput.focus();
+  await page.evaluate(() => {
+    const input = document.querySelector(
+      '[data-workflow-control="query_branches"]',
+    );
+    window.__branchesInputRef = input;
+    input.value = "9";
+  });
+  await page.evaluate(() => {
+    window.__restoreWorkflowFetch();
+    while (window.__releaseWorkflowRefreshes.length) {
+      window.__releaseWorkflowRefreshes.shift()();
+    }
+  });
+  await expect(branchesInput).toHaveValue("9");
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          document.querySelector('[data-workflow-control="query_branches"]') ===
+          window.__branchesInputRef,
+      ),
+    )
+    .toBe(true);
+  await branchesInput.dispatchEvent("change");
+
+  await expect
+    .poll(() => page.evaluate(() => window.__workflowRequests.at(-1)))
+    .toMatchObject({
+      workflow: { depth: 90, overrides: { query_branches: 9 } },
+    });
+});
+
 test("Codex auto-compaction remains host-default until a developer saves an experiment", async ({
   page,
 }) => {
