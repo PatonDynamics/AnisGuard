@@ -276,9 +276,15 @@ function Read-AnisGuardMcpLine($process, [int]$timeoutMilliseconds = 12000) {
     return $line | ConvertFrom-Json
 }
 
+function Write-AnisGuardMcpLine($process, [string]$line) {
+    $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $bytes = $utf8NoBom.GetBytes($line + "`n")
+    $process.StandardInput.BaseStream.Write($bytes, 0, $bytes.Length)
+    $process.StandardInput.BaseStream.Flush()
+}
+
 function Invoke-AnisGuardMcpRequest($process, $request) {
-    $process.StandardInput.WriteLine(($request | ConvertTo-Json -Depth 16 -Compress))
-    $process.StandardInput.Flush()
+    Write-AnisGuardMcpLine $process ($request | ConvertTo-Json -Depth 16 -Compress)
     return Read-AnisGuardMcpLine $process
 }
 
@@ -331,6 +337,7 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
     $psi.RedirectStandardInput = $true
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = New-Object System.Text.UTF8Encoding($false)
     $psi.CreateNoWindow = $true
     $psi.WorkingDirectory = $repo
     $psi.EnvironmentVariables["USERPROFILE"] = $probeHome
@@ -348,9 +355,8 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
         $initialized = Invoke-AnisGuardMcpRequest $process ([ordered]@{
             jsonrpc = "2.0"; id = 1; method = "initialize"; params = @{ protocolVersion = "2025-06-18"; capabilities = @{}; clientInfo = @{ name = "windows-contract"; version = "1" } }
         })
-        Assert-AnisGuardTest ($initialized.result.serverInfo.name -eq "anisguard-memory" -and $initialized.result.serverInfo.version -eq $expectedNativeVersion) "${label}: native MCP identity/version was unexpected"
-        $process.StandardInput.WriteLine('{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}')
-        $process.StandardInput.Flush()
+        Assert-AnisGuardTest ($initialized.result.serverInfo.name -eq "anisguard-memory" -and $initialized.result.serverInfo.version -eq $expectedNativeVersion) "${label}: native MCP identity/version was unexpected: $($initialized | ConvertTo-Json -Depth 6 -Compress)"
+        Write-AnisGuardMcpLine $process '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}'
         $listed = Invoke-AnisGuardMcpRequest $process ([ordered]@{ jsonrpc = "2.0"; id = 2; method = "tools/list"; params = @{} })
         $queryTool = @($listed.result.tools | Where-Object { $_.name -eq "query_memory" })[0]
         $globalTool = @($listed.result.tools | Where-Object { $_.name -eq "query_global_memory" })[0]
@@ -411,7 +417,7 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
         return [ordered]@{ state = "verified"; binary_sha256 = Get-AnisGuardTestHash $binary; version = $expectedNativeVersion; health_schema = 2; tier_model = "3_repository_plus_3_global"; tier_filters = "verified"; global_core_provenance = "verified"; global_context = "typed_session_bootstrap_verified"; hela_dual_path = "verified"; hela_lifecycle_inspection = "verified"; hela_consolidation = "behavior_verified"; protocol = "verified"; scope_rejection = "verified" }
     } finally {
         if ($process) {
-            try { $process.StandardInput.Close() } catch {}
+            try { $process.StandardInput.BaseStream.Close() } catch {}
             try { if (-not $process.HasExited) { $process.Kill(); $process.WaitForExit(8000) | Out-Null } } catch {}
             $process.Dispose()
         }
