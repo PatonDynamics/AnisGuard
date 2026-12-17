@@ -1,0 +1,36 @@
+ANISGUARD WINDOWS TARGET ACCEPTANCE
+
+Candidate ZIP: ______________________________________________
+Expected SHA-256: ___________________________________________
+Observed SHA-256: ___________________________________________
+Installed build provenance: _________________________________
+Project path: _______________________________________________
+Client and version: _________________________________________
+
+[ ] The dated ZIP hash matches SHA256SUMS.txt before extraction.
+[ ] The previous app and every existing client config have exact backup paths.
+[ ] The complete packaged-file manifest matches the extracted and installed bytes.
+[ ] The install/shortcut receipts report verified completion, not a pending attempt.
+[ ] The active app is %USERPROFILE%\AnisGuard.
+[ ] Desktop and Start Menu shortcuts target that active app.
+[ ] Old app copies remain preserved; no cleanup occurred during installation.
+[ ] After AI clients close, no orphan AnisGuard-owned gem-core.exe remains.
+[ ] One fresh client creates one expected AnisGuard MCP worker for this project.
+[ ] Its executable, mcp argument, and exact repository scope are observed.
+[ ] begin_session reports the exact project and expected build provenance.
+[ ] get_memory_status reports repository/global/HeLa health truthfully.
+[ ] A checkpoint confirmation reports the same live global and HeLa state.
+[ ] The client visibly exposes AnisGuard tools after restart.
+[ ] One task uses relevant prior project context without a stale contradiction.
+[ ] One query against a different repository is rejected.
+[ ] Workflow settings clearly distinguish saved, applied, and process-running.
+[ ] Changing HeLa mode says a fresh MCP process is required.
+[ ] All other pre-existing MCP entries still exist and behave.
+[ ] The app closes and opens again without multiplying idle MCP workers.
+[ ] The previous app backup and client-config backups can still be located.
+[ ] The exact reverse path/receipt is recorded before any later cleanup.
+[ ] Interrupted copy/shortcut recovery retains failed bytes and refuses drift.
+
+Evidence boundary: a source test, ZIP hash, installed file, config entry, running
+process, protocol response, visible client tool, and useful behavior are distinct
+facts. Do not tick a later fact because an earlier one passed.

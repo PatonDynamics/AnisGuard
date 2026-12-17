@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "operation": "independent_local_source_lens_port",
+  "created_at_utc": "2026-10-17T23:49:31Z",
+  "local_package": "@local/source-lens",
+  "source_origin": "<LOCAL_PORT_ORIGIN>/tools/source-lens",
+  "source_copy_receipt": ".codex/recovery/20261018T-source-lens-project-map/PORT_COPY_RECEIPT.json",
+  "source_copy_receipt_sha256": "6e7e2734418bb167acead1c010cfbd85f9292ec5b8dd55b7b0af32cc4c97e4f1",
+  "copied_files": 118,
+  "unchanged_transferred_files": 113,
+  "local_adaptations": [
+    {
+      "path": "tools/source-lens/README.md",
+      "original_sha256": "6f5bd7b4bd8e3ecfc8566a0b2b3d894885646dae8e99a60daf92949be2b3bec7",
+      "local_sha256": "fc669f1d63d40c3948fbc3247a9801f8d1114255b4ea8a923555644ecb57bdb7"
+    },
+    {
+      "path": "tools/source-lens/engines/rea/package-lock.json",
+      "original_sha256": "411880e9d9e07ce4048beb51404166042976b1351df8d5cdfb9fb910b2625a0b",
+      "local_sha256": "6cb7a09c27587239b16f01946188f8d48d34675990f37760be4b2e752912c99b"
+    },
+    {
+      "path": "tools/source-lens/engines/rea/package.json",
+      "original_sha256": "110ddfb78104fc4d66256a46e9146203b3007393c3ff51037ae7c2fc1db0659d",
+      "local_sha256": "4de2d255879287a5984e886065a8bf779a734c4d7cda94f355a8992b26d096c0"
+    },
+    {
+      "path": "tools/source-lens/package-lock.json",
+      "original_sha256": "8f2fd9af23cd45f68dd191b612acd808ce608b5705c72ab98b2644cf202414b6",
+      "local_sha256": "610982fdf506d40ebaa69341e1feacf91659c9f5920f97a5039c9fec2352d298"
+    },
+    {
+      "path": "tools/source-lens/package.json",
+      "original_sha256": "8a32f45ea5b3b272a6eea0943c6a528404245e034c8c7edcd0ca3892a6824fab",
+      "local_sha256": "04afa2c479d655aac783a9c7845373c4899661d06b007654350ac0191121ee7f"
+    }
+  ],
+  "local_additions": [
+    ".gitignore",
+    "DISTRIBUTION_FILES.json",
+    "INSTALL.md",
+    "LOCAL_PORT_PROVENANCE.json",
+    "src/graph-cli.ts",
+    "src/graph-native.ts",
+    "src/graph-types.ts",
+    "src/graph.ts",
+    "tests/graph.test.cjs"
+  ],
+  "dependencies": {
+    "bounded": {
+      "package_lock_sha256": "610982fdf506d40ebaa69341e1feacf91659c9f5920f97a5039c9fec2352d298",
+      "install": "npm ci --ignore-scripts --no-audit --no-fund --cache <repository>/.codex/cache/npm"
+    },
+    "full_rea": {
+      "version": "7.1.0",
+      "package_lock_sha256": "643aa32162d8ee5ac64c15bb22ad6c30aefa9225e670fd44492e35d0856cbb36",
+      "install": "npm ci --ignore-scripts --omit=optional --no-audit --no-fund --cache <repository>/.codex/cache/npm",
+      "optional_frida_and_native_pty": false
+    }
+  },
+  "licences": "All transferred REA, TypeScript, Tree-sitter and dependency notices retained under licenses and engines/rea/licenses; Ghidra/JDK complete public runtime notices retained in ignored runtime trees. Upstream identities and pins unchanged.",
+  "runtime_copy_receipt": ".codex/recovery/20261018T-source-lens-project-map/NATIVE_RUNTIME_COPY_RECEIPT.json",
+  "native_qualification": "One owned Windows DLL function statically decompiled and rebuilt as a Linux function, five known outputs; no original Windows execution or whole-application equivalence claim.",
+  "foreign_state_copied": false,
+  "foreign_repositories_modified": false,
+  "upstream_extractor_modified": false,
+  "original_bounded_cli_api_behavior_preserved": true,
+  "verification": {
+    "bounded_and_graph_package_tests": {
+      "passed": 69,
+      "graph_cases": 15,
+      "log": ".codex/recovery/20261018T-source-lens-project-map/FINAL_PACKAGE_TESTS.log"
+    },
+    "full_rea_integration_tests": {
+      "passed": 5,
+      "log": ".codex/recovery/20261018T-source-lens-project-map/REA_INTEGRATION_TESTS.log"
+    },
+    "native_fixture_tests": {
+      "passed": 1,
+      "receipt": ".codex/recovery/20261018T-source-lens-project-map/NATIVE_RUNTIME_QUALIFICATION.json"
+    }
+  },
+  "follow_up_corrections": [
+    {
+      "operation": "exclude_generated_bundle_and_browser_test_outputs",
+      "receipt": ".codex/recovery/20261018T-source-lens-project-map/PORT_EXCLUSION_CORRECTION_RECEIPT.json",
+      "sha256": "abf4f87251de0c598a5c0eb3038e6c4e6c718640346691a9f96b6d2d856e3f26",
+      "focused_graph_passed": 16,
+      "baseline_package_tests_preserved": true
+    },
+    {
+      "operation": "conservative_static_fetch_method_extraction",
+      "receipt": ".codex/recovery/20261018T-source-lens-project-map/PORT_HTTP_METHOD_CORRECTION_RECEIPT.json",
+      "sha256": "bdab95609e1af02699bab2621f54f6d72bf6a896f7701f9fc328d3ff0c4c0fc1",
+      "focused_graph_passed": 17,
+      "baseline_package_tests_preserved": true
+    }
+  ]
+}

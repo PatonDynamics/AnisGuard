@@ -1,0 +1,41 @@
+{
+  "name": "@local/source-lens",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Bounded read-only multi-language source evidence for local source workspaces",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "source-lens": "dist/cli.js",
+    "source-lens-graph": "dist/graph-cli.js"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "licenses/**/*",
+    "UPSTREAM_PROVENANCE.json",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "test:rea": "node --test engines/rea/tests/integration.test.cjs",
+    "test:ghidra": "node --test engines/rea/tests/native-roundtrip.test.cjs"
+  },
+  "dependencies": {
+    "@babel/parser": "8.0.4",
+    "@babel/types": "8.0.4",
+    "@vscode/tree-sitter-wasm": "0.3.1",
+    "canonicalize": "3.0.0",
+    "tree-sitter-wasm": "2.0.4",
+    "typescript": "6.0.3",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.2"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.11.0"
+  }
+}

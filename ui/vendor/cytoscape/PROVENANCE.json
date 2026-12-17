@@ -1,0 +1,22 @@
+{
+  "name": "Cytoscape.js",
+  "version": "3.34.4",
+  "repo": "cytoscape/cytoscape.js",
+  "commit": "e394aa858b0699a67be8f9ab426823ae1aae7813",
+  "licence": "MIT",
+  "usage": "Unmodified pinned offline browser distribution; loaded on explicit project-flow opening.",
+  "files": [
+    {
+      "path": "ui/vendor/cytoscape/cytoscape.min.js",
+      "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape.js/e394aa858b0699a67be8f9ab426823ae1aae7813/dist/cytoscape.min.js",
+      "sha256": "081591ab735b2b6a3b31a3c60f8f3a3e2fee8c92939e0c7820ad1208571b6cd8",
+      "bytes": 435649
+    },
+    {
+      "path": "ui/vendor/cytoscape/LICENSE",
+      "source_url": "https://raw.githubusercontent.com/cytoscape/cytoscape.js/e394aa858b0699a67be8f9ab426823ae1aae7813/LICENSE",
+      "sha256": "eb319c6e6f233607f71e8e2f450391751883cfc0eeb3ca7ef574c13d1d9c2203",
+      "bytes": 1082
+    }
+  ]
+}

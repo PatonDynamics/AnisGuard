@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnisGuard Memory Lifecycle"
+  short_description: "Evolve the scoped 3 plus 3 memory brain"
+  default_prompt: "Use $anisguard-memory-lifecycle to assess or extend one repository or global memory tier without cross-repository leakage."

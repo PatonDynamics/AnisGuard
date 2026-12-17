@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "product": "AnisGuard/workspace-shield",
+  "purpose": "Local AI context, evidence and reviewed memory.",
+  "entries": {
+    "desktop": "Visual Work Tree/Mini-Companion: project map, hook timing, floating window",
+    "learning": "Learning Lab/Local SkillsBench: reviewed learning, skill size, A/B tests",
+    "liaison": "Cross-AI (Codex/Antigravity/Super Pleb): liaison_inspect list_handoffs/read_handoff; liaison_preview/liaison_apply post_handoff/reply; liaison_reverse; 4-Gate Circuit Breaker",
+    "library": "SQLite dossiers/symbols: get_repository_dossier/query_repository_library (Manual/Auto)",
+    "maps": "64-D clusters/Hebbian co-use: Memory Bubble Map, Source Map/Project Flow, query_relationships",
+    "maps_native": "Scoped source links; query_relationships",
+    "maps_panels": "64-D clusters/Hebbian co-use: Memory Bubble Map, Source Map/Project Flow",
+    "memory": "7 tiers: repo core/episodic/archival, 3 global workflow + project_genesis.md; begin_session/query_memory/get_memory_status/record_memory_checkpoint",
+    "memory_native_read_only": "Read repo core/episodic/archival and project_genesis.md; begin_session/query_memory/get_memory_status",
+    "memory_reference": "Repo core/episodic/archival and project_genesis.md; begin_session/query_memory",
+    "safety": "6 Shields: deps, route auth, migrations, shell, negative invariants, sockets; hash-bound undo",
+    "source_lens": "Source Lens: binary decompile/pseudocode, export checks/stubs"
+  },
+  "compact_entries": {
+    "desktop": "Visual Work Tree/Mini-Companion",
+    "learning": "Learning Lab/SkillsBench",
+    "liaison": "liaison_inspect list_handoffs/read_handoff; liaison_preview/liaison_apply post_handoff; liaison_reverse; 4-gate audit",
+    "library": "get_repository_dossier/query_repository_library",
+    "maps": "64-D/Hebbian Bubble & Source Maps; query_relationships",
+    "maps_native": "query_relationships",
+    "maps_panels": "64-D/Hebbian Bubble & Source Maps",
+    "memory": "3 repo + 3 global + Genesis; begin_session/query_memory/get_memory_status/record_memory_checkpoint",
+    "memory_native_read_only": "Read 3 repo tiers + Genesis; begin_session/query_memory/get_memory_status",
+    "memory_reference": "Repo memory/Genesis; begin_session/query_memory",
+    "safety": "6 Safety Shields and reversible recovery",
+    "source_lens": "Source Lens decompile/export checks"
+  },
+  "features": {
+    "desktop": ["ui/index.html", "ui/mini-companion.js"],
+    "learning": ["ui/learning-lab.html", "ui/learning-lab.js"],
+    "library": ["repository_library_mcp.py", "repository_library.py"],
+    "maps": ["ui/memory-bubble-map.js", "ui/project-flow.js"],
+    "safety": ["scripts/shield_dependency_guard.py", "scripts/shield_route_auth.py", "scripts/shield_migration_guard.py", "scripts/shield_shell_injection.py", "scripts/shield_negative_invariants.py", "scripts/shield_socket_guard.py"],
+    "source_lens": ["ui/source-lens-console.js", "scripts/source-lens.sh"]
+  }
+}

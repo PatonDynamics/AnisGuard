@@ -1,0 +1,34 @@
+rules:
+  - id: anisguard-no-shell-true
+    pattern: subprocess.$FUNC(..., shell=True, ...)
+    message: "Avoid shell=True in subprocess calls; pass explicit argv lists."
+    languages: [python]
+    severity: ERROR
+  - id: anisguard-no-eval-exec
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+    message: "Avoid dynamic eval/exec on untrusted input."
+    languages: [python]
+    severity: ERROR
+  - id: anisguard-no-pickle-loads
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+    message: "Never deserialize untrusted data with pickle."
+    languages: [python]
+    severity: ERROR
+  - id: anisguard-no-unsafe-yaml
+    pattern: yaml.load($X)
+    message: "Use yaml.safe_load instead of yaml.load."
+    languages: [python]
+    severity: ERROR
+  - id: anisguard-no-silent-broad-except
+    pattern: |
+      try:
+          ...
+      except Exception:
+          pass
+    message: "Silent broad 'except Exception: pass' is forbidden (breaks silent-fallback ratchet)."
+    languages: [python]
+    severity: WARNING

@@ -1,0 +1,179 @@
+name: AnisGuard CI
+
+"on":
+  pull_request:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  full-stack-contract:
+    name: Non-publishing full-stack contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install portable build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends g++ g++-mingw-w64-x86-64 shellcheck
+
+      - name: Build shared current-source controller test engine
+        env:
+          ANISGUARD_CI_ARTIFACT_DIR: ${{ runner.temp }}/anisguard-ci-artifacts
+        run: |
+          bash scripts/ci.sh test-engine
+          echo "ANISGUARD_EXPERIMENTAL_CORE=$ANISGUARD_CI_ARTIFACT_DIR/gem-core-controller" >> "$GITHUB_ENV"
+          {
+            echo "### Shared current-source controller test engine"
+            echo '```json'
+            cat "$ANISGUARD_CI_ARTIFACT_DIR/gem-core-controller.build.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Install declared dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Build and test the pinned optional Source Lens
+        run: |
+          npm ci --prefix tools/source-lens --ignore-scripts --no-audit --no-fund
+          npm test --prefix tools/source-lens
+
+      - name: Install scheduled PowerShell analysis
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        run: Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+
+      - name: Python, MCP, and dependency contract
+        run: PYTHON=python bash scripts/ci.sh python
+
+      - name: Frontend contract
+        run: bash scripts/ci.sh frontend
+
+      - name: Native contract
+        run: |
+          bash scripts/ci.sh native
+          python scripts/check_mcp_schema_safety.py --binary "$ANISGUARD_EXPERIMENTAL_CORE"
+
+      - name: Windows portability contract
+        run: PYTHON=python bash scripts/ci.sh portable
+
+      - name: Scheduled static analysis and coverage policy
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: PYTHON=python bash scripts/ci.sh analysis
+
+      - name: Scheduled non-publishing package contract
+        if: github.event_name == 'schedule'
+        run: PYTHON=python bash scripts/ci.sh release
+
+      - name: Confirm release remains manual
+        run: |
+          echo "CI passed. Candidate package checks do not publish. Signing, target-machine acceptance, and release publication remain separate manual gates."
+
+  windows-native-contract:
+    name: Native Windows package and MCP contract
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node for the portable Source Lens adapter
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/source-lens/package-lock.json
+
+      - name: Build the pinned portable Source Lens adapter
+        run: |
+          npm ci --prefix tools/source-lens --ignore-scripts --no-audit --no-fund
+          npm run build --prefix tools/source-lens
+
+      - name: Compile native MCP from the current capability ledger source
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $installation = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $installation) { throw "Visual Studio C++ build tools were not found." }
+          Import-Module (Join-Path $installation "Common7\Tools\Microsoft.VisualStudio.DevShell.dll")
+          Enter-VsDevShell -VsInstallPath $installation -SkipAutomaticLocation -DevCmdArguments "-arch=x64 -host_arch=x64"
+          New-Item -ItemType Directory -Force release-bundle | Out-Null
+          cl.exe /nologo /std:c++17 /EHsc /O2 /W4 /permissive- gem-core.cpp /Fe:release-bundle\gem-core-ci.exe
+          if ($LASTEXITCODE -ne 0) { throw "Native Windows compilation failed." }
+          Get-FileHash release-bundle/gem-core-ci.exe -Algorithm SHA256
+
+      - name: Verify Windows native MCP schema safety (ReDoS gate)
+        shell: pwsh
+        run: |
+          python scripts/check_mcp_schema_safety.py --binary release-bundle/gem-core-ci.exe
+
+      - name: Build a non-publishing Windows candidate from that binary
+        shell: pwsh
+        run: |
+          python scripts/package_release.py windows --native-binary release-bundle/gem-core-ci.exe --output release-bundle/AnisGuard-Windows-candidate.zip
+          $zipHash = (Get-FileHash release-bundle/AnisGuard-Windows-candidate.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $exeHash = (Get-FileHash release-bundle/gem-core-ci.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          @(
+            "$zipHash  AnisGuard-Windows-candidate.zip"
+            "$exeHash  gem-core-ci.exe"
+          ) | Set-Content -Encoding ascii release-bundle/SHA256SUMS
+          Get-Content release-bundle/SHA256SUMS
+
+      - name: Exercise source and extracted Windows candidate in isolated profiles
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $transcriptPath = Join-Path (Resolve-Path "release-bundle") "windows-native-contract.log"
+          Start-Transcript -Path $transcriptPath -Force | Out-Null
+          try {
+            .\tests\windows\Test-AnisGuardWindows.ps1 -RequireNativeMcp -NativeBinaryPath .\release-bundle\gem-core-ci.exe -PackagePath .\release-bundle\AnisGuard-Windows-candidate.zip
+          } finally {
+            try { Stop-Transcript | Out-Null } catch {}
+          }
+
+      - name: Upload private non-publishing Windows test artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: anisguard-windows-candidate-and-logs
+          path: |
+            release-bundle/AnisGuard-Windows-candidate.zip
+            release-bundle/SHA256SUMS
+            release-bundle/windows-native-contract.log
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Confirm release remains manual
+        shell: pwsh
+        run: |
+          echo "The Windows candidate passed an isolated native contract. Installation into a real profile, fresh-client discovery, signing, and publication remain manual gates."

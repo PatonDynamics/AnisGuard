@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clear Context"
+  short_description: "Full finite-context judgment with plain-language replies"
+  default_prompt: "Use $clear-context to think carefully, preserve the full finite-context doctrine, and explain the result in plain language."

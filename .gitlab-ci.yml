@@ -1,0 +1,201 @@
+include:
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages:
+  - quality
+  - test
+  - build
+  - package
+
+default:
+  interruptible: true
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  npm_config_cache: "$CI_PROJECT_DIR/.cache/npm"
+
+cache:
+  key: "$CI_JOB_NAME-$CI_COMMIT_REF_SLUG"
+  paths:
+    - .cache/pip/
+    - .cache/npm/
+
+source-lens:
+  stage: quality
+  image: node:22-bookworm
+  script:
+    - npm ci --prefix tools/source-lens --ignore-scripts --no-audit --no-fund
+    - npm test --prefix tools/source-lens
+  artifacts:
+    expire_in: 1 day
+    paths:
+      - tools/source-lens/dist/
+
+python-linux:
+  stage: test
+  image: "python:${PYTHON_VERSION}-bookworm"
+  needs:
+    - job: source-lens
+      artifacts: true
+  parallel:
+    matrix:
+      - PYTHON_VERSION: ["3.11", "3.12", "3.13", "3.14"]
+  before_script:
+    - apt-get update
+    - apt-get install --yes --no-install-recommends g++
+    - python -m pip install --upgrade pip
+    - python -m pip install -r requirements-dev.txt
+  script:
+    - |
+      export ANISGUARD_CI_ARTIFACT_DIR="$CI_PROJECT_DIR/release-bundle/ci-test-engine-$CI_JOB_ID"
+      bash scripts/ci.sh test-engine
+      export ANISGUARD_EXPERIMENTAL_CORE="$ANISGUARD_CI_ARTIFACT_DIR/gem-core-controller"
+      PYTHON=python bash scripts/ci.sh python
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - release-bundle/ci-test-engine-*/gem-core-controller
+      - release-bundle/ci-test-engine-*/gem-core-controller.build.json
+
+python-linux-arm64:
+  stage: test
+  image: python:3.11-bookworm
+  needs:
+    - job: source-lens
+      artifacts: true
+  tags:
+    - saas-linux-small-arm64
+  before_script:
+    - apt-get update
+    - apt-get install --yes --no-install-recommends g++
+    - python -m pip install --upgrade pip
+    - python -m pip install -r requirements-dev.txt
+  script:
+    - |
+      export ANISGUARD_CI_ARTIFACT_DIR="$CI_PROJECT_DIR/release-bundle/ci-test-engine-$CI_JOB_ID"
+      bash scripts/ci.sh test-engine
+      export ANISGUARD_EXPERIMENTAL_CORE="$ANISGUARD_CI_ARTIFACT_DIR/gem-core-controller"
+      PYTHON=python3 bash scripts/ci.sh python
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - release-bundle/ci-test-engine-*/gem-core-controller
+      - release-bundle/ci-test-engine-*/gem-core-controller.build.json
+
+frontend:
+  stage: quality
+  image: mcr.microsoft.com/playwright:v1.62.0-noble
+  before_script:
+    - apt-get update
+    - apt-get install --yes --no-install-recommends g++
+  script:
+    - |
+      export ANISGUARD_CI_ARTIFACT_DIR="$CI_PROJECT_DIR/release-bundle/ci-test-engine-$CI_JOB_ID"
+      bash scripts/ci.sh test-engine
+      export ANISGUARD_EXPERIMENTAL_CORE="$ANISGUARD_CI_ARTIFACT_DIR/gem-core-controller"
+      bash scripts/ci.sh frontend
+  artifacts:
+    expire_in: 1 week
+    paths:
+      - release-bundle/ci-test-engine-*/gem-core-controller
+      - release-bundle/ci-test-engine-*/gem-core-controller.build.json
+
+native-linux:
+  stage: test
+  image: gcc:14-bookworm
+  script:
+    - ANISGUARD_NATIVE_ARTIFACT_PATH="$CI_PROJECT_DIR/release-bundle/gem-core" bash scripts/ci.sh native
+    - python scripts/check_release_metadata.py --native-binary release-bundle/gem-core
+  artifacts:
+    name: "AnisGuard-Linux-native-$CI_COMMIT_SHORT_SHA"
+    expire_in: 14 days
+    paths:
+      - release-bundle/gem-core
+
+cross-platform-contract:
+  stage: test
+  image: mcr.microsoft.com/powershell:7.5-debian-12
+  before_script:
+    - apt-get update
+    - apt-get install --yes --no-install-recommends git python3 curl g++-mingw-w64-x86-64
+  script:
+    - PYTHON=python3 bash scripts/ci.sh portable
+
+windows-build:
+  stage: build
+  tags:
+    - saas-windows-medium-amd64
+  needs:
+    - python-linux
+    - python-linux-arm64
+    - frontend
+    - native-linux
+    - cross-platform-contract
+    - job: source-lens
+      artifacts: true
+  before_script:
+    - python -m pip install --upgrade pip
+    - python -m pip install -r requirements-dev.txt
+    - choco install mingw --yes --no-progress
+  script:
+    - pwsh -NoProfile -File scripts/check_powershell.ps1
+    - g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic gem-core.cpp -o gem-core.exe
+    - g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic tests/test_gem_core.cpp -o tests/run_tests.exe
+    - .\tests\run_tests.exe
+    # The full Python suite runs on the supported Linux matrix; experimental
+    # controller modules use POSIX file locks. Native Windows is qualified below.
+    - python -m pytest -q tests/test_package_release.py tests/test_windows_compat.py
+    - python -m PyInstaller launcher.spec --noconfirm
+    - pwsh -NoProfile -File Package-Release.ps1
+    - python scripts/package_release.py windows --native-binary gem-core.exe --output release-bundle/AnisGuard-Windows-candidate.zip
+    - pwsh -NoProfile -File tests/windows/Test-AnisGuardWindows.ps1 -RequireNativeMcp -NativeBinaryPath .\gem-core.exe -PackagePath .\release-bundle\AnisGuard-Windows-candidate.zip
+  artifacts:
+    name: "AnisGuard-Windows-$CI_COMMIT_SHORT_SHA"
+    expire_in: 14 days
+    paths:
+      - gem-core.exe
+      - AnisGuard-Windows.zip
+      - dist/
+      - release-bundle/AnisGuard-Windows-candidate.zip
+
+release-package:
+  stage: package
+  image: python:3.11-bookworm
+  needs:
+    - python-linux
+    - python-linux-arm64
+    - frontend
+    - native-linux
+    - cross-platform-contract
+    - windows-build
+    - job: source-lens
+      artifacts: true
+  before_script:
+    - apt-get update
+    - apt-get install --yes --no-install-recommends zip
+  script:
+    - |
+      export ANISGUARD_LINUX_NATIVE_BINARY="$CI_PROJECT_DIR/release-bundle/gem-core"
+      export ANISGUARD_WINDOWS_NATIVE_BINARY="$CI_PROJECT_DIR/gem-core.exe"
+      export ANISGUARD_RELEASE_CANDIDATE_DIR="$CI_PROJECT_DIR/release-bundle/gitlab-$CI_PIPELINE_ID-$CI_JOB_ID"
+      bash scripts/ci.sh release
+      (
+        cd "$ANISGUARD_RELEASE_CANDIDATE_DIR"
+        sha256sum AnisGuard-Windows-candidate.zip > AnisGuard-Windows-candidate.zip.sha256
+        sha256sum AnisGuard-Linux-candidate.tar.gz > AnisGuard-Linux-candidate.tar.gz.sha256
+      )
+  artifacts:
+    name: "AnisGuard-Release-$CI_COMMIT_SHORT_SHA"
+    expire_in: 30 days
+    paths:
+      - release-bundle/gitlab-$CI_PIPELINE_ID-$CI_JOB_ID/AnisGuard-Windows-candidate.zip
+      - release-bundle/gitlab-$CI_PIPELINE_ID-$CI_JOB_ID/AnisGuard-Windows-candidate.zip.sha256
+      - release-bundle/gitlab-$CI_PIPELINE_ID-$CI_JOB_ID/AnisGuard-Linux-candidate.tar.gz
+      - release-bundle/gitlab-$CI_PIPELINE_ID-$CI_JOB_ID/AnisGuard-Linux-candidate.tar.gz.sha256
+    when: on_success

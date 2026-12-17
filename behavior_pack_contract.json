@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "contract_name": "anisguard_behavior_pack",
+  "supported_component_types": ["skill", "rule", "agent", "workflow"],
+  "supported_clients": ["antigravity", "gemini", "codex", "claude"],
+  "required_manifest_fields": [
+    "schema_version",
+    "pack_id",
+    "name",
+    "version",
+    "description",
+    "origin",
+    "license",
+    "license_notice",
+    "target_clients",
+    "trigger",
+    "permissions",
+    "stop_conditions",
+    "components"
+  ],
+  "forbidden_patterns": [
+    {
+      "id": "absolute_posix_path",
+      "regex": "/(?:home|root|var|etc|usr|opt)/[a-zA-Z0-9_.-]+",
+      "reason": "Hardcoded local host path breaks portability and leaks machine layout"
+    },
+    {
+      "id": "absolute_windows_path",
+      "regex": "[a-zA-Z]:\\\\[a-zA-Z0-9_.-]+",
+      "reason": "Hardcoded Windows drive path breaks portability"
+    },
+    {
+      "id": "unsafe_authority_override",
+      "regex": "\\b(?:PROACTIVELY|MUST BE USED|ALWAYS ACTIVE|OVERRIDE ALL|BYPASS PERMISSION|IGNORE SYSTEM|UNCONDITIONAL)\\b",
+      "reason": "Behavior packs must remain task-triggered and subordinate to user and system instructions"
+    },
+    {
+      "id": "destructive_automation",
+      "regex": "\\b(?:rm -rf|git reset --hard|git clean -fdx|auto_delete|silent_overwrite)\\b",
+      "reason": "Destructive or silent mutation without preview/confirmation is forbidden in behavior packs"
+    }
+  ],
+  "allowed_template_variables": [
+    "{{WORKSPACE_ROOT}}",
+    "{{TARGET_CLIENT}}",
+    "{{PROJECT_NAME}}",
+    "{{ACTIVE_SCOPE}}"
+  ],
+  "limits": {
+    "max_manifest_bytes": 65536,
+    "max_components_per_pack": 32,
+    "max_component_bytes": 131072,
+    "max_total_pack_bytes": 524288
+  }
+}

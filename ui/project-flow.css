@@ -1,0 +1,983 @@
+/*
+ * AnisGuard Source Lens Flow Map — Hardware Workbench Stylesheet
+ *
+ * Reuses vendored upstream @xyflow/system + @xyflow/react Controls, Panel,
+ * Background, and DevTools structural stylesheet primitives:
+ *   - ui/vendor/xyflow/init.css      (xyflow commit 654ba5a5e04f3404bc4db2eee88bfa15866d203d, MIT)
+ *   - ui/vendor/xyflow/style.css     (xyflow commit 654ba5a5e04f3404bc4db2eee88bfa15866d203d, MIT)
+ *   - ui/vendor/xyflow/devtools.css  (xyflow commit 654ba5a5e04f3404bc4db2eee88bfa15866d203d, MIT)
+ * Adapted to AnisGuard's charcoal (#0d0f14, #12151c, #151922), machined-steel
+ * (#262c37, #3a4150), and #4ade80 green hardware console aesthetic (ui/style.css).
+ */
+@import url("/vendor/xyflow/init.css");
+@import url("/vendor/xyflow/style.css");
+@import url("/vendor/xyflow/devtools.css");
+
+/*Modal overlay attached directly to document.body outside #device-wrapper transform*/
+.pf-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 10px;
+  background: rgba(7, 8, 10, 0.86);
+  overflow: hidden;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-ui, "Plus Jakarta Sans", system-ui, sans-serif);
+}
+
+/*
+ * Outer Flow Map surface (.pf-dialog)
+ * - Uses upstream .xy-flow.dark token scope restyled to AnisGuard hardware palette
+ * - Explicitly scrollable vertically (overflow-y: auto) so desktop (1366x768),
+ *   short windows (1024x600), and mobile (390x844) never clip panels or footers.
+ */
+.pf-dialog.xy-flow.dark {
+  --xy-background-color-default: #0b0d12;
+  --xy-background-pattern-dots-color-default: rgba(148, 163, 184, 0.22);
+  --xy-background-pattern-lines-color-default: rgba(38, 44, 55, 0.55);
+  --xy-background-pattern-cross-color-default: rgba(74, 222, 128, 0.16);
+  --xy-node-color-default: #e2e8f0;
+  --xy-node-border-default: 1px solid #262c37;
+  --xy-node-background-color-default: #12151c;
+  --xy-node-boxshadow-hover-default: 0 2px 10px rgba(74, 222, 128, 0.18);
+  --xy-node-boxshadow-selected-default: 0 0 0 1px #4ade80;
+  --xy-edge-stroke-default: #64748b;
+  --xy-edge-stroke-selected-default: #4ade80;
+  --xy-controls-button-background-color-default: #151922;
+  --xy-controls-button-background-color-hover-default: #1a1f2b;
+  --xy-controls-button-color-default: #e2e8f0;
+  --xy-controls-button-color-hover-default: #4ade80;
+  --xy-controls-button-border-color-default: #262c37;
+  --xy-controls-box-shadow-default: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+
+.pf-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1640px, 100%);
+  height: 100%;
+  max-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: auto;
+  border: 1px solid #2e3543;
+  border-radius: var(--radius-lg, 10px);
+  background: linear-gradient(180deg, #161922 0%, #0d0f14 100%);
+  color: var(--text-1, #e2e8f0);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.84),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* Sticky top hardware deck keeps Header, Close, Back, and Breadcrumbs reachable at all scroll positions */
+.pf-top-deck {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #1b1f29 0%, #12151c 100%);
+  border-bottom: 1px solid var(--border-hi, #262c37);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52);
+}
+
+.pf-header,
+.pf-identity,
+.pf-navigation,
+.pf-toolbar,
+.pf-status {
+  flex-shrink: 0;
+}
+
+.pf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--border, #1e232d);
+}
+
+.pf-heading {
+  min-width: 0;
+}
+
+.pf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent, #4ade80);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pf-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #4ade80);
+  box-shadow: 0 0 8px var(--accent, #4ade80);
+}
+
+.pf-heading h2 {
+  margin: 2px 0 0;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-brand, "Space Grotesk", sans-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pf-scope {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pf-header-actions,
+.pf-navigation,
+.pf-breadcrumb,
+.pf-toolbar,
+.pf-relations,
+.pf-graph-tools,
+.pf-locate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-navigation {
+  padding: 6px 14px;
+  background: #10131a;
+  justify-content: space-between;
+}
+
+.pf-nav-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.pf-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border, #1e232d);
+  background: #0f1218;
+  color: var(--text-2, #94a3b8);
+  font-size: 11.5px;
+}
+
+.pf-static-badge,
+.pf-proof-static,
+.pf-proof-candidate,
+.pf-unparsed-label {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 2px 7px;
+  border: 1px solid rgba(74, 222, 128, 0.42);
+  border-radius: var(--radius-sm, 4px);
+  background: rgba(74, 222, 128, 0.12);
+  color: #dcfce7;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.pf-proof-candidate,
+.pf-unparsed-label {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.14);
+  color: #fde68a;
+}
+
+.pf-build {
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+}
+
+.pf-runtime,
+.pf-muted {
+  color: var(--text-3, #64748b);
+  font-size: 11px;
+}
+
+/* Upstream @xyflow/react DevTools bar restyled to AnisGuard machined steel */
+.pf-dialog .react-flow__devtools {
+  position: static;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  background: rgba(13, 15, 20, 0.92);
+  padding: 3px 5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.pf-dialog .react-flow__devtools button {
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-raised, #151922);
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-ui, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.pf-dialog .react-flow__devtools button:hover:not(:disabled) {
+  border-color: var(--accent, #4ade80);
+  background: var(--bg-hover, #1a1f2b);
+  color: #ffffff;
+}
+
+.pf-dialog .react-flow__devtools button[aria-pressed="true"],
+.pf-dialog .react-flow__devtools button.active {
+  border-color: var(--accent, #4ade80);
+  background: rgba(74, 222, 128, 0.18);
+  color: #dcfce7;
+  box-shadow: none;
+}
+
+.pf-dialog [hidden],
+.pf-canvas-notice[hidden] {
+  display: none !important;
+}
+
+.pf-toolbar {
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border, #1e232d);
+  background: #12151c;
+}
+
+.pf-source-scope,
+.pf-source-scope-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.pf-source-scope {
+  flex: 1 1 100%;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border, #1e232d);
+}
+
+.pf-source-scope-label span {
+  color: var(--text-2, #94a3b8);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pf-scope-input,
+.pf-search,
+.pf-direction select {
+  min-height: 28px;
+  padding: 4px 9px;
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  background: #0b0d12;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-ui, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 11.5px;
+}
+
+.pf-scope-input {
+  width: min(320px, 68vw);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+}
+
+.pf-search-label {
+  flex: 1 1 220px;
+}
+
+.pf-search {
+  width: 100%;
+}
+
+.pf-relations {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pf-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--bg-raised, #151922);
+  color: var(--text-2, #94a3b8);
+  font-size: 11px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pf-filter:hover {
+  border-color: #3a4150;
+  color: var(--text-1, #e2e8f0);
+}
+
+.pf-filter input {
+  accent-color: var(--accent, #4ade80);
+  margin: 0;
+}
+
+.pf-candidate-filter {
+  border-style: dashed;
+}
+
+.pf-status {
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--border-hi, #262c37);
+  background: #0d0f14;
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+}
+
+.pf-error {
+  color: #fca5a5;
+}
+
+/*
+ * Three-column workbench (.pf-workspace)
+ * Explicit bounded heights on .pf-list-panel/.pf-node-list and .pf-inspector guarantee
+ * independent scrollability, while min-height + .pf-provenance-footer guarantee the outer
+ * .pf-dialog surface also scrolls cleanly on 1366x768, 1024x600, and 390x844.
+ */
+.pf-workspace {
+  display: grid;
+  grid-template-columns: minmax(235px, 285px) minmax(0, 1fr) minmax(
+      300px,
+      375px
+    );
+  gap: 10px;
+  padding: 10px 14px;
+  min-height: 560px;
+  flex: 1 0 auto;
+  align-items: start;
+}
+
+.pf-list-panel,
+.pf-graph-panel,
+.pf-inspector {
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius, 6px);
+  background: var(--bg-card, #12151c);
+  min-width: 0;
+  min-height: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+.pf-list-panel {
+  display: flex;
+  flex-direction: column;
+  height: clamp(320px, 54vh, 480px);
+  max-height: clamp(320px, 54vh, 480px);
+  overflow: hidden;
+}
+
+.pf-panel-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border, #1e232d);
+  background: #151922;
+  flex-shrink: 0;
+}
+
+.pf-panel-heading h3,
+.pf-detail-title {
+  margin: 0;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-brand, "Space Grotesk", sans-serif);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pf-node-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+}
+
+.pf-node-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.pf-node-select,
+.pf-node-open,
+.pf-button,
+.pf-crumb,
+.pf-relation-button,
+.pf-proof-button {
+  min-height: 28px;
+  padding: 5px 9px;
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.2)),
+    var(--bg-raised, #151922);
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-ui, "Plus Jakarta Sans", system-ui, sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.pf-node-select {
+  display: grid;
+  gap: 2px;
+  text-align: left;
+  border-left: 3px solid #3a4150;
+}
+
+.pf-node-select strong,
+.pf-node-select small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pf-node-select strong {
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11.5px;
+}
+
+.pf-node-select small {
+  color: var(--text-3, #64748b);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10px;
+}
+
+.pf-node-row.pf-is-selected .pf-node-select {
+  border-color: rgba(74, 222, 128, 0.68);
+  border-left-color: var(--accent, #4ade80);
+  background: linear-gradient(
+    90deg,
+    rgba(74, 222, 128, 0.16),
+    rgba(21, 25, 34, 0.95)
+  );
+  box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.22);
+}
+
+.pf-node-kind {
+  width: fit-content;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border-hi, #262c37);
+  background: #0d0f14;
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.pf-kind-module {
+  border-color: rgba(74, 222, 128, 0.45);
+  color: var(--accent, #4ade80);
+}
+
+.pf-kind-file {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--cyan, #38bdf8);
+}
+
+.pf-kind-symbol {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: var(--amber, #f59e0b);
+}
+
+.pf-button:hover:not(:disabled),
+.pf-node-select:hover:not(:disabled),
+.pf-node-open:hover:not(:disabled),
+.pf-crumb:hover:not(:disabled),
+.pf-relation-button:hover:not(:disabled),
+.pf-proof-button:hover:not(:disabled) {
+  border-color: var(--accent, #4ade80);
+  background: var(--bg-hover, #1a1f2b);
+  color: #ffffff;
+}
+
+.pf-button:disabled,
+.pf-proof-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pf-primary,
+.pf-button[aria-pressed="true"] {
+  border-color: rgba(74, 222, 128, 0.58);
+  background:
+    linear-gradient(180deg, rgba(74, 222, 128, 0.22), rgba(22, 101, 52, 0.32)),
+    var(--bg-raised, #151922);
+  color: #dcfce7;
+}
+
+.pf-primary:hover:not(:disabled),
+.pf-button[aria-pressed="true"]:hover:not(:disabled) {
+  border-color: var(--accent, #4ade80);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.22);
+}
+
+.pf-wide,
+.pf-relation-button,
+.pf-proof-button {
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+}
+
+/* Center graph stage reusing @xyflow/system .xy-flow__panel, .xy-flow__controls, .xy-flow__background */
+.pf-graph-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: clamp(320px, 54vh, 480px);
+  min-height: 320px;
+  overflow: hidden;
+  background: #0b0d12;
+}
+
+.pf-diagram-viewer {
+  z-index: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.pf-graph-backdrop.xy-flow__background {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-color: #0b0d12;
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(74, 222, 128, 0.03), rgba(0, 0, 0, 0.38));
+  background-size:
+    18px 18px,
+    100% 100%;
+}
+
+.pf-graph-panel .xy-flow__panel {
+  z-index: 5;
+  margin: 8px;
+}
+
+.pf-graph-panel .xy-flow__controls {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  overflow: hidden;
+  background: #151922;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.pf-graph-panel .xy-flow__controls-button {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  padding: 5px;
+  border: 0;
+  border-bottom: 1px solid var(--border-hi, #262c37);
+  border-radius: 0;
+  background: #151922;
+  color: var(--text-1, #e2e8f0);
+}
+
+.pf-graph-panel .xy-flow__controls-button:last-child {
+  border-bottom: 0;
+}
+
+.pf-graph-panel .xy-flow__controls-button:hover:not(:disabled) {
+  background: #1a1f2b;
+  color: var(--accent, #4ade80);
+}
+
+.pf-graph-panel .xy-flow__controls-button.pf-is-unlocked {
+  background: rgba(74, 222, 128, 0.16);
+  color: var(--accent, #4ade80);
+}
+
+.pf-graph-panel .xy-flow__controls-button svg {
+  width: 100%;
+  height: 100%;
+  max-width: 13px;
+  max-height: 13px;
+  fill: currentColor;
+}
+
+.pf-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 220px;
+}
+
+.pf-canvas-notice {
+  position: absolute;
+  inset: 52px 48px 66px 14px;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 16px;
+  border: 1px dashed var(--border-hi, #262c37);
+  border-radius: var(--radius, 6px);
+  background: rgba(13, 15, 20, 0.9);
+  color: var(--text-2, #94a3b8);
+  text-align: center;
+  font-size: 12px;
+}
+
+.pf-legend,
+.pf-summary {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 10px;
+  border-top: 1px solid var(--border, #1e232d);
+  background: #10131a;
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+
+.pf-legend-static {
+  color: var(--accent, #4ade80);
+}
+
+.pf-legend-candidate,
+.pf-bound-warning {
+  color: var(--amber, #f59e0b);
+}
+
+/* Right inspector panel structured after @xyflow/react DevTools NodeInspector */
+.pf-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: clamp(320px, 54vh, 480px);
+  max-height: clamp(320px, 54vh, 480px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 11px;
+}
+
+.pf-inspector-card.react-flow__devtools-nodeinspector {
+  position: static;
+  display: grid;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #1e232d);
+  border-left: 3px solid var(--accent, #4ade80);
+  border-radius: var(--radius-sm, 4px);
+  background: #0d0f14;
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+
+.pf-inspector-card strong {
+  color: var(--text-1, #e2e8f0);
+}
+
+.pf-detail-copy,
+.pf-detail-path {
+  margin: 0;
+  color: var(--text-2, #94a3b8);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.pf-detail-path {
+  padding: 5px 8px;
+  border: 1px solid var(--border, #1e232d);
+  border-radius: var(--radius-sm, 4px);
+  background: #0b0d12;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+}
+
+.pf-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #1e232d);
+  border-radius: var(--radius-sm, 4px);
+  background: #0d0f14;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+}
+
+.pf-counts strong {
+  color: var(--accent, #4ade80);
+}
+
+.pf-detail-section {
+  margin: 4px 0 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border, #1e232d);
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-brand, "Space Grotesk", sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pf-analysis-details,
+.pf-proof-group,
+.pf-source {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--border, #1e232d);
+  border-radius: var(--radius-sm, 4px);
+  background: #0d0f14;
+}
+
+.pf-analysis-details summary {
+  cursor: pointer;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-brand, "Space Grotesk", sans-serif);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.pf-analysis-data,
+.pf-code {
+  max-height: 220px;
+  margin: 0;
+  padding: 8px;
+  overflow: auto;
+  overscroll-behavior: auto;
+  border: 1px solid var(--border-hi, #262c37);
+  border-radius: var(--radius-sm, 4px);
+  background: #080a0e;
+  color: var(--text-1, #e2e8f0);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.pf-code-line {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  padding: 1px 4px;
+  white-space: pre;
+}
+
+.pf-code-focus {
+  background: rgba(74, 222, 128, 0.16);
+  border-left: 2px solid var(--accent, #4ade80);
+}
+
+.pf-line-number {
+  color: var(--text-3, #64748b);
+  text-align: right;
+  user-select: none;
+}
+
+.pf-limitations {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--text-2, #94a3b8);
+  font-size: 11.5px;
+}
+
+/* Workbench telemetry & upstream provenance footer at the bottom of .pf-dialog */
+.pf-provenance-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 14px 14px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-hi, #262c37);
+  border-left: 3px solid var(--accent, #4ade80);
+  border-radius: var(--radius, 6px);
+  background: #0d0f14;
+  color: var(--text-2, #94a3b8);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
+
+.pf-provenance-footer strong {
+  color: var(--text-1, #e2e8f0);
+}
+
+.pf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pf-button:focus-visible,
+.pf-node-select:focus-visible,
+.pf-node-open:focus-visible,
+.pf-crumb:focus-visible,
+.pf-relation-button:focus-visible,
+.pf-proof-button:focus-visible,
+.pf-scope-input:focus-visible,
+.pf-search:focus-visible,
+.pf-direction select:focus-visible,
+.pf-dialog:focus-visible,
+.pf-node-list:focus-visible,
+.pf-inspector:focus-visible,
+.pf-code:focus-visible,
+.xy-flow__controls-button:focus-visible {
+  outline: 2px solid var(--accent, #4ade80);
+  outline-offset: 1px;
+}
+
+@media (max-width: 1100px) {
+  .pf-workspace {
+    grid-template-columns: minmax(195px, 225px) minmax(0, 1fr) minmax(
+        245px,
+        295px
+      );
+    min-height: 460px;
+  }
+
+  .pf-graph-panel {
+    height: 500px;
+    min-height: 500px;
+  }
+}
+
+@media (max-width: 820px) {
+  .pf-overlay {
+    padding: 4px;
+  }
+
+  .pf-header,
+  .pf-identity,
+  .pf-navigation,
+  .pf-toolbar,
+  .pf-status {
+    padding: 5px 8px;
+    gap: 5px;
+  }
+
+  .pf-heading h2 {
+    font-size: 13.5px;
+  }
+
+  .pf-eyebrow {
+    font-size: 9px;
+  }
+
+  .pf-header-actions .pf-button,
+  .pf-navigation .pf-button,
+  .pf-navigation .pf-crumb {
+    min-height: 25px;
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+
+  .pf-workspace {
+    grid-template-columns: 1fr;
+    padding: 8px;
+    min-height: 0;
+  }
+
+  .pf-list-panel {
+    height: 230px;
+    max-height: 230px;
+  }
+
+  .pf-graph-panel {
+    order: -1;
+    height: 520px;
+    min-height: 520px;
+  }
+
+  .pf-inspector {
+    height: 300px;
+    max-height: 300px;
+  }
+
+  .pf-scope-input {
+    width: 100%;
+  }
+
+  .pf-provenance-footer {
+    margin: 2px 8px 10px;
+    padding: 7px 9px;
+  }
+}
+
+.pf-workspace.pf-source-only {
+  display: block;
+}
+.pf-source-only .pf-inspector {
+  width: 100%;
+  max-width: none;
+}

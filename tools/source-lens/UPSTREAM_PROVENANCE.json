@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "rea": {
+    "pin": "e55ef7213515ba204c3d88a4487b4ee6a2773b06",
+    "source_url": "https://github.com/morluto/rea",
+    "scope": "static application-source extractor dependency closure only",
+    "files": [
+      {
+        "upstream_path": "src/domain/analysisProfile.ts",
+        "candidate_path": "src/vendor/rea/src/domain/analysisProfile.ts",
+        "sha256": "0f773cedef662421e15c925b152a2cf9a0a387fd1b7feed1e4a6f902e300d129",
+        "bytes": 2423
+      },
+      {
+        "upstream_path": "src/domain/artifactPathSyntax.ts",
+        "candidate_path": "src/vendor/rea/src/domain/artifactPathSyntax.ts",
+        "sha256": "d0d6c0efc5d0a94716249b01674fec9763088c071e070439eb6cce81571ac207",
+        "bytes": 3496
+      },
+      {
+        "upstream_path": "src/domain/binaryTargetTypes.ts",
+        "candidate_path": "src/vendor/rea/src/domain/binaryTargetTypes.ts",
+        "sha256": "9967f9635bbd443ac4ee54843734edc7232ac9ce877c715bb7f17b76f64d6c9a",
+        "bytes": 4376
+      },
+      {
+        "upstream_path": "src/domain/browserObservation.ts",
+        "candidate_path": "src/vendor/rea/src/domain/browserObservation.ts",
+        "sha256": "50afb3ac426a9910b425946c5998cf9439a9a9026c059ebe37a22411187b96e2",
+        "bytes": 7018
+      },
+      {
+        "upstream_path": "src/domain/canonicalDigest.ts",
+        "candidate_path": "src/vendor/rea/src/domain/canonicalDigest.ts",
+        "sha256": "9d1ca03e3994cca139a69f7b510aea51777ea1f67b7e5ee9e2d7adf1935b8284",
+        "bytes": 2954
+      },
+      {
+        "upstream_path": "src/domain/canonicalJsonDigestSteps.ts",
+        "candidate_path": "src/vendor/rea/src/domain/canonicalJsonDigestSteps.ts",
+        "sha256": "b6f2d0ec8659fec8a7747a84994cb4c2b17ffc1771f5be2a0520c17b5da053f3",
+        "bytes": 5335
+      },
+      {
+        "upstream_path": "src/domain/digests.ts",
+        "candidate_path": "src/vendor/rea/src/domain/digests.ts",
+        "sha256": "94e86b9d1c4488cd5fa94cf80121fb3a21bbc0dc9ce0cef38bd1113ec2ac5f40",
+        "bytes": 1386
+      },
+      {
+        "upstream_path": "src/domain/evidence.ts",
+        "candidate_path": "src/vendor/rea/src/domain/evidence.ts",
+        "sha256": "b5aac8d615e12f1e0fe87c53b33ffca357171fd1793e51e3fb0013f80c378316",
+        "bytes": 14833
+      },
+      {
+        "upstream_path": "src/domain/immutableJson.ts",
+        "candidate_path": "src/vendor/rea/src/domain/immutableJson.ts",
+        "sha256": "ca9f7a274917aa632762be4cbbfe4ed2ea496bcb408e90042dc0ad4498358cc9",
+        "bytes": 4797
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronStaticAnalysis.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronStaticAnalysis.ts",
+        "sha256": "76f4ce81e932705a03fd9f4077e2a7a9b515e71965f36c3f2be022a4410c22ac",
+        "bytes": 680
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronStaticAnalysisBrowser.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronStaticAnalysisBrowser.ts",
+        "sha256": "a5bf5a3a974f4e343ced6b28f227bfe60c7a5f96309ff6dcafcb8b0b14f626cd",
+        "bytes": 8712
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronStaticAnalysisIpc.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronStaticAnalysisIpc.ts",
+        "sha256": "a834aa05b662f0192c13e67d51004adc9b30d664e3f1db665f46b946f7de74fb",
+        "bytes": 7708
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronStaticAnalysisNative.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronStaticAnalysisNative.ts",
+        "sha256": "2dc59acc2aaf65e91096f652cce1a2090f543ca9b72598a8f25f3b3d2c5ba1c0",
+        "bytes": 7901
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronStaticAnalysisTypes.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronStaticAnalysisTypes.ts",
+        "sha256": "044df0ac41b7c24b80ac3c0d3980888240258aa904219f542f32c4fffc5f9315",
+        "bytes": 8079
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronStaticAnalysisValues.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronStaticAnalysisValues.ts",
+        "sha256": "853eb947b5e117eaa8a60b0efd9273255712019861c21e9fde6e89a9ff01bdb0",
+        "bytes": 5884
+      },
+      {
+        "upstream_path": "src/domain/javascript/electronWrappedCallPaths.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/electronWrappedCallPaths.ts",
+        "sha256": "406a076bd36a40a70b4fbd6a88e91fc7135bc05b57ed55a7a8809f768906f725",
+        "bytes": 18405
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptApplicationEvidenceSchemas.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptApplicationEvidenceSchemas.ts",
+        "sha256": "77a71ab5e52745a07932ebd5cc5b08f5b33a9565b1650594734bc18b1e2f8d43",
+        "bytes": 14631
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptAstFingerprint.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptAstFingerprint.ts",
+        "sha256": "178fff133149deab4f8a7ac229a107d34d6d19d9682f66299a94447ddba0a7bb",
+        "bytes": 5942
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptAstValues.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptAstValues.ts",
+        "sha256": "bb9b94c6a12837e73903e240d208d2948ab2fd5201671effcf6c89c9ebe93ecd",
+        "bytes": 4472
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptBootstrap.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptBootstrap.ts",
+        "sha256": "c93e882f126a240b5bdf8a8f6c7d51277db42012500772be8d00bb922f8ea5ea",
+        "bytes": 5018
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptElectronMemberWrites.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptElectronMemberWrites.ts",
+        "sha256": "0c5dd38f56e643ad39e06da04ab31111bec9df39e42144f944ce209850eaa557",
+        "bytes": 6357
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptExportShapeComparisonSchemas.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptExportShapeComparisonSchemas.ts",
+        "sha256": "dd55e4b9496e0714925beec644038fa97a8c971325a1214272802ba6b13940d8",
+        "bytes": 10914
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptIntrinsicInvocation.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptIntrinsicInvocation.ts",
+        "sha256": "62fb3d1a651e3ede4c665ae519486e8527105050ac2eb009376f2069073351ca",
+        "bytes": 4152
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptModuleInterop.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptModuleInterop.ts",
+        "sha256": "8e60406337511ca02ce35994776bb80ed1aac431c8c819b33fb52797b8cf34cb",
+        "bytes": 28054
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptRpcEndpoints.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptRpcEndpoints.ts",
+        "sha256": "6cf8cdc27b264264ec4e77c1c87d4ab4baab359d03df193849c6388090ab29e2",
+        "bytes": 11169
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticAnalysis.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticAnalysis.ts",
+        "sha256": "a400305f2cdf9967932ab501dd706bbffcdb38886e6d7167fda9100fe63b48f2",
+        "bytes": 40036
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticAsyncEffects.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticAsyncEffects.ts",
+        "sha256": "8e0e53ff71ca9d37a9f7e17ebdef4cb087df507182a4ccf53cf8b67657c4a7f7",
+        "bytes": 11601
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticCallResolution.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticCallResolution.ts",
+        "sha256": "132af2ed96044af434928caaa2c2566c0e4b16231aa45d8448a2ec7e3b86e648",
+        "bytes": 7551
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticCallableResults.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticCallableResults.ts",
+        "sha256": "decfcfdd7d8957345ab1f664ac0546db46168db45f7d5385f4a0ccd60efea82a",
+        "bytes": 1543
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticCalls.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticCalls.ts",
+        "sha256": "2887385c45bc06a1fcb272bf399ad4eee568ae59edec9cb6f0844c7fe2538297",
+        "bytes": 14011
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticChildProcesses.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticChildProcesses.ts",
+        "sha256": "3a74933fa981c841d3ad764356a993b63e385af0aee96df2025d52807a14d85a",
+        "bytes": 13291
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticCoverage.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticCoverage.ts",
+        "sha256": "403d7a7d28412dd8070d95c8cad1c407a02871aa07a75d86154241503c13102f",
+        "bytes": 2904
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticDataEffectHelpers.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticDataEffectHelpers.ts",
+        "sha256": "4054a524e9b646eab5bc5cdc63fc8ae0c77a3fca3c7ac6a4fec804a9c1afa9a9",
+        "bytes": 9386
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticDataEffects.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticDataEffects.ts",
+        "sha256": "1b234afd6f1befe0e43b180f622969d7f66b25af4ebfc50e026be330de196b2a",
+        "bytes": 15589
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticDerivedAnalysis.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticDerivedAnalysis.ts",
+        "sha256": "bd4e03373bd43d9e1087821310c774f123d5b7e97a4ed8e6ad28184667327048",
+        "bytes": 3359
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticFingerprints.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticFingerprints.ts",
+        "sha256": "227b63b04f0e39c3db9b31d794597ab9b28eae50c261e89b7f9af2c66dc75de9",
+        "bytes": 10648
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticIr.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticIr.ts",
+        "sha256": "dbba9de71625f1a3d5b77203408c6527782f7bd46f3c645d686131fe0e89c705",
+        "bytes": 16328
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticIterationSources.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticIterationSources.ts",
+        "sha256": "750f42544a7b45eb77244622f231a2c2ab3346a282f61ea99fab0ae21b3b41b4",
+        "bytes": 6634
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticMemberMutations.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticMemberMutations.ts",
+        "sha256": "c7786a69d58c0e8ee761491cb499eb7844b4c6d629733a418ec987a63b1d4fee",
+        "bytes": 41417
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticMutationInitializers.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticMutationInitializers.ts",
+        "sha256": "1a021077244b9972c50464c6659bfe848d1918700294a9b1fd896c34d5f093de",
+        "bytes": 8680
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticMutationValues.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticMutationValues.ts",
+        "sha256": "7a3b2c72f3d69cff766d30ca17e6875c95209fa4e4493b3a041088353a580b05",
+        "bytes": 4372
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticObjectReferences.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticObjectReferences.ts",
+        "sha256": "725d95f02eb75426dcf3fcf0f8a246914304aa35434461428940d7866e5c5ba4",
+        "bytes": 18466
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticObjects.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticObjects.ts",
+        "sha256": "11d6e61ada73643f5cb88b695d9ebd3b3d27a202e8e6bcc7501b118c135bd027",
+        "bytes": 7672
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticPrimitives.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticPrimitives.ts",
+        "sha256": "c12b29f0faf4b6511777cba7ed8ac007c6d6170d657f01e43e194feacb3e0601",
+        "bytes": 2176
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticProjection.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticProjection.ts",
+        "sha256": "dc76520e089a72f8e37970e0885479353dff56d9c9fc057258a23737bf7468f5",
+        "bytes": 25528
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticPromises.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticPromises.ts",
+        "sha256": "5557bbd5431a37fd4a8b54a54cd322ccefdaac3218226d79495aa4b384ef498a",
+        "bytes": 16913
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticPropertyPaths.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticPropertyPaths.ts",
+        "sha256": "88abc1658bef591f7f1e683161e29daad04372567c02dfb760a7ddc39254ac5f",
+        "bytes": 4220
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticProvenance.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticProvenance.ts",
+        "sha256": "275bead8f697d3e03d8510fada11cac628119d53c1628862ef3289cf416436e4",
+        "bytes": 2461
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticRequireOrigin.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticRequireOrigin.ts",
+        "sha256": "79ea2c1b273ec3b0ae3f0f5d361e332257ddec239a5e4e4375b06be1bc6768e4",
+        "bytes": 1818
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticResourceLimits.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticResourceLimits.ts",
+        "sha256": "0203d207e0d6bb8aaa17746090f008876a11653afd660fce3dc44f3fda646a6c",
+        "bytes": 3890
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticResources.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticResources.ts",
+        "sha256": "519fe1a00d1580ff11fdb3d534efea31a4a0a5980694ccd3aa3b029d441b0186",
+        "bytes": 6365
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticReturnedReferences.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticReturnedReferences.ts",
+        "sha256": "bb8b02b06945c1c817370bff9ac623b9d701ddb0a1221ea158ae3d0d0588c7f3",
+        "bytes": 10067
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticReturns.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticReturns.ts",
+        "sha256": "fa4e9de748dd8ffb01cf3b221be3edae0ca58d9e58d9b81a94fe6d99496baf9c",
+        "bytes": 7719
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticSlots.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticSlots.ts",
+        "sha256": "49c733ab75486f252f0fecb86e1d13b4bce9abe2e0ca4daaae2df819b9b92e8a",
+        "bytes": 3589
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticState.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticState.ts",
+        "sha256": "2af63742925aa56f3e2fce1608df1973cea3388826810119096e5342ccf1b165",
+        "bytes": 8574
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticTraversal.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticTraversal.ts",
+        "sha256": "ac44a9e643510ca02306084480402b4284ae88b91918ed253273e3b089f56a70",
+        "bytes": 3526
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticValueTypes.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticValueTypes.ts",
+        "sha256": "ba61dfe703500e921e4c5880fe3461549020fd5665c56b404233ba68252a1c84",
+        "bytes": 1893
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSemanticValues.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSemanticValues.ts",
+        "sha256": "076f850ec6533dc1425304bae8ae80707d4a2acc92838e9bfdfe12a8995a28de",
+        "bytes": 27799
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSourceParser.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSourceParser.ts",
+        "sha256": "f8646af6a3456dd499fbb36415c0e3acd4f3c06b81718f8ad85cb70bc0f6fc35",
+        "bytes": 2147
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysis.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysis.ts",
+        "sha256": "b6262d265dd5513121f364a35ed13f4af1305a708cfd7c4ce7ce0cb0080ee831",
+        "bytes": 8630
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysisBundler.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysisBundler.ts",
+        "sha256": "b8935134d7c7c29cb6ecfdd3e72d022322510489fe015ec3ab1bd399a898d2d3",
+        "bytes": 11733
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysisCalls.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysisCalls.ts",
+        "sha256": "171cdf43e145656e4c0aab95379d2a8b85502a3788bb2a5d34e49a1d742ca7c4",
+        "bytes": 11940
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysisFindings.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysisFindings.ts",
+        "sha256": "92a21639a8ab925b6ee7e669b5b559d771579cd92303560c51286ab05c17da72",
+        "bytes": 4087
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysisHelpers.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysisHelpers.ts",
+        "sha256": "52998ec5e9f20ee537452785366c25b0546c9f720c46a9dca8d268c797f46fb2",
+        "bytes": 24065
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysisState.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysisState.ts",
+        "sha256": "c4e7837c8ff26411f5e903be03880639595ddabc35a47677e761aa02120f65d8",
+        "bytes": 4455
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptStaticAnalysisTypes.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptStaticAnalysisTypes.ts",
+        "sha256": "cd29cae15548025887fe1d8bce966b63dc4bc3fd57539627711f4f7238c3034a",
+        "bytes": 4672
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSymbolicBindings.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSymbolicBindings.ts",
+        "sha256": "6b0a77fbfdc03572ac4bc00ccbb97fc1a46279fd1561dedb216b3a2f817a1918",
+        "bytes": 34939
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSymbolicControlFlow.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSymbolicControlFlow.ts",
+        "sha256": "9178497154c1f75fac526ef7854878a403ca88494415b679d84f20600c7a48b6",
+        "bytes": 1591
+      },
+      {
+        "upstream_path": "src/domain/javascript/javascriptSymbolicValues.ts",
+        "candidate_path": "src/vendor/rea/src/domain/javascript/javascriptSymbolicValues.ts",
+        "sha256": "1d0c46806a6c9231ddbbfc36f247771f617a825adf23110b483aeb09fb22ff1b",
+        "bytes": 3974
+      },
+      {
+        "upstream_path": "src/domain/jsonValue.ts",
+        "candidate_path": "src/vendor/rea/src/domain/jsonValue.ts",
+        "sha256": "74837dd4fa0a582e79318f78acdf177f4ca651c628494d8464037fd760cb6d41",
+        "bytes": 4224
+      },
+      {
+        "upstream_path": "src/domain/localPath.ts",
+        "candidate_path": "src/vendor/rea/src/domain/localPath.ts",
+        "sha256": "6cbaacf59332290c49cb8d76340ff318e135d58dcb5bbe0d71116ecddf1d0ba0",
+        "bytes": 1223
+      },
+      {
+        "upstream_path": "src/domain/relationshipCoverage.ts",
+        "candidate_path": "src/vendor/rea/src/domain/relationshipCoverage.ts",
+        "sha256": "30b1e33f1be32f5dc74a0b25ca2cbb22ec066ad752465ee41ea96e748b522e84",
+        "bytes": 791
+      },
+      {
+        "upstream_path": "src/domain/unicodeCodePointOrder.ts",
+        "candidate_path": "src/vendor/rea/src/domain/unicodeCodePointOrder.ts",
+        "sha256": "fdff9c493eec0fbca808c7975cd88abd9f1cb9398c333a3981f185c3eaee8cb5",
+        "bytes": 1028
+      }
+    ],
+    "license_sha256": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b"
+  },
+  "native_parsers": {
+    "createdAt": "2026-10-12T05:06:15.614Z",
+    "repoScope": "audit-workspace",
+    "candidate": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate",
+    "package": {
+      "name": "@vscode/tree-sitter-wasm",
+      "version": "0.3.1",
+      "declaredLicense": "MIT"
+    },
+    "assets": [
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/package.json",
+        "bytes": 1226,
+        "sha256": "3773c325392fbd572180c856039b6c75c31c71b6110f277d6c1ae9ede157c05d"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/LICENSE",
+        "bytes": 1141,
+        "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/cgmanifest.json",
+        "bytes": 299,
+        "sha256": "84db779c9bd2681f13b5e4cb67b693a253052298096927bc8b0755401de0fc63"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/wasm/tree-sitter.js",
+        "bytes": 168729,
+        "sha256": "874f4a37c4beddef04d8eb9a8dbd28a65b63111f2d2123a38fd3f5333ee046dd"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/wasm/tree-sitter.wasm",
+        "bytes": 206218,
+        "sha256": "3a31af706ffdf4a7116b064cdd4988df6791823298615009fc5b6bccbd42909b"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/wasm/web-tree-sitter.d.ts",
+        "bytes": 37824,
+        "sha256": "951e8a28d4831e0ffc70c26e3bb2f8ceaeed0d924f7ce44830408471a49cce8e"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/wasm/tree-sitter-cpp.wasm",
+        "bytes": 5394393,
+        "sha256": "77a65bd42f43c2dcd69af40c12a6c32d6ed81d360c025e9feb28911f8339fd69"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/wasm/tree-sitter-rust.wasm",
+        "bytes": 1113644,
+        "sha256": "0dac14947cb04d94466e3df659f80a4e264c216a60b3eda175eae4cf12ed7a8d"
+      },
+      {
+        "path": "node_modules/@vscode/tree-sitter-wasm/wasm/tree-sitter-python.wasm",
+        "bytes": 457883,
+        "sha256": "16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47"
+      },
+      {
+        "path": "src/native-parser.ts",
+        "bytes": 19776,
+        "sha256": "43ec4318a489d97ccd98fec0b4c7fab1710946df0153e1d272696da0c695ec4d"
+      },
+      {
+        "path": "tests/native-parser.test.cjs",
+        "bytes": 11150,
+        "sha256": "445c1ad8455447f1f99a8532903c16fc2f42e350f5dc2979f3b977b11fab780a"
+      }
+    ],
+    "provenanceLimits": [
+      "Package cgmanifest provides Tree-sitter runtime 0.25.1 commit fc15f621334a262039ffaded5937e2844f88da61.",
+      "Package cgmanifest does not identify exact C++/Rust/Python grammar source revisions; local asset hashes identify installed grammar artifacts only."
+    ]
+  },
+  "notices": [
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/@vscode/tree-sitter-wasm/LICENSE",
+      "distributed_notice": "Microsoft-tree-sitter-wasm-MIT.txt",
+      "sha256": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/typescript/LICENSE.txt",
+      "distributed_notice": "TypeScript-Apache-2.0.txt",
+      "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/typescript/ThirdPartyNoticeText.txt",
+      "distributed_notice": "TypeScript-ThirdPartyNoticeText.txt",
+      "sha256": "1af3c68039c57e539422da82a4faada506ce6d0ea6f90e0b699d02dbcdb7a90c"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/@babel/parser/LICENSE",
+      "distributed_notice": "Babel-parser-MIT.txt",
+      "sha256": "2e97627cb278aa7556fb9e8817368302301a595b6c7582512b8d74c57b773652"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/@babel/types/LICENSE",
+      "distributed_notice": "Babel-types-MIT.txt",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/zod/LICENSE",
+      "distributed_notice": "Zod-MIT.txt",
+      "sha256": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/candidate/node_modules/canonicalize/LICENSE",
+      "distributed_notice": "Canonicalize-Apache-2.0.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/native-parser-review/licenses/tree-sitter-rust-LICENSE.txt",
+      "distributed_notice": "tree-sitter-tree-sitter-rust-LICENSE.txt",
+      "sha256": "31d5b6f4243d5c7c6e1c4ebbbb9f6407bd1457a08bcc4f706521710341acba36",
+      "grammar_revision_note": "Current upstream notice; compiled grammar revision not established"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/native-parser-review/licenses/tree-sitter-LICENSE.txt",
+      "distributed_notice": "tree-sitter-tree-sitter-LICENSE.txt",
+      "sha256": "5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147",
+      "grammar_revision_note": "Current upstream notice; compiled grammar revision not established"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/native-parser-review/licenses/tree-sitter-python-LICENSE.txt",
+      "distributed_notice": "tree-sitter-tree-sitter-python-LICENSE.txt",
+      "sha256": "d724405ce238a22c0d35769c5a36b386ad5958192efe8bbb304fb2896254575f",
+      "grammar_revision_note": "Current upstream notice; compiled grammar revision not established"
+    },
+    {
+      "source": ".codex/recovery/20261012T-source-lens-language-upgrade/native-parser-review/licenses/tree-sitter-cpp-LICENSE.txt",
+      "distributed_notice": "tree-sitter-tree-sitter-cpp-LICENSE.txt",
+      "sha256": "2e0110e07abef7c2548b26ec9d6969775617ca539a0dc8dbeeb14d6452c711d1",
+      "grammar_revision_note": "Current upstream notice; compiled grammar revision not established"
+    },
+    {
+      "source": "dependency @babel/helper-string-parser 8.0.6 LICENSE",
+      "distributed_notice": "Babel-helper-string-parser-MIT.txt",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    },
+    {
+      "source": "dependency @babel/helper-validator-identifier 8.0.6 LICENSE",
+      "distributed_notice": "Babel-helper-validator-identifier-MIT.txt",
+      "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+    }
+  ],
+  "meaning": "Genuine pinned MIT REA static extractor reuse plus independently authored native adapters; no full REA binary/runtime provider equivalence claim"
+}

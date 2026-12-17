@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "platform": "Linux x86_64",
+  "scope": "Local Source Lens dependencies only; no global system package changes",
+  "ghidra": {
+    "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+    "archive": "ghidra_12.2_PUBLIC_20261016.zip",
+    "bytes": 569712708,
+    "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+    "seconds": 35.0,
+    "verified_against_official_release_sha256": true,
+    "install": "tools/source-lens/engines/rea/.runtime/ghidra_12.2_PUBLIC",
+    "source_url": "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build"
+  },
+  "jdk": {
+    "archive": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "bytes": 141362230,
+    "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+    "install": "tools/source-lens/engines/rea/.runtime/jdk-25",
+    "verified_against_official_asset_digest": true,
+    "source_url": "https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2"
+  },
+  "licences": "Ghidra and JDK retain their complete bundled licence/notice trees; requirements differ from the REA MIT wrapper.",
+  "runtime_root": "tools/source-lens/engines/rea/.runtime",
+  "default_jvm_heap": "1G; caller GHIDRA_HEADLESS_MAXMEM is preserved",
+  "host_discovery": "Installed a separate local full JDK 25 runtime for Ghidra 12.2."
+}

@@ -1,0 +1,5 @@
+# Example only. Replace each placeholder with your own checkout/runtime/index.
+[mcp_servers.anisguard]
+command = "/ABSOLUTE/PATH/TO/YOUR/WORKSPACE-SHIELD/release-bundle/source-build/gem-core"
+args = ["mcp"]
+env = { ANISGUARD_REPO_ROOT = "/ABSOLUTE/PATH/TO/YOUR/WORKSPACE-SHIELD", ANISGUARD_RUNTIME_ROOT = "/ABSOLUTE/PATH/TO/YOUR/WORKSPACE-SHIELD", GEM_CORE_INDEX_PATH = "/ABSOLUTE/PATH/TO/YOUR/WORKSPACE-SHIELD/.agents/anisguard-index.bin" }

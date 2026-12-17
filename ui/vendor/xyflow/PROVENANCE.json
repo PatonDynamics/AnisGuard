@@ -1,0 +1,67 @@
+{
+  "name": "@xyflow/system + @xyflow/react UI primitives & DevTools stylesheet",
+  "upstream_repo": "https://github.com/xyflow/xyflow",
+  "commit": "654ba5a5e04f3404bc4db2eee88bfa15866d203d",
+  "license": "MIT",
+  "copied_at": "2026-10-18T11:02:01+10:00",
+  "files": [
+    {
+      "local_path": "ui/vendor/xyflow/LICENSE",
+      "upstream_path": "LICENSE",
+      "sha256": "023119ac20fb1c8c9930abe0bcd196989a1960388529a96fc43cebf96f07c9ff"
+    },
+    {
+      "local_path": "ui/vendor/xyflow/init.css",
+      "upstream_path": "packages/system/src/styles/init.css",
+      "sha256": "2458f7ae49969a3eaa04f43af179fec02b28a2453cb693f05ca9b6cb77df1faa"
+    },
+    {
+      "local_path": "ui/vendor/xyflow/style.css",
+      "upstream_path": "packages/system/src/styles/style.css",
+      "sha256": "a486ebef041a4cdc9c97eb2f12cf30f4af8f39d84c18dd5cb8e709f7136c539d"
+    },
+    {
+      "local_path": "ui/vendor/xyflow/devtools.css",
+      "upstream_path": "examples/react/src/examples/DevTools/DevTools/style.css",
+      "sha256": "8fa982cb85ab6277a9f5bd04265ea9b77f1292c114e9678f6540c2b3da3df392"
+    }
+  ],
+  "ported_icons_and_structure": [
+    {
+      "upstream_path": "packages/react/src/additional-components/Controls/Icons/Plus.tsx",
+      "sha256": "18c63829553a574758b246c55c57a70c04faa3caeba39fb85ae82ad64304a7d9"
+    },
+    {
+      "upstream_path": "packages/react/src/additional-components/Controls/Icons/Minus.tsx",
+      "sha256": "c32e9016adb087598feef70c2da4e30cbc91627bbcaa4099ad2f479847c48607"
+    },
+    {
+      "upstream_path": "packages/react/src/additional-components/Controls/Icons/FitView.tsx",
+      "sha256": "6b47ed4f11c70df91946899ee5f67cb15042acfea8b619d8b920483af12338e9"
+    },
+    {
+      "upstream_path": "packages/react/src/additional-components/Controls/Icons/Lock.tsx",
+      "sha256": "4074b6d81c51a6f80096f4ffb856397134de8062e31e1cb2e3df3a6fe99cc7f9"
+    },
+    {
+      "upstream_path": "packages/react/src/additional-components/Controls/Icons/Unlock.tsx",
+      "sha256": "ef8d85b79a9e8c084ba86f01896c442945b198ef2003a89679b96f7853e9b861"
+    },
+    {
+      "upstream_path": "examples/react/src/examples/DevTools/DevTools/index.tsx",
+      "sha256": "d86294cebad2fdf4dd4b583bf623a2d4a6ad9e4cf207d3edfaafe2acef3f01bd"
+    },
+    {
+      "upstream_path": "examples/react/src/examples/DevTools/DevTools/NodeInspector.tsx",
+      "sha256": "44ecd6ff5b96346561abdf56af6f805ce242952e24e79fc9cb1da431269b5c0e"
+    }
+  ],
+  "reuse_scope": "Verbatim stylesheet/licence files and Control SVG geometry; structural Controls/Panel/DevTools adaptation. Complete upstream explorer application is not included.",
+  "modifications": [
+    "React SVG components represented with the native DOM SVG API.",
+    "Structural patterns adapted for the retained Cytoscape/source-evidence API and AnisGuard theme."
+  ],
+  "source_archive_sha256": "f2734c012e9a4c0c732d738b9131dc1f0911ca5f3c14e3dc9e033cffadc0e930",
+  "verification_note": "Coordinator corrected seven source-reference hashes from the saved pinned capsule and replaced the adapted Unlock path with its exact pinned geometry.",
+  "source_archive_url": "https://codeload.github.com/xyflow/xyflow/tar.gz/654ba5a5e04f3404bc4db2eee88bfa15866d203d"
+}

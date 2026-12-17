@@ -1,0 +1,105 @@
+/* Shared AnisGuard theme tokens for the main and Learning Lab surfaces. */
+/* Local Latin webfonts. Their upstream licenses are in fonts/. */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/jetbrains-mono-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Orbitron";
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url("fonts/orbitron-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Palette */
+  --bg-0: #0d0f14;
+  --bg-1: #12151c;
+  --page-bg: #06070a;
+  --glass-bg: rgba(30, 30, 30, 0.8);
+  --glass-soft: rgba(40, 44, 54, 0.55);
+  --glass-sink: rgba(10, 12, 16, 0.6);
+  --glass-brd: rgba(255, 255, 255, 0.08);
+  --glass-hi: rgba(255, 255, 255, 0.14);
+  --accent: #4ade80;
+  --accent-dim: #2f9e58;
+  --accent-soft: rgba(74, 222, 128, 0.14);
+  --accent-glow: rgba(74, 222, 128, 0.35);
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.12);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.12);
+  --text-1: #e8eaf0;
+  --text-2: #9aa3b2;
+  --text-3: #626b7a;
+
+  /* Geometry + materials */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --blur: blur(12px);
+  --shadow-1: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --shadow-2: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --inner-hi: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+
+  /* Machined steel (Fort Knox layer) */
+  --steel-hi: #8792a3;
+  --steel-1: #3a4150;
+  --steel-2: #262c37;
+  --steel-3: #1b202a;
+  --brushed: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.022) 0 1px,
+    transparent 1px 3px
+  );
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 0.16s;
+  --t-med: 0.28s;
+
+  /* Type */
+  --font-ui: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", monospace;
+  --font-brand: "Orbitron", var(--font-ui);
+}

@@ -1,0 +1,11 @@
+{
+  "name": "anisguard",
+  "version": "3.5.0",
+  "description": "Local C++17 retrieval and memory console (Zoekt BM25F, AST PPR, 1024-bit FlyHash WTA, 8-float PDGD, HeLa, and True-Hybrid Adaptive LOD) with 4-mode repo isolation, Proactive Cognitive Router, On-Demand Skill Vault, Live Truth Pulse, Bi-Temporal Zstd cold archive, Token Overhead Auditor, and Swarm brief builder inside Antigravity's side pane.",
+  "icon": "assets/logo.png",
+  "suggestedPrompts": [
+    "Open the AnisGuard Live Truth Pulse and check our token overhead.",
+    "Build a compact AnisGuard Swarm worker brief for this task.",
+    "Search the AnisGuard Zstd cold archive for our earlier architectural decisions."
+  ]
+}

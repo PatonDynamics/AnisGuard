@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "supported_operations": ["preview", "apply", "reverse", "status"],
+  "supported_modes": ["automatic", "manual"],
+  "supported_item_types": ["skill", "rule", "plugin"],
+  "planned_item_types": ["hook", "mcp_server"],
+  "supported_clients": ["antigravity", "codex"],
+  "planned_clients": ["gemini", "claude"],
+  "limits": {
+    "max_file_bytes": 1048576,
+    "max_directory_items": 128,
+    "preview_ttl_seconds": 3600
+  },
+  "recovery_root": ".codex/recovery"
+}

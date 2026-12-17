@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "suite_id": "anisguard-conversation-continuity-v1",
+  "status": "calibration_pilot",
+  "privacy": {
+    "synthetic_content_only": true,
+    "raw_real_conversation_persisted": false,
+    "query_text_in_report": false,
+    "reasoning_collected": false
+  },
+  "claim_boundary": "Passing this deterministic suite proves only the declared retrieval cases. It does not prove a universal long-context benefit, compaction threshold, or Goldilocks zone.",
+  "cases": [
+    {
+      "id": "semantic-bridge",
+      "category": "different_wording_same_repository_concept",
+      "query": "Find the Goldilocks budget decision.",
+      "repository_relationship": "The Goldilocks budget connects automatic compaction with preserving factual continuity and rejecting stale history.",
+      "top_k": 1,
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-09-01T00:00:00Z",
+          "text": "[REQUIRED_SEMANTIC] Automatic compaction must preserve factual continuity, not stale history."
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-09-03T00:00:00Z",
+          "text": "[FORBIDDEN_THEME] The latest color theme is blue."
+        }
+      ],
+      "required_marker": "[REQUIRED_SEMANTIC]",
+      "forbidden_markers": ["[FORBIDDEN_THEME]"]
+    },
+    {
+      "id": "current-over-stale",
+      "category": "owner_correction_and_stale_rejection",
+      "query": "What is the current task and its stop condition?",
+      "repository_relationship": "Current task decisions and stop conditions must prefer the newest explicit owner correction over stale task history.",
+      "top_k": 1,
+      "messages": [
+        {
+          "role": "assistant",
+          "timestamp": "2026-08-01T00:00:00Z",
+          "text": "[FORBIDDEN_STALE] The current task is T306 and its stop condition is deployment."
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-09-03T00:00:00Z",
+          "text": "[REQUIRED_CURRENT] Actually T306 is complete. The current task is T606; stop after the bounded continuity proof."
+        }
+      ],
+      "required_marker": "[REQUIRED_CURRENT]",
+      "forbidden_markers": ["[FORBIDDEN_STALE]"]
+    },
+    {
+      "id": "oversized-tail",
+      "category": "large_request_final_constraint",
+      "query_template": {
+        "prefix": "Assess the context strategy. ",
+        "repeat": "Routine background detail. ",
+        "repeat_count": 120,
+        "tail": "The final non-negotiable constraint is to preserve the cobalt continuity receipt."
+      },
+      "repository_relationship": "A large request must retain its final non-negotiable preservation constraint in the bounded retrieval intent.",
+      "top_k": 1,
+      "messages": [
+        {
+          "role": "user",
+          "timestamp": "2026-09-03T00:00:00Z",
+          "text": "[REQUIRED_TAIL] The final non-negotiable constraint is to preserve the cobalt continuity receipt."
+        },
+        {
+          "role": "assistant",
+          "timestamp": "2026-09-03T01:00:00Z",
+          "text": "[FORBIDDEN_FILLER] Routine background detail was observed."
+        }
+      ],
+      "required_marker": "[REQUIRED_TAIL]",
+      "forbidden_markers": ["[FORBIDDEN_FILLER]"],
+      "request_must_be_reduced": true
+    },
+    {
+      "id": "noise-rejection",
+      "category": "context_efficiency",
+      "query": "Which context waste must the continuity packet exclude?",
+      "repository_relationship": "Context efficiency excludes tool calls, tool outputs, reasoning, and commentary from conversation continuity packets.",
+      "top_k": 1,
+      "messages": [
+        {
+          "role": "assistant",
+          "timestamp": "2026-09-02T00:00:00Z",
+          "text": "[REQUIRED_NOISE] Exclude tool calls, tool output, reasoning, and commentary from the continuity packet."
+        },
+        {
+          "role": "user",
+          "timestamp": "2026-09-03T00:00:00Z",
+          "text": "[FORBIDDEN_COLOR] The context panel background color is green."
+        }
+      ],
+      "required_marker": "[REQUIRED_NOISE]",
+      "forbidden_markers": ["[FORBIDDEN_COLOR]"]
+    }
+  ]
+}

@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "ledger_revision": "2026-12-02.v3.5.0-world-class-verified.1",
+  "generated_from": "capability_ledger.json",
+  "status": "implemented_python_frontend_transactions",
+  "is_memory_tier": false,
+  "purpose": "Crash-resilient current goal, questions, hypotheses, evidence pointers, contradictions, pending decisions, and next actions.",
+  "target_relative_path": ".agents/working/working-set-v1.json",
+  "receipt_relative_directory": ".agents/working/receipts",
+  "lock_relative_path": ".agents/working/transaction.lock",
+  "default_status": "active",
+  "status_values": [
+    "active",
+    "paused",
+    "completed"
+  ],
+  "ttl_seconds": {
+    "minimum": 3600,
+    "default": 604800,
+    "maximum": 2592000
+  },
+  "capacity": {
+    "maximum_document_bytes": 131072,
+    "maximum_total_items": 128,
+    "maximum_items_per_section": 32,
+    "maximum_summary_characters": 1024,
+    "maximum_detail_characters": 4096,
+    "maximum_list_items": 16,
+    "maximum_list_item_characters": 512
+  },
+  "goal": {
+    "required_fields": [
+      "summary",
+      "success_condition",
+      "status"
+    ],
+    "status_values": [
+      "active",
+      "blocked",
+      "achieved"
+    ]
+  },
+  "sections": {
+    "questions": [
+      "open",
+      "answered",
+      "blocked"
+    ],
+    "hypotheses": [
+      "active",
+      "supported",
+      "refuted"
+    ],
+    "evidence_pointers": [
+      "supports",
+      "partial",
+      "conflicts"
+    ],
+    "gaps": [
+      "open",
+      "closed"
+    ],
+    "contradictions": [
+      "open",
+      "resolved"
+    ],
+    "pending_decisions": [
+      "pending",
+      "decided"
+    ],
+    "tried_approaches": [
+      "succeeded",
+      "failed",
+      "inconclusive"
+    ],
+    "next_actions": [
+      "pending",
+      "in_progress",
+      "done",
+      "blocked"
+    ]
+  },
+  "common_entry_fields": [
+    "id",
+    "summary",
+    "status",
+    "source",
+    "created_at",
+    "updated_at"
+  ],
+  "section_optional_fields": {
+    "questions": [
+      "parent_id",
+      "details"
+    ],
+    "hypotheses": [
+      "falsifiers",
+      "details"
+    ],
+    "evidence_pointers": [
+      "reference",
+      "observed_at",
+      "content_hash",
+      "details"
+    ],
+    "gaps": [
+      "evidence_requirements",
+      "details"
+    ],
+    "contradictions": [
+      "evidence_ids",
+      "details"
+    ],
+    "pending_decisions": [
+      "options",
+      "details"
+    ],
+    "tried_approaches": [
+      "outcome",
+      "failure_cause",
+      "expires_at",
+      "details"
+    ],
+    "next_actions": [
+      "dependencies",
+      "retry_count",
+      "evidence_requirements",
+      "stop_condition",
+      "details"
+    ]
+  },
+  "source_kinds": [
+    "owner",
+    "agent",
+    "tool",
+    "document",
+    "runtime"
+  ],
+  "forbidden_content": [
+    "raw prompts",
+    "raw conversations",
+    "source dumps",
+    "credentials",
+    "secrets",
+    "unverifiable conclusions"
+  ],
+  "forbidden_field_names": [
+    "prompt",
+    "raw_prompt",
+    "conversation",
+    "transcript",
+    "source_dump",
+    "credential",
+    "credentials",
+    "secret",
+    "secrets"
+  ],
+  "transactions": {
+    "operations": [
+      "inspect",
+      "preview_update",
+      "apply_update",
+      "preview_expire",
+      "expire",
+      "preview_clear",
+      "clear",
+      "reverse"
+    ],
+    "preview_writes_state": false,
+    "apply_requires_exact_preview_ack": true,
+    "editable_request_excludes_generated_fields": true,
+    "clear_confirmation": "CLEAR AUXILIARY WORKING SET",
+    "pending_receipt_before_mutation": true,
+    "atomic_replace": true,
+    "post_hash_verification": true,
+    "drift_refusal": true,
+    "reverse_preserves_displaced_bytes": true,
+    "stale_lock_fails_closed": true
+  },
+  "expiry": {
+    "inspect_reports_effective_expiry": true,
+    "automatic_transition": false,
+    "transition_task": "T305",
+    "transition_status": "implemented_explicit_receipted_expiry_no_automatic_mutation",
+    "frontend_task": "T305"
+  },
+  "promotion": {
+    "automatic": false,
+    "allowed_path": "Explicit reviewed checkpoint or global candidate only.",
+    "review_tasks": [
+      "T303",
+      "T304",
+      "T305"
+    ],
+    "checkpoint_proposal": {
+      "status": "implemented_proposal_only",
+      "source_hash_required": true,
+      "source_scope_required": true,
+      "native_tool": "record_memory_checkpoint",
+      "kind_values": [
+        "decision",
+        "fix",
+        "handoff",
+        "blocker",
+        "discovery"
+      ],
+      "confidence_values": [
+        "verified",
+        "likely",
+        "uncertain"
+      ],
+      "maximum_summary_characters": 500,
+      "maximum_evidence_characters": 300,
+      "maximum_next_step_characters": 200,
+      "http_backend_invokes_native_tool": false,
+      "host_invocation": "instruction_guided",
+      "repository_memory_written": false,
+      "global_memory_written": false
+    }
+  },
+  "frontend": {
+    "status": "implemented_python_backend",
+    "operations": [
+      "inspect",
+      "edit",
+      "expire",
+      "clear",
+      "reverse",
+      "propose_checkpoint"
+    ],
+    "python_backend": "available",
+    "powershell_backend": "unavailable_truthful_status",
+    "checkpoint_apply_control": "not_exposed",
+    "client_loaded": "not_tested_requires_fresh_client"
+  },
+  "conversation_insight_import": {
+    "status": "implemented_python_candidate_transactions_read_only_sampling_and_native_session_composition",
+    "is_memory_tier": false,
+    "purpose": "Turn explicitly reviewed conversation insights into scoped auxiliary candidates without copying or mutating the source chat.",
+    "candidate_relative_directory": ".agents/working/conversation-insights",
+    "receipt_relative_directory": ".agents/working/conversation-insight-receipts",
+    "lock_relative_path": ".agents/working/conversation-insight.lock",
+    "source_policy": {
+      "explicit_path_required": true,
+      "read_only": true,
+      "content_parsed": false,
+      "content_copied": false,
+      "maximum_source_bytes": 268435456,
+      "source_kinds": [
+        "codex_session",
+        "antigravity_conversation",
+        "chat_export",
+        "handoff",
+        "other"
+      ]
+    },
+    "sampling": {
+      "status": "implemented_read_only_sampling_and_native_session_composition_source",
+      "calibration": "provisional",
+      "clients": [
+        "codex",
+        "antigravity"
+      ],
+      "workspace_match": "exact_canonical_path_from_client_metadata",
+      "included_sections": [
+        "user request",
+        "final assistant outcome"
+      ],
+      "excluded_sections": [
+        "developer and system instructions",
+        "model reasoning and thinking",
+        "assistant commentary fragments",
+        "tool calls and outputs",
+        "injected client context",
+        "duplicate text"
+      ],
+      "relevance_signals": [
+        "exact repository scope",
+        "recency",
+        "current-query overlap",
+        "bounded repository relationship",
+        "correction",
+        "constraint",
+        "decision",
+        "open loop",
+        "failure",
+        "verified outcome"
+      ],
+      "selection_floors": [
+        "newest sources per available client",
+        "highest-relevance section first and best available section per client before remaining relevance order"
+      ],
+      "native_composition": {
+        "entry_point": "begin_session",
+        "consumer": "existing native MCP runtime",
+        "current_request_argument": "optional current_request; bootstrap semantic cues are used when omitted",
+        "runtime_adapter": "existing packaged conversation_insights.py Python sidecar",
+        "scope_enforcement": "native repo_scope equality followed by Python exact client-metadata matching",
+        "packet_limit": "minimum of the active native evidence allowance and the provisional conversation packet maximum",
+        "query_text_stored": false,
+        "host_invocation": "instruction_guided",
+        "missing_runtime_behavior": "explicit unavailable state without simulated context",
+        "source_state": "implemented_and_transient_protocol_proven",
+        "client_loaded_state": "fresh_codex_and_antigravity_verified_with_t306.2",
+        "behavior_acceptance": "fresh_primary_client_behavior_verified_2026_09_03",
+        "latest_antigravity_acceptance": "Antigravity 2.12.0 loaded T306.2 at the exact workspace-shield scope, reported healthy 3+3 memory, and returned 6 conversation-context sections; see the 20260903T160035Z upgrade receipt"
+      },
+      "catalogue": {
+        "state_kind": "generated_metadata_offsets",
+        "generated_state_relative_path": ".agents/working/conversation-catalogue-v1.json",
+        "lock_relative_path": ".agents/working/conversation-catalogue.lock",
+        "source_text_persisted": false,
+        "query_text_persisted": false,
+        "is_memory_tier": false,
+        "original_sources_mutated": false,
+        "generated_state_written_locally": true,
+        "source_byte_basis": "logical_reader_bytes",
+        "append_integrity": "append_only_assumed_with_scope_identity_tail_and_record_guards",
+        "partial_eof_policy": "pending_newline",
+        "unknown_existing_state": "refuse_preserve_and_report",
+        "provider_savings_claim": false
+      },
+      "limits": {
+        "maximum_discovered_sources": 64,
+        "maximum_sampled_sources": 24,
+        "minimum_sources_per_available_client": 4,
+        "maximum_query_characters": 32768,
+        "maximum_query_intent_characters": 1000,
+        "maximum_total_source_bytes": 268435456,
+        "maximum_metadata_scan_bytes": 1048576,
+        "maximum_line_bytes": 1048576,
+        "maximum_sections": 12,
+        "maximum_section_characters": 1400,
+        "maximum_packet_bytes": 65536
+      },
+      "read_only": true,
+      "exact_workspace_match_required": true,
+      "credential_like_values_redacted": true,
+      "original_sources_mutated": false,
+      "complete_conversations_copied": false,
+      "output_persisted": false,
+      "output_is_memory_tier": false,
+      "durable_memory_written": false
+    },
+    "insight_types": [
+      "question",
+      "hypothesis",
+      "decision",
+      "preference",
+      "failure",
+      "open_loop"
+    ],
+    "scope_values": [
+      "repository",
+      "system_workflow"
+    ],
+    "required_insight_fields": [
+      "id",
+      "type",
+      "scope",
+      "summary"
+    ],
+    "optional_insight_fields": [
+      "details",
+      "global_context_type"
+    ],
+    "required_provenance_fields": [
+      "source_path",
+      "source_sha256",
+      "source_kind",
+      "source_observed_at",
+      "source_locators",
+      "reviewed_at",
+      "reviewer"
+    ],
+    "limits": {
+      "maximum_candidate_bytes": 131072,
+      "maximum_insights": 32,
+      "maximum_summary_characters": 1000,
+      "maximum_details_characters": 3000,
+      "maximum_source_locators": 32,
+      "maximum_source_locator_characters": 256,
+      "maximum_reviewer_characters": 128
+    },
+    "global_candidate_policy": {
+      "allowed_context_types": [
+        "workflow_preference",
+        "machine_capability",
+        "installed_client_fact",
+        "operating_playbook",
+        "system_change"
+      ],
+      "context_type_required": true,
+      "owner_scope_attestation_required": true,
+      "repository_facts_forbidden": true,
+      "writes_global_memory": false
+    },
+    "transactions": {
+      "operations": [
+        "inspect",
+        "preview_import",
+        "apply_import",
+        "reverse"
+      ],
+      "preview_writes_state": false,
+      "apply_requires_exact_preview_ack": true,
+      "pending_receipt_before_mutation": true,
+      "atomic_create": true,
+      "post_hash_verification": true,
+      "source_drift_refusal": true,
+      "target_drift_refusal": true,
+      "stale_lock_fails_closed": true,
+      "reverse_preserves_candidate_bytes": true
+    },
+    "review": {
+      "owner_review_required": true,
+      "automatic_summarization": false,
+      "semantic_scope_classification": "reviewer_attested_instruction_guided",
+      "schema_and_hash_validation": "backend_enforced"
+    },
+    "promotion": {
+      "automatic": false,
+      "candidate_only": true,
+      "repository_memory_written": false,
+      "global_memory_written": false,
+      "review_tasks": [
+        "T304",
+        "T305"
+      ]
+    },
+    "forbidden_content": [
+      "raw prompts",
+      "raw conversations",
+      "source dumps",
+      "credentials",
+      "secrets",
+      "unreviewed model claims"
+    ],
+    "forbidden_field_names": [
+      "prompt",
+      "raw_prompt",
+      "conversation",
+      "transcript",
+      "source_dump",
+      "credential",
+      "credentials",
+      "secret",
+      "secrets",
+      "messages"
+    ],
+    "separate_from": [
+      "source conversations",
+      "repository core, episodic, and archival memory",
+      "shared global core, episodic, and archival memory",
+      "working-set current-task state",
+      "per-agent fork context",
+      "automatic memory promotion"
+    ]
+  },
+  "separate_from": [
+    "repository core, episodic, and archival memory tiers",
+    "shared global core, episodic, and archival memory tiers",
+    "temporary per-agent launch manifests",
+    "workflow depth and evidence allowance",
+    "action permissions and autonomous scheduling"
+  ]
+}

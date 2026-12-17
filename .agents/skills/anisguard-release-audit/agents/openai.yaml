@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnisGuard Release Audit"
+  short_description: "Verify source package runtime and client state"
+  default_prompt: "Use $anisguard-release-audit to determine whether this AnisGuard build is honestly ready to ship."

@@ -1,0 +1,26 @@
+# Local developer verification hooks (runs cleanly when optional tools exist).
+pre-commit:
+  parallel: true
+  commands:
+    release-metadata:
+      glob: "*.{py,hpp,json}"
+      run: python3 scripts/check_release_metadata.py
+    ruff-critical:
+      glob: "*.py"
+      run: |
+        if command -v ruff >/dev/null 2>&1; then
+          ruff check --select F821,F822,E9 {staged_files}
+        fi
+    gitleaks-staged:
+      run: |
+        GITLEAKS_BIN="$(command -v gitleaks || echo "$HOME/dev-harness/bin/gitleaks")"
+        if [ -x "$GITLEAKS_BIN" ]; then
+          "$GITLEAKS_BIN" protect --staged --no-banner
+        fi
+    ast-grep-guards:
+      glob: "*.py"
+      run: |
+        SG_BIN="$(command -v ast-grep || echo "$HOME/dev-harness/bin/ast-grep")"
+        if [ -x "$SG_BIN" ]; then
+          "$SG_BIN" scan --rule rules/anti-amputation.yml {staged_files}
+        fi

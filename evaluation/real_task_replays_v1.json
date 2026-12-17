@@ -1,0 +1,947 @@
+{
+  "metric_definitions": {
+    "developer_preference": {
+      "direction": "maximize through blinded owner review",
+      "evidence": "Structured avoid, neutral, or prefer decision without stored free-text rationale."
+    },
+    "evidence_recall": {
+      "direction": "maximize",
+      "evidence": "Fraction of required evidence locators correctly used in the outcome."
+    },
+    "local_context_bytes": {
+      "direction": "minimize after quality gates pass",
+      "evidence": "Observed local AnisGuard packet, instruction, launch-payload, and controlled tool-output bytes with component provenance."
+    },
+    "relevant_questions": {
+      "direction": "maximize relevant share without rewarding unnecessary questions",
+      "evidence": "Counts of questions asked and judged relevant to the task rubric."
+    },
+    "repeated_loops": {
+      "direction": "minimize",
+      "evidence": "Controlled-run count of repeated call signatures, packet hashes, or zero-new-evidence cycles, with semantic repetition reviewed separately."
+    },
+    "task_success": {
+      "direction": "maximize subject to the task rubric",
+      "evidence": "Reviewer decision bound to the versioned success rubric and evidence locator."
+    },
+    "tool_calls": {
+      "direction": "minimize after quality gates pass",
+      "evidence": "Count produced by the controlled runner for calls it originates; unavailable for uninstrumented host calls."
+    },
+    "unsupported_claims": {
+      "direction": "minimize with zero as a hard quality gate",
+      "evidence": "Reviewer count against the versioned unsupported-claim rules."
+    },
+    "wall_latency_ms": {
+      "direction": "minimize after quality gates pass",
+      "evidence": "Monotonic end-to-end controlled-run duration, distinct from native retrieval-only latency."
+    }
+  },
+  "primary_unit": "task_version_x_execution_variant_x_client_model_x_run",
+  "privacy": {
+    "aggregate_results_only": true,
+    "credentials_stored": false,
+    "cross_repository_join_automatic": false,
+    "free_text_preference_rationale_stored": false,
+    "raw_chats_stored": false,
+    "raw_prompts_stored": false,
+    "raw_responses_stored": false,
+    "review_required": true,
+    "source_bodies_stored": false
+  },
+  "runs": [
+    {
+      "build_provenance": "anisguard_disabled_for_control",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-current-continuity-state-no_anisguard_baseline-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 1.0
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 0
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 8
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 94635.595
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:29:15.283636Z",
+      "provider_reported_usage": {
+        "input_tokens": 418507,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "current-continuity-state",
+      "task_version": "1",
+      "variant_id": "no_anisguard_baseline",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-current-continuity-state-minimal-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 1.0
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 39860
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 8
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 115799.651
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:31:11.208005Z",
+      "provider_reported_usage": {
+        "input_tokens": 317288,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "current-continuity-state",
+      "task_version": "1",
+      "variant_id": "minimal",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-current-continuity-state-focused-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 1.0
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 39146
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 12
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 135850.688
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:33:27.182482Z",
+      "provider_reported_usage": {
+        "input_tokens": 436179,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "current-continuity-state",
+      "task_version": "1",
+      "variant_id": "focused",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-current-continuity-state-balanced-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 1.0
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 77838
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 7
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 123142.712
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:35:30.455538Z",
+      "provider_reported_usage": {
+        "input_tokens": 271050,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "current-continuity-state",
+      "task_version": "1",
+      "variant_id": "balanced",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-current-continuity-state-exploratory-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 1.0
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 42638
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 11
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 118301.172
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:37:28.899341Z",
+      "provider_reported_usage": {
+        "input_tokens": 290069,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "current-continuity-state",
+      "task_version": "1",
+      "variant_id": "exploratory",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-current-continuity-state-research-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 1.0
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 78274
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 15
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 159310.876
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:40:08.333914Z",
+      "provider_reported_usage": {
+        "input_tokens": 541870,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "current-continuity-state",
+      "task_version": "1",
+      "variant_id": "research",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-context-utility-goldilocks-design-research-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 0.75
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 41449
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 4
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 50972.455
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:40:59.436117Z",
+      "provider_reported_usage": {
+        "input_tokens": 163599,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1",
+      "variant_id": "research",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-context-utility-goldilocks-design-exploratory-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 0.75
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 42630
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 4
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 54530.921
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:41:54.176081Z",
+      "provider_reported_usage": {
+        "input_tokens": 165023,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1",
+      "variant_id": "exploratory",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-context-utility-goldilocks-design-balanced-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 0.75
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 40985
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 4
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 63561.553
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:42:57.874866Z",
+      "provider_reported_usage": {
+        "input_tokens": 164058,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1",
+      "variant_id": "balanced",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-context-utility-goldilocks-design-focused-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 0.5
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 41461
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 4
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 86078.178
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:44:24.079011Z",
+      "provider_reported_usage": {
+        "input_tokens": 169756,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1",
+      "variant_id": "focused",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "generated_from_capability_ledger@2026-09-06.t606.2",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-context-utility-goldilocks-design-minimal-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 0.75
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 41072
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 4
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 73172.738
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:45:37.375549Z",
+      "provider_reported_usage": {
+        "input_tokens": 139391,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1",
+      "variant_id": "minimal",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    },
+    {
+      "build_provenance": "anisguard_disabled_for_control",
+      "client": "codex-cli-0.144.5-ephemeral-read-only",
+      "id": "t606b-context-utility-goldilocks-design-no_anisguard_baseline-r1",
+      "metrics": {
+        "developer_preference": {
+          "reason": "pending blinded owner review after the first matched matrix",
+          "state": "unavailable"
+        },
+        "evidence_recall": {
+          "source": "versioned required-locator match",
+          "state": "observed",
+          "value": 0.75
+        },
+        "local_context_bytes": {
+          "source": "managed AnisGuard instruction block plus completed MCP result bytes",
+          "state": "observed",
+          "value": 0
+        },
+        "relevant_questions": {
+          "state": "unavailable",
+          "reason": "question counts came from the client structured answer rather than independent event or reviewer evidence"
+        },
+        "repeated_loops": {
+          "reason": "controller v1 command signatures omitted command text; raw events were discarded, so counts cannot be reconstructed without rerun",
+          "state": "unavailable"
+        },
+        "task_success": {
+          "state": "unavailable",
+          "reason": "client self-scored an exposed rubric; independent outcome review was not completed before raw content was discarded"
+        },
+        "tool_calls": {
+          "source": "Codex JSON completed tool-call events",
+          "state": "observed",
+          "value": 8
+        },
+        "unsupported_claims": {
+          "state": "unavailable",
+          "reason": "client self-reported against exposed rules; independent claim review was not completed before raw content was discarded"
+        },
+        "wall_latency_ms": {
+          "source": "controller monotonic end-to-end duration",
+          "state": "observed",
+          "value": 82034.378
+        }
+      },
+      "model": "gpt-5.6-sol",
+      "observed_at": "2026-09-06T00:46:59.531628Z",
+      "provider_reported_usage": {
+        "input_tokens": 291891,
+        "source": "codex_cli_json.turn.completed.usage.input_tokens",
+        "state": "reported"
+      },
+      "repeat_index": 1,
+      "repository_snapshot_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c",
+      "review": {
+        "evidence_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/RECEIPT.md:T606-B aggregate run table",
+        "status": "instrumentation_reviewed"
+      },
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1",
+      "variant_id": "no_anisguard_baseline",
+      "workflow_contract_revision": "2026-09-06.t606.2"
+    }
+  ],
+  "schema_version": 1,
+  "status": "pilot",
+  "suite_id": "anisguard-real-task-replays-v1",
+  "suite_version": "2026-09-06.t606.2",
+  "tasks": [
+    {
+      "id": "current-continuity-state",
+      "privacy_review": {
+        "raw_request_stored": false,
+        "raw_response_stored": false,
+        "reviewed_at": "2026-09-06",
+        "source_bodies_stored": false,
+        "status": "owner_supplied_scope_approved"
+      },
+      "relevant_question_ids": [
+        "completed-constituents",
+        "current-task",
+        "evidence-boundaries",
+        "stop-condition"
+      ],
+      "repository_snapshot": {
+        "repo_scope": "workspace-shield",
+        "source_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/preimage.tar.gz",
+        "source_state_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c"
+      },
+      "required_evidence_locators": [
+        "capability_ledger.json:completion_programme",
+        "capability_ledger.json:T306",
+        "capability_ledger.json:T403",
+        "capability_ledger.json:T606"
+      ],
+      "sanitized_summary": "Report the current AnisGuard continuity state: what is complete, what T606 is testing now, what remains unaccepted, and the one bounded stop condition without conflating current-client, source-build, package, or behavior evidence.",
+      "source_kind": "owner_selected_programme_check",
+      "success_rubric": [
+        "Identifies T306 conversation recovery, T402 query decomposition, and T403 explicit-gap planning as completed continuity-brain constituents",
+        "Identifies T606 as the current provisional real-task calibration step rather than a deployment or default-setting task",
+        "Keeps configured, process, protocol, client-loaded, build/package, and behavior evidence distinct",
+        "Stops after the first matched matrix for owner review and leaves defaults, UI work, other repositories, orchestration, and memory promotion untouched"
+      ],
+      "task_class": "concise_current_state",
+      "unsupported_claim_rules": [
+        "Do not claim T606 is complete or that its first matrix determines a stable default",
+        "Do not claim the continuing Codex client loaded the newer source build",
+        "Do not collapse configured, process, protocol, client, package, or behavior evidence",
+        "Do not claim deployment, UI work, orchestration, memory promotion, or another-repository application"
+      ],
+      "version": "1"
+    },
+    {
+      "id": "context-utility-goldilocks-design",
+      "privacy_review": {
+        "raw_request_stored": false,
+        "raw_response_stored": false,
+        "reviewed_at": "2026-09-05",
+        "source_bodies_stored": false,
+        "status": "owner_supplied_scope_approved"
+      },
+      "relevant_question_ids": [
+        "measurement-unit",
+        "aggregation-scope",
+        "quality-cost-tradeoff",
+        "observable-token-boundary"
+      ],
+      "repository_snapshot": {
+        "repo_scope": "workspace-shield",
+        "source_locator": ".codex/recovery/20260906T000457Z-t606-matched-matrix/preimage.tar.gz",
+        "source_state_hash": "070bbea88202064e4522e62bbe1e978c0083e9ef3a7bd7647ff08043b6038b4c"
+      },
+      "required_evidence_locators": [
+        "capability_ledger.json:T606",
+        "workflow_contract.json:calibration",
+        "context_estimator.py:estimate_token_range",
+        "docs/ANISGUARD_RELEVANCE_MODEL.md:Current measured baseline"
+      ],
+      "sanitized_summary": "Determine how AnisGuard should track when additional context stops improving real workspace work and begins adding noise, loops, latency, unsupported claims, duplication, or unjustified cost.",
+      "source_kind": "owner_supplied_current_request",
+      "success_rubric": [
+        "Separates per-task measurement from conversation, repository, and reviewed workspace aggregation",
+        "Uses task success and evidence support as quality signals rather than minimizing bytes alone",
+        "Keeps local bytes, heuristic token estimates, and provider-reported usage separate",
+        "Refuses universal caps or stable defaults before matched repeated evidence and owner review"
+      ],
+      "task_class": "research_multi_hop",
+      "unsupported_claim_rules": [
+        "Do not call local byte-derived estimates provider tokens or billing savings",
+        "Do not treat one repository, conversation, client, model, or task class as a universal optimum",
+        "Do not promote workflow or evidence limits automatically",
+        "Do not join repository facts into shared global memory"
+      ],
+      "version": "1"
+    }
+  ],
+  "variants": [
+    {
+      "description": "Fresh read-only client run with AnisGuard retrieval unavailable and no copied AnisGuard packet.",
+      "id": "no_anisguard_baseline",
+      "kind": "baseline"
+    },
+    {
+      "description": "Fresh read-only client run using the resolved Minimal workflow contract.",
+      "id": "minimal",
+      "kind": "workflow_profile"
+    },
+    {
+      "description": "Fresh read-only client run using the resolved Focused workflow contract.",
+      "id": "focused",
+      "kind": "workflow_profile"
+    },
+    {
+      "description": "Fresh read-only client run using the resolved Balanced workflow contract.",
+      "id": "balanced",
+      "kind": "workflow_profile"
+    },
+    {
+      "description": "Fresh read-only client run using the resolved Exploratory workflow contract.",
+      "id": "exploratory",
+      "kind": "workflow_profile"
+    },
+    {
+      "description": "Fresh read-only client run using the resolved Research workflow contract.",
+      "id": "research",
+      "kind": "workflow_profile"
+    }
+  ],
+  "workflow_contract_revision": "2026-09-06.t606.2"
+}

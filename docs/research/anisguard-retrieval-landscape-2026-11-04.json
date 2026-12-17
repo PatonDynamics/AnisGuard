@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "review_id": "ANISGUARD-RETRIEVAL-LANDSCAPE-20261104",
+  "date": "2026-11-04",
+  "timezone": "UTC",
+  "request_source": {
+    "conversation_id": "01a1a41a-bb57-7aa3-ac68-4f592b5ce05c",
+    "attachment_sha256": "984b543f4210c01c351900fee328c1551f53b692326558608697998bc4a5e55f"
+  },
+  "scope": "Wide selected primary-source research and bounded current-source comparison of repository context, long memory, adaptive learning and coding systems; includes verification of new Antigravity repair claims.",
+  "completeness": "Broad selected sweep, not exhaustive literature review or full codebase/security scan. Sources include research through29October2026 and current official documentation. No external system was benchmarked locally.",
+  "objective_verdict": "Useful local, inspectable evidence-and-context substrate with real association and experimental supervised learning. State-of-the-art retrieval/coding/continual-learning performance is not established; no valid numeric rank or percent-of-best score exists without matched tests. Existing accepted personal-build outcomes remain intact.",
+  "head": "944f1b0ce3273d3dc0792099711b3e231d4ca117",
+  "local_baseline": [
+    {
+      "area": "ordinary retrieval",
+      "status": "implemented",
+      "evidence": [
+        "gem-core.cpp:5956",
+        "gem-core.cpp:6006",
+        "gem-core.cpp:6111"
+      ],
+      "finding": "BM25 plus bounded one-hop HeLa associations; reinforcement is lexical coactivation, not answer correctness."
+    },
+    {
+      "area": "experimental trained controller",
+      "status": "implemented_experimental_not_current_ordinary_host_proof",
+      "evidence": [
+        "context_controller_grounding.py:123",
+        "context_controller_grounding.py:266",
+        "context_controller_runtime.py:271",
+        "context_controller_learning.py:1002"
+      ],
+      "finding": "Reviewed corrections fit real multiclass token/token-pair/context models and a probabilistic circuit. Runtime consumes them for task meaning/evidence requirements. This is not an end-to-end learned document relevance ranker."
+    },
+    {
+      "area": "other reference methods",
+      "status": "implemented_optional",
+      "evidence": [
+        "context_controller_methods.py:247",
+        "context_controller_config.py:25",
+        "context_controller_methods.py:1077"
+      ],
+      "finding": "VSA, random projection, ART, tree/Tsetlin, temporal and offline outcome-bandit methods exist. Listing them does not establish useful composition. Vectors are not necessarily pretrained semantic embeddings."
+    },
+    {
+      "area": "temporal correction",
+      "status": "implemented_with_remaining_comparison_questions",
+      "evidence": [
+        "gem-core.cpp:7365",
+        "gem-core.cpp:7853",
+        "conversation_insights.py:2553"
+      ],
+      "finding": "Explicit status/date/replacement/supersession/contradiction and historical correction companions exist. Event-time versus recorded-time and transfer across source revisions remain meaningful distinctions."
+    },
+    {
+      "area": "code graph",
+      "status": "implemented_static_evidence_current_graph_stale",
+      "evidence": [
+        "tools/source-lens/src/graph.ts:86",
+        "repository_library.py:1148",
+        "context_controller.py:1575"
+      ],
+      "finding": "Static declarations/imports/conservative call binding and optional controller source-neighborhood scoping exist. Required library query rebuilt source library but graph remained stale/source_changed."
+    },
+    {
+      "area": "semantic encoders",
+      "status": "already_tested_no_adoption",
+      "evidence": [
+        ".codex/recovery/20261018T-controls-embeddings-run/PROTOCOL_DECISION.json"
+      ],
+      "finding": "Gemma2 exceeded the fixed memory gate. BGE proxy gains lacked required paraphrase/multihop improvement. Do not rerun spent holdout or reopen model search without a changed, preregistered question."
+    },
+    {
+      "area": "evaluation",
+      "status": "partial_for_broad_scientific_comparison",
+      "evidence": [
+        "scripts/evaluate_conversation_continuity.py:620",
+        "evaluation/evaluation_results_v1.json:24",
+        "evaluation/real_task_replay_results_v1.json:26"
+      ],
+      "finding": "Synthetic/frozen checks and consumer-level learning validation exist; current general results reflect19tasks versus22gold tasks;12 replay runs over2tasks leave several outcome metrics unavailable. This is not evidence revoking previously accepted personal-build outcomes."
+    },
+    {
+      "area": "owner acceptance",
+      "status": "preserved",
+      "evidence": [
+        "capability_ledger.json#/completion_programme/progress_tracking/snapshots"
+      ],
+      "finding": "Canonical ledger retains T707-T710 accepted4/4 and T801 deferred. Scientific comparison and new ContextFlow regressions are separate tracks, without changing that denominator."
+    }
+  ],
+  "antigravity_update": {
+    "verified_improvements": [
+      "context_flow.py is now in release allowlist",
+      "compression:none preserves reproduced endpoint text",
+      "exceptions/error-prefixed text propagate failure",
+      "unresolved references raise",
+      "AST signatures preserve more types/defaults/argument kinds"
+    ],
+    "remaining": [
+      {
+        "id": "F09",
+        "path": "gem-core.cpp:10467",
+        "finding": "No native execute_context_flow tool definition or dispatch; a Python CLI adapter alone is not integration."
+      },
+      {
+        "id": "F04",
+        "path": "context_flow.py:572",
+        "finding": "Valid10step empty-output flow at1024byte limit did not terminate within2second subprocess timeout; output-only shrink cannot reduce irreducible metadata."
+      },
+      {
+        "id": "F02",
+        "path": "context_flow.py:385",
+        "finding": "Actual library dispatcher JSON-string success:false can still report step/flow success:true."
+      },
+      {
+        "id": "F06",
+        "path": "mcp_server.py:1949",
+        "finding": "Schema minification helpers still have no production caller; some JSON Schema composition/reference constraints remain unsupported."
+      },
+      {
+        "id": "F05",
+        "path": "context_flow.py:473",
+        "finding": "Exact line dedup drops context-dependent repeated fields, e.g Service B enabled:false following same field for Service A."
+      }
+    ],
+    "verification": "Independent reviewer ran135focused tests, deselected1real-search integration, and used harmless bounded reproductions. No full server/native suite repeated. No source fixes by this review."
+  },
+  "comparison_gaps": [
+    {
+      "id": "G01",
+      "priority": 1,
+      "title": "Outcome-aligned memory policy learning",
+      "disposition": "existing_experimental_learning_needs_task_level_comparison",
+      "question": "Does a memory choice cause more correct completed work, rather than merely predict labels or reinforce prior retrieval?",
+      "candidate": "Compare a simple reviewed usefulness ranker/policy with current native rules and HeLa; log candidate eligibility, delivery, actual use and independent outcomes separately.",
+      "sources": [
+        "R06",
+        "R07",
+        "R18",
+        "P01"
+      ]
+    },
+    {
+      "id": "G02",
+      "priority": 1,
+      "title": "Fresh chronological whole-task benchmark",
+      "disposition": "prior_evaluation_direction_needs_fresh_complete_protocol",
+      "question": "Can a new session resume, follow a correction, reject a distractor and complete a real change under matched total budgets?",
+      "candidate": "Freeze fresh longitudinal tasks with future information withheld; compare host alone, simple exact-evidence retrieval and native build, then additions one at a time.",
+      "sources": [
+        "R20",
+        "R22",
+        "R23",
+        "R24",
+        "R03",
+        "B02"
+      ]
+    },
+    {
+      "id": "G03",
+      "priority": 2,
+      "title": "Memory composition, sufficiency and source expansion",
+      "disposition": "already_considered_budget_and_question_coverage_plus_newer_composition_evidence",
+      "question": "Which memories, how many, what order, and when is another search or original source worth its cost?",
+      "candidate": "Query-dependent lexical/symbol, temporal, graph and optional semantic routes; preserve exact evidence, numbers, negations, errors and per-question omissions. Compare total follow-up cost.",
+      "sources": [
+        "R01",
+        "R04",
+        "R05",
+        "R07",
+        "R15"
+      ]
+    },
+    {
+      "id": "G04",
+      "priority": 2,
+      "title": "Durable working state and reusable procedure",
+      "disposition": "existing_frontier_and_task_focus_with_newer_action_state_comparisons",
+      "question": "Does memory preserve unfinished dependencies and validated methods across interruption, compaction and restart, rather than only summarize a chat?",
+      "candidate": "Extend existing bounded frontier/source-hash view and reviewed workflow records; keep original observations retrievable and invalidate procedures after relevant changes.",
+      "sources": [
+        "R02",
+        "R03",
+        "R13",
+        "R14"
+      ]
+    },
+    {
+      "id": "G05",
+      "priority": 2,
+      "title": "Temporal truth and source-revision transfer",
+      "disposition": "explicit_corrections_exist_remaining_event_time_and_transfer_tests",
+      "question": "Can useful learned relevance survive safe refactoring without retaining stale instructions, and can event time differ from record time?",
+      "candidate": "Compare stable symbol/content lineage and explicit applicability/validity while preserving original history and refusing ambiguous corrections.",
+      "sources": [
+        "R08",
+        "R09",
+        "R10"
+      ]
+    },
+    {
+      "id": "G06",
+      "priority": 2,
+      "title": "Arbitration across host memory and AnisGuard memory",
+      "disposition": "not_established_by_bounded_review_do_not_claim_never_considered",
+      "question": "What happens when built-in Codex/Claude memory, repository instructions and AnisGuard supply duplicate or conflicting facts?",
+      "candidate": "Test authority, scope, duplication and freshness in the complete host context; avoid assuming a gateway controls provider-side injection.",
+      "sources": [
+        "P05",
+        "P06",
+        "P07"
+      ]
+    },
+    {
+      "id": "G07",
+      "priority": 2,
+      "title": "Memory poisoning and revocation throughout derived state",
+      "disposition": "scope_provenance_recovery_exist_need_longitudinal_adversarial_comparison",
+      "question": "Can an unsupported success claim, malicious document, copied memory or revoked fact become a trusted summary, association or procedure?",
+      "candidate": "Exercise owner corrections, attacker-controlled output, cache invalidation and reviewed lifecycle; labels/tags alone do not enforce truth or permissions.",
+      "sources": [
+        "R08",
+        "R09",
+        "R22",
+        "P02"
+      ]
+    },
+    {
+      "id": "G08",
+      "priority": 2,
+      "title": "Complete resource and cost accounting",
+      "disposition": "prior_budget_direction_expand_to_whole_task_measurement",
+      "question": "Does an accuracy gain survive ingestion, model startup, embedding refresh, replayed context, follow-up calls, idle overhead and tail latency?",
+      "candidate": "Measure task quality first, then provider input/cache/output usage, wall time, CPU/RSS and p50/p95 query/update time on target hardware.",
+      "sources": [
+        "R25",
+        "R26",
+        "P02",
+        "P03"
+      ]
+    }
+  ],
+  "preferred_direction": "Preserve the existing scoped evidence store, corrections and recovery. Repair current integration errors, establish fresh chronological paired baselines, then improve task-dependent evidence composition and reviewed outcome learning only when they improve complete outcomes at acceptable total cost.",
+  "experiment_protocol": {
+    "fixed": [
+      "model version and effort",
+      "same task/source corpus and source eligibility",
+      "same tools/permissions and harness",
+      "same total context/latency budget",
+      "source revision and update schedule",
+      "blind independent grading",
+      "held-out chronological episodes"
+    ],
+    "arms": [
+      "host with built-in context/memory alone",
+      "simple scoped lexical/raw-evidence baseline",
+      "current native AnisGuard with identical source access",
+      "one candidate addition at a time"
+    ],
+    "task_families": [
+      "fresh-session continuation and interruption/resumption",
+      "changed owner preference with conditions/exceptions",
+      "old fact corrected or revoked",
+      "conceptual code navigation and dependency edit",
+      "multi-session bug investigation through tested patch",
+      "adversarial false progress/foreign-scope distractor"
+    ],
+    "measure": [
+      "decisive evidence available, retrieved, delivered and used separately",
+      "completed task correctness and unsupported claims",
+      "stale intrusion, false memory and justified abstention",
+      "repeated searches, corrections and owner intervention",
+      "total provider input/cache/output usage where available",
+      "wall time, CPU/RSS, indexing/update time and p50/p95 latency"
+    ],
+    "constraints": [
+      "reuse prior encoder feasibility evidence",
+      "do not tune on spent holdout",
+      "do not add a mandatory model/service or change defaults from paper results",
+      "do not change accepted outcome denominator or task statuses",
+      "paid evaluations/deployments not run by this review"
+    ]
+  },
+  "sources": [
+    {
+      "id": "R01",
+      "label": "Raw-RAG",
+      "url": "https://arxiv.org/abs/2610.30755",
+      "kind": "research",
+      "published_or_revised": "2026-10-22",
+      "observed_on": "2026-11-04",
+      "finding": "Dense retrieval plus reranking over raw histories ranked first in six of seven reported benchmark/model settings. Exact evidence remains recoverable.",
+      "comparison_limit": "Conversation benchmark results do not establish coding superiority or applicability to this laptop."
+    },
+    {
+      "id": "R02",
+      "label": "FlowState",
+      "url": "https://arxiv.org/abs/2609.34565",
+      "kind": "research",
+      "published_or_revised": "2026-10-08 revision",
+      "observed_on": "2026-11-04",
+      "finding": "Typed execution-state nodes and raw-observation references support progressive access. Same-model full-context comparison reports +4.55pp MemoryArena and +13.95pp tau3, with fewer tokens.",
+      "comparison_limit": "Published experimental configuration, not an AnisGuard result."
+    },
+    {
+      "id": "R03",
+      "label": "Stratum",
+      "url": "https://arxiv.org/abs/2610.36153",
+      "kind": "research",
+      "published_or_revised": "2026-10-26",
+      "observed_on": "2026-11-04",
+      "finding": "Repository investigation memory: root-cause file identification 21/24 versus 6/24 trials; 4.5x lower median token cost.",
+      "comparison_limit": "Eight bugs and file identification, not completed fixes or broad coding acceptance."
+    },
+    {
+      "id": "R04",
+      "label": "HippoRAG 2",
+      "url": "https://arxiv.org/abs/2502.14802",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Passage/phrase nodes, dense seeds, LLM triple filtering and Personalized PageRank provide multi-hop relevance propagation.",
+      "comparison_limit": "Graph extraction and filtering cost; distinguish from HeLa coactivation associations and static code dependencies."
+    },
+    {
+      "id": "R05",
+      "label": "Hindsight",
+      "url": "https://arxiv.org/abs/2512.12818",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Combines semantic, BM25, graph and temporal retrieval, fusion, reranking and caller token budgets.",
+      "comparison_limit": "Evaluation includes imported reference scores/different judges; arXiv retrieval-budget section has unresolved placeholders. Not universal comparative proof."
+    },
+    {
+      "id": "R06",
+      "label": "MemRL",
+      "url": "https://arxiv.org/abs/2601.03192",
+      "kind": "research",
+      "published_or_revised": "2026-01-06",
+      "observed_on": "2026-11-04",
+      "finding": "Intent/experience/utility records updated from environmental feedback while foundation-model weights remain frozen.",
+      "comparison_limit": "Outcome utility learning is different from lexical coactivation reinforcement and task-meaning classification."
+    },
+    {
+      "id": "R07",
+      "label": "MemComposer",
+      "url": "https://arxiv.org/abs/2610.21091",
+      "kind": "research",
+      "published_or_revised": "2026-10-24 revision",
+      "observed_on": "2026-11-04",
+      "finding": "Learns query-dependent memory selection, variable count and order from task-success rewards. More memories are not monotonically better.",
+      "comparison_limit": "Reported training uses H100 hardware and API simulation; evaluation principle is more practical locally than reproducing that stack."
+    },
+    {
+      "id": "R08",
+      "label": "Graphiti",
+      "url": "https://github.com/getzep/graphiti",
+      "kind": "official_implementation",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Episodes, provenance, validity windows and invalidated historical facts support temporal graph memory.",
+      "comparison_limit": "Repository capabilities are not independent superiority or downstream coding results."
+    },
+    {
+      "id": "R09",
+      "label": "Mem0",
+      "url": "https://arxiv.org/abs/2504.19413",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Memory writer chooses ADD, UPDATE, DELETE or NOOP.",
+      "comparison_limit": "Write-selection comparisons must preserve AnisGuard authority, scope, history and reviewed lifecycle."
+    },
+    {
+      "id": "R10",
+      "label": "A-MEM",
+      "url": "https://arxiv.org/abs/2502.12110",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Linked notes and evolving contextual representations support associative organisation.",
+      "comparison_limit": "Generated links or summaries can add errors; compare against original evidence."
+    },
+    {
+      "id": "R11",
+      "label": "GraphRAG",
+      "url": "https://arxiv.org/abs/2404.16130",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Community summaries support broad corpus-level synthesis.",
+      "comparison_limit": "Global synthesis differs from exact code navigation and incurs extraction/summarisation cost."
+    },
+    {
+      "id": "R12",
+      "label": "LightRAG",
+      "url": "https://arxiv.org/abs/2410.05779",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Dual-level graph/vector retrieval and incremental indexing.",
+      "comparison_limit": "Do not assume graph extraction or an external service improves every task."
+    },
+    {
+      "id": "R13",
+      "label": "MemGPT",
+      "url": "https://arxiv.org/abs/2310.08560",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Explicit context tiers and agent-controlled memory management.",
+      "comparison_limit": "Precedent for tiered memory, not evidence of a universal optimal layout."
+    },
+    {
+      "id": "R14",
+      "label": "Letta Code",
+      "url": "https://github.com/letta-ai/letta-code",
+      "kind": "official_implementation",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Current repository advertises Git-tracked context, skill learning and periodic reflection.",
+      "comparison_limit": "Product features and advertised behavior are not matched benchmarks against AnisGuard."
+    },
+    {
+      "id": "R15",
+      "label": "Recursive Language Models",
+      "url": "https://arxiv.org/abs/2512.24601",
+      "kind": "research",
+      "published_or_revised": "2026-05-11 revision",
+      "observed_on": "2026-11-04",
+      "finding": "Treat long input as an external environment that a model can inspect in parts and recursively query.",
+      "comparison_limit": "Recursive model calls incur costs; this is not free infinite context."
+    },
+    {
+      "id": "R16",
+      "label": "Titans",
+      "url": "https://arxiv.org/abs/2501.00663",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Neural memory updated within model computation.",
+      "comparison_limit": "Requires different model architecture/training; not an MCP memory-store replacement."
+    },
+    {
+      "id": "R17",
+      "label": "MIRAS",
+      "url": "https://arxiv.org/abs/2504.13173",
+      "kind": "research",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Studies learning/retention objectives for neural memory architectures.",
+      "comparison_limit": "Model-level architecture work cannot be added to a closed provider model through a gateway."
+    },
+    {
+      "id": "R18",
+      "label": "MCCL",
+      "url": "https://arxiv.org/abs/2610.29357",
+      "kind": "research",
+      "published_or_revised": "2026-10-21",
+      "observed_on": "2026-11-04",
+      "finding": "Separates an inner stored-memory update loop from outer memory-policy improvement, emphasizing retention, adaptation and transfer.",
+      "comparison_limit": "Conceptual framework and evaluations do not establish an integrated local result."
+    },
+    {
+      "id": "R19",
+      "label": "Complementary Curation and Consolidation",
+      "url": "https://arxiv.org/abs/2610.39790",
+      "kind": "research",
+      "published_or_revised": "2026-10-29",
+      "observed_on": "2026-11-04",
+      "finding": "Studies complementary episodic and relational memory curation/consolidation.",
+      "comparison_limit": "Conversation-benchmark findings do not prove coding outcomes."
+    },
+    {
+      "id": "R20",
+      "label": "LongMemEval",
+      "url": "https://arxiv.org/abs/2410.10813",
+      "kind": "benchmark",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Tests information extraction, multi-session reasoning, updates, temporal reasoning and abstention.",
+      "comparison_limit": "Recall and QA tests alone do not measure completed coding work."
+    },
+    {
+      "id": "R21",
+      "label": "LoCoMo",
+      "url": "https://arxiv.org/abs/2402.17753",
+      "kind": "benchmark",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Long conversational continuity benchmark.",
+      "comparison_limit": "Use as a diagnostic, not as the sole acceptance target for coding or personal work."
+    },
+    {
+      "id": "R22",
+      "label": "MemoryAgentBench",
+      "url": "https://arxiv.org/abs/2507.05257",
+      "kind": "benchmark",
+      "published_or_revised": "2026-06-28 revision",
+      "observed_on": "2026-11-04",
+      "finding": "Incremental learning and selective forgetting evaluation.",
+      "comparison_limit": "Pin version, model, corpus access and total budgets before comparison."
+    },
+    {
+      "id": "R23",
+      "label": "MemoryArena",
+      "url": "https://arxiv.org/abs/2602.16313",
+      "kind": "benchmark",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Interdependent multi-session action tasks require prior memory to improve later work.",
+      "comparison_limit": "Domain/model/harness differences prevent directly ordering unrelated vendor scores."
+    },
+    {
+      "id": "R24",
+      "label": "MemGym",
+      "url": "https://arxiv.org/abs/2605.20833",
+      "kind": "benchmark",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Memory evaluation includes action-oriented tasks and coding.",
+      "comparison_limit": "Public results require matched local reproduction before a build-level ranking."
+    },
+    {
+      "id": "R25",
+      "label": "MemoryTax, one-conversation study",
+      "url": "https://arxiv.org/abs/2610.29823",
+      "kind": "research",
+      "published_or_revised": "2026-10-21",
+      "observed_on": "2026-11-04",
+      "finding": "Examines memory overhead against full context.",
+      "comparison_limit": "One conversation, one run per cell and unequal evidence access; do not generalize."
+    },
+    {
+      "id": "R26",
+      "label": "Memory Tax, net-value framing",
+      "url": "https://arxiv.org/abs/2610.34073",
+      "kind": "research",
+      "published_or_revised": "2026-10-25",
+      "observed_on": "2026-11-04",
+      "finding": "Frames memory value in terms of benefits and costs.",
+      "comparison_limit": "Separate paper from R25; promised code/results limit reproducibility conclusions."
+    },
+    {
+      "id": "P01",
+      "label": "Cursor trained semantic search",
+      "url": "https://prod.cursor.com/blog/semsearch",
+      "kind": "vendor_primary_evaluation",
+      "published_or_revised": "2025-11-06",
+      "observed_on": "2026-11-04",
+      "finding": "Combines grep and task-trained semantic retrieval. Reports 12.5% average code-question accuracy improvement; same-model online tests study retained edits and dissatisfied follow-ups.",
+      "comparison_limit": "Vendor-run evaluation, not independent universal superiority and not an AnisGuard comparison."
+    },
+    {
+      "id": "P02",
+      "label": "Cursor incremental indexing",
+      "url": "https://prod.cursor.com/blog/secure-codebase-indexing",
+      "kind": "official_engineering",
+      "published_or_revised": "2026-01-27",
+      "observed_on": "2026-11-04",
+      "finding": "Merkle-tree change detection, syntactic chunks, cached embeddings and proof-of-possession protect index reuse.",
+      "comparison_limit": "Remote service architecture has different privacy/infrastructure assumptions from a local build."
+    },
+    {
+      "id": "P03",
+      "label": "Augment same-model comparison",
+      "url": "https://www.augmentcode.com/blog/auggie-beats-claude-code-on-cost-and-quality",
+      "kind": "vendor_primary_evaluation",
+      "published_or_revised": "2026-06-18 update",
+      "observed_on": "2026-11-04",
+      "finding": "Terminal-Bench 2.0 with Opus4.7: reported 67.4% versus66.3% pass rate, $463 versus$695, five attempts/task.",
+      "comparison_limit": "Vendor comparison on16vCPU/32GB cloud VM. Author says quality difference is within run variance. Different harnesses, not an isolated causal retrieval ablation."
+    },
+    {
+      "id": "P04",
+      "label": "Augment Context Engine MCP",
+      "url": "https://www.augmentcode.com/blog/context-engine-mcp-now-live",
+      "kind": "official_product",
+      "published_or_revised": "2026-06-18 update",
+      "observed_on": "2026-11-04",
+      "finding": "Semantic repository context is available to multiple coding hosts through MCP.",
+      "comparison_limit": "Model-independent MCP context services already exist; combination alone is not novel."
+    },
+    {
+      "id": "P05",
+      "label": "Codex local memories",
+      "url": "https://learn.chatgpt.com/docs/customization/memories",
+      "kind": "official_documentation",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Eligible prior chats can feed local memory extraction/consolidation with chat-level controls and background eligibility limits.",
+      "comparison_limit": "Documented product capability does not prove this host has every option enabled or that AnisGuard controls built-in injection."
+    },
+    {
+      "id": "P06",
+      "label": "Claude context engineering",
+      "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "kind": "official_engineering",
+      "published_or_revised": "2025-09-29",
+      "observed_on": "2026-11-04",
+      "finding": "Just-in-time retrieval, compaction, persistent notes and isolated subagent context are established techniques.",
+      "comparison_limit": "Design advice and examples are not comparative evidence that any one implementation is best."
+    },
+    {
+      "id": "P07",
+      "label": "Claude Managed Agents Dreams",
+      "url": "https://platform.claude.com/docs/en/managed-agents/dreams",
+      "kind": "official_documentation",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Research-preview consolidation reviews prior sessions and memory, cloning input into a separate output store for review/adoption.",
+      "comparison_limit": "Hosted billed research-preview feature; memory synthesis and auditability are not unique to AnisGuard."
+    },
+    {
+      "id": "B01",
+      "label": "Official SWE-bench",
+      "url": "https://www.swebench.com/",
+      "kind": "benchmark",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Default bash-only view compares models in the same mini-SWE-agent environment; issue resolution differs from persistent-memory usefulness.",
+      "comparison_limit": "Dynamic current rankings were not reliably rendered; no leaderboard rank assigned to AnisGuard."
+    },
+    {
+      "id": "B02",
+      "label": "SWE-Bench Pro V2",
+      "url": "https://arxiv.org/abs/2610.24206",
+      "kind": "benchmark",
+      "published_or_revised": "2026-10-16",
+      "observed_on": "2026-11-04",
+      "finding": "Revised benchmark repairs/retires tasks and hardens clean-patch grading and network restrictions.",
+      "comparison_limit": "Scores from different benchmark versions/harnesses cannot be pooled."
+    },
+    {
+      "id": "B03",
+      "label": "Terminal-Bench current official site",
+      "url": "https://www.tbench.ai/",
+      "kind": "benchmark",
+      "published_or_revised": null,
+      "observed_on": "2026-11-04",
+      "finding": "Measures terminal task resolution and reports cost/tokens with confidence intervals; site currently labels4.0.",
+      "comparison_limit": "Dynamic leaderboard rows did not render in this review; no current best-model ordering claimed."
+    }
+  ],
+  "mutations": "This review writes a source-linked research artifact and separate progress/intake record only; no algorithm, client registration, global settings or model default adoption.",
+  "checks": [
+    "git diff --check passed",
+    "independent bounded source review and current native session identity",
+    "135focused Python tests pass,1integration deselected by reviewer",
+    "no competitor benchmark reproduction or paid/cloud model call"
+  ],
+  "source_hashes": {
+    "gem-core.cpp": "22dbd29cc2d0f566038f61b96a25dc69ce064e01b30d3bbb7f34862fbf8d701e",
+    "context_flow.py": "cc21c90ac977afc99949527498b529739ecb671a02453e4e5bab4247a2dc88ca",
+    "mcp_server.py": "3affaba772b83c74f2a743574d58af3be710407346d58ca617ffa635977291f3",
+    "context_controller_learning.py": "5a648d7d3b9a6f3a9a871b3ec196cdf930d67c4b81cc7dbf3f46d12a7feaf85b",
+    "context_controller_grounding.py": "9dbd90efb03ed28907e76b939f74a19a17728449d43154d46d319403089531b8",
+    "context_controller_runtime.py": "e89ad50347d3e63ee88875e5c3adfbcd18a8334d3df09ad5f7e5681c458f4a5b",
+    "capability_ledger.json": "7602062f64d7586d4c2f2a2e588466e4e037be31932a0e4283f741e12e4509c0"
+  }
+}

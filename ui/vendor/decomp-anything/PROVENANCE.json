@@ -1,0 +1,32 @@
+{
+  "upstream": "https://github.com/giveen/decomp.anything",
+  "revision": "208df855e44008bdb876c0169149cd2ea2e9a49e",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2026 Sam Wolfs",
+  "files": [
+    {
+      "upstream": "LICENSE",
+      "sha256": "55009bca6729ada566f3846d3fdfda3466348f3ffdcb1d66e85db77148bf3f8b",
+      "destination": "ui/vendor/decomp-anything/LICENSE.txt",
+      "changes": "Exact bytes."
+    },
+    {
+      "upstream": "index.html",
+      "sha256": "cc195c9010a6a4f344e1823ea1d5faefcd0bba1972434f4a24ee572a3a2f89c9",
+      "destination": "ui/source-lens-console.html",
+      "changes": "Adapted console structure around lines 537–571. Scope and typed actions use the AnisGuard backend. The raw tool command input is replaced by analysis activity and the component review."
+    },
+    {
+      "upstream": "console.css",
+      "sha256": "3188c93f12ada15f9692b5e28980d7eb9f36ee75d5f52e24a75dfffd62b5e650",
+      "destination": "ui/vendor/decomp-anything/console-components.css",
+      "changes": "Selected top bar, sidebar, and function styles. AnisGuard theme, responsive layout and review form live in ui/source-lens-console.css."
+    },
+    {
+      "upstream": "console.js",
+      "sha256": "f508440a2976f20745510327123328dca02ce9e7dae0a96545782f3a627d9a9f",
+      "destination": "ui/vendor/decomp-anything/highlight.js",
+      "changes": "Adapted the C tokenizer at lines 621–647 to produce text nodes and spans. Function navigation and scope use the local API in ui/source-lens-console.js."
+    }
+  ]
+}

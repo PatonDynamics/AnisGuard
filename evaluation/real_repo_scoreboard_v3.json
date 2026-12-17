@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "name": "anisguard-real-repo-scoreboard-v3",
+  "description": "50 real-repo retrieval queries across workspace-shield (25) and super-pleb (25) spanning exact symbol lookups, semantic paraphrases, noisy voice dictation, cross-file architecture, hooks/runtime config, curated memory decisions, and genuine history.",
+  "queries": [
+    {
+      "id": "ws-01",
+      "repo": "workspace-shield",
+      "category": "exact_symbol",
+      "query": "applyHybridRrfFusion loadUnifiedPathBoosts symbol centrality",
+      "gold_primary": ["src/core/hybrid_rrf.hpp"],
+      "gold_companion": ["gem-core.cpp", "unified_learning.py"]
+    },
+    {
+      "id": "ws-02",
+      "repo": "workspace-shield",
+      "category": "exact_symbol",
+      "query": "selectFocusedQueryTokens long voice prompt IDF cutoff",
+      "gold_primary": ["src/core/query_focus.hpp"],
+      "gold_companion": ["gem-core.cpp"]
+    },
+    {
+      "id": "ws-03",
+      "repo": "workspace-shield",
+      "category": "exact_symbol",
+      "query": "PERMITTED_FLOW_TOOLS execute_context_flow AST skeletonization",
+      "gold_primary": ["context_flow.py"],
+      "gold_companion": ["mcp_server.py", "gem-core.cpp"]
+    },
+    {
+      "id": "ws-04",
+      "repo": "workspace-shield",
+      "category": "exact_symbol",
+      "query": "search_skill_vault load_vault_skill skill-vault-index.json",
+      "gold_primary": ["anisguard/core/skill_vault.py"],
+      "gold_companion": ["anisguard/core/turn_router.py"]
+    },
+    {
+      "id": "ws-05",
+      "repo": "workspace-shield",
+      "category": "semantic_paraphrase",
+      "query": "why does repository database keep growing until sqlite throws disk full error across repeated builds",
+      "gold_primary": ["anisguard/core/repository_library.py"],
+      "gold_companion": ["anisguard/core/source_graph.py"]
+    },
+    {
+      "id": "ws-06",
+      "repo": "workspace-shield",
+      "category": "semantic_paraphrase",
+      "query": "stop indexing sealed release snapshots so static code graph scanner finishes quickly without timing out",
+      "gold_primary": ["tools/source-lens/src/graph.ts", "tools/source-lens/src/index.ts", "anisguard/core/source_graph.py"],
+      "gold_companion": ["src/core/index_exclusions.hpp"]
+    },
+    {
+      "id": "ws-07",
+      "repo": "workspace-shield",
+      "category": "semantic_paraphrase",
+      "query": "prevent duplicate identifier collision when two classes or methods are declared on the same line",
+      "gold_primary": ["tools/source-lens/src/graph-native.ts"],
+      "gold_companion": ["tools/source-lens/src/graph.ts"]
+    },
+    {
+      "id": "ws-08",
+      "repo": "workspace-shield",
+      "category": "semantic_paraphrase",
+      "query": "how does the engine handle typos or misspelled identifiers when exact keyword search returns nothing",
+      "gold_primary": ["src/core/fuzzy_fallback.hpp"],
+      "gold_companion": ["gem-core.cpp"]
+    },
+    {
+      "id": "ws-09",
+      "repo": "workspace-shield",
+      "category": "semantic_paraphrase",
+      "query": "check live health pulse showing whether native binary hook runtime and workspace are healthy",
+      "gold_primary": ["anisguard/core/live_pulse.py"],
+      "gold_companion": ["server.py"]
+    },
+    {
+      "id": "ws-10",
+      "repo": "workspace-shield",
+      "category": "voice_dictation_noisy",
+      "query": "yeah so the pre invocation hook in antigravity was spawning a background socket daemon and using too much cpu where is that socket loop defined",
+      "gold_primary": ["scripts/ordinary_chat_context.py"],
+      "gold_companion": ["context_controller_host.py"]
+    },
+    {
+      "id": "ws-11",
+      "repo": "workspace-shield",
+      "category": "voice_dictation_noisy",
+      "query": "when we seal a new runtime release how does it decide which python scripts and json files get hashed into the manifest",
+      "gold_primary": ["scripts/prepare_context_runtime.py"],
+      "gold_companion": ["scripts/package_release.py"]
+    },
+    {
+      "id": "ws-12",
+      "repo": "workspace-shield",
+      "category": "voice_dictation_noisy",
+      "query": "where do we record reversible feedback boosts per file path so we can undo bad learning updates later",
+      "gold_primary": ["unified_learning.py"],
+      "gold_companion": ["src/core/hybrid_rrf.hpp", "anisguard/core/turn_router.py"]
+    },
+    {
+      "id": "ws-13",
+      "repo": "workspace-shield",
+      "category": "voice_dictation_noisy",
+      "query": "how does the bi temporal validity check replace superseded old memory entries with newer corrections",
+      "gold_primary": ["src/core/bitemporal.hpp", "gem-core.cpp"],
+      "gold_companion": ["anisguard/controller/context_controller_intent.py"]
+    },
+    {
+      "id": "ws-14",
+      "repo": "workspace-shield",
+      "category": "cross_file_architecture",
+      "query": "trace how pre-turn hook routes cognitive gear skills cold archive and learning state before printing the route block",
+      "gold_primary": ["scripts/ordinary_chat_context.py", "anisguard/core/turn_router.py"],
+      "gold_companion": ["unified_learning.py", "anisguard/core/skill_vault.py", "cold_archive.py"]
+    },
+    {
+      "id": "ws-15",
+      "repo": "workspace-shield",
+      "category": "cross_file_architecture",
+      "query": "trace how source graph analysis populates repository library sqlite snapshots and feeds relation scopes to the controller",
+      "gold_primary": ["anisguard/core/source_graph.py", "anisguard/core/repository_library.py", "anisguard/controller/context_controller_library.py"],
+      "gold_companion": ["tools/source-lens/src/graph.ts"]
+    },
+    {
+      "id": "ws-16",
+      "repo": "workspace-shield",
+      "category": "cross_file_architecture",
+      "query": "how does the desktop UI change packet profile settings through the http server and persist configuration scopes",
+      "gold_primary": ["ui/app.js", "server.py", "anisguard/controller/context_controller_config.py"],
+      "gold_companion": ["anisguard/core/storage_layout.py"]
+    },
+    {
+      "id": "ws-17",
+      "repo": "workspace-shield",
+      "category": "cross_file_architecture",
+      "query": "how are memory spatial clusters computed in C++ and consumed by hela graph and source graph visualizations",
+      "gold_primary": ["src/core/dense_semantic_clustering.hpp", "anisguard/core/hela_graph.py", "anisguard/core/source_graph.py"],
+      "gold_companion": ["gem-core.cpp"]
+    },
+    {
+      "id": "ws-18",
+      "repo": "workspace-shield",
+      "category": "cross_file_architecture",
+      "query": "trace how mcp server exposes workflow profiles and delegates composite execute_context_flow pipelines",
+      "gold_primary": ["mcp_server.py", "context_flow.py"],
+      "gold_companion": ["anisguard_contract.py"]
+    },
+    {
+      "id": "ws-19",
+      "repo": "workspace-shield",
+      "category": "config_hooks_runtime",
+      "query": "runtime registration wiring MCP servers and hook configs across antigravity and codex clients",
+      "gold_primary": ["anisguard/platform/runtime_registration.py"],
+      "gold_companion": ["scripts/prepare_context_runtime.py"]
+    },
+    {
+      "id": "ws-20",
+      "repo": "workspace-shield",
+      "category": "config_hooks_runtime",
+      "query": "storage layout path safety and symlink rejection inside .agents working directories",
+      "gold_primary": ["anisguard/core/storage_layout.py", "context_controller_contract.py"],
+      "gold_companion": ["anisguard/core/repository_library.py"]
+    },
+    {
+      "id": "ws-21",
+      "repo": "workspace-shield",
+      "category": "config_hooks_runtime",
+      "query": "index directory exclusions skipping node_modules build outputs and sealed runtime versions",
+      "gold_primary": ["src/core/index_exclusions.hpp"],
+      "gold_companion": ["gem-core.cpp"]
+    },
+    {
+      "id": "ws-22",
+      "repo": "workspace-shield",
+      "category": "curated_memory_decisions",
+      "query": "project genesis architectural identity scope boundaries and core non-negotiables for workspace-shield",
+      "gold_primary": [".agents/memory/project_genesis.md", ".agents/memory/core_memory.md"],
+      "gold_companion": ["AGENTS.md"]
+    },
+    {
+      "id": "ws-23",
+      "repo": "workspace-shield",
+      "category": "curated_memory_decisions",
+      "query": "cold archive zstd lossless compression and recall index for rotated memory entries",
+      "gold_primary": ["cold_archive.py"],
+      "gold_companion": ["anisguard/core/turn_router.py", ".agents/memory/core_memory.md"]
+    },
+    {
+      "id": "ws-24",
+      "repo": "workspace-shield",
+      "category": "historical_archive",
+      "query": "historical evolution and past episodic checkpoints of workspace-shield memory lifecycle and releases",
+      "gold_primary": [".agents/memory/episodic_memory.md", ".agents/memory/archival_memory.md"],
+      "gold_companion": [".agents/memory/core_memory.md"]
+    },
+    {
+      "id": "ws-25",
+      "repo": "workspace-shield",
+      "category": "historical_archive",
+      "query": "previous audit trail and archived milestones from earlier AnisGuard versions",
+      "gold_primary": [".agents/memory/archival_memory.md", ".agents/memory/episodic_memory.md"],
+      "gold_companion": []
+    },
+    {
+      "id": "sp-01",
+      "repo": "super-pleb",
+      "category": "exact_symbol",
+      "query": "WindowManager cascade fan master stack auto grid layout modes",
+      "gold_primary": ["apps/desktop/src/renderer/components/WindowManager.tsx"],
+      "gold_companion": ["apps/desktop/src/renderer/App.tsx", "apps/desktop/src/renderer/styles.css"]
+    },
+    {
+      "id": "sp-02",
+      "repo": "super-pleb",
+      "category": "exact_symbol",
+      "query": "DeepSeekPricingBadge off-peak pricing window countdown UTC discount",
+      "gold_primary": ["apps/desktop/src/renderer/components/DeepSeekPricingBadge.tsx", "apps/desktop/src/shared/deepseek-pricing-window.ts"],
+      "gold_companion": ["apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-03",
+      "repo": "super-pleb",
+      "category": "exact_symbol",
+      "query": "SuperMemoryPanel Tier 7 Genesis suitcase packet budget domain lanes",
+      "gold_primary": ["apps/desktop/src/renderer/components/SuperMemoryPanel.tsx", "apps/desktop/src/main/super-memory.ts"],
+      "gold_companion": ["apps/desktop/src/renderer/components/super-memory.css"]
+    },
+    {
+      "id": "sp-04",
+      "repo": "super-pleb",
+      "category": "exact_symbol",
+      "query": "SpecialistModePicker ask plan agent mode permissions switching",
+      "gold_primary": ["apps/desktop/src/renderer/components/SpecialistModePicker.tsx", "apps/desktop/src/shared/specialist-modes.ts"],
+      "gold_companion": ["apps/desktop/src/main/specialist-modes.ts", "apps/desktop/src/renderer/components/specialist-mode-picker.css"]
+    },
+    {
+      "id": "sp-05",
+      "repo": "super-pleb",
+      "category": "semantic_paraphrase",
+      "query": "tucking left conversation rail tight squishes active repository label over the scrollbar border",
+      "gold_primary": ["apps/desktop/src/renderer/styles.css", "apps/desktop/src/renderer/App.tsx"],
+      "gold_companion": ["apps/desktop/src/renderer/conversation-parity.css"]
+    },
+    {
+      "id": "sp-06",
+      "repo": "super-pleb",
+      "category": "semantic_paraphrase",
+      "query": "market research window horizontal scrolling clipped by bottom window border when resizing pane",
+      "gold_primary": ["apps/desktop/src/renderer/components/MarketPairWorkspace.tsx", "apps/desktop/src/renderer/components/market-desk-layout.ts"],
+      "gold_companion": ["apps/desktop/src/renderer/styles.css", "apps/desktop/src/renderer/components/MultiChartResearchGrid.tsx"]
+    },
+    {
+      "id": "sp-07",
+      "repo": "super-pleb",
+      "category": "semantic_paraphrase",
+      "query": "automatically capture post-turn salience milestones into memory after substantive replies",
+      "gold_primary": ["apps/desktop/src/main/super-memory.ts", "apps/desktop/src/main/conversation-service.ts"],
+      "gold_companion": ["apps/desktop/src/renderer/components/SuperMemoryPanel.tsx", "apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-08",
+      "repo": "super-pleb",
+      "category": "semantic_paraphrase",
+      "query": "trim tool outputs and compress conversation context to save LLM prompt tokens before sending",
+      "gold_primary": ["apps/desktop/src/main/token-economizer.ts"],
+      "gold_companion": ["apps/desktop/src/main/tool-loop.ts", "apps/desktop/src/main/deepseek.ts"]
+    },
+    {
+      "id": "sp-09",
+      "repo": "super-pleb",
+      "category": "semantic_paraphrase",
+      "query": "isolate parallel coding agents in separate git worktree branches so edits do not collide",
+      "gold_primary": ["apps/desktop/src/main/worktree-manager.ts"],
+      "gold_companion": ["apps/desktop/src/main/orchestrator.ts"]
+    },
+    {
+      "id": "sp-10",
+      "repo": "super-pleb",
+      "category": "voice_dictation_noisy",
+      "query": "im pressing cascade fan and split shift and focus shift in the window manager bar and none of the pane layouts are rearranging",
+      "gold_primary": ["apps/desktop/src/renderer/components/WindowManager.tsx"],
+      "gold_companion": ["apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-11",
+      "repo": "super-pleb",
+      "category": "voice_dictation_noisy",
+      "query": "where is the phantom wallet signing handoff for solana token swaps and supervised execution checks",
+      "gold_primary": ["apps/desktop/src/main/finance/phantom-handoff.ts", "apps/desktop/src/main/finance/financial-service.ts"],
+      "gold_companion": ["apps/desktop/src/phantom-handoff/client.ts", "apps/desktop/src/main/finance/supervised-execution.ts"]
+    },
+    {
+      "id": "sp-12",
+      "repo": "super-pleb",
+      "category": "voice_dictation_noisy",
+      "query": "how does voice dictation speech to text audio capture work in the chat bar",
+      "gold_primary": ["apps/desktop/src/main/voice-input.ts", "apps/desktop/src/renderer/components/ChatVoiceAndTools.tsx"],
+      "gold_companion": ["apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-13",
+      "repo": "super-pleb",
+      "category": "voice_dictation_noisy",
+      "query": "where do deepseek thinking budget temperature and sampling parameters get sent to the api client",
+      "gold_primary": ["apps/desktop/src/main/deepseek.ts", "apps/desktop/src/main/deepseek-responses.ts"],
+      "gold_companion": ["apps/desktop/src/renderer/components/FrontierControls.tsx"]
+    },
+    {
+      "id": "sp-14",
+      "repo": "super-pleb",
+      "category": "cross_file_architecture",
+      "query": "trace how renderer chat message dispatch calls preload IPC into main conversation service and tool loop",
+      "gold_primary": ["apps/desktop/src/renderer/chat-coordinator.ts", "apps/desktop/src/preload/index.ts", "apps/desktop/src/main/conversation-service.ts"],
+      "gold_companion": ["apps/desktop/src/main/tool-loop.ts", "apps/desktop/src/shared/ipc.ts"]
+    },
+    {
+      "id": "sp-15",
+      "repo": "super-pleb",
+      "category": "cross_file_architecture",
+      "query": "trace how Super Pleb launches bundled AnisGuard runtime and binds workspace shield memory",
+      "gold_primary": ["apps/desktop/src/main/anisguard-launcher.ts", "apps/desktop/src/main/shield.ts"],
+      "gold_companion": ["apps/desktop/src/main/super-memory.ts", "apps/desktop/src/main/index.ts"]
+    },
+    {
+      "id": "sp-16",
+      "repo": "super-pleb",
+      "category": "cross_file_architecture",
+      "query": "how does the multi-agent orchestrator validate tool calls and request interactive user approval cards",
+      "gold_primary": ["apps/desktop/src/main/orchestrator.ts", "apps/desktop/src/renderer/components/ActionApprovalCard.tsx"],
+      "gold_companion": ["apps/desktop/src/main/tool-loop.ts", "apps/desktop/src/main/tool-validation.ts"]
+    },
+    {
+      "id": "sp-17",
+      "repo": "super-pleb",
+      "category": "cross_file_architecture",
+      "query": "trace how market screener table pair workspace and multi-chart research grid coordinate token selection",
+      "gold_primary": ["apps/desktop/src/renderer/components/MarketScreenerTable.tsx", "apps/desktop/src/renderer/components/MarketPairWorkspace.tsx", "apps/desktop/src/renderer/components/MultiChartResearchGrid.tsx"],
+      "gold_companion": ["apps/desktop/src/main/finance/financial-service.ts"]
+    },
+    {
+      "id": "sp-18",
+      "repo": "super-pleb",
+      "category": "cross_file_architecture",
+      "query": "how does integrated terminal PTY service connect main process spawn to renderer xterm panel",
+      "gold_primary": ["apps/desktop/src/main/terminal-service.ts", "apps/desktop/src/renderer/components/TerminalPanel.tsx"],
+      "gold_companion": ["apps/desktop/src/shared/terminal.ts", "apps/desktop/src/preload/index.ts"]
+    },
+    {
+      "id": "sp-19",
+      "repo": "super-pleb",
+      "category": "config_hooks_runtime",
+      "query": "Electron main process IPC handler registration window creation and secure preload bridge",
+      "gold_primary": ["apps/desktop/src/main/index.ts", "apps/desktop/src/preload/index.ts", "apps/desktop/src/shared/ipc.ts"],
+      "gold_companion": []
+    },
+    {
+      "id": "sp-20",
+      "repo": "super-pleb",
+      "category": "config_hooks_runtime",
+      "query": "MCP client server configuration discovery and tool invocation bridge inside desktop app",
+      "gold_primary": ["apps/desktop/src/main/mcp.ts"],
+      "gold_companion": ["apps/desktop/src/main/tool-loop.ts"]
+    },
+    {
+      "id": "sp-21",
+      "repo": "super-pleb",
+      "category": "config_hooks_runtime",
+      "query": "SourceLens code graph explorer UI panel displaying repository structure inside Super Pleb",
+      "gold_primary": ["apps/desktop/src/renderer/components/SourceLensPanel.tsx"],
+      "gold_companion": ["apps/desktop/src/main/shield.ts"]
+    },
+    {
+      "id": "sp-22",
+      "repo": "super-pleb",
+      "category": "curated_memory_decisions",
+      "query": "project genesis blueprint and core architectural rules for super-pleb desktop application",
+      "gold_primary": [".agents/memory/project_genesis.md", ".agents/memory/core_memory.md"],
+      "gold_companion": ["AGENTS.md"]
+    },
+    {
+      "id": "sp-23",
+      "repo": "super-pleb",
+      "category": "curated_memory_decisions",
+      "query": "read workstation AnisGuard read-only link and hybrid HeLa memory configuration",
+      "gold_primary": ["apps/desktop/src/main/super-memory.ts", "apps/desktop/src/renderer/components/SuperMemoryPanel.tsx"],
+      "gold_companion": [".agents/memory/core_memory.md"]
+    },
+    {
+      "id": "sp-24",
+      "repo": "super-pleb",
+      "category": "historical_archive",
+      "query": "historical milestones and past episodic handoffs for super-pleb desktop releases",
+      "gold_primary": [".agents/memory/episodic_memory.md", ".agents/memory/archival_memory.md"],
+      "gold_companion": []
+    },
+    {
+      "id": "sp-25",
+      "repo": "super-pleb",
+      "category": "historical_archive",
+      "query": "previous session audit trail and archived engineering decisions in super-pleb",
+      "gold_primary": [".agents/memory/archival_memory.md", ".agents/memory/episodic_memory.md"],
+      "gold_companion": []
+    }
+  ]
+}

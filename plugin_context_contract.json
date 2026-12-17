@@ -1,0 +1,160 @@
+{
+  "schema": 3,
+  "schema_version": 3,
+  "adapter_map_version": "2026-09-03.t501.1",
+  "read_only": true,
+  "supported_operations": ["inventory"],
+  "deferred_operations": ["selection", "preview", "apply", "reverse", "migration"],
+  "catalog_states": [
+    "active_repository",
+    "configured_user",
+    "installed_third_party",
+    "client_bundled",
+    "catalog_cache",
+    "staging",
+    "dormant",
+    "preserved_historical",
+    "incompatible",
+    "unknown"
+  ],
+  "provenance_classes": [
+    "repository_private",
+    "user_profile",
+    "client_first_party",
+    "third_party",
+    "preserved_source",
+    "unknown"
+  ],
+  "catalogue_metadata": {
+    "schema": 1,
+    "frontmatter_bytes": 8192,
+    "value_utf8_bytes": 1024,
+    "list_items": 16,
+    "fields": {
+      "title": ["title", "name"],
+      "description": ["description"],
+      "provenance": ["origin", "repository"],
+      "license": ["license"],
+      "modification_rights": ["modification_rights"],
+      "supported_clients": ["supported_clients", "target_clients"],
+      "trigger": ["trigger"],
+      "permissions": ["permissions", "allowed-tools"],
+      "stop_conditions": ["stop_conditions"],
+      "dependencies": ["dependencies"],
+      "redistribution": ["redistribution"],
+      "bundle": ["bundle"]
+    }
+  },
+  "limits": {
+    "max_items": 512,
+    "metadata_bytes_per_file": 65536,
+    "hash_bytes_per_file": 1048576,
+    "directory_children_per_item": 128,
+    "collision_groups": 128,
+    "traversal_depth": 3
+  },
+  "adapters": [
+    {
+      "adapter_id": "antigravity-local-v2",
+      "client": "antigravity",
+      "profile": "local",
+      "adapter_version": 2,
+      "compatibility": "requires_version_probe_and_fresh_client_discovery",
+      "version_probe": "client process or client-reported version",
+      "locations": [
+        {"role": "installed_plugins", "relative_path": ".gemini/config/plugins", "item_type": "plugin", "discovery_state": "installed_layout", "catalog_state": "installed_third_party", "provenance_class": "third_party", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "configured_skills", "relative_path": ".gemini/config/skills", "item_type": "skill", "discovery_state": "configured_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "preserved_plugin_vault", "relative_path": ".gemini/skill_vault/plugins", "item_type": "plugin", "discovery_state": "preserved_layout", "catalog_state": "preserved_historical", "provenance_class": "preserved_source", "compatibility_state": "historical_source_only", "entry_depth": 1, "exclude_names": ["plugins"]},
+        {"role": "incompatible_nested_vault", "relative_path": ".gemini/skill_vault/plugins/plugins", "item_type": "plugin", "discovery_state": "nested_legacy_layout", "catalog_state": "incompatible", "provenance_class": "preserved_source", "compatibility_state": "incompatible_layout", "entry_depth": 1},
+        {"role": "mcp_configuration", "relative_path": ".gemini/config/mcp_config.json", "item_type": "mcp_server", "discovery_state": "configuration_present", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0},
+        {"role": "rules", "relative_path": ".gemini/config/AGENTS.md", "item_type": "rule", "discovery_state": "configuration_present", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0},
+        {"role": "skills_alias", "relative_path": ".agents/skills", "item_type": "skill", "discovery_state": "alias_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "hooks", "relative_path": ".agents/hooks", "item_type": "hook", "discovery_state": "hook_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "bundled_skills", "relative_path": ".gemini/antigravity/builtin/skills", "item_type": "skill", "discovery_state": "client_bundled_layout", "catalog_state": "client_bundled", "provenance_class": "client_first_party", "compatibility_state": "client_managed", "entry_depth": 1},
+        {"role": "bundled_ide_skills", "relative_path": ".gemini/antigravity-ide/builtin/skills", "item_type": "skill", "discovery_state": "client_bundled_layout", "catalog_state": "client_bundled", "provenance_class": "client_first_party", "compatibility_state": "client_managed", "entry_depth": 1},
+        {"role": "preserved_bundled_skills", "relative_path": ".gemini/antigravity-backup/builtin/skills", "item_type": "skill", "discovery_state": "preserved_client_layout", "catalog_state": "preserved_historical", "provenance_class": "preserved_source", "compatibility_state": "historical_source_only", "entry_depth": 1}
+      ]
+    },
+    {
+      "adapter_id": "gemini-cli-v2",
+      "client": "gemini",
+      "profile": "user",
+      "adapter_version": 2,
+      "compatibility": "requires_version_probe_and_fresh_client_discovery",
+      "version_probe": "gemini CLI version and extensions/skills listing",
+      "locations": [
+        {"role": "settings", "relative_path": ".gemini/settings.json", "item_type": "profile_config", "discovery_state": "documented_configuration", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0},
+        {"role": "skills", "relative_path": ".gemini/skills", "item_type": "skill", "discovery_state": "documented_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "extensions", "relative_path": ".gemini/extensions", "item_type": "plugin", "discovery_state": "runtime_managed_layout", "catalog_state": "installed_third_party", "provenance_class": "third_party", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "hooks", "relative_path": ".gemini/hooks", "item_type": "hook", "discovery_state": "configuration_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "rules", "relative_path": ".gemini/GEMINI.md", "item_type": "rule", "discovery_state": "configuration_present", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0}
+      ]
+    },
+    {
+      "adapter_id": "codex-v2",
+      "client": "codex",
+      "profile": "user",
+      "adapter_version": 2,
+      "compatibility": "requires_version_probe_and_fresh_client_discovery",
+      "version_probe": "Codex host version and fresh-session tool/skill inventory",
+      "locations": [
+        {"role": "configuration", "relative_path": ".codex/config.toml", "item_type": "mcp_server", "discovery_state": "documented_configuration", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0},
+        {"role": "user_skills", "relative_path": ".codex/skills", "item_type": "skill", "discovery_state": "host_skill_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1, "exclude_names": [".system"]},
+        {"role": "bundled_system_skills", "relative_path": ".codex/skills/.system", "item_type": "skill", "discovery_state": "host_bundled_layout", "catalog_state": "client_bundled", "provenance_class": "client_first_party", "compatibility_state": "client_managed", "entry_depth": 1},
+        {"role": "installed_remote_plugins", "relative_path": ".codex/plugins/cache/openai-curated-remote", "item_type": "plugin", "discovery_state": "host_installed_layout", "catalog_state": "installed_third_party", "provenance_class": "third_party", "compatibility_state": "requires_fresh_client", "entry_depth": 2, "identity": "parent_at_version"},
+        {"role": "plugin_install_staging", "relative_path": ".codex/plugins/.remote-plugin-install-staging", "item_type": "plugin", "discovery_state": "host_staging_layout", "catalog_state": "staging", "provenance_class": "third_party", "compatibility_state": "not_loadable_staging", "entry_depth": 1},
+        {"role": "remote_catalog_cache", "relative_path": ".codex/.tmp/plugins/plugins", "item_type": "plugin", "discovery_state": "host_catalog_cache", "catalog_state": "catalog_cache", "provenance_class": "third_party", "compatibility_state": "catalog_only", "entry_depth": 0},
+        {"role": "preserved_vendor_skills", "relative_path": ".codex/vendor_imports/skills/skills/.curated", "item_type": "skill", "discovery_state": "preserved_source_layout", "catalog_state": "preserved_historical", "provenance_class": "preserved_source", "compatibility_state": "historical_source_only", "entry_depth": 1},
+        {"role": "hooks", "relative_path": ".codex/hooks.json", "item_type": "hook", "discovery_state": "configuration_present", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0}
+      ]
+    },
+    {
+      "adapter_id": "claude-code-v2",
+      "client": "claude",
+      "profile": "user",
+      "adapter_version": 2,
+      "compatibility": "requires_version_probe_and_fresh_client_discovery",
+      "version_probe": "Claude Code version and fresh plugin/skill/MCP listing",
+      "locations": [
+        {"role": "settings", "relative_path": ".claude/settings.json", "item_type": "profile_config", "discovery_state": "documented_configuration", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 0},
+        {"role": "installed_plugin_registry", "relative_path": ".claude/plugins/installed_plugins.json", "item_type": "plugin_registry", "discovery_state": "client_registry", "catalog_state": "installed_third_party", "provenance_class": "third_party", "compatibility_state": "requires_fresh_client", "entry_depth": 0},
+        {"role": "installed_plugin_cache", "relative_path": ".claude/plugins/cache", "item_type": "plugin", "discovery_state": "client_installed_layout", "catalog_state": "installed_third_party", "provenance_class": "third_party", "compatibility_state": "requires_fresh_client", "entry_depth": 3, "identity": "parent_at_version"},
+        {"role": "marketplace_sources", "relative_path": ".claude/plugins/marketplaces", "item_type": "plugin", "discovery_state": "marketplace_source_layout", "catalog_state": "catalog_cache", "provenance_class": "third_party", "compatibility_state": "catalog_only", "entry_depth": 1},
+        {"role": "skills", "relative_path": ".claude/skills", "item_type": "skill", "discovery_state": "documented_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "rules", "relative_path": ".claude/rules", "item_type": "rule", "discovery_state": "documented_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1},
+        {"role": "hooks", "relative_path": ".claude/hooks", "item_type": "hook", "discovery_state": "configuration_layout", "catalog_state": "configured_user", "provenance_class": "user_profile", "compatibility_state": "requires_fresh_client", "entry_depth": 1}
+      ]
+    },
+    {
+      "adapter_id": "legacy-unknown-v2",
+      "client": "unknown",
+      "profile": "legacy",
+      "adapter_version": 2,
+      "compatibility": "unknown_requires_manual_client_profile_review",
+      "version_probe": "not available",
+      "locations": [
+        {"role": "unknown_legacy_plugins", "relative_path": ".plugins", "item_type": "unknown", "discovery_state": "unattributed_legacy_layout", "catalog_state": "unknown", "provenance_class": "unknown", "compatibility_state": "unknown", "entry_depth": 1},
+        {"role": "unknown_legacy_skills", "relative_path": ".skills", "item_type": "unknown", "discovery_state": "unattributed_legacy_layout", "catalog_state": "unknown", "provenance_class": "unknown", "compatibility_state": "unknown", "entry_depth": 1}
+      ]
+    }
+  ],
+  "workspace_locations": [
+    {"role": "rules", "relative_path": "AGENTS.md", "item_type": "rule", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "rules", "relative_path": "GEMINI.md", "item_type": "rule", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "rules", "relative_path": "CLAUDE.md", "item_type": "rule", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "codex_configuration", "relative_path": ".codex/config.toml", "item_type": "mcp_server", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "codex_skills", "relative_path": ".codex/skills", "item_type": "skill", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "vscode_mcp", "relative_path": ".vscode/mcp.json", "item_type": "mcp_server", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "claude_settings", "relative_path": ".claude/settings.json", "item_type": "profile_config", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "claude_skills", "relative_path": ".claude/skills", "item_type": "skill", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "claude_rules", "relative_path": ".claude/rules", "item_type": "rule", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "claude_mcp", "relative_path": ".mcp.json", "item_type": "mcp_server", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "gemini_settings", "relative_path": ".gemini/settings.json", "item_type": "profile_config", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "gemini_skills", "relative_path": ".gemini/skills", "item_type": "skill", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "agents_profiles", "relative_path": ".agents/agents", "item_type": "agent", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "agents_skills", "relative_path": ".agents/skills", "item_type": "skill", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "agents_hooks", "relative_path": ".agents/hooks", "item_type": "hook", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 1},
+    {"role": "agents_hooks_config", "relative_path": ".agents/hooks.json", "item_type": "hook", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0},
+    {"role": "agents_mcp", "relative_path": ".agents/mcp_config.json", "item_type": "mcp_server", "discovery_state": "repository_source", "catalog_state": "active_repository", "provenance_class": "repository_private", "compatibility_state": "repository_source", "entry_depth": 0}
+  ]
+}

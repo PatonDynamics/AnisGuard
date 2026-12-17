@@ -1,0 +1,430 @@
+name: "anisguard"
+arch: "amd64"
+platform: "linux"
+version: "3.5.0"
+section: "devel"
+priority: "optional"
+maintainer: "PatonDynamics / AnisGuard Maintainers <noreply@github.com>"
+description: "AnisGuard v3.5.0 — local-first compiler-learned RAG & scoped memory MCP engine"
+homepage: "https://github.com/PatonDynamics/AnisGuard"
+license: "MIT"
+depends:
+  - libc6 (>= 2.38)
+  - libstdc++6
+  - python3 (>= 3.11)
+contents:
+  - src: ./agent_launch.py
+    dst: /usr/local/lib/anisguard/agent_launch.py
+    file_info:
+      mode: 0644
+  - src: ./anisguard_contract.py
+    dst: /usr/local/lib/anisguard/anisguard_contract.py
+    file_info:
+      mode: 0644
+  - src: ./capability_broker.py
+    dst: /usr/local/lib/anisguard/capability_broker.py
+    file_info:
+      mode: 0644
+  - src: ./cold_archive.py
+    dst: /usr/local/lib/anisguard/cold_archive.py
+    file_info:
+      mode: 0644
+  - src: ./context_controller_contract.py
+    dst: /usr/local/lib/anisguard/context_controller_contract.py
+    file_info:
+      mode: 0644
+  - src: ./context_controller_host.py
+    dst: /usr/local/lib/anisguard/context_controller_host.py
+    file_info:
+      mode: 0644
+  - src: ./context_controller_lab.py
+    dst: /usr/local/lib/anisguard/context_controller_lab.py
+    file_info:
+      mode: 0644
+  - src: ./context_flow.py
+    dst: /usr/local/lib/anisguard/context_flow.py
+    file_info:
+      mode: 0644
+  - src: ./conversation_insights.py
+    dst: /usr/local/lib/anisguard/conversation_insights.py
+    file_info:
+      mode: 0644
+  - src: ./desktop_diagnostics.py
+    dst: /usr/local/lib/anisguard/desktop_diagnostics.py
+    file_info:
+      mode: 0644
+  - src: ./launcher.py
+    dst: /usr/local/lib/anisguard/launcher.py
+    file_info:
+      mode: 0644
+  - src: ./liaison.py
+    dst: /usr/local/lib/anisguard/liaison.py
+    file_info:
+      mode: 0644
+  - src: ./mcp_server.py
+    dst: /usr/local/lib/anisguard/mcp_server.py
+    file_info:
+      mode: 0644
+  - src: ./memory_lifecycle.py
+    dst: /usr/local/lib/anisguard/memory_lifecycle.py
+    file_info:
+      mode: 0644
+  - src: ./project_detector.py
+    dst: /usr/local/lib/anisguard/project_detector.py
+    file_info:
+      mode: 0644
+  - src: ./repository_library_mcp.py
+    dst: /usr/local/lib/anisguard/repository_library_mcp.py
+    file_info:
+      mode: 0644
+  - src: ./server.py
+    dst: /usr/local/lib/anisguard/server.py
+    file_info:
+      mode: 0644
+  - src: ./unified_learning.py
+    dst: /usr/local/lib/anisguard/unified_learning.py
+    file_info:
+      mode: 0644
+  - src: ./working_set.py
+    dst: /usr/local/lib/anisguard/working_set.py
+    file_info:
+      mode: 0644
+  - src: ./agent_launch_contract.json
+    dst: /usr/local/lib/anisguard/agent_launch_contract.json
+    file_info:
+      mode: 0644
+  - src: ./behavior_pack_contract.json
+    dst: /usr/local/lib/anisguard/behavior_pack_contract.json
+    file_info:
+      mode: 0644
+  - src: ./capability_activation_contract.json
+    dst: /usr/local/lib/anisguard/capability_activation_contract.json
+    file_info:
+      mode: 0644
+  - src: ./capability_backpack_contract.json
+    dst: /usr/local/lib/anisguard/capability_backpack_contract.json
+    file_info:
+      mode: 0644
+  - src: ./client_capability_contract.json
+    dst: /usr/local/lib/anisguard/client_capability_contract.json
+    file_info:
+      mode: 0644
+  - src: ./global_context_contract.json
+    dst: /usr/local/lib/anisguard/global_context_contract.json
+    file_info:
+      mode: 0644
+  - src: ./memory_lifecycle_contract.json
+    dst: /usr/local/lib/anisguard/memory_lifecycle_contract.json
+    file_info:
+      mode: 0644
+  - src: ./plugin_context_contract.json
+    dst: /usr/local/lib/anisguard/plugin_context_contract.json
+    file_info:
+      mode: 0644
+  - src: ./storage_layout_contract.json
+    dst: /usr/local/lib/anisguard/storage_layout_contract.json
+    file_info:
+      mode: 0644
+  - src: ./workflow_contract.json
+    dst: /usr/local/lib/anisguard/workflow_contract.json
+    file_info:
+      mode: 0644
+  - src: ./working_set_contract.json
+    dst: /usr/local/lib/anisguard/working_set_contract.json
+    file_info:
+      mode: 0644
+  - src: ./capability_ledger.json
+    dst: /usr/local/lib/anisguard/capability_ledger.json
+    file_info:
+      mode: 0644
+  - src: ./context_controller_presets.json
+    dst: /usr/local/lib/anisguard/context_controller_presets.json
+    file_info:
+      mode: 0644
+  - src: ./packs/clean-review-pack/behavior_pack.json
+    dst: /usr/local/lib/anisguard/packs/clean-review-pack/behavior_pack.json
+    file_info:
+      mode: 0644
+  - src: ./gem-core
+    dst: /usr/local/lib/anisguard/gem-core
+    file_info:
+      mode: 0755
+  - src: ./scripts/anisguard_doctor.py
+    dst: /usr/local/lib/anisguard/scripts/anisguard_doctor.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/antigravity_cli.py
+    dst: /usr/local/lib/anisguard/scripts/antigravity_cli.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/antigravity_hook_guard.py
+    dst: /usr/local/lib/anisguard/scripts/antigravity_hook_guard.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/antigravity_workflow_guard_v2.py
+    dst: /usr/local/lib/anisguard/scripts/antigravity_workflow_guard_v2.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/async_test_runner.py
+    dst: /usr/local/lib/anisguard/scripts/async_test_runner.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/audit_codex_session_context.py
+    dst: /usr/local/lib/anisguard/scripts/audit_codex_session_context.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/audit_context_overhead.py
+    dst: /usr/local/lib/anisguard/scripts/audit_context_overhead.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/check_call_invariants.py
+    dst: /usr/local/lib/anisguard/scripts/check_call_invariants.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/compaction_guard.py
+    dst: /usr/local/lib/anisguard/scripts/compaction_guard.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/compress_memory.py
+    dst: /usr/local/lib/anisguard/scripts/compress_memory.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/connect_anisguard.py
+    dst: /usr/local/lib/anisguard/scripts/connect_anisguard.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/evaluate_local_skills.py
+    dst: /usr/local/lib/anisguard/scripts/evaluate_local_skills.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/hook_capture.py
+    dst: /usr/local/lib/anisguard/scripts/hook_capture.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/liaison_adapter.py
+    dst: /usr/local/lib/anisguard/scripts/liaison_adapter.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/liaison_host.py
+    dst: /usr/local/lib/anisguard/scripts/liaison_host.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/liaison_station.py
+    dst: /usr/local/lib/anisguard/scripts/liaison_station.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/linux_install_transaction.py
+    dst: /usr/local/lib/anisguard/scripts/linux_install_transaction.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/live_pulse.py
+    dst: /usr/local/lib/anisguard/scripts/live_pulse.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/live_settings.py
+    dst: /usr/local/lib/anisguard/scripts/live_settings.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/long_turn_orchestrator.py
+    dst: /usr/local/lib/anisguard/scripts/long_turn_orchestrator.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/manage_client_binding.py
+    dst: /usr/local/lib/anisguard/scripts/manage_client_binding.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/manage_context_registration.py
+    dst: /usr/local/lib/anisguard/scripts/manage_context_registration.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/ordinary_chat_context.py
+    dst: /usr/local/lib/anisguard/scripts/ordinary_chat_context.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/preflight_syntax_check.py
+    dst: /usr/local/lib/anisguard/scripts/preflight_syntax_check.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/prepare_context_runtime.py
+    dst: /usr/local/lib/anisguard/scripts/prepare_context_runtime.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/probe_client_capabilities.py
+    dst: /usr/local/lib/anisguard/scripts/probe_client_capabilities.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/qualify_context_runtime.py
+    dst: /usr/local/lib/anisguard/scripts/qualify_context_runtime.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/run_liaison_circuit_breaker.py
+    dst: /usr/local/lib/anisguard/scripts/run_liaison_circuit_breaker.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/save_before_compaction.py
+    dst: /usr/local/lib/anisguard/scripts/save_before_compaction.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/shield_dependency_guard.py
+    dst: /usr/local/lib/anisguard/scripts/shield_dependency_guard.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/shield_migration_guard.py
+    dst: /usr/local/lib/anisguard/scripts/shield_migration_guard.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/shield_negative_invariants.py
+    dst: /usr/local/lib/anisguard/scripts/shield_negative_invariants.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/shield_route_auth.py
+    dst: /usr/local/lib/anisguard/scripts/shield_route_auth.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/shield_shell_injection.py
+    dst: /usr/local/lib/anisguard/scripts/shield_shell_injection.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/shield_socket_guard.py
+    dst: /usr/local/lib/anisguard/scripts/shield_socket_guard.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/spot_check_ritual.py
+    dst: /usr/local/lib/anisguard/scripts/spot_check_ritual.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/check_mcp_schema_safety.py
+    dst: /usr/local/lib/anisguard/scripts/check_mcp_schema_safety.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/fetch_static_embeddings.py
+    dst: /usr/local/lib/anisguard/scripts/fetch_static_embeddings.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/librarian.py
+    dst: /usr/local/lib/anisguard/scripts/librarian.py
+    file_info:
+      mode: 0644
+  - src: ./scripts/source-lens.sh
+    dst: /usr/local/lib/anisguard/scripts/source-lens.sh
+    file_info:
+      mode: 0755
+  - src: ./scripts/source-lens-rea.sh
+    dst: /usr/local/lib/anisguard/scripts/source-lens-rea.sh
+    file_info:
+      mode: 0755
+  - src: ./scripts/task_close_check.py
+    dst: /usr/local/lib/anisguard/scripts/task_close_check.py
+    file_info:
+      mode: 0644
+  - src: ./plugins/anisguard-antigravity/*.py
+    dst: /usr/local/lib/anisguard/plugins/anisguard-antigravity
+    file_info:
+      mode: 0644
+  - src: ./plugins/anisguard-antigravity/*.json
+    dst: /usr/local/lib/anisguard/plugins/anisguard-antigravity
+    file_info:
+      mode: 0644
+  - src: ./plugins/anisguard-antigravity/*.html
+    dst: /usr/local/lib/anisguard/plugins/anisguard-antigravity
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/dist
+    dst: /usr/local/lib/anisguard/tools/source-lens/dist
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/engines/rea/NATIVE_RUNTIME_PROVENANCE.json
+    dst: /usr/local/lib/anisguard/tools/source-lens/engines/rea/NATIVE_RUNTIME_PROVENANCE.json
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/engines/rea/UPSTREAM_PROVENANCE.json
+    dst: /usr/local/lib/anisguard/tools/source-lens/engines/rea/UPSTREAM_PROVENANCE.json
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/engines/rea/package.json
+    dst: /usr/local/lib/anisguard/tools/source-lens/engines/rea/package.json
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/engines/rea/package-lock.json
+    dst: /usr/local/lib/anisguard/tools/source-lens/engines/rea/package-lock.json
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/engines/rea/licenses/*
+    dst: /usr/local/lib/anisguard/tools/source-lens/engines/rea/licenses
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/scripts
+    dst: /usr/local/lib/anisguard/tools/source-lens/scripts
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/package.json
+    dst: /usr/local/lib/anisguard/tools/source-lens/package.json
+    file_info:
+      mode: 0644
+  - src: ./tools/source-lens/README.md
+    dst: /usr/local/lib/anisguard/tools/source-lens/README.md
+    file_info:
+      mode: 0644
+  - src: ./anisguard/*.py
+    dst: /usr/local/lib/anisguard/anisguard
+    file_info:
+      mode: 0644
+  - src: ./anisguard/core/*.py
+    dst: /usr/local/lib/anisguard/anisguard/core
+    file_info:
+      mode: 0644
+  - src: ./anisguard/controller/*.py
+    dst: /usr/local/lib/anisguard/anisguard/controller
+    file_info:
+      mode: 0644
+  - src: ./anisguard/platform/*.py
+    dst: /usr/local/lib/anisguard/anisguard/platform
+    file_info:
+      mode: 0644
+  - src: ./anisguard/liaison/*.py
+    dst: /usr/local/lib/anisguard/anisguard/liaison
+    file_info:
+      mode: 0644
+  - src: ./anisguard/sourcelens/*.py
+    dst: /usr/local/lib/anisguard/anisguard/sourcelens
+    file_info:
+      mode: 0644
+  - src: ./ui/*.html
+    dst: /usr/local/lib/anisguard/ui
+    file_info:
+      mode: 0644
+  - src: ./ui/*.js
+    dst: /usr/local/lib/anisguard/ui
+    file_info:
+      mode: 0644
+  - src: ./ui/*.css
+    dst: /usr/local/lib/anisguard/ui
+    file_info:
+      mode: 0644
+  - src: ./ui/*.png
+    dst: /usr/local/lib/anisguard/ui
+    file_info:
+      mode: 0644
+  - src: ./ui/*.py
+    dst: /usr/local/lib/anisguard/ui
+    file_info:
+      mode: 0644
+  - src: ./ui/fonts/*
+    dst: /usr/local/lib/anisguard/ui/fonts
+    file_info:
+      mode: 0644
+  - src: ./ui/modules/*
+    dst: /usr/local/lib/anisguard/ui/modules
+    file_info:
+      mode: 0644
+  - src: ./ui/vendor
+    dst: /usr/local/lib/anisguard/ui/vendor
+    file_info:
+      mode: 0644
+  - src: ./packaging/anisguard-doctor-wrapper.sh
+    dst: /usr/local/bin/anisguard-doctor
+    file_info:
+      mode: 0755
+  - src: /usr/local/lib/anisguard/gem-core
+    dst: /usr/local/bin/anisguard-core
+    type: symlink

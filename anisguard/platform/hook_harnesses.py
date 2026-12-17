@@ -1,0 +1,636 @@
+"""Declarative multi-harness hook registry for AnisGuard.
+
+Single source of truth describing how supported coding-agent harnesses locate,
+structure, invoke, and consume AnisGuard startup and capture hooks. Keeps
+host-specific schemas, runtime-path updates, output formatting, and diagnostic
+detection centralized instead of drifting across scripts.
+"""
+
+from __future__ import annotations
+
+import copy
+import re
+import shlex
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+_RELEASE_PATH_RE = re.compile(
+    r"((?:[A-Za-z]:)?[^\"'\s]+[/\\]runtime[/\\]releases[/\\]anisguard-v[0-9A-Za-z._-]+[/\\])(scripts[/\\]hook_capture\.py)"
+)
+
+HARNESS_ALIASES: dict[str, str] = {
+    "antigravity": "antigravity",
+    "codex": "codex",
+    "claude": "claude_code",
+    "claude-code": "claude_code",
+    "claude_code": "claude_code",
+    "cursor": "cursor",
+    "windsurf": "windsurf",
+    "cline": "cline",
+    "roo": "roo_code",
+    "roo-code": "roo_code",
+    "roo_code": "roo_code",
+    "opencode": "opencode",
+    "gemini": "gemini_cli",
+    "gemini-cli": "gemini_cli",
+    "gemini_cli": "gemini_cli",
+}
+_CAPTURE_ONLY_FALLBACK_HOSTS: tuple[str, ...] = ("generic", "vscode")
+
+
+@dataclass(frozen=True)
+class HarnessSpec:
+    """Declarative specification for one coding-agent hook harness."""
+
+    harness_id: str
+    display_name: str
+    workspace_config_relpath: str
+    user_config_relpath: str
+    config_format: str
+    hook_schema_style: str
+    startup_events: tuple[str, ...]
+    capture_events: tuple[str, ...]
+    output_channel: str
+    supports_pre_invocation_dedup: bool
+    supports_post_compaction_reset: bool
+    supports_reviewed_launcher: bool
+    maturity: str = "declared"
+    default_timeout_seconds: int = 20
+    capture_timeout_seconds: int = 5
+    tool_matcher: str = (
+        "read_file|view_file|write_file|edit_file|write_to_file|"
+        "replace_file_content|multi_replace_file_content|run_command"
+    )
+
+
+HOOK_HARNESSES: dict[str, HarnessSpec] = {
+    "antigravity": HarnessSpec(
+        harness_id="antigravity",
+        display_name="Antigravity",
+        workspace_config_relpath=".agents/hooks.json",
+        user_config_relpath=".gemini/antigravity/hooks.json",
+        config_format="json",
+        hook_schema_style="antigravity_grouped",
+        startup_events=("SessionStart", "PreInvocation"),
+        capture_events=("PostToolUse", "PostInvocation"),
+        output_channel="injectSteps",
+        supports_pre_invocation_dedup=True,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=True,
+        maturity="verified",
+    ),
+    "codex": HarnessSpec(
+        harness_id="codex",
+        display_name="Codex CLI",
+        workspace_config_relpath=".codex/hooks.json",
+        user_config_relpath=".codex/hooks.json",
+        config_format="json",
+        hook_schema_style="nested_hooks_object",
+        startup_events=("UserPromptSubmit",),
+        capture_events=("PostToolUse", "PreCompact", "Stop"),
+        output_channel="hookSpecificOutput",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=True,
+        maturity="verified",
+    ),
+    "claude_code": HarnessSpec(
+        harness_id="claude_code",
+        display_name="Claude Code",
+        workspace_config_relpath=".claude/settings.json",
+        user_config_relpath=".claude/settings.json",
+        config_format="json",
+        hook_schema_style="nested_hooks_object",
+        startup_events=("UserPromptSubmit",),
+        capture_events=("PostToolUse", "PreCompact", "Stop"),
+        output_channel="hookSpecificOutput",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="experimental",
+        tool_matcher="Read|Edit|Write|MultiEdit|Bash",
+    ),
+    "cursor": HarnessSpec(
+        harness_id="cursor",
+        display_name="Cursor",
+        workspace_config_relpath=".cursor/hooks.json",
+        user_config_relpath=".cursor/hooks.json",
+        config_format="json",
+        hook_schema_style="cursor_flat_events",
+        startup_events=("beforeSubmitPrompt",),
+        capture_events=("afterFileEdit", "stop"),
+        output_channel="additionalContext",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="declared",
+    ),
+    "windsurf": HarnessSpec(
+        harness_id="windsurf",
+        display_name="Windsurf",
+        workspace_config_relpath=".windsurf/hooks.json",
+        user_config_relpath=".codeium/windsurf/hooks.json",
+        config_format="json",
+        hook_schema_style="cursor_flat_events",
+        startup_events=("pre_user_prompt",),
+        capture_events=("post_write_code", "post_run_command"),
+        output_channel="additionalContext",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="declared",
+    ),
+    "cline": HarnessSpec(
+        harness_id="cline",
+        display_name="Cline",
+        workspace_config_relpath=".clinerules/hooks/anisguard-hooks.json",
+        user_config_relpath=".cline/hooks/anisguard-hooks.json",
+        config_format="json",
+        hook_schema_style="script_manifest",
+        startup_events=("UserPromptSubmit",),
+        capture_events=("PostToolUse", "TaskCancel"),
+        output_channel="contextModification",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="declared",
+    ),
+    "roo_code": HarnessSpec(
+        harness_id="roo_code",
+        display_name="Roo Code",
+        workspace_config_relpath=".roo/hooks.json",
+        user_config_relpath=".roo/hooks.json",
+        config_format="json",
+        hook_schema_style="nested_hooks_object",
+        startup_events=("UserPromptSubmit",),
+        capture_events=("PostToolUse", "Stop"),
+        output_channel="additionalContext",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="legacy_archived",
+    ),
+    "opencode": HarnessSpec(
+        harness_id="opencode",
+        display_name="OpenCode",
+        workspace_config_relpath=".opencode/anisguard-hooks.json",
+        user_config_relpath=".config/opencode/anisguard-hooks.json",
+        config_format="json",
+        hook_schema_style="script_manifest",
+        startup_events=("session.created",),
+        capture_events=("tool.execute.after", "session.idle"),
+        output_channel="additionalContext",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="declared",
+    ),
+    "gemini_cli": HarnessSpec(
+        harness_id="gemini_cli",
+        display_name="Gemini CLI",
+        workspace_config_relpath=".gemini/settings.json",
+        user_config_relpath=".gemini/settings.json",
+        config_format="json",
+        hook_schema_style="nested_hooks_object",
+        startup_events=("BeforeAgent",),
+        capture_events=("AfterTool", "PreCompress", "SessionEnd"),
+        output_channel="hookSpecificOutput",
+        supports_pre_invocation_dedup=False,
+        supports_post_compaction_reset=True,
+        supports_reviewed_launcher=False,
+        maturity="experimental",
+    ),
+}
+
+SUPPORTED_CAPTURE_HOSTS: tuple[str, ...] = tuple(
+    sorted(
+        set(HOOK_HARNESSES.keys())
+        | set(HARNESS_ALIASES.keys())
+        | set(_CAPTURE_ONLY_FALLBACK_HOSTS)
+    )
+)
+
+
+def resolve_harness_id(host: str | None) -> str:
+    """Resolve user/CLI host aliases to a canonical harness identifier."""
+    norm = str(host or "").strip().lower()
+    return HARNESS_ALIASES.get(norm, norm or "generic")
+
+
+def get_harness_spec(harness_id: str) -> HarnessSpec:
+    """Return the HarnessSpec for a registered harness or raise ValueError."""
+    canonical = resolve_harness_id(harness_id)
+    if canonical not in HOOK_HARNESSES:
+        raise ValueError(f"Unsupported hook harness: {harness_id}")
+    return HOOK_HARNESSES[canonical]
+
+
+def list_harnesses() -> list[dict[str, Any]]:
+    """Return serializable metadata for all registered hook harnesses."""
+    return [
+        {
+            "harness_id": spec.harness_id,
+            "display_name": spec.display_name,
+            "workspace_config_relpath": spec.workspace_config_relpath,
+            "user_config_relpath": spec.user_config_relpath,
+            "hook_schema_style": spec.hook_schema_style,
+            "startup_events": list(spec.startup_events),
+            "capture_events": list(spec.capture_events),
+            "output_channel": spec.output_channel,
+            "supports_pre_invocation_dedup": spec.supports_pre_invocation_dedup,
+            "supports_post_compaction_reset": spec.supports_post_compaction_reset,
+            "supports_reviewed_launcher": spec.supports_reviewed_launcher,
+            "maturity": spec.maturity,
+        }
+        for spec in HOOK_HARNESSES.values()
+    ]
+
+
+def format_startup_output(
+    host: str,
+    message: str,
+    *,
+    use_system_message: bool = False,
+    is_unavailable: bool = False,
+) -> dict[str, Any]:
+    """Format a startup context message according to the harness output channel."""
+    canonical = resolve_harness_id(host)
+    spec = HOOK_HARNESSES.get(canonical)
+    channel = spec.output_channel if spec is not None else "systemMessage"
+    if channel == "injectSteps":
+        if use_system_message:
+            return {"injectSteps": [{"systemMessage": {"systemMessage": message}}]}
+        return {"injectSteps": [{"ephemeralMessage": message}]}
+    if channel == "hookSpecificOutput":
+        if canonical == "codex" and is_unavailable:
+            return {"systemMessage": message}
+        event_name = (
+            spec.startup_events[0]
+            if spec is not None and spec.startup_events
+            else "UserPromptSubmit"
+        )
+        body = {
+            "hookEventName": event_name,
+            "additionalContext": message,
+        }
+        if canonical == "codex":
+            return {"hookSpecificOutput": body}
+        return {"continue": True, "hookSpecificOutput": body}
+    if channel == "contextModification":
+        return {"cancel": False, "contextModification": message}
+    if channel == "additionalContext":
+        return {"continue": True, "additionalContext": message}
+    return {"systemMessage": message}
+
+
+def format_capture_output(
+    host: str,
+    event_name: str,
+    *,
+    note: str | None = None,
+) -> dict[str, Any]:
+    """Format a non-blocking capture/PreCompact hook response for a harness."""
+    canonical = resolve_harness_id(host)
+    spec = HOOK_HARNESSES.get(canonical)
+    channel = spec.output_channel if spec is not None else "empty"
+    if note:
+        if canonical == "codex":
+            return {"continue": True, "systemMessage": note}
+        if channel == "injectSteps":
+            return {"injectSteps": [{"ephemeralMessage": note}]}
+        if channel == "hookSpecificOutput":
+            return {
+                "continue": True,
+                "hookSpecificOutput": {
+                    "hookEventName": event_name,
+                    "additionalContext": note,
+                },
+            }
+        if channel == "contextModification":
+            return {"cancel": False, "contextModification": note}
+        if channel == "additionalContext":
+            return {"continue": True, "additionalContext": note}
+        return {"continue": True, "systemMessage": note}
+    if canonical in {"codex", "claude_code", "gemini_cli", "roo_code"}:
+        return {"continue": True, "suppressOutput": True}
+    if canonical == "cline":
+        return {"cancel": False}
+    return {}
+
+
+def build_capture_command(
+    runtime: str | Path,
+    repo: str | Path,
+    harness_id: str,
+    event_name: str,
+    *,
+    python_exe: str = "python3",
+) -> str:
+    """Build a shell-safe capture hook command targeting the sealed runtime."""
+    canonical = resolve_harness_id(harness_id)
+    script = Path(runtime) / "scripts" / "hook_capture.py"
+    return shlex.join(
+        [
+            python_exe,
+            str(script),
+            "--event",
+            event_name,
+            "--host",
+            canonical,
+            "--repo",
+            str(Path(repo)),
+        ]
+    )
+
+
+def _canonical_capture_event(harness_event: str) -> str:
+    mapping = {
+        "PostToolUse": "PostToolUse",
+        "AfterTool": "PostToolUse",
+        "afterFileEdit": "PostToolUse",
+        "post_write_code": "PostToolUse",
+        "post_run_command": "PostToolUse",
+        "tool.execute.after": "PostToolUse",
+        "PreCompact": "PreCompact",
+        "PreCompress": "PreCompact",
+        "Stop": "Stop",
+        "stop": "Stop",
+        "SessionEnd": "Stop",
+        "TaskCancel": "Stop",
+        "session.idle": "Stop",
+        "PostInvocation": "PostInvocation",
+    }
+    return mapping.get(harness_event, "PostToolUse")
+
+
+def _render_antigravity_grouped(
+    spec: HarnessSpec,
+    repo_path: Path,
+    runtime_path: Path,
+    startup_command: str,
+    pre_invocation_command: str | None,
+    workflow_guard_path: str | Path | None,
+    python_exe: str,
+) -> dict[str, Any]:
+    ctx_group: dict[str, Any] = {
+        "SessionStart": [
+            {
+                "type": "command",
+                "command": startup_command,
+                "timeout": spec.default_timeout_seconds,
+            }
+        ],
+        "enabled": True,
+    }
+    if pre_invocation_command:
+        ctx_group["PreInvocation"] = [
+            {
+                "type": "command",
+                "command": pre_invocation_command,
+                "timeout": spec.default_timeout_seconds,
+            }
+        ]
+    wf_group: dict[str, Any] = {
+        "enabled": True,
+        "PostToolUse": [
+            {
+                "matcher": spec.tool_matcher,
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": build_capture_command(
+                            runtime_path,
+                            repo_path,
+                            spec.harness_id,
+                            "PostToolUse",
+                            python_exe=python_exe,
+                        ),
+                        "timeout": spec.capture_timeout_seconds,
+                    }
+                ],
+            }
+        ],
+    }
+    if workflow_guard_path is not None:
+        wf_group["PostInvocation"] = [
+            {
+                "type": "command",
+                "command": shlex.join(
+                    [
+                        python_exe,
+                        str(workflow_guard_path),
+                        "-Event",
+                        "PostInvocation",
+                        "-Repo",
+                        str(repo_path),
+                        "-CheckpointInterval",
+                        "30",
+                    ]
+                ),
+                "timeout": spec.capture_timeout_seconds,
+            }
+        ]
+    return {
+        "anisguard-ordinary-chat-context-v1": ctx_group,
+        "anisguard-workflow-checkpoints-v1": wf_group,
+    }
+
+
+def _render_nested_hooks(
+    spec: HarnessSpec,
+    repo_path: Path,
+    runtime_path: Path,
+    startup_command: str,
+    python_exe: str,
+) -> dict[str, Any]:
+    hooks: dict[str, Any] = {}
+    for ev in spec.startup_events:
+        hook_item: dict[str, Any] = {
+            "type": "command",
+            "command": startup_command,
+            "timeout": spec.default_timeout_seconds,
+        }
+        if spec.harness_id == "codex":
+            hook_item["additionalContextLimit"] = 0
+        hooks[ev] = [{"hooks": [hook_item]}]
+    for ev in spec.capture_events:
+        cap_ev = _canonical_capture_event(ev)
+        entry: dict[str, Any] = {
+            "hooks": [
+                {
+                    "type": "command",
+                    "command": build_capture_command(
+                        runtime_path,
+                        repo_path,
+                        spec.harness_id,
+                        cap_ev,
+                        python_exe=python_exe,
+                    ),
+                    "timeout": spec.capture_timeout_seconds,
+                }
+            ]
+        }
+        if cap_ev == "PostToolUse":
+            entry["matcher"] = spec.tool_matcher
+        hooks[ev] = [entry]
+    return {"hooks": hooks}
+
+
+def _render_cursor_flat(
+    spec: HarnessSpec,
+    repo_path: Path,
+    runtime_path: Path,
+    startup_command: str,
+    python_exe: str,
+) -> dict[str, Any]:
+    hooks_flat: dict[str, list[dict[str, Any]]] = {}
+    for ev in spec.startup_events:
+        hooks_flat[ev] = [
+            {"command": startup_command, "timeout": spec.default_timeout_seconds}
+        ]
+    for ev in spec.capture_events:
+        cap_ev = _canonical_capture_event(ev)
+        hooks_flat[ev] = [
+            {
+                "command": build_capture_command(
+                    runtime_path,
+                    repo_path,
+                    spec.harness_id,
+                    cap_ev,
+                    python_exe=python_exe,
+                ),
+                "timeout": spec.capture_timeout_seconds,
+            }
+        ]
+    return {"version": 1, "hooks": hooks_flat}
+
+
+def _render_script_manifest(
+    spec: HarnessSpec,
+    repo_path: Path,
+    runtime_path: Path,
+    startup_command: str,
+    python_exe: str,
+) -> dict[str, Any]:
+    events: dict[str, Any] = {}
+    for ev in spec.startup_events:
+        events[ev] = {
+            "command": startup_command,
+            "timeout": spec.default_timeout_seconds,
+        }
+    for ev in spec.capture_events:
+        cap_ev = _canonical_capture_event(ev)
+        events[ev] = {
+            "command": build_capture_command(
+                runtime_path,
+                repo_path,
+                spec.harness_id,
+                cap_ev,
+                python_exe=python_exe,
+            ),
+            "timeout": spec.capture_timeout_seconds,
+        }
+    return {
+        "schema_version": 1,
+        "harness": spec.harness_id,
+        "events": events,
+    }
+
+
+def render_harness_hooks(
+    harness_id: str,
+    repo: str | Path,
+    runtime: str | Path,
+    *,
+    startup_command: str,
+    pre_invocation_command: str | None = None,
+    workflow_guard_path: str | Path | None = None,
+    python_exe: str = "python3",
+) -> dict[str, Any]:
+    """Render a canonical hooks document for any registered harness."""
+    spec = get_harness_spec(harness_id)
+    repo_path = Path(repo)
+    runtime_path = Path(runtime)
+    if spec.hook_schema_style == "antigravity_grouped":
+        return _render_antigravity_grouped(
+            spec,
+            repo_path,
+            runtime_path,
+            startup_command,
+            pre_invocation_command,
+            workflow_guard_path,
+            python_exe,
+        )
+    if spec.hook_schema_style == "nested_hooks_object":
+        return _render_nested_hooks(
+            spec, repo_path, runtime_path, startup_command, python_exe
+        )
+    if spec.hook_schema_style == "cursor_flat_events":
+        return _render_cursor_flat(
+            spec, repo_path, runtime_path, startup_command, python_exe
+        )
+    return _render_script_manifest(
+        spec, repo_path, runtime_path, startup_command, python_exe
+    )
+
+
+def _rewrite_capture_commands_in_place(obj: Any, runtime_prefix: str) -> int:
+    """Recursively update sealed runtime paths for hook_capture.py commands."""
+    updated = 0
+    if isinstance(obj, dict):
+        cmd = obj.get("command")
+        if isinstance(cmd, str) and "hook_capture.py" in cmd:
+            new_cmd, n = _RELEASE_PATH_RE.subn(
+                lambda m: f"{runtime_prefix}{m.group(2)}", cmd
+            )
+            if n > 0 and new_cmd != cmd:
+                obj["command"] = new_cmd
+                updated += n
+        for val in obj.values():
+            updated += _rewrite_capture_commands_in_place(val, runtime_prefix)
+    elif isinstance(obj, list):
+        for item in obj:
+            updated += _rewrite_capture_commands_in_place(item, runtime_prefix)
+    return updated
+
+
+def update_capture_runtime_paths(
+    doc: dict[str, Any], runtime: str | Path
+) -> tuple[dict[str, Any], int]:
+    """Return a copy of hooks doc with hook_capture.py pinned to the new runtime."""
+    cloned = copy.deepcopy(doc)
+    prefix = str(Path(runtime).resolve()).rstrip("/") + "/"
+    count = _rewrite_capture_commands_in_place(cloned, prefix)
+    return cloned, count
+
+
+def detect_installed_harnesses(
+    repo: str | Path,
+    *,
+    home: str | Path | None = None,
+) -> list[dict[str, Any]]:
+    """Read-only detection of configured hook harness files in workspace and user home."""
+    repo_root = Path(repo).resolve()
+    user_home = Path(home).resolve() if home is not None else Path.home()
+    found: list[dict[str, Any]] = []
+    for spec in HOOK_HARNESSES.values():
+        ws_path = repo_root / spec.workspace_config_relpath
+        home_path = user_home / spec.user_config_relpath
+        ws_exists = ws_path.is_file() and not ws_path.is_symlink()
+        home_exists = home_path.is_file() and not home_path.is_symlink()
+        if not ws_exists and not home_exists:
+            continue
+        found.append(
+            {
+                "harness_id": spec.harness_id,
+                "display_name": spec.display_name,
+                "workspace_present": ws_exists,
+                "workspace_path": str(ws_path) if ws_exists else None,
+                "user_present": home_exists,
+                "user_path": str(home_path) if home_exists else None,
+                "supports_pre_invocation_dedup": spec.supports_pre_invocation_dedup,
+                "supports_post_compaction_reset": spec.supports_post_compaction_reset,
+            }
+        )
+    return found

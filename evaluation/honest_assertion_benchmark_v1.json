@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "name": "anisguard-honest-assertion-benchmark-v1",
+  "description": "Independent BenchmarkQED-style assertion-based evaluation across workspace-shield (16 tasks) and super-pleb (16 tasks). Tasks are authored from real cross-subsystem contracts, debugging symptoms, focused edits, policy boundaries, and negative-scope constraints without sampling targets from graph-ppr-v1.tsv.",
+  "tasks": [
+    {
+      "id": "ws-arch-01",
+      "repo": "workspace-shield",
+      "archetype": "multi_file_architecture",
+      "prompt": "Trace how cold archival packing protects existing compressed blobs, coordinates with turn routing, and restores from preimages on failure",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "cold_archive_store", "files": ["cold_archive.py"]},
+        {"group": "turn_router_trigger", "files": ["anisguard/core/turn_router.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Identifies cold archive storage and preimage safety logic", "any_of_files": ["cold_archive.py"]},
+        {"id": "a2", "description": "Identifies automatic turn router compaction trigger", "any_of_files": ["anisguard/core/turn_router.py"]}
+      ],
+      "relevant_files": ["cold_archive.py", "anisguard/core/turn_router.py", "anisguard/core/adaptive_lod.py", "tests/test_wave1_memory_and_packaging_safety.py"]
+    },
+    {
+      "id": "ws-arch-02",
+      "repo": "workspace-shield",
+      "archetype": "multi_file_architecture",
+      "prompt": "How do the C++ tier circuit header and Python circuit compiler keep cue extraction and gear routing aligned",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "native_circuit", "files": ["src/core/compiled_tier_circuit.hpp"]},
+        {"group": "python_circuit", "files": ["anisguard/controller/context_controller_circuit.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers native C++ tier circuit evaluator", "any_of_files": ["src/core/compiled_tier_circuit.hpp"]},
+        {"id": "a2", "description": "Covers Python circuit compiler and cue extractor", "any_of_files": ["anisguard/controller/context_controller_circuit.py"]}
+      ],
+      "relevant_files": ["src/core/compiled_tier_circuit.hpp", "anisguard/controller/context_controller_circuit.py", "gem-core.cpp", "scripts/ordinary_chat_context.py"]
+    },
+    {
+      "id": "ws-arch-03",
+      "repo": "workspace-shield",
+      "archetype": "multi_file_architecture",
+      "prompt": "Explain how SourceLens resolves Python imports and large C++ include directives into the SQLite library and generation-verified PPR graph sidecar",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "sourcelens_ts", "files": ["tools/source-lens/src/resolve.ts", "tools/source-lens/src/graph.ts"]},
+        {"group": "library_publish", "files": ["anisguard/core/repository_library.py"]},
+        {"group": "native_graph_reader", "files": ["src/core/graph_pagerank.hpp"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers SourceLens TS resolution or graph extraction", "any_of_files": ["tools/source-lens/src/resolve.ts", "tools/source-lens/src/graph.ts"]},
+        {"id": "a2", "description": "Covers repository library build and sidecar publication", "any_of_files": ["anisguard/core/repository_library.py"]},
+        {"id": "a3", "description": "Covers C++ PageRank sidecar reader", "any_of_files": ["src/core/graph_pagerank.hpp"]}
+      ],
+      "relevant_files": ["tools/source-lens/src/resolve.ts", "tools/source-lens/src/graph.ts", "anisguard/core/repository_library.py", "src/core/graph_pagerank.hpp", "anisguard/core/source_graph.py", "anisguard/core/exploratory_diffusion.py"]
+    },
+    {
+      "id": "ws-arch-04",
+      "repo": "workspace-shield",
+      "archetype": "multi_file_architecture",
+      "prompt": "Trace how PostToolUse and PreCompact hook capture feed token budget tracking, per-session cache epoch bumps, and Turn-1 Adaptive LOD reload",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "hook_capture", "files": ["scripts/hook_capture.py"]},
+        {"group": "token_budget", "files": ["anisguard/core/token_budget.py"]},
+        {"group": "ordinary_startup", "files": ["scripts/ordinary_chat_context.py", "anisguard/core/adaptive_lod.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers hook capture PreCompact handling", "any_of_files": ["scripts/hook_capture.py"]},
+        {"id": "a2", "description": "Covers token budget and cache epoch state", "any_of_files": ["anisguard/core/token_budget.py"]},
+        {"id": "a3", "description": "Covers ordinary chat LOD reload", "any_of_files": ["scripts/ordinary_chat_context.py", "anisguard/core/adaptive_lod.py"]}
+      ],
+      "relevant_files": ["scripts/hook_capture.py", "anisguard/core/token_budget.py", "scripts/ordinary_chat_context.py", "anisguard/core/adaptive_lod.py", "anisguard/core/elastic_budget.py"]
+    },
+    {
+      "id": "ws-arch-05",
+      "repo": "workspace-shield",
+      "archetype": "multi_file_architecture",
+      "prompt": "Trace how online PDGD weights update in Python, persist global empirical shrinkage priors, and load inside the native continuous ranker",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "python_pdgd", "files": ["unified_learning.py"]},
+        {"group": "native_ranker", "files": ["src/core/continuous_ranker.hpp"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers unified_learning PDGD optimizer and global prior", "any_of_files": ["unified_learning.py"]},
+        {"id": "a2", "description": "Covers native continuous ranker weight loader", "any_of_files": ["src/core/continuous_ranker.hpp"]}
+      ],
+      "relevant_files": ["unified_learning.py", "src/core/continuous_ranker.hpp", "gem-core.cpp", "anisguard/core/turn_router.py", "scripts/hook_capture.py"]
+    },
+    {
+      "id": "ws-debug-01",
+      "repo": "workspace-shield",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "Users report that after editing a handful of files the mmap retrieval scores drift compared to rebuilding the index from scratch",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "native_overlay", "files": ["gem-core.cpp"]},
+        {"group": "mmap_loader", "files": ["src/core/mmap_index.hpp"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces gem-core hot overlay patching and BM25 scoring", "any_of_files": ["gem-core.cpp"]},
+        {"id": "a2", "description": "Surfaces AGMMAP01 binary index reader", "any_of_files": ["src/core/mmap_index.hpp"]}
+      ],
+      "relevant_files": ["gem-core.cpp", "src/core/mmap_index.hpp", "src/core/continuous_ranker.hpp"]
+    },
+    {
+      "id": "ws-debug-02",
+      "repo": "workspace-shield",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "Why would a markdown block trimmed to a strict byte limit occasionally spill over by three bytes when a fenced snippet ends right at the boundary",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "lod_trimmer", "files": ["anisguard/core/adaptive_lod.py"]},
+        {"group": "hook_combiner", "files": ["scripts/ordinary_chat_context.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces adaptive LOD line boundary trimmer", "any_of_files": ["anisguard/core/adaptive_lod.py"]}
+      ],
+      "relevant_files": ["anisguard/core/adaptive_lod.py", "scripts/ordinary_chat_context.py"]
+    },
+    {
+      "id": "ws-debug-03",
+      "repo": "workspace-shield",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "Non-ASCII international filenames saved in learning path boosts fail to match during native reciprocal rank fusion",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "native_rrf_json", "files": ["src/core/hybrid_rrf.hpp"]},
+        {"group": "python_learning_json", "files": ["unified_learning.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces native hybrid RRF JSON decoder", "any_of_files": ["src/core/hybrid_rrf.hpp"]},
+        {"id": "a2", "description": "Surfaces Python unified learning persistence", "any_of_files": ["unified_learning.py"]}
+      ],
+      "relevant_files": ["src/core/hybrid_rrf.hpp", "unified_learning.py", "gem-core.cpp"]
+    },
+    {
+      "id": "ws-debug-04",
+      "repo": "workspace-shield",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "A retracted fix playbook stopped showing up from SQLite but still leaked into prompts from the markdown patterns file",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "playbook_grounding", "files": ["anisguard/core/repository_library.py"]},
+        {"group": "playbook_recall", "files": ["anisguard/core/adaptive_lod.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces repository library verified playbook retraction", "any_of_files": ["anisguard/core/repository_library.py"]},
+        {"id": "a2", "description": "Surfaces adaptive LOD playbook recall fusion", "any_of_files": ["anisguard/core/adaptive_lod.py"]}
+      ],
+      "relevant_files": ["anisguard/core/repository_library.py", "anisguard/core/adaptive_lod.py", "scripts/hook_capture.py"]
+    },
+    {
+      "id": "ws-edit-01",
+      "repo": "workspace-shield",
+      "archetype": "focused_symbol_edit",
+      "prompt": "Update optimizeEvidenceBundleOrder in src/core/bundle_optimizer.hpp to adjust pairwise redundancy weight",
+      "expect_strict_compiler": true,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "bundle_optimizer", "files": ["src/core/bundle_optimizer.hpp"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Directly delivers bundle_optimizer.hpp", "any_of_files": ["src/core/bundle_optimizer.hpp"]}
+      ],
+      "relevant_files": ["src/core/bundle_optimizer.hpp", "gem-core.cpp", "src/core/continuous_ranker.hpp"]
+    },
+    {
+      "id": "ws-edit-02",
+      "repo": "workspace-shield",
+      "archetype": "focused_symbol_edit",
+      "prompt": "Inspect redact_secrets and SecretRule patterns inside anisguard/core/secret_guard.py",
+      "expect_strict_compiler": true,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "secret_guard", "files": ["anisguard/core/secret_guard.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Directly delivers secret_guard.py", "any_of_files": ["anisguard/core/secret_guard.py"]}
+      ],
+      "relevant_files": ["anisguard/core/secret_guard.py", "working_set.py", "scripts/hook_capture.py"]
+    },
+    {
+      "id": "ws-edit-03",
+      "repo": "workspace-shield",
+      "archetype": "focused_symbol_edit",
+      "prompt": "Fix format_statusline and collect_statusline health states in anisguard/core/live_pulse.py",
+      "expect_strict_compiler": true,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "live_pulse", "files": ["anisguard/core/live_pulse.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Directly delivers live_pulse.py", "any_of_files": ["anisguard/core/live_pulse.py"]}
+      ],
+      "relevant_files": ["anisguard/core/live_pulse.py", "anisguard/core/token_budget.py"]
+    },
+    {
+      "id": "ws-policy-01",
+      "repo": "workspace-shield",
+      "archetype": "contract_and_policy_audit",
+      "prompt": "Audit how portable release archives and Debian nfpm packaging keep Python import closure synchronized with sealed runtime scripts",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "portable_packager", "files": ["scripts/package_release.py"]},
+        {"group": "debian_nfpm", "files": ["packaging/nfpm.yaml"]},
+        {"group": "runtime_sealer", "files": ["scripts/prepare_context_runtime.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces package_release.py allowlist and closure check", "any_of_files": ["scripts/package_release.py"]},
+        {"id": "a2", "description": "Surfaces packaging/nfpm.yaml recipe or runtime sealer", "any_of_files": ["packaging/nfpm.yaml", "scripts/prepare_context_runtime.py"]}
+      ],
+      "relevant_files": ["scripts/package_release.py", "packaging/nfpm.yaml", "scripts/prepare_context_runtime.py", "scripts/check_windows_compat.py"]
+    },
+    {
+      "id": "ws-policy-02",
+      "repo": "workspace-shield",
+      "archetype": "contract_and_policy_audit",
+      "prompt": "Check secret scanning and observer read-only write refusal boundaries across working set receipts, native checkpoint writers, and plugin installation",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "working_set_receipts", "files": ["working_set.py"]},
+        {"group": "secret_rules", "files": ["anisguard/core/secret_guard.py"]},
+        {"group": "plugin_installer", "files": ["plugins/anisguard-antigravity/install_plugin.py", "plugins/anisguard-antigravity/mcp_app_server.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces working_set checkpoint receipt guard or secret_guard", "any_of_files": ["working_set.py", "anisguard/core/secret_guard.py"]},
+        {"id": "a2", "description": "Surfaces plugin installer or native checkpoint boundary", "any_of_files": ["plugins/anisguard-antigravity/install_plugin.py", "plugins/anisguard-antigravity/mcp_app_server.py", "gem-core.cpp"]}
+      ],
+      "relevant_files": ["working_set.py", "anisguard/core/secret_guard.py", "plugins/anisguard-antigravity/install_plugin.py", "plugins/anisguard-antigravity/mcp_app_server.py", "gem-core.cpp"]
+    },
+    {
+      "id": "ws-neg-01",
+      "repo": "workspace-shield",
+      "archetype": "negative_scope_constraint",
+      "prompt": "Inspect multi-harness hook rendering and output channels in hook_harnesses.py without touching server.py or launcher.py",
+      "expect_strict_compiler": false,
+      "negated_targets": ["server.py", "launcher.py"],
+      "relevant_groups": [
+        {"group": "harness_registry", "files": ["anisguard/platform/hook_harnesses.py"]},
+        {"group": "runtime_registration", "files": ["anisguard/platform/runtime_registration.py"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces hook_harnesses.py", "any_of_files": ["anisguard/platform/hook_harnesses.py"]}
+      ],
+      "relevant_files": ["anisguard/platform/hook_harnesses.py", "anisguard/platform/runtime_registration.py", "scripts/hook_capture.py"]
+    },
+    {
+      "id": "ws-neg-02",
+      "repo": "workspace-shield",
+      "archetype": "negative_scope_constraint",
+      "prompt": "Review FlyHash binary projection and population count portability in flyhash_experiment.hpp; do not modify cold_archive.py",
+      "expect_strict_compiler": false,
+      "negated_targets": ["cold_archive.py"],
+      "relevant_groups": [
+        {"group": "flyhash", "files": ["src/core/flyhash_experiment.hpp"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces flyhash_experiment.hpp", "any_of_files": ["src/core/flyhash_experiment.hpp"]}
+      ],
+      "relevant_files": ["src/core/flyhash_experiment.hpp", "src/core/continuous_ranker.hpp", "gem-core.cpp"]
+    },
+    {
+      "id": "sp-arch-01",
+      "repo": "super-pleb",
+      "archetype": "multi_file_architecture",
+      "prompt": "Trace how renderer chat messages flow across the preload bridge into main conversation service and tool loop execution",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "renderer_chat", "files": ["apps/desktop/src/renderer/chat-coordinator.ts", "apps/desktop/src/renderer/App.tsx"]},
+        {"group": "preload_ipc", "files": ["apps/desktop/src/preload/index.ts", "apps/desktop/src/shared/ipc.ts"]},
+        {"group": "main_service", "files": ["apps/desktop/src/main/conversation-service.ts", "apps/desktop/src/main/tool-loop.ts"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers renderer chat coordinator", "any_of_files": ["apps/desktop/src/renderer/chat-coordinator.ts", "apps/desktop/src/renderer/App.tsx"]},
+        {"id": "a2", "description": "Covers main conversation service or tool loop", "any_of_files": ["apps/desktop/src/main/conversation-service.ts", "apps/desktop/src/main/tool-loop.ts"]},
+        {"id": "a3", "description": "Covers preload or shared IPC contract", "any_of_files": ["apps/desktop/src/preload/index.ts", "apps/desktop/src/shared/ipc.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/renderer/chat-coordinator.ts", "apps/desktop/src/renderer/App.tsx", "apps/desktop/src/preload/index.ts", "apps/desktop/src/shared/ipc.ts", "apps/desktop/src/main/conversation-service.ts", "apps/desktop/src/main/tool-loop.ts"]
+    },
+    {
+      "id": "sp-arch-02",
+      "repo": "super-pleb",
+      "archetype": "multi_file_architecture",
+      "prompt": "Explain how Super Pleb launches bundled AnisGuard, binds shield memory, and renders SuperMemoryPanel suitcase lanes",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "launcher_shield", "files": ["apps/desktop/src/main/anisguard-launcher.ts", "apps/desktop/src/main/shield.ts"]},
+        {"group": "super_memory_main", "files": ["apps/desktop/src/main/super-memory.ts"]},
+        {"group": "super_memory_ui", "files": ["apps/desktop/src/renderer/components/SuperMemoryPanel.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers AnisGuard launcher or shield adapter", "any_of_files": ["apps/desktop/src/main/anisguard-launcher.ts", "apps/desktop/src/main/shield.ts"]},
+        {"id": "a2", "description": "Covers super-memory service or panel", "any_of_files": ["apps/desktop/src/main/super-memory.ts", "apps/desktop/src/renderer/components/SuperMemoryPanel.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/anisguard-launcher.ts", "apps/desktop/src/main/shield.ts", "apps/desktop/src/main/super-memory.ts", "apps/desktop/src/renderer/components/SuperMemoryPanel.tsx", "apps/desktop/src/main/index.ts"]
+    },
+    {
+      "id": "sp-arch-03",
+      "repo": "super-pleb",
+      "archetype": "multi_file_architecture",
+      "prompt": "Trace how multi-agent orchestration isolates parallel git worktrees, validates tool arguments, and prompts interactive action approval cards",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "orchestrator", "files": ["apps/desktop/src/main/orchestrator.ts", "apps/desktop/src/main/worktree-manager.ts"]},
+        {"group": "validation", "files": ["apps/desktop/src/main/tool-validation.ts", "apps/desktop/src/main/tool-loop.ts"]},
+        {"group": "approval_ui", "files": ["apps/desktop/src/renderer/components/ActionApprovalCard.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers orchestrator or worktree manager", "any_of_files": ["apps/desktop/src/main/orchestrator.ts", "apps/desktop/src/main/worktree-manager.ts"]},
+        {"id": "a2", "description": "Covers approval card or tool validation", "any_of_files": ["apps/desktop/src/renderer/components/ActionApprovalCard.tsx", "apps/desktop/src/main/tool-validation.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/orchestrator.ts", "apps/desktop/src/main/worktree-manager.ts", "apps/desktop/src/main/tool-validation.ts", "apps/desktop/src/main/tool-loop.ts", "apps/desktop/src/renderer/components/ActionApprovalCard.tsx"]
+    },
+    {
+      "id": "sp-arch-04",
+      "repo": "super-pleb",
+      "archetype": "multi_file_architecture",
+      "prompt": "How does the integrated terminal PTY backend connect through shared terminal contracts to the renderer terminal panel",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "pty_main", "files": ["apps/desktop/src/main/terminal-service.ts"]},
+        {"group": "terminal_shared", "files": ["apps/desktop/src/shared/terminal.ts"]},
+        {"group": "terminal_ui", "files": ["apps/desktop/src/renderer/components/TerminalPanel.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers main terminal PTY service", "any_of_files": ["apps/desktop/src/main/terminal-service.ts"]},
+        {"id": "a2", "description": "Covers renderer TerminalPanel or shared types", "any_of_files": ["apps/desktop/src/renderer/components/TerminalPanel.tsx", "apps/desktop/src/shared/terminal.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/terminal-service.ts", "apps/desktop/src/renderer/components/TerminalPanel.tsx", "apps/desktop/src/shared/terminal.ts", "apps/desktop/src/preload/index.ts"]
+    },
+    {
+      "id": "sp-arch-05",
+      "repo": "super-pleb",
+      "archetype": "multi_file_architecture",
+      "prompt": "Trace how Solana swap execution coordinates Phantom wallet handoff with supervised financial checks and market screener selection",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "phantom_handoff", "files": ["apps/desktop/src/main/finance/phantom-handoff.ts"]},
+        {"group": "supervised_finance", "files": ["apps/desktop/src/main/finance/supervised-execution.ts", "apps/desktop/src/main/finance/financial-service.ts"]},
+        {"group": "market_ui", "files": ["apps/desktop/src/renderer/components/MarketScreenerTable.tsx", "apps/desktop/src/renderer/components/MarketPairWorkspace.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Covers Phantom handoff or financial service", "any_of_files": ["apps/desktop/src/main/finance/phantom-handoff.ts", "apps/desktop/src/main/finance/financial-service.ts"]},
+        {"id": "a2", "description": "Covers supervised execution or market UI", "any_of_files": ["apps/desktop/src/main/finance/supervised-execution.ts", "apps/desktop/src/renderer/components/MarketScreenerTable.tsx", "apps/desktop/src/renderer/components/MarketPairWorkspace.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/finance/phantom-handoff.ts", "apps/desktop/src/main/finance/supervised-execution.ts", "apps/desktop/src/main/finance/financial-service.ts", "apps/desktop/src/renderer/components/MarketScreenerTable.tsx", "apps/desktop/src/renderer/components/MarketPairWorkspace.tsx"]
+    },
+    {
+      "id": "sp-debug-01",
+      "repo": "super-pleb",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "Prompt payload sizes grow rapidly after several tool responses instead of compacting verbose outputs before calling the model",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "economizer", "files": ["apps/desktop/src/main/token-economizer.ts"]},
+        {"group": "model_client", "files": ["apps/desktop/src/main/tool-loop.ts", "apps/desktop/src/main/deepseek.ts"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces token-economizer compression logic", "any_of_files": ["apps/desktop/src/main/token-economizer.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/token-economizer.ts", "apps/desktop/src/main/tool-loop.ts", "apps/desktop/src/main/deepseek.ts", "apps/desktop/src/main/conversation-service.ts"]
+    },
+    {
+      "id": "sp-debug-02",
+      "repo": "super-pleb",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "The off-peak API discount countdown indicator shows the wrong UTC window transition in the header",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "pricing_logic", "files": ["apps/desktop/src/shared/deepseek-pricing-window.ts"]},
+        {"group": "pricing_badge", "files": ["apps/desktop/src/renderer/components/DeepSeekPricingBadge.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces pricing window calculation or badge component", "any_of_files": ["apps/desktop/src/shared/deepseek-pricing-window.ts", "apps/desktop/src/renderer/components/DeepSeekPricingBadge.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/shared/deepseek-pricing-window.ts", "apps/desktop/src/renderer/components/DeepSeekPricingBadge.tsx", "apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-debug-03",
+      "repo": "super-pleb",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "Voice microphone dictation captures audio in the chat composer but fails to hand transcription back cleanly",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "voice_main", "files": ["apps/desktop/src/main/voice-input.ts"]},
+        {"group": "voice_ui", "files": ["apps/desktop/src/renderer/components/ChatVoiceAndTools.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces voice-input main module or ChatVoiceAndTools", "any_of_files": ["apps/desktop/src/main/voice-input.ts", "apps/desktop/src/renderer/components/ChatVoiceAndTools.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/voice-input.ts", "apps/desktop/src/renderer/components/ChatVoiceAndTools.tsx", "apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-debug-04",
+      "repo": "super-pleb",
+      "archetype": "ambiguous_symptom_debug",
+      "prompt": "Switching between ask, plan, and agent permissions fails to restrict edits properly across main and renderer",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "specialist_shared", "files": ["apps/desktop/src/shared/specialist-modes.ts", "apps/desktop/src/main/specialist-modes.ts"]},
+        {"group": "specialist_ui", "files": ["apps/desktop/src/renderer/components/SpecialistModePicker.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces specialist-modes permission model", "any_of_files": ["apps/desktop/src/shared/specialist-modes.ts", "apps/desktop/src/main/specialist-modes.ts"]},
+        {"id": "a2", "description": "Surfaces SpecialistModePicker UI", "any_of_files": ["apps/desktop/src/renderer/components/SpecialistModePicker.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/shared/specialist-modes.ts", "apps/desktop/src/main/specialist-modes.ts", "apps/desktop/src/renderer/components/SpecialistModePicker.tsx"]
+    },
+    {
+      "id": "sp-edit-01",
+      "repo": "super-pleb",
+      "archetype": "focused_symbol_edit",
+      "prompt": "Fix cascade and fan pane arrangement logic inside WindowManager.tsx",
+      "expect_strict_compiler": true,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "window_manager", "files": ["apps/desktop/src/renderer/components/WindowManager.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Directly delivers WindowManager.tsx", "any_of_files": ["apps/desktop/src/renderer/components/WindowManager.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/renderer/components/WindowManager.tsx", "apps/desktop/src/renderer/App.tsx"]
+    },
+    {
+      "id": "sp-edit-02",
+      "repo": "super-pleb",
+      "archetype": "focused_symbol_edit",
+      "prompt": "Inspect MCP server discovery and stdio invocation inside apps/desktop/src/main/mcp.ts",
+      "expect_strict_compiler": true,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "mcp_client", "files": ["apps/desktop/src/main/mcp.ts"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Directly delivers main/mcp.ts", "any_of_files": ["apps/desktop/src/main/mcp.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/mcp.ts", "apps/desktop/src/main/tool-loop.ts"]
+    },
+    {
+      "id": "sp-edit-03",
+      "repo": "super-pleb",
+      "archetype": "focused_symbol_edit",
+      "prompt": "Update SourceLensPanel.tsx graph explorer layout and node click inspection",
+      "expect_strict_compiler": true,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "sourcelens_panel", "files": ["apps/desktop/src/renderer/components/SourceLensPanel.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Directly delivers SourceLensPanel.tsx", "any_of_files": ["apps/desktop/src/renderer/components/SourceLensPanel.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/renderer/components/SourceLensPanel.tsx", "apps/desktop/src/main/shield.ts"]
+    },
+    {
+      "id": "sp-policy-01",
+      "repo": "super-pleb",
+      "archetype": "contract_and_policy_audit",
+      "prompt": "Review Super Pleb project genesis architecture invariants and core memory rules alongside Electron main window security setup",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "memory_invariants", "files": [".agents/memory/project_genesis.md", ".agents/memory/core_memory.md"]},
+        {"group": "electron_main", "files": ["apps/desktop/src/main/index.ts", "apps/desktop/src/preload/index.ts"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces project_genesis or core_memory invariants", "any_of_files": [".agents/memory/project_genesis.md", ".agents/memory/core_memory.md"]},
+        {"id": "a2", "description": "Surfaces Electron main or preload security setup", "any_of_files": ["apps/desktop/src/main/index.ts", "apps/desktop/src/preload/index.ts"]}
+      ],
+      "relevant_files": [".agents/memory/project_genesis.md", ".agents/memory/core_memory.md", "apps/desktop/src/main/index.ts", "apps/desktop/src/preload/index.ts"]
+    },
+    {
+      "id": "sp-policy-02",
+      "repo": "super-pleb",
+      "archetype": "contract_and_policy_audit",
+      "prompt": "Audit multi-chart market desk research coordination across MarketPairWorkspace and MultiChartResearchGrid",
+      "expect_strict_compiler": false,
+      "negated_targets": [],
+      "relevant_groups": [
+        {"group": "pair_workspace", "files": ["apps/desktop/src/renderer/components/MarketPairWorkspace.tsx"]},
+        {"group": "multi_chart", "files": ["apps/desktop/src/renderer/components/MultiChartResearchGrid.tsx"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces MarketPairWorkspace.tsx", "any_of_files": ["apps/desktop/src/renderer/components/MarketPairWorkspace.tsx"]},
+        {"id": "a2", "description": "Surfaces MultiChartResearchGrid.tsx", "any_of_files": ["apps/desktop/src/renderer/components/MultiChartResearchGrid.tsx"]}
+      ],
+      "relevant_files": ["apps/desktop/src/renderer/components/MarketPairWorkspace.tsx", "apps/desktop/src/renderer/components/MultiChartResearchGrid.tsx", "apps/desktop/src/renderer/components/MarketScreenerTable.tsx"]
+    },
+    {
+      "id": "sp-neg-01",
+      "repo": "super-pleb",
+      "archetype": "negative_scope_constraint",
+      "prompt": "Inspect DeepSeek streaming response parsing in deepseek.ts and deepseek-responses.ts; do not touch WindowManager.tsx",
+      "expect_strict_compiler": false,
+      "negated_targets": ["WindowManager.tsx"],
+      "relevant_groups": [
+        {"group": "deepseek_client", "files": ["apps/desktop/src/main/deepseek.ts", "apps/desktop/src/main/deepseek-responses.ts"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces deepseek client or response parser", "any_of_files": ["apps/desktop/src/main/deepseek.ts", "apps/desktop/src/main/deepseek-responses.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/deepseek.ts", "apps/desktop/src/main/deepseek-responses.ts"]
+    },
+    {
+      "id": "sp-neg-02",
+      "repo": "super-pleb",
+      "archetype": "negative_scope_constraint",
+      "prompt": "Inspect git worktree isolation in worktree-manager.ts without modifying phantom-handoff.ts",
+      "expect_strict_compiler": false,
+      "negated_targets": ["phantom-handoff.ts"],
+      "relevant_groups": [
+        {"group": "worktree_mgr", "files": ["apps/desktop/src/main/worktree-manager.ts"]}
+      ],
+      "required_assertions": [
+        {"id": "a1", "description": "Surfaces worktree-manager.ts", "any_of_files": ["apps/desktop/src/main/worktree-manager.ts"]}
+      ],
+      "relevant_files": ["apps/desktop/src/main/worktree-manager.ts", "apps/desktop/src/main/orchestrator.ts"]
+    }
+  ]
+}

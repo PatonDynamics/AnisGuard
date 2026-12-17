@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnisGuard Feature Contract"
+  short_description: "Trace UI controls through every runtime layer"
+  default_prompt: "Use $anisguard-feature-contract to audit this feature from the UI through both platform backends."
