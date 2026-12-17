@@ -685,12 +685,21 @@
       "aria-label",
       "Source relation graph. Use the adjacent source list for keyboard access.",
     );
-    // Cytoscape handles wheel zoom when unlocked. Keep Ctrl/Cmd zoom available
-    // when locked and send ordinary wheel gestures to the scrollable dialog.
+    // Cytoscape handles wheel zoom when unlocked. If its post-scroll lockout
+    // ignores a wheel event without preventDefault(), keep the dialog from
+    // scrolling out from under the cursor and apply the zoom step directly.
+    // Keep Ctrl/Cmd zoom available when locked and send ordinary wheel gestures
+    // to the scrollable dialog.
     state.canvas.addEventListener(
       "wheel",
       (event) => {
-        if (state.wheelZoom) return;
+        if (state.wheelZoom) {
+          if (!event.defaultPrevented && state.cy && event.deltaY !== 0) {
+            event.preventDefault();
+            zoom(state, event.deltaY < 0 ? 1.15 : 0.87);
+          }
+          return;
+        }
         if (event.ctrlKey || event.metaKey) {
           if (!state.cy) return;
           event.preventDefault();

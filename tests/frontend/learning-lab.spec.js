@@ -256,10 +256,21 @@ for (const viewport of [
       .poll(() => page.evaluate(() => window.scrollY))
       .toBeGreaterThan(before);
     await page.keyboard.press("Control+End");
-    await expect(page.locator("footer a")).toBeInViewport();
+    await expect(page.locator("footer a")).toBeInViewport({ timeout: 15000 });
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            () =>
+              window.scrollY + window.innerHeight >=
+              document.documentElement.scrollHeight - 4,
+          ),
+        { timeout: 15000 },
+      )
+      .toBe(true);
     await page.locator("footer a").focus();
     await page.keyboard.press("Enter");
-    await expect(page.locator("h1")).toBeInViewport();
+    await expect(page.locator("h1")).toBeInViewport({ timeout: 15000 });
     await page
       .locator("#request-text")
       .fill("Inspect exploration_limit current gap ceiling in engine.py.");

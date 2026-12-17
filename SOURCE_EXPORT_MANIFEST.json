@@ -225,11 +225,11 @@
       "source_sha256": "bdde478ed6e097eea681c3ba1cf5813ca0787329147d3874ff4891b21b00a44b"
     },
     {
-      "bytes": 527,
+      "bytes": 531,
       "mode": "100644",
-      "output_sha256": "f7285b6981c456f5cfa8e02430b89f3d074d908c8ebbe857b709ff17df55997e",
+      "output_sha256": "846905e8d9a2175927bb6f63b4c60fec8d0797c9ba7c21116b608c20a2751fcb",
       "path": ".github/dependabot.yml",
-      "source_sha256": "f7285b6981c456f5cfa8e02430b89f3d074d908c8ebbe857b709ff17df55997e"
+      "source_sha256": "846905e8d9a2175927bb6f63b4c60fec8d0797c9ba7c21116b608c20a2751fcb"
     },
     {
       "bytes": 7149,
@@ -1179,7 +1179,7 @@
     {
       "bytes": 200831,
       "mode": "100644",
-      "output_sha256": "d20801541e385a1a1270345dde117ada11f5a4710a924f3ab553ecba223e18ec",
+      "output_sha256": "ac7e5a8c40413bebf500ddb1f85cd526ef6f2f7d7e981e7ff7ca3b1a08f59a00",
       "path": "capability_ledger.json",
       "source_sha256": "4ed4aa19b73ff7a8fce1078ddece3efc6e4e597cbf5ee4cb659573caf8eb90da"
     },
@@ -1368,7 +1368,7 @@
     {
       "bytes": 28181,
       "mode": "100644",
-      "output_sha256": "a7c7faa352627e99446b8ff9a3a4faec1b9ecc126d4bb16fbbd605c93c5d3a03",
+      "output_sha256": "60f07ba9e172d4434f5ca2c9dec2cbe191728c3ec9abe6937f54acec5e8487e3",
       "path": "docs/ANISGUARD_MASTER_TODO.md",
       "source_sha256": "2cadd928b4efe48ddb431ada9f82eb249fb185497fc113c0d6d0a279e7f3f71f"
     },
@@ -1410,7 +1410,7 @@
     {
       "bytes": 28374,
       "mode": "100644",
-      "output_sha256": "b9c55d24d661c11256b4d1a6d503023b7e0d5cb846cb9cbbe0f8859db426c511",
+      "output_sha256": "663e0b37e4b790cce73522f7ad813d1c5328f25751f51f91ba6a2afbb9b0d4f6",
       "path": "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md",
       "source_sha256": "5a7552211e1c118551babab016bae06144318ee986e7bf35ee0aa73b574d6848"
     },
@@ -2955,11 +2955,11 @@
       "source_sha256": "845ce77c59ffdcb1b3c0fd11db933ecfcabab794ccbba8f86b884ec788882969"
     },
     {
-      "bytes": 21767,
+      "bytes": 22068,
       "mode": "100644",
-      "output_sha256": "746183a0b6b8aef92f426bec11a80ad7bd9e9483856667317688b7355d9757a7",
+      "output_sha256": "d562362c441d60c2d8de086d0f660ebe0dd57f08cdea523da67b85dc66084332",
       "path": "tests/frontend/learning-lab.spec.js",
-      "source_sha256": "746183a0b6b8aef92f426bec11a80ad7bd9e9483856667317688b7355d9757a7"
+      "source_sha256": "d562362c441d60c2d8de086d0f660ebe0dd57f08cdea523da67b85dc66084332"
     },
     {
       "bytes": 2046,
@@ -6021,11 +6021,11 @@
       "source_sha256": "a4ca63eb760a7808aa9fb200e208888b05fa8468f8ad48347964bb27004305cc"
     },
     {
-      "bytes": 77816,
+      "bytes": 78205,
       "mode": "100644",
-      "output_sha256": "3466148d2bbb49ae3d51f0484c6d196fba265729fc30c3c08d23db2261c67f94",
+      "output_sha256": "9d1ea4f6495b79415216f4f19a87c8c73204293cbad747609a69c5be98c5c109",
       "path": "ui/project-flow.js",
-      "source_sha256": "3466148d2bbb49ae3d51f0484c6d196fba265729fc30c3c08d23db2261c67f94"
+      "source_sha256": "9d1ea4f6495b79415216f4f19a87c8c73204293cbad747609a69c5be98c5c109"
     },
     {
       "bytes": 11968,
@@ -6309,7 +6309,7 @@
     },
     {
       "bytes": 28181,
-      "output_sha256": "a7c7faa352627e99446b8ff9a3a4faec1b9ecc126d4bb16fbbd605c93c5d3a03",
+      "output_sha256": "60f07ba9e172d4434f5ca2c9dec2cbe191728c3ec9abe6937f54acec5e8487e3",
       "path": "docs/ANISGUARD_MASTER_TODO.md"
     },
     {
@@ -6503,7 +6503,7 @@
   "privacy_boundary": "local candidate only; no independent credential or comprehensive PII clearance",
   "redaction_map_sha256": "d95de5f497891a352b5c841bc3b5e5323c898ff11bf8f246a575457a1a4c2f55",
   "schema_version": 1,
-  "source_commit": "05437f99f9b8c9bf0177d3b1a3b3d5ff99a50f93",
+  "source_commit": "d1d336c689171a27a609e23fc1dc122e4e1fc5a1",
   "source_state": "tracked_worktree_overlay_plus_exact_untracked_includes",
   "transformations": [
     {
