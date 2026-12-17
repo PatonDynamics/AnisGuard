@@ -1,5 +1,5 @@
 pywebview==6.2.1
-pycairo==1.25.1; sys_platform == 'linux'
+pycairo==1.29.2; sys_platform == 'linux'
 pythonnet==3.1.0; sys_platform == 'win32'
 pyinstaller==6.21.0
 mcp==1.30.0

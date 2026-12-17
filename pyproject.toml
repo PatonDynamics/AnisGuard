@@ -12,7 +12,7 @@ license = "MIT"
 dependencies = []
 
 [project.optional-dependencies]
-desktop = ["pywebview==6.2.1", "pycairo==1.25.1"]
+desktop = ["pywebview==6.2.1", "pycairo==1.29.2"]
 mcp = ["mcp==1.30.0"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "hypothesis>=6"]
 
