@@ -1,6 +1,15 @@
 # AnisGuard Pro - PowerShell Backend Server (Windows)
 # Zero-dependency local web server utilizing System.Net.HttpListener
 
+# On Windows PowerShell 5.1 (.NET Framework 4.8) with a UTF-8 console (chcp 65001),
+# Process.Start() with RedirectStandardInput inherits Console.InputEncoding and its
+# StreamWriter.AutoFlush immediately writes a UTF-8 BOM into child stdin pipes.
+try {
+    if ([Console]::InputEncoding.GetPreamble().Length -gt 0) {
+        [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
+    }
+} catch {}
+
 $baseDir = $PSScriptRoot
 $port = 8488
 $rawPortEnv = if ($env:ANISGUARD_PORT) { $env:ANISGUARD_PORT } elseif ($env:SHIELD_PORT) { $env:SHIELD_PORT } else { $null }

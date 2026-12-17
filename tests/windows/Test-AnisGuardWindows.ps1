@@ -369,31 +369,27 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
     $process = New-Object System.Diagnostics.Process
     $process.StartInfo = $psi
     try {
-        [void]$process.Start()
-        $initRequest = [ordered]@{
+        # On Windows PowerShell 5.1 (.NET Framework 4.8) with a UTF-8 console (chcp 65001),
+        # Process.Start() creates StandardInput using Console.InputEncoding and sets
+        # AutoFlush = true, which writes a 3-byte UTF-8 BOM before the first JSON-RPC line.
+        $previousInputEncoding = $null
+        try {
+            $previousInputEncoding = [Console]::InputEncoding
+            if ($previousInputEncoding.GetPreamble().Length -gt 0) {
+                [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($false)
+            }
+        } catch {}
+        try {
+            [void]$process.Start()
+        } finally {
+            if ($null -ne $previousInputEncoding) {
+                try { [Console]::InputEncoding = $previousInputEncoding } catch {}
+            }
+        }
+        $initialized = Invoke-AnisGuardMcpRequest $process ([ordered]@{
             jsonrpc = "2.0"; id = 1; method = "initialize"; params = @{ protocolVersion = "2025-06-18"; capabilities = @{}; clientInfo = @{ name = "windows-contract"; version = "1" } }
-        }
-        $initJson = ConvertTo-AnisGuardMcpJson $initRequest
-        Write-AnisGuardMcpLine $process $initJson
-        $initialized = Read-AnisGuardMcpLine $process
-        if (-not ($initialized.result.serverInfo.name -eq "anisguard-memory" -and $initialized.result.serverInfo.version -eq $expectedNativeVersion)) {
-            $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
-            $initHex = [BitConverter]::ToString($utf8NoBom.GetBytes($initJson + "`n"))
-            $probeList = ""
-            try {
-                Write-AnisGuardMcpLine $process '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
-                $probeResp = Read-AnisGuardMcpLine $process
-                $probeList = ($probeResp | ConvertTo-Json -Depth 4 -Compress)
-                if ($probeList.Length -gt 240) { $probeList = $probeList.Substring(0, 240) + "..." }
-            } catch { $probeList = "err:$($_.Exception.Message)" }
-            $pyProbe = ""
-            try {
-                $pyCmd = (Get-Command python -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-                $pyOut = & $pyCmd -c "import subprocess,sys; p=subprocess.run([sys.argv[1],'mcp'],input=sys.argv[2]+'\n',text=True,capture_output=True,timeout=10); print(repr(p.stdout[:300]), repr(p.stderr[:200]))" $binary $initJson 2>&1
-                $pyProbe = ($pyOut -join " ")
-            } catch { $pyProbe = "err:$($_.Exception.Message)" }
-            throw "${label}: native MCP identity/version was unexpected (sent=$initJson; hex=$initHex; list=$probeList; py=$pyProbe): $($initialized | ConvertTo-Json -Depth 6 -Compress)"
-        }
+        })
+        Assert-AnisGuardTest ($initialized.result.serverInfo.name -eq "anisguard-memory" -and $initialized.result.serverInfo.version -eq $expectedNativeVersion) "${label}: native MCP identity/version was unexpected: $($initialized | ConvertTo-Json -Depth 6 -Compress)"
         Write-AnisGuardMcpLine $process '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}'
         $listed = Invoke-AnisGuardMcpRequest $process ([ordered]@{ jsonrpc = "2.0"; id = 2; method = "tools/list"; params = @{} })
         $queryTool = @($listed.result.tools | Where-Object { $_.name -eq "query_memory" })[0]

@@ -1179,7 +1179,7 @@
     {
       "bytes": 200831,
       "mode": "100644",
-      "output_sha256": "d8470ae0aeb66c577a1175dc40381d81c24da4793a5184c2d393e395691c02ac",
+      "output_sha256": "ec1b680dea2de84ff191d3a2b853d37d6ef20a081f7be7e91287366379e32e37",
       "path": "capability_ledger.json",
       "source_sha256": "4ed4aa19b73ff7a8fce1078ddece3efc6e4e597cbf5ee4cb659573caf8eb90da"
     },
@@ -1368,7 +1368,7 @@
     {
       "bytes": 28181,
       "mode": "100644",
-      "output_sha256": "9e824799f9a1dcc681fc1d9730c47664b6572be5be7f79da257b2fa730fd6d46",
+      "output_sha256": "2ec2630dc36474f96fbf998d5121e44615f54c33904808b5e5bae59161e19442",
       "path": "docs/ANISGUARD_MASTER_TODO.md",
       "source_sha256": "2cadd928b4efe48ddb431ada9f82eb249fb185497fc113c0d6d0a279e7f3f71f"
     },
@@ -1410,7 +1410,7 @@
     {
       "bytes": 28374,
       "mode": "100644",
-      "output_sha256": "086ad2162a6019e07e4c78fc01f1789ff121ce1f246d35d5b14c0ca29848250b",
+      "output_sha256": "0fc797f6b1ca8dfd73e6c6b7f202f4fa8700cb7eecc889e8a4c7bd1534f71ce8",
       "path": "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md",
       "source_sha256": "5a7552211e1c118551babab016bae06144318ee986e7bf35ee0aa73b574d6848"
     },
@@ -2766,11 +2766,11 @@
       "source_sha256": "bac644e0f651bc427a5c6df523667ce528fe531d90966dba573df84c27d0c3b7"
     },
     {
-      "bytes": 499726,
+      "bytes": 500140,
       "mode": "100644",
-      "output_sha256": "30fd5805889b74bbf55913084d67897196b2bab7adc5dde7e4b8dc4a0e3b1c45",
+      "output_sha256": "5e292795b9469f8c92b5b8c166b984d6c33a4635db77dfd9726270f8fe9409ae",
       "path": "server.ps1",
-      "source_sha256": "30fd5805889b74bbf55913084d67897196b2bab7adc5dde7e4b8dc4a0e3b1c45"
+      "source_sha256": "5e292795b9469f8c92b5b8c166b984d6c33a4635db77dfd9726270f8fe9409ae"
     },
     {
       "bytes": 297673,
@@ -4929,11 +4929,11 @@
       "source_sha256": "5224ccac56af6e9ba54666ebd587be74414b7d2fb32b02b183f89d9c80e99216"
     },
     {
-      "bytes": 43543,
+      "bytes": 42976,
       "mode": "100644",
-      "output_sha256": "54ab2c25024a25a5106d976bbf5ad6d3608d12c9ffab2fe2e31027b31d6426bc",
+      "output_sha256": "873c4a8f3591d26f2acd9437aa735c61ea7a0b40d2df0aa72491953535dbd281",
       "path": "tests/windows/Test-AnisGuardWindows.ps1",
-      "source_sha256": "54ab2c25024a25a5106d976bbf5ad6d3608d12c9ffab2fe2e31027b31d6426bc"
+      "source_sha256": "873c4a8f3591d26f2acd9437aa735c61ea7a0b40d2df0aa72491953535dbd281"
     },
     {
       "bytes": 42,
@@ -6309,7 +6309,7 @@
     },
     {
       "bytes": 28181,
-      "output_sha256": "9e824799f9a1dcc681fc1d9730c47664b6572be5be7f79da257b2fa730fd6d46",
+      "output_sha256": "2ec2630dc36474f96fbf998d5121e44615f54c33904808b5e5bae59161e19442",
       "path": "docs/ANISGUARD_MASTER_TODO.md"
     },
     {
@@ -6503,7 +6503,7 @@
   "privacy_boundary": "local candidate only; no independent credential or comprehensive PII clearance",
   "redaction_map_sha256": "d95de5f497891a352b5c841bc3b5e5323c898ff11bf8f246a575457a1a4c2f55",
   "schema_version": 1,
-  "source_commit": "709d4349dc8cfd6c4c3d6c5c420e78afbe0e01a7",
+  "source_commit": "8af225b568e02810f8d76e4ae2ebdaacdf55b27d",
   "source_state": "tracked_worktree_overlay_plus_exact_untracked_includes",
   "transformations": [
     {
