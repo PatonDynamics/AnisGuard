@@ -74,9 +74,19 @@ function Invoke-AnisGuardTestApi(
     } catch [System.Net.WebException] {
         $webResponse = $_.Exception.Response
         if ($null -eq $webResponse) { throw }
-        $reader = New-Object System.IO.StreamReader($webResponse.GetResponseStream())
-        try { $content = $reader.ReadToEnd() } finally { $reader.Dispose() }
-        return @{ status = [int]$webResponse.StatusCode; body = $content | ConvertFrom-Json }
+        $content = $null
+        if ($_.ErrorDetails -and -not [string]::IsNullOrWhiteSpace($_.ErrorDetails.Message)) {
+            $content = $_.ErrorDetails.Message
+        } else {
+            $stream = $webResponse.GetResponseStream()
+            if ($null -ne $stream) {
+                if ($stream.CanSeek) { $stream.Position = 0 }
+                $reader = New-Object System.IO.StreamReader($stream)
+                try { $content = $reader.ReadToEnd() } finally { $reader.Dispose() }
+            }
+        }
+        $parsedBody = if ([string]::IsNullOrWhiteSpace($content)) { $null } else { $content | ConvertFrom-Json }
+        return @{ status = [int]$webResponse.StatusCode; body = $parsedBody }
     }
 }
 
