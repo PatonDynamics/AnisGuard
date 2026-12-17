@@ -69,31 +69,57 @@ def identity_bytes(**changes):
     return json.dumps(identity).encode()
 
 
+def _body_from_spec(body_spec):
+    if isinstance(body_spec, bytes):
+        return body_spec
+    return identity_bytes(**body_spec)
+
+
 @pytest.mark.parametrize(
-    "body,status,delay,headers,expected",
+    "body_spec,status,delay,headers,expected",
     [
-        (identity_bytes(), 200, 0, None, "ready"),
-        (identity_bytes(backend="powershell"), 200, 0, None, "ready"),
+        ({}, 200, 0, None, "ready"),
+        ({"backend": "powershell"}, 200, 0, None, "ready"),
         (b"foreign 404", 404, 0, None, "unverified"),
-        (identity_bytes(), 404, 0, None, "unverified"),
+        ({}, 404, 0, None, "unverified"),
         (b"not json", 200, 0, None, "unverified"),
         (b"[]", 200, 0, None, "unverified"),
-        (identity_bytes(product="foreign"), 200, 0, None, "unverified"),
-        (identity_bytes(runtime_root="/another/runtime"), 200, 0, None, "unverified"),
-        (identity_bytes(schema_version=True), 200, 0, None, "unverified"),
-        (identity_bytes(backend="unknown"), 200, 0, None, "unverified"),
-        (identity_bytes(build_fingerprint="0" * 64), 200, 0, None, "stale"),
-        (identity_bytes(build_fingerprint=None), 200, 0, None, "stale"),
-        (identity_bytes(build_fingerprint="malformed"), 200, 0, None, "unverified"),
+        ({"product": "foreign"}, 200, 0, None, "unverified"),
+        ({"runtime_root": "/another/runtime"}, 200, 0, None, "unverified"),
+        ({"schema_version": True}, 200, 0, None, "unverified"),
+        ({"backend": "unknown"}, 200, 0, None, "unverified"),
+        ({"build_fingerprint": "0" * 64}, 200, 0, None, "stale"),
+        ({"build_fingerprint": None}, 200, 0, None, "stale"),
+        ({"build_fingerprint": "malformed"}, 200, 0, None, "unverified"),
         (b"x" * 4097, 200, 0, None, "unverified"),
-        (identity_bytes(), 302, 0, {"Location": "/api/identity"}, "unverified"),
-        (identity_bytes(), 200, 0.3, None, "unverified"),
+        ({}, 302, 0, {"Location": "/api/identity"}, "unverified"),
+        ({}, 200, 0.3, None, "unverified"),
+    ],
+    ids=[
+        "valid_python",
+        "valid_powershell",
+        "foreign_404",
+        "identity_404",
+        "not_json",
+        "json_list",
+        "foreign_product",
+        "wrong_runtime_root",
+        "bool_schema_version",
+        "unknown_backend",
+        "stale_fingerprint",
+        "missing_fingerprint",
+        "malformed_fingerprint",
+        "oversized_body",
+        "redirect_302",
+        "slow_response",
     ],
 )
 def test_probe_requires_matching_bounded_identity(
-    private_listener, body, status, delay, headers, expected
+    private_listener, body_spec, status, delay, headers, expected
 ):
-    port, requests = private_listener(body, status, delay, headers)
+    port, requests = private_listener(
+        _body_from_spec(body_spec), status, delay, headers
+    )
     assert readiness.probe_backend(port, ROOT, timeout=0.1) == expected
     assert requests == ["/api/identity"]
 
@@ -182,23 +208,36 @@ def test_desktop_refusal_starts_neither_backend_nor_window(monkeypatch):
 
 @pytest.mark.skipif(not PWSH, reason="PowerShell-on-Linux not available")
 @pytest.mark.parametrize(
-    "body,status,delay,headers,expected",
+    "body_spec,status,delay,headers,expected",
     [
-        (identity_bytes(), 200, 0, None, 0),
-        (identity_bytes(backend="powershell"), 200, 0, None, 0),
+        ({}, 200, 0, None, 0),
+        ({"backend": "powershell"}, 200, 0, None, 0),
         (b"foreign", 404, 0, None, 4),
         (b"not json", 200, 0, None, 4),
-        (identity_bytes(runtime_root="/other/root"), 200, 0, None, 4),
-        (identity_bytes(schema_version=True), 200, 0, None, 4),
+        ({"runtime_root": "/other/root"}, 200, 0, None, 4),
+        ({"schema_version": True}, 200, 0, None, 4),
         (b"x" * 4097, 200, 0, None, 4),
-        (identity_bytes(), 200, 1.3, None, 4),
-        (identity_bytes(), 302, 0, {"Location": "/api/identity"}, 4),
+        ({}, 200, 1.3, None, 4),
+        ({}, 302, 0, {"Location": "/api/identity"}, 4),
+    ],
+    ids=[
+        "valid_python",
+        "valid_powershell",
+        "foreign_404",
+        "not_json",
+        "wrong_runtime_root",
+        "bool_schema_version",
+        "oversized_body",
+        "slow_response",
+        "redirect_302",
     ],
 )
 def test_powershell_probe_matches_collision_boundary(
-    private_listener, tmp_path, body, status, delay, headers, expected
+    private_listener, tmp_path, body_spec, status, delay, headers, expected
 ):
-    port, requests = private_listener(body, status, delay, headers)
+    port, requests = private_listener(
+        _body_from_spec(body_spec), status, delay, headers
+    )
     env = {**os.environ, "HOME": str(tmp_path), "USERPROFILE": str(tmp_path)}
     result = subprocess.run(
         [

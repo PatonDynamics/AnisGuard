@@ -80,7 +80,7 @@ function Invoke-AnisGuardTestApi(
     }
 }
 
-function Start-AnisGuardTestServer([string]$root, [string]$home, [string]$state, [int]$port, [string]$logDirectory) {
+function Start-AnisGuardTestServer([string]$root, [string]$testHome, [string]$state, [int]$port, [string]$logDirectory) {
     $server = Join-Path $root "server.ps1"
     Assert-AnisGuardTest (Test-Path -LiteralPath $server -PathType Leaf) "server.ps1 is missing from $root"
     $powershellExecutable = (Get-Command powershell.exe -ErrorAction Stop).Source
@@ -91,7 +91,7 @@ function Start-AnisGuardTestServer([string]$root, [string]$home, [string]$state,
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
     $psi.CreateNoWindow = $true
-    $psi.EnvironmentVariables["ANISGUARD_USER_HOME"] = $home
+    $psi.EnvironmentVariables["ANISGUARD_USER_HOME"] = $testHome
     $psi.EnvironmentVariables["ANISGUARD_STATE_DIR"] = $state
     $psi.EnvironmentVariables["ANISGUARD_PORT"] = [string]$port
     $psi.EnvironmentVariables["ANISGUARD_NO_BROWSER"] = "1"
@@ -175,12 +175,12 @@ function Test-AnisGuardSpatialAndSkills([int]$port, [string]$repo, [string]$toke
 }
 
 function Test-AnisGuardPowerShellServer([string]$root, [string]$testRoot, [string]$label) {
-    $home = Join-Path $testRoot "$label-home"
+    $testHome = Join-Path $testRoot "$label-home"
     $state = Join-Path $testRoot "$label-state"
     $workspace = Join-Path $testRoot "$label-workspace"
-    New-Item -ItemType Directory -Force -Path $home, $state, $workspace, (Join-Path $home "AppData\Roaming"), (Join-Path $home ".gemini\config") | Out-Null
-    Set-Content -LiteralPath (Join-Path $home ".gemini\config\config.json") -Value '{"userSettings":{"preserved":"keep"}}' -NoNewline
-    $plugin = Join-Path $home ".gemini\config\plugins\demo"
+    New-Item -ItemType Directory -Force -Path $testHome, $state, $workspace, (Join-Path $testHome "AppData\Roaming"), (Join-Path $testHome ".gemini\config") | Out-Null
+    Set-Content -LiteralPath (Join-Path $testHome ".gemini\config\config.json") -Value '{"userSettings":{"preserved":"keep"}}' -NoNewline
+    $plugin = Join-Path $testHome ".gemini\config\plugins\demo"
     New-Item -ItemType Directory -Force -Path $plugin | Out-Null
     Set-Content -LiteralPath (Join-Path $plugin "plugin.json") -Value '{"name":"demo-plugin","version":"1.2.3","description":"not returned"}' -NoNewline
     Set-Content -LiteralPath (Join-Path $plugin "installed_version.json") -Value '{"version":"1.2.3"}' -NoNewline
@@ -190,7 +190,7 @@ function Test-AnisGuardPowerShellServer([string]$root, [string]$testRoot, [strin
     $port = Get-AnisGuardFreePort
     $process = $null
     try {
-        $process = Start-AnisGuardTestServer $root $home $state $port $testRoot
+        $process = Start-AnisGuardTestServer $root $testHome $state $port $testRoot
         $initial = Wait-AnisGuardHttp $port
         $token = Get-AnisGuardTestToken $initial
         $presence = Invoke-AnisGuardTestApi $port "/api/presence"
