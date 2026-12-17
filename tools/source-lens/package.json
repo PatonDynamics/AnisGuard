@@ -27,7 +27,7 @@
     "@babel/parser": "8.0.4",
     "@babel/types": "8.0.4",
     "@vscode/tree-sitter-wasm": "0.3.1",
-    "canonicalize": "3.0.0",
+    "canonicalize": "5.1.0",
     "tree-sitter-wasm": "2.0.4",
     "typescript": "6.0.3",
     "zod": "4.6.7"
