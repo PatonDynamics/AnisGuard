@@ -37,8 +37,18 @@ for (const { width, height } of [
     fs.writeFileSync(profile, original);
     const configPath = path.join(state, "config.json");
     fs.writeFileSync(configPath, JSON.stringify({ "cb-liveenforce": true }));
+    const localPython = path.join(
+      process.cwd(),
+      ".venv",
+      process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
+    );
     const python =
-      process.env.PYTHON || path.join(process.cwd(), ".venv/bin/python");
+      process.env.PYTHON ||
+      (fs.existsSync(localPython)
+        ? localPython
+        : process.platform === "win32"
+          ? "python"
+          : "python3");
     const child = spawn(python, ["-c", serverCode], {
       cwd: process.cwd(),
       env: {

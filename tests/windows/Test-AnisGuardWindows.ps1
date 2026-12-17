@@ -431,11 +431,46 @@ function Expand-AnisGuardPackage([string]$package, [string]$testRoot) {
     return $root
 }
 
+function Resolve-AnisGuardLongTempPath {
+    $candidate = if ($env:RUNNER_TEMP -and (Test-Path -LiteralPath $env:RUNNER_TEMP -PathType Container)) {
+        [IO.Path]::GetFullPath($env:RUNNER_TEMP)
+    } else {
+        [IO.Path]::GetFullPath([IO.Path]::GetTempPath())
+    }
+    if (-not $candidate.Contains('~')) { return $candidate }
+    if (-not ('AnisGuardTestLongPath' -as [type])) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class AnisGuardTestLongPath {
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    private static extern uint GetLongPathName(string shortPath, StringBuilder longPath, uint bufferLength);
+    public static string Resolve(string path) {
+        StringBuilder sb = new StringBuilder(4096);
+        uint len = GetLongPathName(path, sb, (uint)sb.Capacity);
+        return (len > 0 && len < sb.Capacity) ? sb.ToString() : path;
+    }
+}
+'@
+    }
+    return [AnisGuardTestLongPath]::Resolve($candidate)
+}
+
 $sourceRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
-$testRoot = Join-Path ([IO.Path]::GetTempPath()) ("anisguard-windows-contract-" + [Guid]::NewGuid().ToString("N"))
+$testRoot = Join-Path (Resolve-AnisGuardLongTempPath) ("anisguard-windows-contract-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $testRoot | Out-Null
 
+$stagedSourceNative = $null
 try {
+    $sourceNativeTarget = Join-Path $sourceRoot "gem-core.exe"
+    if (-not [string]::IsNullOrWhiteSpace($NativeBinaryPath) -and -not (Test-Path -LiteralPath $sourceNativeTarget)) {
+        $resolvedNative = [IO.Path]::GetFullPath($NativeBinaryPath)
+        if (Test-Path -LiteralPath $resolvedNative -PathType Leaf) {
+            Copy-Item -LiteralPath $resolvedNative -Destination $sourceNativeTarget -Force
+            $stagedSourceNative = $sourceNativeTarget
+        }
+    }
     $results = [ordered]@{
         schema = 1
         platform = "windows_native"
@@ -451,5 +486,8 @@ try {
     }
     $results | ConvertTo-Json -Depth 12
 } finally {
+    if ($stagedSourceNative) {
+        Remove-Item -LiteralPath $stagedSourceNative -Force -ErrorAction SilentlyContinue
+    }
     Remove-Item -LiteralPath $testRoot -Recurse -Force -ErrorAction SilentlyContinue
 }

@@ -70,6 +70,7 @@ def test_stage_runtime_publishes_verified_bytes_and_receipt(tmp_path):
     assert receipt["target_sha256"] == ci_test_engine.sha256(target)
     assert receipt["manifest_sha256"] == ci_test_engine.sha256(manifest)
     assert Path(receipt["staged_binary"]).read_bytes() == before
+    assert target.stat().st_nlink == 1
 
 
 def test_stage_runtime_preserves_existing_executable(tmp_path):

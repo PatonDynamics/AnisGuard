@@ -225,6 +225,12 @@ def stage_runtime(
         target_hash = sha256(target)
         if target_hash != verified["binary_sha256"]:
             raise ValueError("CI published runtime hash changed after publication")
+        # Detach the retained staging evidence into its own inode so target
+        # keeps st_nlink == 1 for hard-link safety checks in deployment/runtime.
+        evidence_copy = stage_dir / "gem-core.evidence"
+        shutil.copyfile(target, evidence_copy)
+        evidence_copy.chmod(0o755)
+        os.replace(evidence_copy, staged)
         receipt.update(status="published", target_sha256=target_hash)
         write_manifest(receipt_path, receipt)
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
