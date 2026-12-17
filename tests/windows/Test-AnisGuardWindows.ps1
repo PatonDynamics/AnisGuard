@@ -276,6 +276,24 @@ function Read-AnisGuardMcpLine($process, [int]$timeoutMilliseconds = 12000) {
     return $line | ConvertFrom-Json
 }
 
+function ConvertTo-AnisGuardMcpJson($value) {
+    if ($null -eq $value) { return "null" }
+    if ($value -is [string]) { return (ConvertTo-Json -InputObject $value -Compress) }
+    if ($value -is [bool]) { if ($value) { return "true" }; return "false" }
+    if ($value -is [int] -or $value -is [long]) { return $value.ToString([Globalization.CultureInfo]::InvariantCulture) }
+    if ($value -is [Collections.IDictionary]) {
+        $pairs = @(foreach ($key in $value.Keys) {
+            (ConvertTo-Json -InputObject ([string]$key) -Compress) + ":" + (ConvertTo-AnisGuardMcpJson $value[$key])
+        })
+        return "{" + ($pairs -join ",") + "}"
+    }
+    if ($value -is [Collections.IEnumerable]) {
+        $items = @(foreach ($item in $value) { ConvertTo-AnisGuardMcpJson $item })
+        return "[" + ($items -join ",") + "]"
+    }
+    return (ConvertTo-Json -InputObject $value -Depth 16 -Compress)
+}
+
 function Write-AnisGuardMcpLine($process, [string]$line) {
     $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
     $bytes = $utf8NoBom.GetBytes($line + "`n")
@@ -284,7 +302,7 @@ function Write-AnisGuardMcpLine($process, [string]$line) {
 }
 
 function Invoke-AnisGuardMcpRequest($process, $request) {
-    Write-AnisGuardMcpLine $process ($request | ConvertTo-Json -Depth 16 -Compress)
+    Write-AnisGuardMcpLine $process (ConvertTo-AnisGuardMcpJson $request)
     return Read-AnisGuardMcpLine $process
 }
 
@@ -352,10 +370,13 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
     $process.StartInfo = $psi
     try {
         [void]$process.Start()
-        $initialized = Invoke-AnisGuardMcpRequest $process ([ordered]@{
+        $initRequest = [ordered]@{
             jsonrpc = "2.0"; id = 1; method = "initialize"; params = @{ protocolVersion = "2025-06-18"; capabilities = @{}; clientInfo = @{ name = "windows-contract"; version = "1" } }
-        })
-        Assert-AnisGuardTest ($initialized.result.serverInfo.name -eq "anisguard-memory" -and $initialized.result.serverInfo.version -eq $expectedNativeVersion) "${label}: native MCP identity/version was unexpected: $($initialized | ConvertTo-Json -Depth 6 -Compress)"
+        }
+        $initJson = ConvertTo-AnisGuardMcpJson $initRequest
+        Write-AnisGuardMcpLine $process $initJson
+        $initialized = Read-AnisGuardMcpLine $process
+        Assert-AnisGuardTest ($initialized.result.serverInfo.name -eq "anisguard-memory" -and $initialized.result.serverInfo.version -eq $expectedNativeVersion) "${label}: native MCP identity/version was unexpected (sent=$initJson): $($initialized | ConvertTo-Json -Depth 6 -Compress)"
         Write-AnisGuardMcpLine $process '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}'
         $listed = Invoke-AnisGuardMcpRequest $process ([ordered]@{ jsonrpc = "2.0"; id = 2; method = "tools/list"; params = @{} })
         $queryTool = @($listed.result.tools | Where-Object { $_.name -eq "query_memory" })[0]
