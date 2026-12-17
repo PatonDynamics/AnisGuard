@@ -522,22 +522,33 @@ def test_h1_real_domain_prompts_match_cleanly(
         s["skill_id"].startswith(expected_prefix) for s in rt["recommended_skills"]
     ), f"Expected {expected_prefix} for {prompt!r}, got {rt['recommended_skills']}"
 
-    # Verify core domain prompts also resolve against the live vault if present
+    # Verify core domain prompts also resolve against the live vault when those plugins are indexed
     home_idx = Path.home() / ".anisguard" / "skill-vault-index.json"
     if home_idx.is_file() and expected_prefix.split(":")[0] in {
         "flutter",
         "android-cli-plugin",
         "arize-skills",
     }:
-        rt_live = turn_router.route_turn(
-            repo, prompt, session_id="h1-dom-live", read_only=True
-        )
-        assert any(
-            s["skill_id"].startswith(expected_prefix)
-            for s in rt_live["recommended_skills"]
-        ), (
-            f"Live vault missed {expected_prefix} for {prompt!r}: {rt_live['recommended_skills']}"
-        )
+        try:
+            live_skills = json.loads(home_idx.read_text(encoding="utf-8")).get(
+                "skills", []
+            )
+        except (OSError, ValueError):
+            live_skills = []
+        if any(
+            str(item.get("skill_id", "")).startswith(expected_prefix)
+            for item in live_skills
+            if isinstance(item, dict)
+        ):
+            rt_live = turn_router.route_turn(
+                repo, prompt, session_id="h1-dom-live", read_only=True
+            )
+            assert any(
+                s["skill_id"].startswith(expected_prefix)
+                for s in rt_live["recommended_skills"]
+            ), (
+                f"Live vault missed {expected_prefix} for {prompt!r}: {rt_live['recommended_skills']}"
+            )
 
 
 def test_h1_os_open_uses_binary_and_nofollow_safe_flags() -> None:

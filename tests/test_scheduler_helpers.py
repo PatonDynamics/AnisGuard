@@ -13,6 +13,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -76,8 +77,8 @@ class Harness:
             if isinstance(n, ast.ClassDef) and n.name == "FakeTransport"
         )
         launcher = (
-            r"""#!/usr/bin/python3
-import json, os, subprocess, sys
+            f"#!{sys.executable}\n"
+            + r"""import json, os, subprocess, sys
 from datetime import datetime
 from pathlib import Path
 runtime=Path(sys.argv[3]);sys.path.insert(0,str(runtime))

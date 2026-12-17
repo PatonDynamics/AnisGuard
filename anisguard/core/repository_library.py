@@ -2698,7 +2698,7 @@ def _codec(
     source_fd: int, target_fd: int | None, *, decompress: bool
 ) -> tuple[str, int]:
     """Run the fixed codec with bounded wall time and decoded output."""
-    zstd_path = shutil.which("zstd") or _ZSTD
+    zstd_path = _ZSTD
     if not zstd_path or not os.access(zstd_path, os.X_OK):
         raise LibraryError(
             "Zstandard (zstd) is unavailable on PATH or /usr/bin/zstd.", 503

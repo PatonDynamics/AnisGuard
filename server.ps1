@@ -1689,8 +1689,13 @@ function Test-AnisGuardJsonObject($value) {
 
 function Get-AnisGuardRuntime {
     $executable = Join-Path $PSScriptRoot "gem-core.exe"
-    if (-not (Test-Path $executable -PathType Leaf)) {
-        return @{ available = $false; reason = "native runtime missing: $executable" }
+    if (-not (Test-Path -LiteralPath $executable -PathType Leaf)) {
+        $posixExecutable = if ([IO.Path]::DirectorySeparatorChar -ne '\') { Join-Path $PSScriptRoot "gem-core" } else { $null }
+        if ($posixExecutable -and (Test-Path -LiteralPath $posixExecutable -PathType Leaf)) {
+            $executable = $posixExecutable
+        } else {
+            return @{ available = $false; reason = "native runtime missing: $executable" }
+        }
     }
     return @{ available = $true; command = [IO.Path]::GetFullPath($executable); runtime_root = [IO.Path]::GetFullPath($PSScriptRoot) }
 }

@@ -7,9 +7,22 @@ import json
 from scripts import run_real_task_replays as runner
 
 
+def _replay_config_bytes() -> bytes:
+    if runner.CONFIG_PATH.is_file():
+        return runner.CONFIG_PATH.read_bytes()
+    return json.dumps(
+        {
+            "context_limit_percent": 50,
+            "workflow_depth": 50,
+            "workflow_profile": "balanced",
+            "hela_process_mode": "learn",
+        }
+    ).encode("utf-8")
+
+
 def test_baseline_removes_only_owned_anisguard_outer_block():
     agents = runner.AGENTS_PATH.read_bytes()
-    config = runner.CONFIG_PATH.read_bytes()
+    config = _replay_config_bytes()
 
     staged_agents, staged_config, hela_mode, instruction_bytes = (
         runner._profile_documents("no_anisguard_baseline", agents, config)
@@ -26,7 +39,7 @@ def test_baseline_removes_only_owned_anisguard_outer_block():
 
 def test_every_profile_changes_only_generated_workflow_values():
     agents = runner.AGENTS_PATH.read_bytes()
-    config_bytes = runner.CONFIG_PATH.read_bytes()
+    config_bytes = _replay_config_bytes()
     original = json.loads(config_bytes)
 
     for profile, depth in runner.PROFILE_DEPTHS.items():

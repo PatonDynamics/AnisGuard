@@ -612,12 +612,6 @@
       "state_authority": "Historical evidence only."
     },
     {
-      "path": "docs/NEXT_CONVERSATION_HANDOFF.md",
-      "role": "historical_handoff",
-      "purpose": "Earlier session-continuity evidence.",
-      "state_authority": "Historical handoff only."
-    },
-    {
       "path": "docs/archive/ANISGUARD_DIRTY_WORKTREE_INVENTORY_2026-08-27.md",
       "role": "historical_evidence",
       "purpose": "Preservation snapshot and provenance tranches for the pre-existing 42 tracked and 21 untracked dirty paths.",
@@ -856,12 +850,6 @@
       "role": "historical_evidence",
       "purpose": "Dated liaison, supported approval interfaces and scoped retrieval review.",
       "state_authority": "Research and original scope evidence; no current task dispatch or provider capability follows automatically."
-    },
-    {
-      "path": "docs/research/reference-source-20261010/README.md",
-      "role": "historical_evidence",
-      "purpose": "Pinned passive upstream continuity-research source inventory and licence provenance.",
-      "state_authority": "Reference evidence only; these sources are not installed integrations or application runtime code."
     },
     {
       "path": "docs/research/ANISGUARD_GRAND_LIBRARY_REVIEW_2026-10-22.md",
@@ -4936,6 +4924,6 @@
     "kind": "developer_source",
     "owner_programme": "omitted_private",
     "acceptance_evidence": "not_distributed",
-    "source_commit": "acf730da629193f8acd1b4db166a388459822c57"
+    "source_commit": "f9f71b93053701d4af29ef8bd9c2cf0d182c0a99"
   }
 }

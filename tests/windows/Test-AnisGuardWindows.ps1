@@ -182,7 +182,7 @@ function Test-AnisGuardPowerShellServer([string]$root, [string]$testRoot, [strin
     Set-Content -LiteralPath (Join-Path $testHome ".gemini\config\config.json") -Value '{"userSettings":{"preserved":"keep"}}' -NoNewline
     $plugin = Join-Path $testHome ".gemini\config\plugins\demo"
     New-Item -ItemType Directory -Force -Path $plugin | Out-Null
-    Set-Content -LiteralPath (Join-Path $plugin "plugin.json") -Value '{"name":"demo-plugin","version":"1.2.3","description":"not returned"}' -NoNewline
+    Set-Content -LiteralPath (Join-Path $plugin "plugin.json") -Value '{"name":"demo-plugin","version":"1.2.3","description":"Short metadata","instructions":"not returned"}' -NoNewline
     Set-Content -LiteralPath (Join-Path $plugin "installed_version.json") -Value '{"version":"1.2.3"}' -NoNewline
 
     $liveConfig = Join-Path $env:USERPROFILE ".anisguard\config.json"
@@ -220,7 +220,7 @@ function Test-AnisGuardPowerShellServer([string]$root, [string]$testRoot, [strin
         Assert-AnisGuardTest ($demo.Count -eq 1 -and $demo[0].sha256 -and $demo[0].source_role -eq "installed_plugins" -and $demo[0].catalog_state -eq "installed_third_party" -and $demo[0].installed_version -eq "1.2.3") "${label}: catalogue provenance/version evidence is incomplete"
         Assert-AnisGuardTest ($inventory.body.catalog_summary.state_counts.installed_third_party -eq 1) "${label}: catalogue state summary is incomplete"
         Assert-AnisGuardTest ($inventory.body.collision_reporting.state -eq "candidate_only") "${label}: catalogue collision reporting changed"
-        Assert-AnisGuardTest (($inventory.body | ConvertTo-Json -Depth 16) -notmatch "not returned") "${label}: catalogue returned manifest body content"
+        Assert-AnisGuardTest ($demo[0].catalogue_metadata.fields.description.value -eq "Short metadata" -and (($inventory.body | ConvertTo-Json -Depth 16) -notmatch "not returned")) "${label}: catalogue returned manifest body content"
         $inventoryPost = Invoke-AnisGuardTestApi $port "/api/plugin-context/inventory" "POST" @{} $token
         Assert-AnisGuardTest ($inventoryPost.status -eq 405) "${label}: catalogue exposed a POST route"
 
@@ -348,14 +348,14 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
         $lifecycleReviewTool = @($listed.result.tools | Where-Object { $_.name -eq "review_hela_lifecycle" })[0]
         $consolidationProposalTool = @($listed.result.tools | Where-Object { $_.name -eq "propose_hela_consolidation" })[0]
         $consolidationReviewTool = @($listed.result.tools | Where-Object { $_.name -eq "review_hela_consolidation" })[0]
-        Assert-AnisGuardTest ((@($queryTool.inputSchema.properties.tier.enum) -join ",") -eq "all,core,episodic,archival,source") "${label}: repository tier schema drifted"
+        Assert-AnisGuardTest ((@($queryTool.inputSchema.properties.tier.enum) -join ",") -eq "all,core,episodic,archival,genesis,source") "${label}: repository tier schema drifted"
         Assert-AnisGuardTest ((@($queryTool.inputSchema.properties.retrieval_mode.enum) -join ",") -eq "adaptive,lexical,associative") "${label}: retrieval mode schema drifted"
         Assert-AnisGuardTest ((@($globalTool.inputSchema.properties.tier.enum) -join ",") -eq "all,core,episodic,archival") "${label}: global tier schema drifted"
         Assert-AnisGuardTest ($null -ne $globalContextTool -and ((@($globalContextTool.inputSchema.properties.context_type.enum) -join ",") -eq "workflow_preference,machine_capability,installed_client_fact,operating_playbook,system_change")) "${label}: typed global-context schema drifted"
         Assert-AnisGuardTest ((@($lifecycleReviewTool.inputSchema.properties.decision.enum) -join ",") -eq "retire,reactivate") "${label}: HeLa lifecycle review schema drifted"
         Assert-AnisGuardTest ((@($consolidationProposalTool.inputSchema.properties.target.enum) -join ",") -eq "core,project_pattern") "${label}: HeLa consolidation target schema drifted"
         Assert-AnisGuardTest ((@($consolidationReviewTool.inputSchema.properties.decision.enum) -join ",") -eq "approve,reject") "${label}: HeLa consolidation review schema drifted"
-        $session = Get-AnisGuardMcpContentJson (Invoke-AnisGuardMcpTool $process 3 "begin_session" @{ repo_scope = $repo })
+        $session = Get-AnisGuardMcpContentJson (Invoke-AnisGuardMcpTool $process 3 "begin_session" @{ repo_scope = $repo; response_mode = "full" })
         $status = Get-AnisGuardMcpContentJson (Invoke-AnisGuardMcpTool $process 4 "get_memory_status" @{ repo_scope = $repo })
         $checkpoint = Invoke-AnisGuardMcpTool $process 22 "record_memory_checkpoint" @{ repo_scope = $repo; kind = "fix"; summary = "Windows checkpoint confirmation reports live memory health"; evidence = "native Windows MCP parity contract"; confidence = "verified"; next_step = "retain status parity" }
         $checkpointText = [string]$checkpoint.result.content[0].text
@@ -378,8 +378,8 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
         foreach ($id in 8..13) {
             [void](Invoke-AnisGuardMcpTool $process $id "query_memory" @{ repo_scope = $repo; query = "bridge calibration"; tier = "source"; retrieval_mode = "associative" })
         }
-        $lexical = [string](Invoke-AnisGuardMcpTool $process 14 "query_memory" @{ repo_scope = $repo; query = "windows orion destination"; tier = "source"; retrieval_mode = "lexical" }).result.content[0].text
-        $associative = [string](Invoke-AnisGuardMcpTool $process 15 "query_memory" @{ repo_scope = $repo; query = "windows orion destination"; tier = "source"; retrieval_mode = "associative" }).result.content[0].text
+        $lexical = [string](Invoke-AnisGuardMcpTool $process 14 "query_memory" @{ repo_scope = $repo; query = "orion destination"; tier = "source"; retrieval_mode = "lexical" }).result.content[0].text
+        $associative = [string](Invoke-AnisGuardMcpTool $process 15 "query_memory" @{ repo_scope = $repo; query = "orion destination"; tier = "source"; retrieval_mode = "associative" }).result.content[0].text
         $learnedStatus = Get-AnisGuardMcpContentJson (Invoke-AnisGuardMcpTool $process 16 "get_memory_status" @{ repo_scope = $repo })
         $lifecycle = Get-AnisGuardMcpContentJson (Invoke-AnisGuardMcpTool $process 17 "inspect_hela_lifecycle" @{ repo_scope = $repo })
         Assert-AnisGuardTest ($lexical -match "service.py" -and $lexical -notmatch "associated.py") "${label}: lexical baseline unexpectedly promoted associated evidence"
