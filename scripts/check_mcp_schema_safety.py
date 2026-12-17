@@ -145,15 +145,25 @@ def fetch_native_tools(
         raise RuntimeError(
             f"gem-core mcp exited with {proc.returncode}: {proc.stderr.strip()}"
         )
+    init_ok = False
+    tools_result: list[dict[str, Any]] | None = None
     for line in proc.stdout.splitlines():
         try:
             msg = json.loads(line)
         except json.JSONDecodeError:
             continue
+        if msg.get("id") == 1 and isinstance(msg.get("result"), dict):
+            init_ok = True
         if msg.get("id") == 2 and isinstance(msg.get("result"), dict):
             tools = msg["result"].get("tools")
             if isinstance(tools, list):
-                return tools
+                tools_result = tools
+    if not init_ok:
+        raise RuntimeError(
+            f"gem-core initialize response was missing or malformed: {proc.stdout.strip()}"
+        )
+    if tools_result is not None:
+        return tools_result
     raise RuntimeError("gem-core tools/list response was missing or malformed")
 
 

@@ -2254,7 +2254,7 @@ def _publish_activity_state(directory, name, record, previous_identity):
 
 
 @contextmanager
-def _activity_publish_lock(directory, host):
+def _activity_publish_lock(directory, host, timeout_s: float = 0.0):
     import fcntl
 
     # Telemetry and deduplication publish different files. A slow companion
@@ -2271,7 +2271,15 @@ def _activity_publish_lock(directory, host):
             or info.st_size != 0
         ):
             raise ValueError("Unowned activity lock file")
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        deadline = time.monotonic() + max(0.0, timeout_s)
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise
+                time.sleep(0.005)
         yield
     finally:
         os.close(fd)
@@ -2419,7 +2427,7 @@ def _write_lod_snapshot(repo, session, snapshot):
     try:
         with (
             _activity_directory(repo, create=True) as directory,
-            _activity_publish_lock(directory, "lod"),
+            _activity_publish_lock(directory, "lod", timeout_s=2.0),
         ):
             identity = _current_activity_identity(directory, _LOD_STATE_FILE)
             state = {}
