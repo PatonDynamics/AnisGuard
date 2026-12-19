@@ -1,13 +1,13 @@
 # Project-flow tooling decision — 18 October 2026
 
-The owner needs a visual learning and coding aid: major modules, smaller source
+Users need a visual learning and coding aid: major modules, smaller source
 connections and evidence that helps improve function. This tranche delivers a
 local source explorer. Live liaison/client/memory status belongs to later T712
 acceptance and must not be inferred from source arrows.
 
 ## Research and choice
 
-These GitHub star counts were observed on 18 October 2026 in Harborport. They
+These GitHub star counts were observed on 18 October 2026. They
 measure popularity, not engineering quality. This is a focused comparison of
 eight relevant projects, not a proof of the best tool on all of GitHub.
 
@@ -36,11 +36,10 @@ It does not give the renderer responsibility for discovering code structure.
 
 ## Source Lens was actually used
 
-The strongest existing local setup was found in Developer: the same multilingual
-bounded core as Super Pleb, a standalone pinned package, full REA 6.5.0 and
-optional Ghidra/JDK tooling. That setup was copied into `tools/source-lens/`
-with source/notices preserved. Wrappers derive this application's root. There
-is no continuing dependency on a Developer source directory.
+The bounded multilingual TypeScript AST and Tree-sitter parser (along with the
+optional binary-analysis workbench) was ported into `tools/source-lens/` with
+upstream source and license notices preserved. Wrappers derive this
+application's root automatically with no external checkout dependency.
 
 The automatic flow profile is a separate local adapter over TypeScript AST and
 Tree-sitter facts. It preserves the existing bounded and REA profiles. Source
@@ -77,10 +76,4 @@ source relationships rather than live traffic.
 Use [the flow-map guide](../PROJECT_FLOW_GUIDE.md) for commands, installation,
 limits and platform boundaries. Upstream identity and notices are maintained
 in the Source Lens package and Cytoscape vendor directory.
-
-Detailed private transfer, upstream-fetch and scan receipts remain under
-`.codex/recovery/20261018T-source-lens-project-map/`: `RESEARCH.json`,
-`UPSTREAM_SOURCE_RECEIPT.json`, `PEER_SOURCE_LENS_RESULTS.json`,
-`PORT_COPY_RECEIPT.json` and `NATIVE_RUNTIME_QUALIFICATION.json`.
-These are supporting evidence, not a second planner or public runtime state.
 

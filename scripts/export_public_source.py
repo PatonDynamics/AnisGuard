@@ -59,14 +59,55 @@ PRIVATE_RECORDS = {
     "docs/progress/README.md",
     "docs/progress/snapshots/2026-10-18.json",
     "docs/progress/snapshots/2026-10-21.json",
+    "docs/ANISGUARD_ADAPTIVE_MEMORY_AND_RUNTIME_PLAN_2026-09-11.md",
+    "docs/ANISGUARD_CATALOGUE_CONTINUITY_PLAN_2026-10-09.md",
+    "docs/ANISGUARD_CONTROLLER_HOST_ROUTE.md",
+    "docs/ANISGUARD_CONTROLLER_IMPLEMENTATION_MATRIX.md",
+    "docs/ANISGUARD_DELIVERY_BRIEF_2026-09-11.md",
+    "docs/ANISGUARD_EXECUTIVE_DOSSIER.md",
+    "docs/ANISGUARD_EXPERIMENTAL_CONTEXT_CONTROLLER.md",
+    "docs/ANISGUARD_REPOSITORY_CLASSIFICATION_2026-10-30.md",
+    "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md",
+    "docs/ANISGUARD_T507_RESTORATION_DESIGNS.md",
+    "docs/ANISGUARD_WHOLE_BUILD_MAP.md",
+    "docs/CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md",
+    "docs/FUTURE_MOBILE_AND_CONSUMER_ROADMAP.md",
+    "docs/LIAISON_EVALUATION_NOTES.md",
+    "docs/LIAISON_SUPER_PLEB_ADAPTER.md",
+    "docs/LIAISON_SUPER_PLEB_PEER_PLAN.md",
+    "docs/MODULE_MAP.md",
+    "docs/OWNER_DESIGN_PREFERENCES.md",
+    "docs/OWNER_DEVELOPMENT_PREFERENCES.md",
+    "docs/RELEASE_READINESS.md",
+    "docs/SELF_HOSTING_DISCUSSION_GUIDE.md",
+    "docs/archive/ANISGUARD_DIRTY_WORKTREE_INVENTORY_2026-08-27.md",
+    "docs/archive/ANISGUARD_EXECUTION_ORDER_2026-10-10.md",
+    "docs/archive/ANISGUARD_MODULE_CLASSIFICATION_2026-10-26.md",
+    "docs/archive/ANISGUARD_MULTI_DAY_EXECUTION_PLAN_2026-08-01.md",
+    "docs/archive/ANISGUARD_ORIGINAL_DESIGN_CHRONOLOGY.md",
+    "docs/archive/ANISGUARD_RECOVERY_ACCOUNTING.md",
+    "docs/archive/ANISGUARD_SYSTEM_CONTEXT_2026-10-18.md",
+    "docs/archive/ANISGUARD_WEEK_ONE_RECOVERY_PLAN_2026-08-27.md",
+    "docs/archive/ELITE_AGENT_BASELINE_DRAFT.md",
+    "docs/archive/FEATURE_READINESS_CENSUS_2026-07-28.md",
+    "docs/archive/SOURCE_OF_TRUTH_MIGRATION_2026-07-28.md",
+    "docs/archive/THREE_WEEK_PRODUCT_AUDIT_2026-08-01.md",
+    "docs/research/ANISGUARD_CONTEXT_MODE_HINDSIGHT_REVIEW_2026-10-09.md",
+    "docs/research/ANISGUARD_FREELLMAPI_REVIEW_2026-10-09.md",
+    "docs/research/ANISGUARD_GRAND_LIBRARY_REVIEW_2026-10-22.md",
+    "docs/research/ANISGUARD_HYBRID_CONTEXT_REVIEW_2026-10-19.md",
+    "docs/research/ANISGUARD_NATIVE_PERFORMANCE_AND_FLOW_REVIEW_2026-10-18.md",
+    "docs/research/ANISGUARD_OBSIDIAN_MIND_REVIEW_2026-10-12.md",
+    "docs/research/ANISGUARD_PEER_DECISIONS_2026-10-12.md",
+    "docs/research/ANISGUARD_TOP70_FRONTIER_BENCHMARK_2026-11-22.md",
+    "docs/research/LIAISON_APPROVAL_RETRIEVAL_REVIEW_2026-10-18.md",
+    "docs/research/SOURCE_LENS_DECOMPILER_REVIEW_2026-11-11.md",
+    "docs/research/anisguard-retrieval-landscape-2026-11-04.json",
 }
 DERIVED_DOCUMENTS = {
     "AGENTS.md",
     "docs/ANISGUARD_COMPACTION_GUARD.md",
-    "docs/ANISGUARD_CONTROLLER_HOST_ROUTE.md",
     "docs/ANISGUARD_MASTER_TODO.md",
-    "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md",
-    "docs/ANISGUARD_T507_RESTORATION_DESIGNS.md",
     "docs/REPOSITORY_GUIDE.md",
     "docs/research/anisguard-hybrid-research-2026-10-06.json",
     "tools/source-lens/LOCAL_PORT_PROVENANCE.json",
@@ -420,6 +461,15 @@ def derive_ledger(data: bytes, source_commit: str) -> bytes:
             (".codex/", ".vscode/", ".agents/memory/", "docs/progress/")
         )
     ]
+    authority = ledger.get("authority")
+    if isinstance(authority, dict) and isinstance(
+        authority.get("historical_evidence"), list
+    ):
+        authority["historical_evidence"] = [
+            path
+            for path in authority["historical_evidence"]
+            if path not in PRIVATE_RECORDS
+        ]
     ledger["canonical_build"]["repository"] = "."
     ledger["source_export"] = {
         "schema_version": 1,

@@ -163,7 +163,7 @@ jobs:
             try { Stop-Transcript | Out-Null } catch {}
           }
 
-      - name: Upload private non-publishing Windows test artifacts
+      - name: Upload non-publishing Windows test artifacts
         if: always()
         uses: actions/upload-artifact@v7
         with:

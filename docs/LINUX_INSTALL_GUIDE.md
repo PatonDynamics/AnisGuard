@@ -19,7 +19,21 @@ native MCP does not use that Python gateway, but calls the packaged Python
 conversation sidecar. The complete Python-backed application needs Python 3.11+. Keep the binary's library requirements
 and exact Linux distribution in the dated acceptance report.
 
-## Install or upgrade
+## Install from source (recommended for Ubuntu 22.04 / older glibc)
+
+Prebuilt x86-64 binaries target modern glibc (`>= 2.38`, e.g., Ubuntu 24.04+).
+On Ubuntu 22.04, Debian 12, ARM64, or any system where you prefer building from
+source, install `make`, Python 3.11+, and a C++17 compiler (`g++` or `clang++`),
+then run:
+
+```bash
+make build
+./Workspace-Shield-Pro.sh --browser
+```
+
+For Clang, use `make build CXX=clang++`.
+
+## Install or upgrade from a packaged archive
 
 1. Download `AnisGuard-Linux.tar.gz`.
 2. Extract the archive.
@@ -51,13 +65,18 @@ Force a mode from the installed directory with:
 ./Workspace-Shield-Pro.sh --browser
 ```
 
-## Remove the launcher
+## Remove the launcher vs. deactivate a project
+
+Removing the desktop launcher only removes shortcuts and leaves projects and
+`~/.anisguard` untouched:
 
 ```bash
 ./Create-Desktop-Shortcuts.sh -r
 ```
 
-Removing the launcher does not delete projects or `~/.anisguard` state.
+To deactivate managed AnisGuard files and schedules for a specific repository,
+use **PANIC DEACTIVATE** in the UI or run `./Remove-Shield.sh` with a reviewed
+preview plan (see [Using AnisGuard](ANISGUARD_USER_PROCESSES.md)).
 
 ## Optional Antigravity owner-control hook
 

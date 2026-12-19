@@ -65,7 +65,7 @@ reported for repair; AnisGuard does not replace them with defaults.
 | Codex context preference | Separate saved provider/client preference and explicit supported client action. It is outside project live apply. |
 
 Legacy `cb-globalhook` is validated as a boolean compatibility value. Legacy
-`cb-migrate` remains disabled; saving choices does not move the owner's skills.
+`cb-migrate` remains disabled; saving choices does not move your skills.
 
 ## When each control takes effect
 
@@ -141,15 +141,9 @@ foreign process, unknown listener or ownership drift is refused; there is no
 force kill. The standalone viewer uses the verified same-origin HTTP backend.
 Actual Windows desktop fingerprint/restart behavior remains unqualified.
 
-Source/protocol and rendered fixture results are recorded in
-`.codex/recovery/20261013T-live-settings/RESULT.md`. The canonical task state remains
-T707 in `capability_ledger.json`; actual owner editor/window and Windows/family
-acceptance are separate gates.
-
-The 22 October repair and its current verification are recorded in
-`.codex/recovery/20261022T-t707-settings/RESULT.md`. This includes the full control
-map and exact remaining parent acceptance, rather than counting a passing
-component check as completion of T707.
+The canonical task state for live settings remains T707 in
+`capability_ledger.json`; live editor reload and real Windows acceptance
+remain separate verification gates from automated unit/UI checks.
 
 
 ## Connected repositories and Linux engine updates

@@ -1,25 +1,27 @@
 # About AnisGuard
 
-AnisGuard is a local-first C++17 and Python memory, retrieval, and repository-intelligence engine designed to keep coding sessions grounded, bounded, and verifiable without sending source trees to external indexing services.
+AnisGuard helps AI coding assistants find the right files, past decisions, and causal history inside your repository. Ask something like *"Why did we rule out the previous retry design?"* and your tool receives bounded, verifiable excerpts directly from your local code and project memory — without sending your source tree to an external indexing service.
 
 ## Core Architecture
 
-1. **Native Engine (`gem-core`):**
-   - Portable C++17 MCP server and retrieval engine (Linux + static Windows parity).
-   - Combines O(postings) exact BM25F field scoring, SourceLens AST Personalized PageRank (`#include` / import / test edges), persisted 1024-bit SWAR FlyHash WTA similarity, submodular evidence packing, and Zstd cold archival storage.
-   - Enforces fail-closed repository boundaries (`repo_scope`, descriptor identity guards, read-only peer isolation, and bounded packet budgets).
+1. **Native C++17 Search & MCP Engine (`gem-core` / `gem-core.exe`):**
+   - Portable C++17 MCP server and local retrieval engine for Linux with a statically linked Windows build.
+   - Ranks candidate files using exact BM25F field scoring, AST import/test graph PageRank, near-duplicate deduplication, and Zstd cold archival storage (algorithm details live in `ARCHITECTURE.md`).
+   - Enforces fail-closed repository boundaries (`repo_scope`, POSIX directory descriptor checks, read-only peer locks, and byte-capped packets).
 
-2. **3 + 3 Memory Tiers & Foundation:**
-   - **Repository tiers:** `core_memory.md`, `episodic_memory.md`, and `archival_memory.md` under `.agents/memory/`, anchored by a bounded `project_genesis.md` foundation.
-   - **Global tiers:** Explicit read-only global memory under `~/.anisguard/memory/global/` queried only when requested.
-   - **Associative & Ranking Learning:** Reversible HeLa co-activation memory per repository and an 8-float Pairwise Differentiable Gradient Descent (PDGD) ranking learner with an optional compact global prior (`~/.anisguard/learning/global_pdgd_prior.json`) that shares general ranking instincts without sharing repository facts or inflating prompt tokens.
+2. **Memory: 3 + 3 Tiers & Foundation:**
+   - **Repository tiers (3):** Durable facts (`core_memory.md`), recent causal checkpoints (`episodic_memory.md`), and rotated history (`archival_memory.md`) under `.agents/memory/`, anchored by a short founding note (`project_genesis.md`, not a tier).
+   - **Shared workstation tiers (3):** The same three categories for workstation-wide guidance under `~/.anisguard/memory/global/`. Available `on_demand` by default (configurable to `off` or `session_bootstrap`), with changes gated behind explicit separate review.
+   - **Reversible Learning:** Per-repository HeLa file co-activation memory and an 8-float PDGD ranking learner, both reversible. An optional compact global prior (`~/.anisguard/learning/global_pdgd_prior.json`) stores only the 8 ranking weights (zero file paths or project facts) to warm-start new repositories.
 
 3. **Four Session Isolation Modes:**
-   - `single_repo` — strict single-repository isolation (default).
-   - `repo_with_peer_peek` — active repository plus owner-approved read-only peer repositories (`read_only_peer_repos` / `connected_scopes`), automatically revoked if `shield_config.json` changes.
-   - `observer_read_only` — temp outside-the-repo read-only observer (`ANISGUARD_OBSERVER_MODE=1`, optional `ANISGUARD_OBSERVER_PEERS`) with zero disk, HeLa, or PDGD mutations.
-   - `global_only` — explicit global-context session without repository peer expansion (`ANISGUARD_GLOBAL_ONLY_SESSION=1`).
+   - **`single_repo`** *(default)* — strict single-repository isolation.
+   - **`repo_with_peer_peek`** — active repository plus read-only peer repositories you explicitly allow (`read_only_peer_repos` / `connected_scopes`), revoked automatically if `.agents/shield_config.json` changes.
+   - **`observer_read_only`** — temporary outside-the-repo read-only session (`ANISGUARD_OBSERVER_MODE=1`, optional `ANISGUARD_OBSERVER_PEERS`) that never mutates project files or learning state.
+   - **`global_only`** — explicit shared-guidance session without reading other repositories (`ANISGUARD_GLOBAL_ONLY_SESSION=1`).
 
-## Starter Skills vs. Personal Skill Vault
+## Starter Skills vs. Your Local Skill Vault
 
-Public source distributions intentionally bundle only minimal core starter skills (such as `.agents/skills/clear-context/` for finite-context discipline) and omit personal or machine-specific skill collections. Users can maintain their own private, lazy-loaded skill vault locally under `~/.anisguard/skill_vault/` without coupling it to public repository exports.
+Public source distributions bundle only minimal portable starter skills (such as `.agents/skills/clear-context/`) and omit personal skill collections. Your personal skills stay outside the repository: the on-demand skill-vault scanner indexes installed plugins (`~/.gemini/config/plugins/`), your local vault (`~/.gemini/skill_vault/`), user skills (`~/.gemini/config/skills/`), and optional repository skills into `~/.anisguard/skill-vault-index.json`.
+
+**Next:** See `README.md` (Quick Start), [Security Policy](SECURITY.md), and `docs/ANISGUARD_USER_PROCESSES.md`.

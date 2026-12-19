@@ -217,7 +217,7 @@ def test_windows_family_handoff_files_are_packaged():
         "WINDOWS_AI_INSTALL_PROMPT.txt",
         "WINDOWS_AI_PROJECT_BINDING_PROMPT.txt",
         "WINDOWS_POST_ACCEPTANCE_CLEANUP_PROMPT.txt",
-        "WINDOWS_FAMILY_ACCEPTANCE_CHECKLIST.txt",
+        "WINDOWS_ACCEPTANCE_CHECKLIST.txt",
     }
     assert required <= set(package_release.PLATFORM_FILES["windows"])
 

@@ -15,7 +15,7 @@ cancel the original dispatch and inspect the resulting review record.
 
 The optional user-systemd service starts the same worker at user-manager
 startup and supervises it after failure. Use
-`python3 liaison_station_service.py preview-install --repo /absolute/project --codex-path /absolute/codex`
+`python3 anisguard/liaison/liaison_station_service.py preview-install --repo /absolute/project --codex-path /absolute/codex`
 to inspect the exact binding. The `install` command takes the same arguments
 and `--acknowledge-preview` with that preview ID. Use `preview-disable` and
 `disable` with the returned acknowledgement to stop and detach a managed unit.
@@ -96,14 +96,14 @@ sign-in goes through a proxy restricted to the client's Secret Service methods.
 The worker connects to the provider. Local interruption is visible, and remote
 cancellation requires provider evidence.
 
-Run `python3 liaison_antigravity.py --help` for the exact preparation, dispatch,
+Run `python3 anisguard/liaison/liaison_antigravity.py --help` for the exact preparation, dispatch,
 inspection and review commands. Prepare independent objectives for concurrent
 work, or one reviewed sequence for serial work. Preview each objective in the
 station and authorize that exact preview. Both providers have completed
 overlapping signed-in tasks in an isolated workspace with the viewer closed.
 The review route returned both exact results for the caller to inspect. The
 Codex fixture supplied its evidence in the task brief, while Antigravity read
-the approved text sent over stdin. Live signed-in run (archived local recovery record: `.codex/recovery/20261111T-owner-build-audit/liaison-parallel-live-1794362943072458494/RESULT.json`)
+the approved text sent over stdin.
 
 ## Single-turn host scope
 
@@ -212,15 +212,12 @@ or accepted automatically.
 
 ## Viewer direction and qualification
 
-The authorized Super Pleb inspection identified useful public activity
-projection, requested/actual model separation, wrapping/scrolling and
-close-view-only behavior. Its task-specific Tk window and private Antigravity
-language-server transport are prototype evidence. Neither is copied into this
-shared execution lane, and the completed dropdown work is not repeated.
+The shared activity viewer design emphasizes clear public activity projection,
+requested/actual model separation, wrapping/scrolling, and close-view-only
+behavior so closing a viewer never silently cancels running work.
 
-A future shared viewer follows `docs/OWNER_DESIGN_PREFERENCES.md`: polished modern
-modular glass with readable opaque content, or a coherent circa-1997 direction.
-It must show task origin and lead separately, honest connected/unverified state,
+A shared viewer should use clean, readable high-contrast panels showing task
+origin and lead separately, honest connected/unverified state,
 waiting/running/done/error/cancellation state, and unknown actual-model evidence.
 Private reasoning, credentials and unrestricted provider output cannot become
 public activity rows. Closing a viewer must not silently mean cancelling work.

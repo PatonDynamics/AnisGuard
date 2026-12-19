@@ -121,7 +121,7 @@ called calibrated.
 
 ## T606 context-utility calibration
 
-The owner's "Goldilocks zone" is not one universal token limit. The primary
+The practical "Goldilocks zone" is not one universal token limit. The primary
 measurement is one privacy-reviewed task version run under one execution
 variant, client/model stratum, repository snapshot, and evidence allowance.
 The required variants are a no-AnisGuard baseline plus Minimal, Focused,

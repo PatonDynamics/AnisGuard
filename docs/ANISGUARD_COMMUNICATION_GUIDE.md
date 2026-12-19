@@ -69,7 +69,7 @@ loaded and Behavior accepted
 around line 385). This draft gives those existing distinctions short definitions.
 The native `query_memory` tool description identifies lexical as a no-learning
 BM25 baseline and associative as a dual-path request constrained by process mode
-([gem-core.cpp](../gem-core.cpp), line 7167 at the [pilot receipt's source hash](../.codex/recovery/20261012T-comparative-assessment/communication/COMMUNICATION_PILOT_RECEIPT.json)).
+([gem-core.cpp](../gem-core.cpp)).
 
 ASD's official overview says STE combines writing rules with a controlled
 dictionary and permits subject-specific technical nouns and verbs under its
@@ -141,6 +141,7 @@ word limits when they would split a necessary dependency or hide a qualification
 These are independent project writing choices inspired by clear technical
 writing; they are not a compliance test for ASD-STE100.
 
-The [worked pilot](../.codex/recovery/20261012T-comparative-assessment/communication/COMMUNICATION_PILOT.md) shows one synthetic original and its
-rewrite with a field-by-field preservation review. The
+For example, a clear handoff states the objective, exact paths, hard boundaries
+(such as read-only or preview-only limits), open contradictions, and the next
+verifiable command separately so nothing critical is compressed away. The
 [glossary](#terms-and-evidence) defines the proposed state words.

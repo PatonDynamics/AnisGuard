@@ -163,9 +163,16 @@ All paths are relative to the local AnisGuard backend:
 - `GET /api/project-flow/source` accepts `dir`, `selection`, `path`, `sha256`
   and optional `line`, returning a bounded matching excerpt.
 
-The portable graph command is:
+Local repository maps run entirely offline. The optional **Public GitHub
+Repository** flow sends only the chosen `owner/repo` name and file-list/file
+requests to `api.github.com` (or performs a reviewed shallow sandbox clone when
+you confirm it).
+
+Before running the portable graph command from a fresh source checkout, build
+the TypeScript AST parser once:
 
 ```sh
+cd tools/source-lens && npm ci --ignore-scripts && npm run build && cd ../..
 node tools/source-lens/dist/graph-cli.js --workspace /exact/project --path src
 ```
 

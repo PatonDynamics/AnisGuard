@@ -1,6 +1,6 @@
 # Using AnisGuard, from setup to everyday work
 
-Reviewed against canonical source on 11 September 2026. This is a process guide, not an installation approval or a second task ledger. [The capability ledger](../capability_ledger.json) owns availability and task status; [the family delivery brief](ANISGUARD_DELIVERY_BRIEF_2026-09-11.md) defines the finish line.
+This is a process guide, not an installation approval or a second task ledger. [The capability ledger](../capability_ledger.json) owns availability and task status.
 
 AnisGuard helps your coding AI work in the right project, recover useful decisions, choose relevant local evidence, follow your working preferences, and apply supported editor and recovery controls. You keep chatting in your AI app. AnisGuard does not supply a replacement chat window. Applied project/settings files remain when the panel closes; retrieval belongs to the connected client process, and scheduled work has its own lifecycle.
 
@@ -92,7 +92,7 @@ Tools working establishes a connection; retrieving the correct decision establis
 
 **Why / when:** Make project rules explicit and reduce irrelevant indexing without removing user work.
 
-**Steps:** Review **DEPLOY BLINDERS**, **IDENTITY FIREWALL**, and optional Claude boundary choices; save and deploy only to the selected project. For Antigravity tool approval, use **ANTIGRAVITY OWNER-CONTROL HOOK → PREVIEW → APPLY**, then reopen and test a harmless approval request. The optional checkpoint interval requests progress summaries; it is not a work timer. Use **SCAN CATALOGUE** to inspect existing skills, agents and plugins before asking for a specific capability.
+**Steps:** Review **PROJECT FILE SCANNER & EXCLUSIONS**, **IDENTITY FIREWALL**, and optional Claude boundary choices; save and deploy only to the selected project. For Antigravity tool approval, use **ANTIGRAVITY OWNER-CONTROL HOOK → PREVIEW → APPLY**, then reopen and test a harmless approval request. The optional checkpoint interval requests progress summaries; it is not a work timer. Use **SCAN CATALOGUE** to inspect existing skills, agents and plugins before asking for a specific capability.
 
 **Success:** Managed instructions and exclusions are present, the client demonstrably follows the relevant control, and existing instructions remain intact. **Scope:** Project contracts and supported client hooks; catalogue inspection is read-only. **Undo:** Hook **PREVIEW + REVERSE** uses its receipt. Other file changes require their own recovery. Catalogue scanning does not install, migrate or remove capabilities. Locked native poison checks are invariants, not editable security levels or a universal injection defense.
 
@@ -118,7 +118,7 @@ The Python optimizer now reports fully applied, partial or not-applied outcomes 
 
 **Why / when:** Apply the chosen deployment to newly detected project folders under an approved parent without repeating manual setup.
 
-**Steps:** **DEPLOY BLINDERS → Auto-shield new project folders**, save, then review deployment against the approved parent. The preview shows immediate checked repositories separately from the hourly OnlyNew parent discovery, which can include future projects. Read its settings, source hashes, prior schedule and expiry before applying. Save Choices alone never changes an installed schedule. **Continuously reapply settings (advanced)** uses a separate applied policy; use **Review Live Change**, **Stop Live Enforcement** and **Refresh Live Status** to control or inspect it. Saving an off preference does not stop an already running worker.
+**Steps:** **PROJECT FILE SCANNER & EXCLUSIONS → Auto-shield new project folders**, save, then review deployment against the approved parent. The preview shows immediate checked repositories separately from the hourly OnlyNew parent discovery, which can include future projects. Read its settings, source hashes, prior schedule and expiry before applying. Save Choices alone never changes an installed schedule. **Continuously reapply settings (advanced)** uses a separate applied policy; use **Review Live Change**, **Stop Live Enforcement** and **Refresh Live Status** to control or inspect it. Saving an off preference does not stop an already running worker.
 
 **Success:** Read file/index/scheduler outcomes separately, then check the actual timer/task. Installed jobs retain immutable reviewed settings and workflow until another explicit apply. Unknown same-name tasks/units or cron tags are preserved and refused. An interrupted transition retains its recovery receipt and can require inspection. Source tests use inert transports; real Windows permissions and operating-system behavior still need acceptance. **Scope:** AutoShield reaches future verified projects under the reviewed parent while the panel is closed. Python live enforcement belongs to its app process; Windows fallback reports it unavailable. **Undo:** Keep the deployment receipt. **Review Schedule Restoration** performs a separate original-state review and restore, including after file-only restoration. It cannot undo work already performed by a job. Turning off a saved checkbox alone does not stop a task.
 

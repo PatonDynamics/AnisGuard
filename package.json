@@ -13,8 +13,8 @@
     "test:ui": "playwright test"
   },
   "keywords": [],
-  "author": "",
-  "license": "MIT",
+  "author": "PatonDynamics",
+  "license": "Apache-2.0",
   "dependencies": {
     "dompurify": "3.5.1",
     "mermaid": "12.1.0"

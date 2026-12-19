@@ -26,8 +26,8 @@ python3 scripts/verification_harness_kit.py log \
   --summary "pytest 42/42 PASS; judge lock verified" \
   --commit abc1234
 
-# 4. Re-lock manifest ONLY after owner-approved judge/config edits
+# 4. Re-lock manifest ONLY after maintainer-approved judge/config edits
 python3 scripts/verification_harness_kit.py lock --repo /path/to/repo
 ```
 
-Nothing is written to any repository until the owner explicitly runs `init`.
+Nothing is written to any repository until you explicitly run `init`.

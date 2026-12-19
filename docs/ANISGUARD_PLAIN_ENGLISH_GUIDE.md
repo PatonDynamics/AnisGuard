@@ -1,10 +1,10 @@
-# AnisGuard v3.5 — Plain-English Architecture Guide & Public Intro Template
+# AnisGuard v3.5 — Plain-English Architecture Guide
 
-> **Purpose of this document:** A clear, jargon-free guide to everything inside AnisGuard — what it solves, how every subsystem works in everyday English, how each piece teaches you the underlying engineering, and how all parts communicate with one another. Designed to double as a public-facing introductory template and onboarding walkthrough.
+> **Purpose of this document:** A clear, plain-English walkthrough of everything inside AnisGuard — what it solves, how every subsystem works, and how the parts communicate with one another.
 
 ---
 
-## Part 1 — Public Introductory Statement (Copy-Ready Template)
+## Part 1 — Plain-English Overview
 
 ### Meet AnisGuard: Local-First Memory, Fast Code Recall & Truthful AI Engineering
 
@@ -16,7 +16,7 @@ Working with AI coding assistants on a real project usually hits the same five w
 4. **Stale advice masquerading as truth:** Old notes and fix recipes linger long after the code changed, tricking the AI into repeating outdated patterns.
 5. **Quiet shortcuts:** Left to grade its own homework, an AI can hide failures behind silent `except: pass` blocks, skipped tests, or weakened checks.
 
-**AnisGuard fixes all five — 100% locally on your own machine, with zero cloud dependency and zero telemetry leaving your computer.**
+**AnisGuard handles all five locally on your own machine for indexing, memory, and code recall — with no telemetry and no external indexing service.** Optional actions you explicitly trigger (such as mapping a public GitHub repository or running provider tasks) use the network only when requested.
 
 It combines a fast **C++17 search and memory engine (`gem-core`)**, a **self-learning ranking and tier-routing brain**, a **structured AST code library**, and **cryptographically verified IDE hooks** so every AI coding session starts fast, stays sharp across compactions, learns from what you actually edit, and keeps strict privacy boundaries between your projects.
 
@@ -416,7 +416,7 @@ Below is every building block in AnisGuard `v3.5.0`, ordered from the engine cor
 
 - **In plain English:** You should never have to wonder "is this actually working, or is it a black box?" AnisGuard includes a local web control panel (on both Linux and Windows), an IDE side-pane plugin, an interactive visual map of your memory graph, and a one-command health check CLI so you can inspect every metric, see every learned weight, repair drift, or export a privacy-redacted support bundle in seconds.
 - **What it actually does in the build:**
-  - **Loopback Web Servers (`server.py` on Linux/macOS, `server.ps1` on Windows):** Strictly bound to `127.0.0.1` with CSRF token protection — never exposed to the public network.
+  - **Loopback Web Servers (`server.py` on Linux, `server.ps1` on Windows):** Strictly bound to `127.0.0.1` with host/origin and CSRF token checks — never exposed to the network.
   - **WCAG AA Accessible UI (`ui/index.html`, `ui/app.js`, `ui/memory-bubble-map.js`, `ui/learning-lab.js`, `ui/repository-library.js`, `ui/liaison-station.js`):**
     - **Learning & Transparency Panel:** Live view of PDGD weights (with 1-click Undo), Compiled Tier Circuit rows, HeLa graph stats & pending consolidation queue, Verified Playbooks (`active`/`stale`), Global Tier Utility, Conversation Insights cache, and Token Budget.
     - **2D Memory Bubble Map (`ui/memory-bubble-map.js`):** Interactive zoomable map of memory clusters with the opt-in **Drift & Hidden-Gem Overlay** (`#btn-bubble-drift-overlay`).

@@ -9,7 +9,7 @@ authenticated: both are caller attestations. It grants no additional permission.
 Use the existing `liaison_preview` / `liaison_apply` flow, or the Python board
 API. A new `start_session` request may include `coordinator_contract: 1`.
 The session starter becomes coordinator at generation 1. There is no fixed
-application or model: Super Pleb, Codex or Antigravity labels can occupy the role.
+application or model: Codex, Antigravity, or another compatible MCP client label can occupy the role.
 Underlying model selection remains an adapter concern, not board authority.
 
 In these sessions, `submit_task`, `renew_session`, `close_session` and

@@ -1,88 +1,80 @@
-# AnisGuard
+# AnisGuard 3.5.0
 
-**Fast, local-first memory, retrieval, and safety guardrails for AI coding agents — with zero cloud lock-in, zero Docker/database dependencies, and hash-bound undo.**
+[![AnisGuard CI](https://github.com/PatonDynamics/AnisGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/PatonDynamics/AnisGuard/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-AnisGuard keeps AI coding assistants (Google Antigravity, Codex, VS Code / Copilot, Super Pleb, or any MCP client) focused on the **exact code, decisions, and causal history** of your repository without dumping entire source trees into prompts, leaking data across project boundaries, or silently overwriting configuration.
+AnisGuard is a local-first memory, code search, and safety-guardrail layer for AI coding assistants. It searches the repository you choose and hands your coding tool the relevant code, past decisions, and causal history — so you do not have to re-explain your codebase every session or lose context across compactions.
 
-> **Version surfaces:** The application/package contract in [`package.json`](package.json), [`capability_ledger.json`](capability_ledger.json), [`ui/index.html`](ui/index.html), and [`plugins/anisguard-antigravity/plugin.json`](plugins/anisguard-antigravity/plugin.json) is unified at product version **`3.5.0`**. The native `gem-core` MCP server wire version reports `1.11.2`, the Python reference gateway (`mcp_server.py`) reports `1.9.0` (MCP protocol `2024-11-05`), and `@local/source-lens` reports `0.3.0`.
->
-> **Platform prerequisites:** **Linux and Windows** (macOS is not currently supported or tested in CI). Python **3.11+** (stdlib only for the core CLI/hooks; optional desktop app / Python MCP gateway extras live in `requirements.txt`). Prebuilt Linux `gem-core` targets modern glibc (`GLIBC >= 2.38`, e.g., Ubuntu 24.04+ / Debian 13+); on older Linux distros (Ubuntu 22.04 / Debian 12), compile natively in seconds with `make build` (`g++`/`clang++` C++17). Prebuilt Windows `gem-core.exe` is statically linked against stock `KERNEL32.dll` + `msvcrt.dll` only (zero MinGW DLLs required).
->
-> **New here?** Read the plain-English architecture walkthrough in [`docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md`](docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md) or the opt-in verification harness guide in [`docs/ANISGUARD_VERIFICATION_HARNESS.md`](docs/ANISGUARD_VERIFICATION_HARNESS.md).
+**Privacy for local indexing and recall:** Nothing leaves your machine for indexing, memory, or search; the local dashboard binds strictly to loopback (`127.0.0.1`).
 
----
-
-## Why AnisGuard Exists & Verified Capabilities (v3.0–v3.5.0)
-
-### 1. Native C++17 Continuous Retrieval Engine (`gem-core` / `gem-core.exe`)
-- **Why it exists:** Brittle binary keyword cutoffs miss files when identifiers live in paths, symbol declarations, or imported test/companion modules, while Python fallbacks or broad source crawls add latency.
-- **What is implemented (`v3.0–v3.2`):**
-  - **`O(postings)` exact BM25 + 8-feature continuous ranker (`gem-core.cpp`, `src/core/continuous_ranker.hpp`):** Combines normalized BM25 with Zoekt-inspired BM25F path/filename/symbol-declaration scoring, multi-atom distinct query coverage, soft file-category priors, HeLa co-activation (`anisguard-hela-state-v2.txt`), and reversible outcome priors (`unified-learning-v1.json`).
-  - **Bidirectional SourceLens AST Personalized PageRank (`src/core/graph_pagerank.hpp`):** Propagates relevance along `#include`, import, and test edges persisted in `.agents/library/graph-ppr-v1.tsv` (damping `0.55`).
-  - **Persisted 1024-bit SWAR FlyHash WTA (`src/core/flyhash_experiment.hpp`):** Projects IDF-weighted tokens and character trigrams into 1024-bit sparse Winner-Take-All codes (`K = 48` active bits) used for bundle near-duplicate deduplication (`bundle_optimizer.hpp`) and cold-archive indexing (`cold_archive.py`). Full-corpus `O(N)` FlyHash recall is opt-in (`ANISGUARD_V3_FLYHASH_SCAN=1`) because empirical ablations showed better MRR/latency without it on SWE-bench_Lite and CoSQA.
-  - **Repo-scoped dictation & typo fallback (`src/core/fuzzy_fallback.hpp`):** Bounded Damerau-Levenshtein and compound voice-dictation fallback on out-of-vocabulary terms of length `>= 5` (preserving exact short identifiers such as `E8` vs `88`).
-  - **Submodular bundle optimizer (`src/core/bundle_optimizer.hpp`) & 8-float PDGD learner (`unified_learning.py`):** Reorders top candidates for multi-aspect query coverage and graph diversity while penalizing FlyHash/directory redundancy, and updates 8 continuous ranking weights in Python via Pairwise Differentiable Gradient Descent (applied at C++ inference time) with atomic 1-click reversal.
-- **Measured evaluation results (CPU-only Linux `i7-3630QM`, 0 LLM indexing/query calls; full CIs, ablations, and honest limits in [`BENCHMARKS.md`](BENCHMARKS.md)):**
-  - **Official `SWE-bench_Lite` (`stratified60`, 12 real OSS repos):** `MRR 0.4686`, `nDCG@5 0.4829`, `Recall@1 40.0%`, `Recall@5 55.0%`, `p50 124.5 ms` — beating both Pure BM25 (`MRR 0.3567`, `p = 0.018`) and Repo-Map (`MRR 0.3655`, `Recall@1 23.3%`), while `Recall@10` (`60.0%`) trails Repo-Map (`61.7%`) by `1.7 pp`.
-  - **Official `CoIR-Retrieval/cosqa` (`500` queries, `6,267` snippets):** With optional static `potion-base-8M` embeddings (`ANISGUARD_SEMANTIC_EMBED=on`), `MRR@10 0.3384`, `nDCG@10 0.3843` (`p = 0.009` vs V3), `Recall@10 53.0%` vs Pure BM25 (`MRR@10 0.3204`, `Recall@10 51.0%`), `p50 40.8 ms`.
-  - **Official ICLR 2025 `LongMemEval_S` (all `500` questions: `470` answerable + `30` `_abs`):** Compressing 50% of older sessions into Zstd cold archive achieves **`Recall@5 80.33%`** (`nDCG@5 0.7715`, `p < 0.0001`) at `p50 97.4 ms` vs 100%-uncompressed Pure BM25 (`Recall@5 61.30%`, `p50 124.0 ms`), trading `-2.99 pp` top-1 MRR (`0.8690` vs `0.8989`); advisory CRAG abstention reaches `43.3%` (`13/30`) recall with `26.6%` false-abstention rate.
-  - **Lookahead-free Prequential Online Learning (`workspace-shield`, `n = 62` commits):** Full learned (`HeLa + PDGD + path_boosts`) lifts `MRR` from `0.2602` -> **`0.3750`** (`+11.48 pp`, `p < 0.0001`, suffix-undo `PASS`), with 3-way ablation confirming HeLa co-edit associations drive the lift (`pdgd_weights_only -0.0071`, `path_boosts_only -0.0085`).
-  - **50-query real-repo scoreboard (post-overfitting scrub) & 66-query offline lab:** `Recall@10 90.0%`, `ZeroHit 2.0%`, `MRR 0.7715`, `p50 82.9 ms` (`50q`); `Recall@5 1.0000`, `MRR 0.9914`, `6/6` pathology gates (`66q` lab).
-
-### 2. True-Hybrid Adaptive LOD (`adaptive_lod.py`) & Causal Checkpoints
-- **Why it exists:** Large Turn-1 continuity dumps and hook-boundary full-repo source crawls dilute model attention and stall interactive turns, while plain summary lines drop *why* an approach failed across host compactions.
-- **What is implemented (`v3.3.1–v3.3.3`):**
-  - **Compact Turn-1 briefing & deterministic prefix ordering:** Clamps startup packets to `4,096–32,768 B` (`10,240 B` / `10 KB` default; local Linux runs on `v3.3.2–v3.3.3` observed `~5.4–10.2 KB` Turn-1 briefings in `~180–202 ms`). Places static `project_genesis.md` and active `core_memory.md` facts above an append-only episodic timeline (with no mutable closing footer) and uses SHA-256 snapshot diffing (`delta_unchanged` emits `0 B` when static and timeline content are unchanged) so AnisGuard avoids gratuitous local prefix churn without claiming control over hidden provider caches or billing.
-  - **ACT-R power-law ranking & lossless block packing:** Ranks active episodes with ACT-R decay while protecting the newest `ceil(limit / 4)` recency head, applies bi-temporal exclusion (`superseded` / `inactive` / `retired` / `archived`), degrades cleanly across `LOD-2 full -> LOD-1 causal -> LOD-0 index` with fair water-filling row handles, and packs whole `### Evidence:` blocks (`_pack_evidence_blocks_lossless`) rather than emitting clipped 2-line stubs.
-  - **True-Hybrid live Turn-2+ recall:** Keeps the Turn-1 static prefix untouched on subsequent turns while continuing to run `turn_router.py` (PDGD implicit loop, Skill Vault, and cold-archive routing) and live `gem-core` `tier="episodic"`, `retrieval_mode="adaptive"` HeLa/FlyHash delta recall (`query_native_learned_delta`, with slash-path query normalization; local Linux Turn-2 deltas measured `~114–172 ms`), sealed into registered startup hooks via `ADAPTIVE_LOD_POLICY.json` ([`scripts/prepare_context_runtime.py`](scripts/prepare_context_runtime.py)).
-  - **4 causal compaction-loss checkpoint fields:** `record_memory_checkpoint` and `product_record_checkpoint` accept bounded `why_root_cause`, `rejected_paths`, `owner_intent`, and `open_micro_threads` fields (validated by `gem-core.cpp` against size and secret-leak rules) and surface them at `LOD-1` and `LOD-2`.
-
-### 3. 4-Mode Session Isolation, Observer Mode & Global PDGD Prior
-- **Why it exists:** Cross-repository inspection from an outside bench must never mutate repositories or learning graphs, while newly initialized repositories lack local ranking outcome history.
-- **What is implemented (`v3.3.0`):**
-  - **Four session isolation modes (`gem-core.cpp`, [`ABOUT.md`](ABOUT.md)):**
-    1. `single_repo` — strict single-repository isolation (default).
-    2. `repo_with_peer_peek` — active repository plus owner-approved read-only peers (`read_only_peer_repos` / `connected_scopes` or session overrides), revoked automatically if `.agents/shield_config.json` changes.
-    3. `observer_read_only` — outside-the-repo read-only observer (`ANISGUARD_OBSERVER_MODE=1`, optional `ANISGUARD_OBSERVER_PEERS`), write-locked across repository files, `.agents/`, HeLa, and PDGD.
-    4. `global_only` — explicit workstation global-context session without repository peer expansion (`ANISGUARD_GLOBAL_ONLY_SESSION=1`).
-  - **Hierarchical 8-float Global PDGD Prior (`~/.anisguard/learning/global_pdgd_prior.json`):** Stores only the 8 general ranking feature weights, update counter, and reversible EMA event history (with SHA-256 `repo_hash` only — zero file paths, repository facts, or prompts). Cold-start repositories inherit the compact `~250 B` global prior and shrink smoothly toward local updates via empirical Bayes (`local_n / (local_n + 8.0)`), with atomic undo and automatic skip in Observer Mode.
-
-### 4. Memory Architecture vs. ANIS Security Model
-AnisGuard keeps three distinct concepts separate (also documented in [`docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md`](docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md)):
-- **3 + 3 Memory Tiers + Foundation + Cold Archive:** Repository tiers (`core_memory.md`, `episodic_memory.md`, `archival_memory.md`, anchored by `project_genesis.md` capped at `8,192 B`) and explicit shared workstation tiers (`~/.anisguard/memory/global/global_core.md`, `global_episodic.md`, `global_archival.md`). Aged or superseded archival entries pack into `.agents/memory/cold_archive.jsonl.zst` via `cold_archive.py` (`zstd` with `zlib` fallback), decompressing only matching entries on explicit recall, while `.agents/working/working-set-v1.json` and `work_journal.md` / `project_patterns.md` / `pattern_archive.md` remain auxiliary lifecycle surfaces rather than extra tiers.
-- **Six Cognitive Memory Functions:** Working-frontier attention, episodic/causal capture, reviewed semantic/core consolidation, procedure/pattern candidacy, outcome/association priors, and bi-temporal supersession with reversible archival.
-- **Six ANIS Security Layers (Research Stack vs. Implemented Controls):** The ANIS Immune Tower defines six security layers (L0 Hardware Trust Root, L1 Barrier Immunity, L2 Innate Cognitive Defense, L3 Adaptive Tool Defense, L4 Ecological Governance, L5 Collective Immunity). AnisGuard implements practical non-parametric local controls (fail-closed `repo_scope` and POSIX descriptor validation, read-only observer/peer locks, untrusted-data framing, ReDoS-safe MCP schema checks, secret rejection, and SHA-256 preimage undo) rather than hardware trust roots, parametric model vaccines, or federated collective immunity.
-
-### 5. Proactive Turn Router, Token Overhead Auditor, Antigravity Plugin & Reversible Safety
-- **Proactive Cognitive Turn Router (`turn_router.py`) & On-Demand Skill Vault (`skill_vault.py`):** Classifies an advisory gear (`pause_or_ack`, `question_or_audit`, `surgical_fix`, `deep_build`, `historical_recall`), detects stuck retry loops, triggers selective cold-archive matches on historical cues, and indexes disabled/installed skills locally so `search_skill_vault` -> `load_vault_skill` loads a matching `SKILL.md` only for the active turn. `scripts/audit_context_overhead.py` estimates local rule, skill, MCP-schema, and cache byte footprints (`4 B/token` heuristic) without claiming fixed provider billing savings.
-- **Antigravity 2.0 Drop-In Plugin & Native MCP App (`plugins/anisguard-antigravity/`):** Serves `ui://anisguard/dashboard.html` inside Antigravity's side pane and sidebar for Live Truth Pulse, turn-level router/learning inspection (`+Helpful` / `-Noise` / `Undo`), overhead audits, Skill Vault lookup, cold-archive search, and `< 4 KB` Swarm worker briefs (`agent_launch.py`).
-- **Hash-Bound Reversible Safety (`backup_manager.py`):** Preview -> SHA-256 preimage -> atomic apply -> drift-refusing undo for deployments, IDE settings, memory lifecycle transitions, and product checkpoints (`product_record_checkpoint` / `product_reverse_checkpoint`). Panic deactivates AnisGuard-managed hooks and blocks — it never deletes `.agents/` or user files.
+> **New here?** Start with [Quick Start](#quick-start) below, or read the [Plain-English Architecture Guide](docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md).
 
 ---
 
-## Quick Start & Connection Verification
+## Quick Start
 
-### Linux (Fresh Git Clone)
-```bash
-# 1. Build the native C++17 gem-core binary first (not tracked in git)
-make build
+1. **Check your prerequisites.**
+   - **Linux (source build):** Python 3.11+, `make`, a C++17 compiler (`g++` or `clang++`), Bash, and a browser. The core server and hooks need only the Python standard library; optional native desktop window (`pywebview`) and Python MCP reference gateway extras are in `requirements.txt`.
+   - **Windows:** Use a packaged Windows release ZIP (no compiler required). Python 3.11+ enables the full backend; the built-in PowerShell 5.1 fallback runs without Python with a documented reduced feature set.
+   - **macOS:** Not currently supported or tested in CI.
 
-# 2. Launch the desktop window or local browser console (127.0.0.1:8488)
-./Workspace-Shield-Pro.sh --app
-./Workspace-Shield-Pro.sh --browser
+2. **Build and launch.**
+   - **Linux (fresh clone — also recommended on Ubuntu 22.04 / Debian 12 / older glibc):**
+     ```bash
+     # Compile the native C++17 engine (use CXX=clang++ for Clang)
+     make build
 
-# 3. Verify live native MCP connection, health, and local overhead
-python3 scripts/live_pulse.py
-python3 scripts/audit_context_overhead.py
-```
+     # Launch in your browser (http://127.0.0.1:8488) or native desktop window
+     ./Workspace-Shield-Pro.sh --browser
+     ./Workspace-Shield-Pro.sh --app
+     ```
+     *(Prebuilt x86-64 Linux binaries target `GLIBC >= 2.38`, e.g., Ubuntu 24.04+. On older distros or ARM64, `make build` compiles natively in seconds.)*
 
-### Generic MCP Client (Claude Desktop / Cursor / Windsurf / Cline)
-Use `ANISGUARD_MCP_PROFILE=discover` (recommended: **7 tools / ~8.9 KB** schema footprint instead of the full **38 tools / ~25.2 KB** catalog) and bind one canonical repository per server entry:
+   - **Windows (packaged release ZIP):**
+     Download a release ZIP (`AnisGuard-Windows-*.zip`, not GitHub's source ZIP) and verify its hash against `SHA256SUMS`:
+     ```powershell
+     Get-FileHash -Algorithm SHA256 .\AnisGuard-Windows.zip
+     ```
+     Close connected AI clients, extract the archive, open `AnisGuard-Release`, and run `Setup-AnisGuard.bat`. Then launch via the **AnisGuard** desktop shortcut. See [Windows installation and upgrade](docs/WINDOWS_INSTALL_GUIDE.md).
+
+   - **Optional Antigravity 2.0 drop-in plugin (side-pane MCP App):**
+     ```bash
+     python3 plugins/anisguard-antigravity/install_plugin.py preview
+     python3 plugins/anisguard-antigravity/install_plugin.py apply
+     ```
+     Reload or restart Antigravity after installing or upgrading plugins or native binaries.
+
+3. **Connect one project.**
+   Enter your project's exact folder under **PROJECT FOLDER**, click **SCAN**, and select only that repository. Click **DEPLOY SHIELD** to preview exact file and schedule diffs before choosing **Apply reviewed changes**. For Codex or Google Antigravity, review the separate **MCP CLIENT ADAPTER** preview, restart your client, and verify `begin_session` and `get_memory_status` report your exact project. See [Client host binding](docs/ANISGUARD_CLIENT_HOST_BINDING.md).
+
+### Uninstall or Disconnect
+
+Every managed change is previewed and hash-bound so you can reverse it cleanly without deleting your repository, memory, or user files:
+
+- **In the UI:** Open **ADVANCED → PANIC DEACTIVATE**, review the listed project files and schedules, and confirm. Keep the printed recovery receipt path.
+- **Linux CLI:** Run `./Remove-Shield.sh -t /absolute/project -d --plan-file "$plan"` where `$plan` is a new `<32-hex-chars>.json` path under `~/.anisguard/scheduler-reviews-v1/`. After reviewing the preview (before `valid_until`), repeat with `--apply <PREVIEW_ID>` instead of `-d`.
+- **Windows PowerShell:** From your installed AnisGuard folder, run `powershell.exe -ExecutionPolicy Bypass -NoProfile -File .\Remove-Shield.ps1 -TargetDirectory 'C:\path\to\project'` (add `-DryRun` to preview only).
+
+App binaries, desktop shortcuts (`./Create-Desktop-Shortcuts.sh -r`), and user-level client configs are removed separately. See [Linux installation & removal](docs/LINUX_INSTALL_GUIDE.md), [Windows installation & cleanup](docs/WINDOWS_INSTALL_GUIDE.md), and [Using AnisGuard](docs/ANISGUARD_USER_PROCESSES.md).
+
+---
+
+## Choosing Your MCP Tool Profile (Full vs. Discover)
+
+Every MCP client sends the active server's tool definitions to the AI model on **every prompt**. AnisGuard gives you the choice of two profiles on the exact same `gem-core` binary:
+
+| Profile | Tools exposed upfront | Schema size | Best for |
+| :--- | :---: | :---: | :--- |
+| **`full`** *(default)* | All `38` tools | `~25 KB` | Direct one-step access to every tool (memory, HeLa consolidation, Repository Library, Liaison, Settings, Global memory) or clients that prefer flat tool catalogs. |
+| **`discover`** *(opt-in via `ANISGUARD_MCP_PROFILE=discover` or `--mcp-profile discover`)* | `7` tools (`5` core + `2` discovery) | `~9 KB` *(>60% smaller)* | Everyday coding on tighter context windows or setups running multiple MCP servers. Pins `query_memory`, `record_memory_checkpoint`, `get_memory_status`, `begin_session`, and `execute_context_flow`, while `discover_anisguard_tools` + `invoke_anisguard_tool` keep **all 38 tools reachable on demand**. |
+
+Example manual MCP entry (bind one canonical repository per server; omit `ANISGUARD_MCP_PROFILE` to use all 38 tools upfront, or keep `"discover"` for the compact 7-tool footprint):
+
 ```json
 {
   "mcpServers": {
     "anisguard-my-repo": {
-      "command": "/abs/path/to/workspace-shield/gem-core",
+      "command": "/abs/path/to/AnisGuard/gem-core",
       "args": ["mcp"],
       "env": {
         "ANISGUARD_REPO_ROOT": "/abs/path/to/your-repo",
@@ -94,45 +86,75 @@ Use `ANISGUARD_MCP_PROFILE=discover` (recommended: **7 tools / ~8.9 KB** schema 
 }
 ```
 
-### Windows
-Extract `AnisGuard-Windows-*.zip`, verify `SHA256SUMS` with `Get-FileHash`, close AI clients, and run:
-```bat
-Setup-AnisGuard.bat
-```
-Then launch via the single **AnisGuard** Desktop shortcut (`server.ps1` provides a PowerShell 5.1 fallback when Python is absent, explicitly reporting Python-only features such as the controller host, working-set transactions, and Antigravity CLI as unavailable).
+---
 
-### Antigravity 2.0 Drop-In Plugin & Native MCP App
-```bash
-# Preview exact files and SHA-256 hashes first
-python3 plugins/anisguard-antigravity/install_plugin.py preview
+## Client Compatibility
 
-# Install into ~/.gemini/config/plugins/anisguard/ (saves preimage receipt)
-python3 plugins/anisguard-antigravity/install_plugin.py apply
-```
-Restart or reload an already-running Antigravity window after installing or upgrading plugins or sealed native binaries so the active client pool picks up the new version.
+| Client | Support level in v3.5.0 |
+| :--- | :--- |
+| **Google Antigravity, Codex** | Managed project and user-level adapters (preview, hash-bound apply, reverse) plus Antigravity side-pane plugin. Restart client and verify target scope. |
+| **VS Code / GitHub Copilot** | Project-level `.vscode/mcp.json` binding supported; user-level profile optimization is separate and explicitly reviewed. |
+| **Claude Code, Cursor** | Configuration formats are documented in the capability matrix; dedicated managed adapters are not yet built. |
+| **Claude Desktop, Windsurf, Cline** | Manual stdio MCP configuration via `gem-core mcp` above; verify returned `repo_scope` before relying on it. |
 
-### Everyday CLI Tools
-```bash
-# Pack aged archival_memory.md entries into Zstd cold archive / search cold archive
-python3 cold_archive.py pack --repo . --keep-hot 30
-python3 cold_archive.py search --repo . --query "your topic"
+---
 
-# Inspect, record, or reverse unified retrieval learning priors (local + 8-float global prior)
-python3 unified_learning.py status --repo .
-python3 unified_learning.py feedback --repo . --path server.py --outcome helpful
-python3 unified_learning.py reverse --repo .
+## How Is AnisGuard Different from Plain MCP Memory Servers?
 
-# Build a compact (<4 KB) Antigravity Swarm worker brief
-python3 agent_launch.py swarm-brief --repo . --worker worker-1 --goal "Audit API routes"
+Plain MCP memory servers mostly store and fetch flat notes. AnisGuard combines four local layers inside a single C++17 binary (`gem-core`) and stdlib Python console:
 
-# Reviewed preview/apply/reverse lifecycle CLIs (auxiliary working frontier, conversation insights, memory lifecycle)
-python3 working_set.py preview-expire --repo .
-python3 working_set.py propose-checkpoint --repo .
-python3 conversation_insights.py preview --repo-scope . --request reviewed-insights.json
-python3 memory_lifecycle.py preview --repo-scope . --request lifecycle-request.json
-```
+- **Repository code search + memory together:** Ranks source files and saved decisions using BM25F field scoring, AST import/test graph PageRank, near-duplicate filtering, and optional static embeddings — without Docker, vector databases, or cloud indexing.
+- **3 + 3 memory tiers (plus foundation & cold archive):** Each repository keeps three tiers — durable facts (`core_memory.md`), recent causal checkpoints (`episodic_memory.md`), and rotated history (`archival_memory.md`, compressible into Zstd cold archive) — anchored by a small founding note (`project_genesis.md`). Optional shared workstation tiers (`~/.anisguard/memory/global/`) stay separate and require explicit attestation to modify.
+- **Adaptive LOD (level of detail):** Fits startup briefings and retrieval packets into your chosen byte budget (from a compact index up to fuller code/decision blocks) while keeping static prefix order deterministic across turns.
+- **Preview-before-apply & hash-bound undo:** Every managed config, hook, or memory transition previews exact changes, records a SHA-256 preimage receipt, writes atomically, and refuses to undo if a file changed afterward.
 
-> **Lifecycle safety:** Conversation insight candidates are never promoted automatically into durable memory. Shared-global lifecycle changes require the explicit `GLOBAL SYSTEM WORKFLOW ONLY` attestation, and `No global record is changed by a repository transition`.
+For algorithms, ranking weights (HeLa co-activation, 8-float PDGD, SWAR FlyHash), and module layout, see [ARCHITECTURE.md](ARCHITECTURE.md), [ABOUT.md](ABOUT.md), and [docs/REPO_LAYOUT.md](docs/REPO_LAYOUT.md).
+
+---
+
+## What Uses the Network?
+
+- **Always offline:** Local indexing, code search, memory retrieval, checkpointing, and the loopback-only dashboard (`127.0.0.1:8488`).
+- **Only when you explicitly trigger optional features:** Mapping or shallow-cloning a public GitHub repository (sends `owner/repo` and file requests to GitHub), downloading optional local embedding weights, or running approved provider tasks/quota checks.
+- **Your AI coding client:** Whatever code excerpts your coding assistant requests from AnisGuard are sent by that client to its own model provider under your provider's policy. See [SECURITY.md](SECURITY.md) and [THREAT_MODEL.md](THREAT_MODEL.md).
+
+---
+
+## How Well Does Search Work?
+
+On a 60-issue sample of `SWE-bench_Lite` across 12 real open-source repositories (CPU-only Linux, zero LLM calls during indexing or retrieval), AnisGuard (`ANISGUARD_V3_FLYHASH=0`, full-corpus scan off) ranked the first gold-patch file higher than both Pure BM25 and Repo-Map: **MRR `0.4686`** vs. `0.3567` (BM25) and `0.3655` (Repo-Map), and **Recall@1 `40.0%`** vs. `26.7%` and `23.3%`. **Recall@5 (`55.0%`)** matched Repo-Map and beat BM25 (`46.7%`), while **Recall@10 (`60.0%`)** trailed Repo-Map (`61.7%`) by `1.7 pp` because AnisGuard packs bounded source blocks rather than bare filename lists.
+
+This benchmark measures file localization (not end-to-end issue resolution) on a modest sample. Full ablation tables, exact row-level p-values, confidence intervals, `CoSQA`, `LongMemEval_S`, and prequential online-learning results are in [BENCHMARKS.md](BENCHMARKS.md).
+
+<details>
+<summary>Technical notes: component versions, verification commands, and memory lifecycle CLIs</summary>
+
+- **Component versions (`3.5.0` product release):** Native `gem-core` MCP server reports `1.11.2`; Python reference gateway (`mcp_server.py`) reports `1.9.0` (MCP protocol `2024-11-05`); `@local/source-lens` reports `0.3.0`. These are internal component wire versions, not separate AnisGuard releases.
+- **Reviewed memory lifecycle CLIs:** Conversation insight candidates are **never promoted automatically** into durable memory. Inspect the preview commands with:
+  ```bash
+  python3 conversation_insights.py preview --help
+  python3 working_set.py preview-expire --help
+  python3 working_set.py propose-checkpoint --help
+  python3 memory_lifecycle.py preview --help
+  ```
+  **No global record is changed by a repository transition.** Shared-global lifecycle changes require separate review and the explicit `GLOBAL SYSTEM WORKFLOW ONLY` attestation.
+- **Everyday CLI utilities:**
+  ```bash
+  python3 scripts/live_pulse.py                           # Live native MCP health check
+  python3 scripts/audit_context_overhead.py               # Local rule/skill/schema byte audit
+  python3 cold_archive.py pack --repo . --keep-hot 30     # Zstd-pack aged archival entries
+  python3 unified_learning.py status --repo .             # Inspect or reverse PDGD weights
+  python3 agent_launch.py swarm-brief --repo . --worker worker-1 --goal "Audit API routes"
+  ```
+- **Maintainer verification commands:**
+  ```bash
+  bash test-core.sh                                       # C++17 gem-core tests
+  python3 scripts/check_mcp_schema_safety.py              # ReDoS gate across full & discover schemas
+  python3 scripts/check_release_metadata.py               # Registry alignment
+  python3 scripts/verify.py fast                          # Lint, formatting & capability ledger gate
+  ```
+
+</details>
 
 ---
 
@@ -146,27 +168,23 @@ python3 memory_lifecycle.py preview --repo-scope . --request lifecycle-request.j
 
 ---
 
-## Verification & Maintainer Commands
+## Documentation Index
 
-```bash
-bash test-core.sh                                      # C++17 gem-core test suite
-python3 scripts/check_mcp_schema_safety.py             # ReDoS gate across all MCP schemas
-python3 scripts/check_release_metadata.py              # Product/MCP/schema registry alignment
-python3 scripts/windows_testbed_preflight.py --strict  # Pre-upload privacy & two-machine audit
-python3 scripts/verify.py fast                         # Fast hygiene, lint & ledger check
-python3 scripts/eval_retrieval_learning_lab.py         # 66-query / 4-domain lab (BENCHMARKS.md)
-python3 scripts/eval_retrieval_scoreboard.py           # 50-query real-repo retrieval scoreboard
-.venv/bin/python3 -m pytest -q tests/test_source_export.py  # Public export privacy/schema checks
-```
+- [About AnisGuard](ABOUT.md) · [Architecture](ARCHITECTURE.md) · [Plain-English Guide](docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md)
+- [Benchmarks & Ablations](BENCHMARKS.md) · [Verification Harness](docs/ANISGUARD_VERIFICATION_HARNESS.md)
+- [Security Policy](SECURITY.md) · [Threat Model](THREAT_MODEL.md) · [Local-Only Network Boundary](docs/LAN_TAILSCALE_GUIDE.md)
+- [Contributing](CONTRIBUTING.md) · [Contributors](CONTRIBUTORS.md) · [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Repository Layout](docs/REPO_LAYOUT.md) · [Repository Guide](docs/REPOSITORY_GUIDE.md) · [Master Source of Truth](docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md)
 
-For project guides, policies, and deep architecture records, see:
-- [About AnisGuard](ABOUT.md) — Core engine, 3+3 tiers, 4 session modes, starter vs. personal skill vault
-- [Security Policy](SECURITY.md) — Loopback defaults, fail-closed scopes, observer lock, vulnerability reporting
-- [Contributing Guide](CONTRIBUTING.md) — Local build, Windows static cross-compile parity, fail-loud contract
-- [LAN & Tailscale Access Guide](docs/LAN_TAILSCALE_GUIDE.md) — Opt-in Tailscale Serve and scoped UFW firewall guidance
-- [Retrieval & Learning Lab Benchmarks](BENCHMARKS.md) — Reproducible 4-domain ablation metrics and honest limits
-- [Repository Layout](docs/REPO_LAYOUT.md) | [Repository Guide](docs/REPOSITORY_GUIDE.md) | [Master Source of Truth](docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md) | [Top-70 Static AST Architectural Survey](docs/research/ANISGUARD_TOP70_FRONTIER_BENCHMARK_2026-11-22.md)
+---
+
+## Support AnisGuard
+
+AnisGuard is free, open-source, and local-first. If it saves you time or helps your workflow and you would like to support ongoing development:
+
+- **Stripe:** [Support AnisGuard via Stripe](https://buy.stripe.com/28E7sN8REelpbQM9Zd7AI00)
+- **Solana (Phantom):** `GDzPEcneTPgsb4FFx9YoZ9B5dQ9j2YzFBPtqV9WLSxjz`
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Licensed under the **Apache License, Version 2.0**. See [LICENSE](LICENSE), [NOTICE](NOTICE), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -99,9 +99,11 @@ def source_lens_files() -> tuple[str, ...]:
 
 COMMON_FILES = (
     "LICENSE",
+    "NOTICE",
     "ABOUT.md",
     "SECURITY.md",
     "CONTRIBUTING.md",
+    "CONTRIBUTORS.md",
     "Makefile",
     "ARCHITECTURE.md",
     "scripts/README.md",
@@ -378,7 +380,7 @@ PLATFORM_FILES = {
         "WINDOWS_AI_INSTALL_PROMPT.txt",
         "WINDOWS_AI_PROJECT_BINDING_PROMPT.txt",
         "WINDOWS_POST_ACCEPTANCE_CLEANUP_PROMPT.txt",
-        "WINDOWS_FAMILY_ACCEPTANCE_CHECKLIST.txt",
+        "WINDOWS_ACCEPTANCE_CHECKLIST.txt",
         "docs/WINDOWS_INSTALL_GUIDE.md",
     ),
 }
@@ -390,7 +392,7 @@ SOURCE_REMAP: dict[str, str] = {
     "WINDOWS_AI_INSTALL_PROMPT.txt": "docs/windows-prompts/WINDOWS_AI_INSTALL_PROMPT.txt",
     "WINDOWS_AI_PROJECT_BINDING_PROMPT.txt": "docs/windows-prompts/WINDOWS_AI_PROJECT_BINDING_PROMPT.txt",
     "WINDOWS_POST_ACCEPTANCE_CLEANUP_PROMPT.txt": "docs/windows-prompts/WINDOWS_POST_ACCEPTANCE_CLEANUP_PROMPT.txt",
-    "WINDOWS_FAMILY_ACCEPTANCE_CHECKLIST.txt": "docs/windows-prompts/WINDOWS_FAMILY_ACCEPTANCE_CHECKLIST.txt",
+    "WINDOWS_ACCEPTANCE_CHECKLIST.txt": "docs/windows-prompts/WINDOWS_ACCEPTANCE_CHECKLIST.txt",
 }
 
 

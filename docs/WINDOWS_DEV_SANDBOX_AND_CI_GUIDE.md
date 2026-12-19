@@ -1,7 +1,7 @@
 # Windows Dev Sandbox, Two-Machine Sync, and Private CI Guide
 
 This guide lays out all practical options for a Linux developer who needs to:
-1. Verify Windows installers, PowerShell 5.1 scripts, native `gem-core.exe`, and desktop UIs (AnisGuard, Super Pleb, and future apps) without burning a family member's machine or AI allocation.
+1. Verify Windows installers, PowerShell 5.1 scripts, native `gem-core.exe`, and desktop UIs without disrupting a daily-driver Windows machine.
 2. Test **two computers contributing to one shared algorithm in-house** (one Linux machine + one Windows machine collaborating through one shared repository while preserving each computer's local runtime and learning state).
 3. Prepare methodically for a **private GitHub repository** later without rushing uploads or leaking local paths/state.
 
@@ -13,20 +13,20 @@ You do **not** need an overcomplicated stack of tools. Pick the leanest 1 or 2 o
 
 | Option | Runs Real Windows? | Interactive GUI + AI Client? | Cost | Local RAM / Disk Impact | Best For |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **A. Local QEMU/KVM Windows 11 VM** (`virt-manager` or `quickemu`) + local bare Git repo | **Yes** (real Win11 Evaluation ISO) | **Yes** + 2-second QCOW2 snapshots | **\$0** | `6 GB` RAM while running, `~45 GB` dynamic disk | **Best single all-in-one sandbox** for interactive Windows UI, `Setup-AnisGuard.bat`, Super Pleb Electron, and live 2-computer in-house sync before touching GitHub. |
+| **A. Local QEMU/KVM Windows 11 VM** (`virt-manager` or `quickemu`) + local bare Git repo | **Yes** (real Win11 Evaluation ISO) | **Yes** + 2-second QCOW2 snapshots | **\$0** | `6 GB` RAM while running, `~45 GB` dynamic disk | **Best single all-in-one sandbox** for interactive Windows UI, `Setup-AnisGuard.bat`, and live 2-computer in-house sync before touching GitHub. |
 | **B. Private GitHub Repo + `windows-latest` Actions** | **Yes** (Microsoft Windows Server VM) | Headless CLI/tests only | **\$0** (`1,000` free Windows mins/mo on Free plan) | `0` local RAM/disk | **Best unattended safety net**: compiles `gem-core.cpp` with real Visual Studio `cl.exe`, runs PowerShell 5.1 harness, checks MCP ReDoS schemas, and uploads private downloadable ZIP + logs. |
 | **C. Dedicated Second Windows Mini-PC on Home LAN** (used Optiplex / ThinkCentre / N100) + Remmina RDP | **Yes** (bare metal) | **Yes** (full dedicated specs) | ~AUD \$150–\$250 one-time | `0` RAM contention on Linux host | **Best true "2 computers with similar specs"** setup if you want heavy AI clients running simultaneously on both machines with zero RAM sharing. |
 | **D. Pay-Per-Hour Cloud Windows Desktop VM** (Azure / AWS / Hetzner via RDP) | **Yes** | **Yes** (over RDP) | ~\$0.10–\$0.25/hr (turn off when idle) | `0` local RAM/disk | Occasional high-RAM Windows sessions without buying hardware or storing a 45 GB VM image. |
 | **E. `dockur/windows`** (Windows inside Docker using `/dev/kvm`) | **Yes** (real KVM VM inside container) | **Yes** (browser `noVNC` + RDP) | **\$0** | `6 GB` RAM + `~45 GB` disk | Reproducible `docker-compose.yml` disposable Windows sandboxes if you already standardize on Docker. |
-| **F. Wine / Google Colab / RunPod** | **No** (Wine is a compatibility layer; Colab & RunPod are Linux containers) | No real Windows stack | \$0 / GPU rental | Low | `wine64` is only a 2-second `.exe` CLI smoke check. Keep **RunPod** strictly for Super Pleb's GPU open-source AI/image/video models. |
+| **F. Wine / Google Colab / RunPod** | **No** (Wine is a compatibility layer; Colab & RunPod are Linux containers) | No real Windows stack | \$0 / GPU rental | Low | `wine64` is only a 2-second `.exe` CLI smoke check; cloud GPU hosts are Linux-only and cannot test Windows desktop UX. |
 
 ### Recommended Lean Architecture (Not a Bloated Conglomerate)
 Instead of juggling 3+ overlapping tools, use **two clean layers**:
 1. **In-House Live Testbed (Now, zero cloud required):**
-   - Start with **Option A (Local KVM Windows 11 VM)** — your Linux host already has 8 cores, `VT-x/AMD-V`, `/dev/kvm` read-write enabled, `16 GB` RAM, and `180 GB` free disk — **OR** graduate to **Option C (dedicated LAN mini-PC)** later if you want simultaneous heavy AI sessions on both machines with zero RAM contention.
+   - Start with **Option A (Local KVM Windows 11 VM)** on a Linux host with `VT-x/AMD-V`, `/dev/kvm` enabled, `16 GB+` RAM, and `60 GB+` free disk — **OR** graduate to **Option C (dedicated LAN mini-PC)** later if you want simultaneous heavy AI sessions on both machines with zero RAM contention.
    - Connect Linux Machine A and Windows Machine B to a **local bare Git repo** right on your Linux host (over KVM virtual LAN `192.168.122.1` or home LAN) to test two-computer collaboration completely offline first.
-2. **Automated Cloud Verification Gate (Later, when you are ready for GitHub):**
-   - Connect a **private GitHub repository** (`Option B`) using the already-configured [.github/workflows/ci.yml](.github/workflows/ci.yml) (and [docs/templates/cross-app-windows-ci.yml](docs/templates/cross-app-windows-ci.yml) for sibling applications).
+2. **Automated Cloud Verification Gate (GitHub Actions):**
+   - Connect a GitHub repository (`Option B`) using the already-configured [ci.yml](../.github/workflows/ci.yml) (and [cross-app-windows-ci.yml](templates/cross-app-windows-ci.yml) for sibling applications).
 
 ---
 
@@ -40,7 +40,7 @@ When Linux (`Machine A`) and Windows (`Machine B`) both contribute to the same r
 | **Machine-Local Runtime & Generated State** | `.agents/index/`, `.agents/library/repository.sqlite3`, `.agents/anisguard-hela-state-v2.txt`, `.agents/shield_config.json`, `.agents/hooks.json`, `.agents/mcp_config.json`, `.codex/config.toml`, `runtime/releases/` | **Never** (gitignored) | Prevents `/home/...` vs `C:\Users\...` conflicts, avoids clobbering each PC's local HeLa co-activation counts, and lets each PC rebuild its own native index cleanly after `git pull`. |
 | **Reviewed Durable Memory Promotions (Optional, Explicit)** | Reviewed rules/patterns intentionally promoted into tracked docs or reviewed shared templates | **Only by explicit owner commit** | Raw session episodes stay private per machine in `.agents/memory/episodic_memory.md`; only owner-reviewed durable knowledge crosses machines. |
 
-Automated proof of this boundary runs locally in [tests/test_two_machine_sync_contract.py](tests/test_two_machine_sync_contract.py) using a real bare Git repo + two independent machine clones + native `gem-core` MCP indexing.
+Automated proof of this boundary runs locally in [tests/test_two_machine_sync_contract.py](../tests/test_two_machine_sync_contract.py) using a real bare Git repo + two independent machine clones + native `gem-core` MCP indexing.
 
 ---
 

@@ -68,5 +68,6 @@ bash tests/test_linux_package.sh
 bash tests/test_release_package.sh
 ```
 
-CI generates checksums for both artifacts. Signing and visible target-machine
-acceptance remain mandatory before a public tag is promoted.
+Release artifacts are built on demand and verified with SHA-256 checksums.
+Signing and target-machine acceptance remain mandatory before a public release
+tag and downloadable archives are published.

@@ -10,8 +10,8 @@ the exact projects selected by the user.
 Use a uniquely dated candidate. Keep these adjacent on the handoff drive:
 
 - the candidate ZIP;
-- `SHA256SUMS.txt` with the ZIP's exact SHA-256;
-- the four `WINDOWS_*` instruction files shipped with the candidate.
+- `SHA256SUMS` (or `SHA256SUMS.txt`) with the ZIP's exact SHA-256;
+- `INSTALL_WINDOWS_QUICKSTART.md` and the five `WINDOWS_*` prompt/checklist files shipped with the candidate.
 
 In PowerShell, verify the copied ZIP before extracting it:
 
@@ -51,8 +51,8 @@ repository, memory, index, global-memory, and HeLa paths:
 python scripts\local_acceptance.py --native-probe --strict
 ```
 
-Strict mode reads the native version and build provenance from the packaged
-capability ledger. The native version declared in the packaged capability ledger (currently 1.11.2)
+Strict mode reads the native MCP server version and build provenance from the packaged
+capability ledger. The MCP server's native version declared in the packaged capability ledger (currently 1.11.2)
 is the only accepted version for this candidate. The probe validates protocol
 identity, exact-scope rejection,
 repository/global tier boundaries, workflow evidence, and the HeLa lifecycle.

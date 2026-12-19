@@ -4,8 +4,7 @@
   "timezone": "UTC",
   "scope": "<WORKSPACE_ROOT>",
   "purpose": "Current research delta and implementation rationale; capability_ledger.json remains task/capability authority.",
-  "research_completeness": "12primary papers verified or rechecked;26-item October2dossier consulted by selected records; targeted deep review, not an exhaustive literature census.",
-  "prior_dossier": "docs/research/anisguard-module-research-2026-10-02.json",
+  "research_completeness": "12 primary papers verified or rechecked; targeted deep review, not an exhaustive literature census.",
   "papers": [
     {
       "id": "longmemeval-v2",

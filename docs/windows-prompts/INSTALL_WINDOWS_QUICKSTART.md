@@ -53,7 +53,7 @@ Repeat the preview and apply step separately for each project.
 
 ## Acceptance
 
-Use `WINDOWS_FAMILY_ACCEPTANCE_CHECKLIST.txt`. A package test or visible config
+Use `WINDOWS_ACCEPTANCE_CHECKLIST.txt`. A package test or visible config
 entry is not enough: configured, process-observed, protocol-responsive,
 client-loaded, package-provenance, and behavior-accepted evidence are separate.
 

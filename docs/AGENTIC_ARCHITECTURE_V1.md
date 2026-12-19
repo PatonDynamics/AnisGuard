@@ -1,6 +1,6 @@
 # AnisGuard Agentic Architecture v1
 
-Status: repository-local implementation and review contract, 2026-07-28.
+Status: repository-local implementation and review contract (historical 2026-07-28 baseline; current version and capability status live in `capability_ledger.json`).
 
 This design gives AnisGuard a real reason to manage agent instructions: reduce
 always-loaded prompt duplication, prevent cross-repository identity bleed, make

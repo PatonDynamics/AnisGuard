@@ -334,8 +334,8 @@ This repository root is the single active source tree:
 | Deployment & Repair | `Deploy-Shield.sh`/`.ps1`, `Remove-Shield.sh`/`.ps1`, `Enable-AutoShield.*`, `Repair-Shield.ps1` | Exact-repository guardrails, reversible detach, OnlyNew scheduler, report-only repair |
 | Packaging & Export | `scripts/package_release.py`, `scripts/export_public_source.py`, `scripts/check_public_artifacts.py` | Privacy-gated Linux `.tar.gz` and Windows `.zip` bundles and clean developer-source export |
 
-The subsystem-level build map is documented in
-[`ANISGUARD_WHOLE_BUILD_MAP.md`](ANISGUARD_WHOLE_BUILD_MAP.md), and the
+The repository directory layout is documented in
+[`REPO_LAYOUT.md`](REPO_LAYOUT.md), and the
 packaging boundary is documented in [`RELEASE_MODEL.md`](RELEASE_MODEL.md).
 Historical Community and Lite directories remain retired.
 
@@ -385,7 +385,7 @@ Historical Community and Lite directories remain retired.
   delegations; optional `PostInvocation` reminder injects a non-terminating
   checkpoint prompt without ever opening `transcriptPath` or patching provider
   services.
-- **Save-First Compaction & Continuity (`compaction_guard.py`, `CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md`):**
+- **Save-First Compaction & Continuity (`compaction_guard.py`, `ANISGUARD_COMPACTION_GUARD.md`):**
   Manual checkpoint save + verified readback + `/compact` remains separate from
   detached historical automatic compaction blockers. See
   [`ANISGUARD_COMPACTION_GUARD.md`](ANISGUARD_COMPACTION_GUARD.md).
@@ -406,7 +406,7 @@ AnisGuard separates local byte accounting from provider telemetry:
 - **What AnisGuard can measure:** Index-eligible local text, detected
   repository instruction files, configured and emitted local evidence-packet
   bytes (via [`context_estimator.py`](../anisguard/platform/context_estimator.py),
-  [`scripts/measure_context_delta.py`](../scripts/archive/measure_context_delta.py),
+  [`scripts/archive/measure_context_delta.py`](../scripts/archive/measure_context_delta.py),
   and [`scripts/audit_context_overhead.py`](../scripts/audit_context_overhead.py)),
   local RAG/compression counters, and provider-reported Codex session counters
   when an exact-workspace local event log exists.

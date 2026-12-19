@@ -59,10 +59,11 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainers responsible for enforcement via the
-repository's private security/maintainer contact channels listed in
-`SECURITY.md`. All complaints will be reviewed and investigated promptly and
-fairly.
+reported privately to the repository maintainers via GitHub (the maintainer
+contact email is listed on the [@PatonDynamics](https://github.com/PatonDynamics)
+GitHub profile). Please do **not** use the security vulnerability advisory
+channel for conduct reports. All complaints will be reviewed and investigated
+promptly and fairly.
 
 All maintainers are obligated to respect the privacy and security of the
 reporter of any incident.

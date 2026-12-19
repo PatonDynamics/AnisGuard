@@ -60,7 +60,7 @@ trace separately. Preparing inputs is not running a model evaluation.
 
 For an AnisGuard integration trial, also capture the actual scoped retrieval and
 the exact packet delivered to the client. Run in a disposable test repository;
-do not insert synthetic challenge facts into an owner's durable project memory.
+do not insert synthetic challenge facts into a user's durable project memory.
 This module does not automate that host integration or attest to it.
 
 Store captured outputs in a JSON list, with one object per case:

@@ -43,12 +43,7 @@
   "authority": {
     "capability_state": "capability_ledger.json",
     "narrative_architecture": "docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md",
-    "historical_evidence": [
-      "docs/archive/PRODUCT_RECOVERY_LEDGER_2026-08-01.md",
-      "docs/archive/THREE_WEEK_PRODUCT_AUDIT_2026-08-01.md",
-      "docs/archive/ANISGUARD_MULTI_DAY_EXECUTION_PLAN_2026-08-01.md",
-      "docs/archive/ANISGUARD_SOVEREIGN_RESTORATION_LEDGER_2026-08-15.md"
-    ],
+    "historical_evidence": [],
     "rule": "Narrative and historical documents may explain intent and evidence, but they must not independently redefine current capability or task state."
   },
   "canonical_build": {
@@ -546,18 +541,6 @@
       "state_authority": "Narrative authority; structured state comes from the ledger."
     },
     {
-      "path": "docs/ANISGUARD_T507_RESTORATION_DESIGNS.md",
-      "role": "current_specialist_contract",
-      "purpose": "Reviewable design-only contracts for the bounded Project Map, explicit client launcher, Guided view, and report-only continuity health monitor.",
-      "state_authority": "Current T507 design evidence only; implementation availability and task state come from the capability ledger."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_WEEK_ONE_RECOVERY_PLAN_2026-08-27.md",
-      "role": "superseded_snapshot",
-      "purpose": "Preserved August 27 recovery sequence and the origin of the day-numbered task structure.",
-      "state_authority": "Historical sequencing evidence only; the ledger completion programme and active working frontier govern current work."
-    },
-    {
       "path": "docs/ANISGUARD_CLIENT_HOST_BINDING.md",
       "role": "current_specialist_contract",
       "purpose": "Current host discovery and repo-local client binding contract.",
@@ -570,64 +553,10 @@
       "state_authority": "Specialist design contract; capability state comes from the ledger."
     },
     {
-      "path": "docs/RELEASE_READINESS.md",
-      "role": "current_release_gate",
-      "purpose": "Release evidence and remaining acceptance boundaries.",
-      "state_authority": "Release gate evidence; capability and task state comes from the ledger."
-    },
-    {
       "path": "docs/SYSTEM_OVERVIEW.md",
       "role": "canonical_narrative",
       "purpose": "Concise public system overview and supported boundary summary.",
       "state_authority": "Narrative overview; live capability state comes from the generated view."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_RECOVERY_ACCOUNTING.md",
-      "role": "historical_evidence",
-      "purpose": "Recovery evidence and previously observed implementation accounting.",
-      "state_authority": "Historical evidence only; old completeness claims are non-authoritative."
-    },
-    {
-      "path": "docs/archive/THREE_WEEK_PRODUCT_AUDIT_2026-08-01.md",
-      "role": "historical_evidence",
-      "purpose": "Three-week forensic audit snapshot.",
-      "state_authority": "Historical evidence only."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_MULTI_DAY_EXECUTION_PLAN_2026-08-01.md",
-      "role": "superseded_snapshot",
-      "purpose": "Earlier multi-day execution sequence retained for provenance.",
-      "state_authority": "Superseded by the current week plan and ledger tasks."
-    },
-    {
-      "path": "docs/archive/FEATURE_READINESS_CENSUS_2026-07-28.md",
-      "role": "superseded_snapshot",
-      "purpose": "July 28 feature readiness snapshot retained for comparison.",
-      "state_authority": "Superseded snapshot; not current readiness state."
-    },
-    {
-      "path": "docs/archive/SOURCE_OF_TRUTH_MIGRATION_2026-07-28.md",
-      "role": "historical_evidence",
-      "purpose": "Evidence of the July source-of-truth migration and packet-budget decisions.",
-      "state_authority": "Historical evidence only."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_DIRTY_WORKTREE_INVENTORY_2026-08-27.md",
-      "role": "historical_evidence",
-      "purpose": "Preservation snapshot and provenance tranches for the pre-existing 42 tracked and 21 untracked dirty paths.",
-      "state_authority": "Snapshot evidence only; it authorizes no cleanup, staging, deletion, or commit."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_ORIGINAL_DESIGN_CHRONOLOGY.md",
-      "role": "historical_evidence",
-      "purpose": "Bounded user-report, Git, archive, document, and rollout map of the original problem and product evolution.",
-      "state_authority": "Historical evidence and gap map; current product state comes from the ledger."
-    },
-    {
-      "path": "docs/ANISGUARD_DELIVERY_BRIEF_2026-09-11.md",
-      "role": "current_plan",
-      "purpose": "Owner-authorized full-product teaching map, workspace-first control contract and sequential family acceptance design.",
-      "state_authority": "Acceptance design and operating instructions only; current task and capability state remains in capability_ledger.json."
     },
     {
       "path": "docs/WINDOWS_AI_UPGRADE_RUNBOOK.md",
@@ -642,46 +571,10 @@
       "state_authority": "Operating guidance and evidence map only; capability and task state remains in capability_ledger.json."
     },
     {
-      "path": "docs/ANISGUARD_ADAPTIVE_MEMORY_AND_RUNTIME_PLAN_2026-09-11.md",
-      "role": "current_plan",
-      "purpose": "Research-grounded typed capture, supersession, adaptive retrieval, causal baseline and MCP worker lifecycle design.",
-      "state_authority": "Design and evaluation contract only; implemented capability and current task state remains in capability_ledger.json."
-    },
-    {
-      "path": "docs/OWNER_DESIGN_PREFERENCES.md",
-      "role": "current_specialist_contract",
-      "purpose": "Owner-approved interface preferences: polished modular glass with readable opaque content, or a coherent circa-1997 direction, with direct practical language.",
-      "state_authority": "Design preferences only; no feature acceptance or unrelated redesign permission."
-    },
-    {
       "path": "docs/ANISGUARD_LOCAL_LIAISON_HOST.md",
       "role": "current_specialist_contract",
       "purpose": "Explicit owner-started local Codex host execution, immutable task/executable/tool binding, honest lifecycle and recovery/qualification boundaries.",
       "state_authority": "Operating guidance only; current capability and task state remains in capability_ledger.json."
-    },
-    {
-      "path": "docs/research/ANISGUARD_CONTEXT_MODE_HINDSIGHT_REVIEW_2026-10-09.md",
-      "role": "current_plan",
-      "purpose": "Pinned source comparison, Source Lens inspection evidence, selective context/memory experiments and future React Flow map constraints.",
-      "state_authority": "Pinned source research only; current T714 execution supersedes its dated T711-return order. Preserve upstream runtime/license boundaries, optional experiments and future owner-gated map constraints."
-    },
-    {
-      "path": "docs/OWNER_DEVELOPMENT_PREFERENCES.md",
-      "role": "current_specialist_contract",
-      "purpose": "Owner preferences for fast runtime and development loops, native hot paths, callable progressive disclosure, save-first continuity and visible bounded liaison.",
-      "state_authority": "Owner preferences only; no unmeasured rewrite, provider permission or unrelated configuration grant."
-    },
-    {
-      "path": "docs/ANISGUARD_CATALOGUE_CONTINUITY_PLAN_2026-10-09.md",
-      "role": "current_plan",
-      "purpose": "Recovered catalogue method, Python inventory, save-before-compaction source correction, client-hook boundaries and next liaison/agent tranches.",
-      "state_authority": "Requirements, source evidence and implementation plan only; task and capability states remain in capability_ledger.json."
-    },
-    {
-      "path": "docs/research/ANISGUARD_FREELLMAPI_REVIEW_2026-10-09.md",
-      "role": "current_plan",
-      "purpose": "Pinned MIT/free-provider routing review, quota/privacy/quality limits and optional affordable worker evaluation.",
-      "state_authority": "Source research only; no upstream execution, provider dispatch, measured savings or security acceptance."
     },
     {
       "path": "docs/REPOSITORY_GUIDE.md",
@@ -690,40 +583,16 @@
       "state_authority": "Guide only; capability and task state remain in capability_ledger.json."
     },
     {
-      "path": "docs/archive/ANISGUARD_EXECUTION_ORDER_2026-10-10.md",
-      "role": "superseded_snapshot",
-      "purpose": "Preserved dated October 10 execution order and its evidence; October 12 owner priority is T713.",
-      "state_authority": "Historical snapshot only; current execution priority comes from the capability ledger."
-    },
-    {
-      "path": "docs/research/ANISGUARD_OBSIDIAN_MIND_REVIEW_2026-10-12.md",
-      "role": "current_plan",
-      "purpose": "Pinned Source Lens comparison and relevant-context-per-token recommendations feeding owner-authorized contained T714 implementation.",
-      "state_authority": "Pinned source research only; canonical adopted/partial/experiment/task state is in the ledger. Owner authorized integration on 12 October; no upstream runtime, host hook, automatic personalization, natural task benefit or provider-saving acceptance."
-    },
-    {
-      "path": "docs/CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md",
-      "role": "current_plan",
-      "purpose": "Verified installed Codex VS Code explicit save/readback/review/manual compact procedure and exact automatic-controller qualification boundary.",
-      "state_authority": "Evidence-led procedure only; current capability/task state comes from the ledger. No hook activation or actual compaction timing acceptance."
-    },
-    {
       "path": "docs/ANISGUARD_COMPACTION_GUARD.md",
       "role": "current_specialist_contract",
       "purpose": "Save-first controller source contract, detached-hook recovery pointers and qualification boundaries.",
-      "state_authority": "Controller guidance only; current explicit procedure is CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md, capability/task state stays in the ledger, and automatic timing/activation remain unaccepted."
+      "state_authority": "Controller guidance only; current explicit procedure is docs/ANISGUARD_COMPACTION_GUARD.md, capability/task state stays in the ledger, and automatic timing/activation remain unaccepted."
     },
     {
       "path": "docs/ANISGUARD_GROUNDEDNESS_EVAL.md",
       "role": "current_specialist_contract",
       "purpose": "Developer contract for structured answer support, changed/missing/foreign evidence controls and evaluation acceptance boundaries.",
       "state_authority": "Evaluation procedure only; fixture success is not natural owner usefulness or platform/client acceptance."
-    },
-    {
-      "path": "docs/archive/ELITE_AGENT_BASELINE_DRAFT.md",
-      "role": "historical_evidence",
-      "purpose": "Baseline/agent-pack design and local-adoption snapshot with client-surface and fresh-session qualification notes.",
-      "state_authority": "Design/adoption evidence only; root AGENTS and task-triggered skills govern current operation, and no global/cross-repository installation follows."
     },
     {
       "path": "docs/LINUX_INSTALL_GUIDE.md",
@@ -744,12 +613,6 @@
       "state_authority": "Attribution evidence and credit procedure only; it is not proof of implementation, reproduced results or redistribution/legal acceptance."
     },
     {
-      "path": "docs/SELF_HOSTING_DISCUSSION_GUIDE.md",
-      "role": "current_plan",
-      "purpose": "Portable discussion of a future public website and preservation of the local application network boundary.",
-      "state_authority": "Proposal/discussion only; no selected hosting service, public exposure, provisioning or publication is authorized or accepted."
-    },
-    {
       "path": "docs/WINDOWS_INSTALL_GUIDE.md",
       "role": "current_specialist_contract",
       "purpose": "Exact-artifact Windows installation/upgrade, one-project binding and post-acceptance preservation guidance.",
@@ -760,12 +623,6 @@
       "role": "current_specialist_contract",
       "purpose": "Native Windows source/package harness, CI role and visible manual target-machine acceptance requirements.",
       "state_authority": "Testing procedure only; Linux PowerShell/source/package fixtures and versioned example names are not current native Windows/family acceptance."
-    },
-    {
-      "path": "docs/research/ANISGUARD_PEER_DECISIONS_2026-10-12.md",
-      "role": "current_plan",
-      "purpose": "Dated source-bound comparative decisions and ranked existing-task implementation gates.",
-      "state_authority": "Guidance and dated evidence only; task/capability state and adoption gates remain in capability_ledger.json. No extra authority, permission, memory tier or compliance/savings claim."
     },
     {
       "path": "docs/ANISGUARD_COMMUNICATION_GUIDE.md",
@@ -798,82 +655,16 @@
       "state_authority": "Guidance and evidence only; capability and task state remain in capability_ledger.json."
     },
     {
-      "path": "docs/ANISGUARD_EXPERIMENTAL_CONTEXT_CONTROLLER.md",
-      "role": "current_specialist_contract",
-      "purpose": "Opt-in personal-controller ports, run commands, correction lifecycle, rollback and evidence limits.",
-      "state_authority": "Experimental source contract only; task and capability state remain in capability_ledger.json. No production adoption implied."
-    },
-    {
-      "path": "docs/ANISGUARD_CONTROLLER_IMPLEMENTATION_MATRIX.md",
-      "role": "current_specialist_contract",
-      "purpose": "Complete configurable controller mechanism/status matrix, shared state, dependencies, scoped controls, budgets and qualification limits.",
-      "state_authority": "Experimental source contract only; live task/capability state remains in capability_ledger.json; no production adoption implied."
-    },
-    {
-      "path": "docs/ANISGUARD_CONTROLLER_HOST_ROUTE.md",
-      "role": "current_specialist_contract",
-      "purpose": "Selectable ordinary-work controller route, foreground/background boundaries and optional task-guidance controls.",
-      "state_authority": "Route/source contract; current process loading, task state and owner usefulness remain separately evidenced."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_SYSTEM_CONTEXT_2026-10-18.md",
-      "role": "historical_evidence",
-      "purpose": "Dated whole-system context snapshot prepared for architecture review.",
-      "state_authority": "18 October snapshot only; no live connection or current state follows from its narrative."
-    },
-    {
-      "path": "docs/ANISGUARD_WHOLE_BUILD_MAP.md",
-      "role": "current_specialist_contract",
-      "purpose": "Whole-build module, data and delivery-path orientation.",
-      "state_authority": "Narrative map only; current structured task/capability state remains in the ledger."
-    },
-    {
       "path": "docs/ANTIGRAVITY_CLI.md",
       "role": "current_specialist_contract",
       "purpose": "Optional Antigravity CLI install/check, model/quota metadata and explicit runtime limits.",
       "state_authority": "Operating guide only; supported runtime and task-dispatch acceptance remain separately evidenced."
     },
     {
-      "path": "docs/research/ANISGUARD_HYBRID_CONTEXT_REVIEW_2026-10-19.md",
-      "role": "historical_evidence",
-      "purpose": "Dated conditional personal-controller architecture and experiment design.",
-      "state_authority": "Research evidence; mechanism adoption and remaining parent acceptance are recorded in the canonical tranche/milestones."
-    },
-    {
-      "path": "docs/research/ANISGUARD_NATIVE_PERFORMANCE_AND_FLOW_REVIEW_2026-10-18.md",
-      "role": "historical_evidence",
-      "purpose": "Dated native-language, performance and whole-product flow review.",
-      "state_authority": "Research evidence only; subsequent authorized implementation is tracked in the ledger."
-    },
-    {
-      "path": "docs/research/LIAISON_APPROVAL_RETRIEVAL_REVIEW_2026-10-18.md",
-      "role": "historical_evidence",
-      "purpose": "Dated liaison, supported approval interfaces and scoped retrieval review.",
-      "state_authority": "Research and original scope evidence; no current task dispatch or provider capability follows automatically."
-    },
-    {
-      "path": "docs/research/ANISGUARD_GRAND_LIBRARY_REVIEW_2026-10-22.md",
-      "role": "current_plan",
-      "purpose": "Six-tier idea/outcome library, conditional behavioural learning design and project-filing review.",
-      "state_authority": "Architecture and research guidance only; delivery state and acceptance remain in the canonical implementation tranche."
-    },
-    {
-      "path": "docs/archive/ANISGUARD_MODULE_CLASSIFICATION_2026-10-26.md",
-      "role": "historical_evidence",
-      "purpose": "Dated63-root/20-UI caller classification, detector candidate and actual Records archive read repair; source hashes and runtime boundaries.",
-      "state_authority": "Dated evidence only; task and capability state remain in capability_ledger.json."
-    },
-    {
       "path": "docs/ANISGUARD_RETRIEVAL_RELEVANCE.md",
       "role": "current_specialist_contract",
       "purpose": "Native evidence ordering, generated/example eligibility, bounded score diagnostics and learning-free evaluation.",
       "state_authority": "Implementation policy and qualified boundaries; measured/current capability state remains in the canonical ledger and source-bound evidence."
-    },
-    {
-      "path": "docs/research/SOURCE_LENS_DECOMPILER_REVIEW_2026-11-11.md",
-      "role": "current_plan",
-      "purpose": "Pinned primary-source decompiler/workbench research and staged SourceLens recovery/reuse integration.",
-      "state_authority": "Research and implementation proposal only; no adopted donor code or completed SourceLens expansion is inferred."
     }
   ],
   "surface_dimensions": [
@@ -4924,6 +4715,6 @@
     "kind": "developer_source",
     "owner_programme": "omitted_private",
     "acceptance_evidence": "not_distributed",
-    "source_commit": "59673474a1d1623811d91c24e8b8e19f8f0902e7"
+    "source_commit": "113d6d95954eef197a4da35701ef2cc753147467"
   }
 }

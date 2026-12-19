@@ -18,12 +18,12 @@ The button uses the current Linux backend. Linux package staging includes the
 viewer and the Station's adapters. The local desktop needs system Python with
 PyQt5 and an X11 display. Startup failures are reported in the Station.
 
-## Optional direct launch on this Linux laptop
+## Optional direct launch on Linux
 
-From the Workspace Shield directory:
+From the AnisGuard directory:
 
 ```sh
-/usr/bin/python3 liaison_activity_viewer.py --repo /absolute/project
+/usr/bin/python3 anisguard/liaison/liaison_activity_viewer.py --repo /absolute/project
 ```
 
 Use the exact repository whose Liaison jobs you want to observe. An isolated

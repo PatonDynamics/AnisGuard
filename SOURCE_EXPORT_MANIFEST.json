@@ -99,11 +99,11 @@
       "source_sha256": "6f6056f51a5327149bb51ab927078c149ecd49b9f14e8d6591fc40617792ebf0"
     },
     {
-      "bytes": 3859,
+      "bytes": 3804,
       "mode": "100644",
-      "output_sha256": "0e7fdbe2f5519f77796f5eaf5e5967fa748af24b8a52d57d03b91cd66c2208b5",
+      "output_sha256": "d8d732ecd0e34d18c1fe9796feecea4d41be918e6ec4d5fc0c4753a566df9208",
       "path": ".agents/skills/anisguard-operations-runbook/SKILL.md",
-      "source_sha256": "0e7fdbe2f5519f77796f5eaf5e5967fa748af24b8a52d57d03b91cd66c2208b5"
+      "source_sha256": "d8d732ecd0e34d18c1fe9796feecea4d41be918e6ec4d5fc0c4753a566df9208"
     },
     {
       "bytes": 3714,
@@ -197,11 +197,11 @@
       "source_sha256": "217a94598df296058a37a86871f72bebd882498f0107cb81681465808d1ec2f0"
     },
     {
-      "bytes": 248,
+      "bytes": 203,
       "mode": "100644",
-      "output_sha256": "d9db78cfbf84f8b667ccb828c6453659bcb65a50d8c71ab076cb8c9ad9965116",
+      "output_sha256": "2b828d7ad68e06bb372c03a9e94501a565372e850da0060f5ffdfea5581dc824",
       "path": ".github/FUNDING.yml",
-      "source_sha256": "d9db78cfbf84f8b667ccb828c6453659bcb65a50d8c71ab076cb8c9ad9965116"
+      "source_sha256": "2b828d7ad68e06bb372c03a9e94501a565372e850da0060f5ffdfea5581dc824"
     },
     {
       "bytes": 1353,
@@ -232,11 +232,11 @@
       "source_sha256": "846905e8d9a2175927bb6f63b4c60fec8d0797c9ba7c21116b608c20a2751fcb"
     },
     {
-      "bytes": 7149,
+      "bytes": 7141,
       "mode": "100644",
-      "output_sha256": "8f6c97d86a6b9921810e1b590d6900a1462cce7acd92277748b415e1261c052d",
+      "output_sha256": "e5e89883649dec0970f71e32b210b41125458332342882fa02c4da8180d09cb7",
       "path": ".github/workflows/ci.yml",
-      "source_sha256": "8f6c97d86a6b9921810e1b590d6900a1462cce7acd92277748b415e1261c052d"
+      "source_sha256": "e5e89883649dec0970f71e32b210b41125458332342882fa02c4da8180d09cb7"
     },
     {
       "bytes": 1841,
@@ -260,18 +260,18 @@
       "source_sha256": "01b97e2465b4bc221a47cbc3e4230d618b66a29cef8622a53bb23a688338dc59"
     },
     {
-      "bytes": 2481,
+      "bytes": 3074,
       "mode": "100644",
-      "output_sha256": "3fe36efdbb95170e8e44e0db0dbfde7e2b30ef045c6e242fa60ed0ac3220cf31",
+      "output_sha256": "c955368cb711b8f6e223c9c40ee689753959e947c8ae87a618ed6c2ccabdbd32",
       "path": "ABOUT.md",
-      "source_sha256": "3fe36efdbb95170e8e44e0db0dbfde7e2b30ef045c6e242fa60ed0ac3220cf31"
+      "source_sha256": "c955368cb711b8f6e223c9c40ee689753959e947c8ae87a618ed6c2ccabdbd32"
     },
     {
-      "bytes": 4766,
+      "bytes": 4781,
       "mode": "100644",
-      "output_sha256": "0c0554618b57a714246e54dca06d022586049463eb681958887f7622b04b420c",
+      "output_sha256": "405453e8e9442de6dd5ed157bc220c9831d3d3c80990e7c706ea8f49056040e7",
       "path": "AGENTS.md",
-      "source_sha256": "ebb4a8c340ea87abe8127d94621a70c534e978004365f8e9c1d4bee89d2c128f"
+      "source_sha256": "46d3861894fb7155da031902666d2688a75723684fd8b557c181e08ae547aa32"
     },
     {
       "bytes": 13072,
@@ -302,18 +302,25 @@
       "source_sha256": "c4261f450e4d215865b6fc955c82484f6702f7811cc3311ea4e9438dd9b58aa6"
     },
     {
-      "bytes": 5578,
+      "bytes": 5685,
       "mode": "100644",
-      "output_sha256": "3b9a0b46cf61ea13c9e8a8e75b1e074f536db95e52597089db21478dc2bb74a5",
+      "output_sha256": "4766832424b2ec54ee953a510b331c9c3a3ab9a8b070b3814baeff3122f5a661",
       "path": "CODE_OF_CONDUCT.md",
-      "source_sha256": "3b9a0b46cf61ea13c9e8a8e75b1e074f536db95e52597089db21478dc2bb74a5"
+      "source_sha256": "4766832424b2ec54ee953a510b331c9c3a3ab9a8b070b3814baeff3122f5a661"
     },
     {
-      "bytes": 1550,
+      "bytes": 3636,
       "mode": "100644",
-      "output_sha256": "8671da23c67e987143870a1230bcb474fabca1beb97a16c0be4fb8484a7a07df",
+      "output_sha256": "a580e59c188fc0260959a3a5e7b556ac4b8eccb89b605317a470b599fab4f538",
       "path": "CONTRIBUTING.md",
-      "source_sha256": "8671da23c67e987143870a1230bcb474fabca1beb97a16c0be4fb8484a7a07df"
+      "source_sha256": "a580e59c188fc0260959a3a5e7b556ac4b8eccb89b605317a470b599fab4f538"
+    },
+    {
+      "bytes": 286,
+      "mode": "100644",
+      "output_sha256": "4764914f86feaa5ff11826a65464668498c5d22323e85ebc2c9205515a81e77f",
+      "path": "CONTRIBUTORS.md",
+      "source_sha256": "4764914f86feaa5ff11826a65464668498c5d22323e85ebc2c9205515a81e77f"
     },
     {
       "bytes": 21380,
@@ -358,11 +365,11 @@
       "source_sha256": "8a46bf67e8f81da2ec58f37314fc929b9f97bc3ea1020ee05f46b7dd4858255f"
     },
     {
-      "bytes": 1097,
+      "bytes": 11371,
       "mode": "100644",
-      "output_sha256": "34a445f105fe56a6e6907943460d6ac372fef0c7eea7fb391902a7262f0b425b",
+      "output_sha256": "5ce4af911818b00ac55c006f1022138e877cc4ed18fa6e8b1d482b438bfcd328",
       "path": "LICENSE",
-      "source_sha256": "34a445f105fe56a6e6907943460d6ac372fef0c7eea7fb391902a7262f0b425b"
+      "source_sha256": "5ce4af911818b00ac55c006f1022138e877cc4ed18fa6e8b1d482b438bfcd328"
     },
     {
       "bytes": 1800,
@@ -370,6 +377,13 @@
       "output_sha256": "236651933bbc69e08073691974aed802db619cd622547146121aab33218b2327",
       "path": "Makefile",
       "source_sha256": "236651933bbc69e08073691974aed802db619cd622547146121aab33218b2327"
+    },
+    {
+      "bytes": 249,
+      "mode": "100644",
+      "output_sha256": "69e978ce41c78d7414d5f54e5dfcee2f42079bad2b71e63ddfb646c801c28879",
+      "path": "NOTICE",
+      "source_sha256": "69e978ce41c78d7414d5f54e5dfcee2f42079bad2b71e63ddfb646c801c28879"
     },
     {
       "bytes": 151,
@@ -393,11 +407,11 @@
       "source_sha256": "68c18ee022d0b1a68157f807b2dc73cdf864ea52c545f4806ddbf310fd3f39d1"
     },
     {
-      "bytes": 18871,
+      "bytes": 14010,
       "mode": "100644",
-      "output_sha256": "43685c32dcb141e4de95ea9282e015d7478c9bfcac6f7f4bb209a27fcaad7819",
+      "output_sha256": "4f6e15a7aca5380f7dc31d5fd466ec6942d6050af96e4bc5a3fb25b4410207ba",
       "path": "README.md",
-      "source_sha256": "43685c32dcb141e4de95ea9282e015d7478c9bfcac6f7f4bb209a27fcaad7819"
+      "source_sha256": "4f6e15a7aca5380f7dc31d5fd466ec6942d6050af96e4bc5a3fb25b4410207ba"
     },
     {
       "bytes": 10120,
@@ -435,11 +449,11 @@
       "source_sha256": "bb3b7c931a1fe6d61a9ee67f1cb42f8895f88275205213fe98d98c9ec7e8ed71"
     },
     {
-      "bytes": 1933,
+      "bytes": 3197,
       "mode": "100644",
-      "output_sha256": "ac92ed3c0038fd5d06ac7db2e2b59005c9b182df3884c64b5ec40865900b88ac",
+      "output_sha256": "1896c1b634b38e51d77d4c2322cb76db83ff0b9f5a7dd2adaa4aadb7d4e94016",
       "path": "SECURITY.md",
-      "source_sha256": "ac92ed3c0038fd5d06ac7db2e2b59005c9b182df3884c64b5ec40865900b88ac"
+      "source_sha256": "1896c1b634b38e51d77d4c2322cb76db83ff0b9f5a7dd2adaa4aadb7d4e94016"
     },
     {
       "bytes": 4409,
@@ -1177,11 +1191,11 @@
       "source_sha256": "6c5c2fb8e848f76a8d5754e282b30f009a46042c54dabb1f178dc19836e10d7a"
     },
     {
-      "bytes": 200831,
+      "bytes": 187849,
       "mode": "100644",
-      "output_sha256": "246496077c7ef33b4ae1418086f7d21c742ad01fe94e907480376d340aec8a2f",
+      "output_sha256": "07ff58c87441c41fa2b92e77165d1f79277e9005308c5634d2c7f21b726f2599",
       "path": "capability_ledger.json",
-      "source_sha256": "4ed4aa19b73ff7a8fce1078ddece3efc6e4e597cbf5ee4cb659573caf8eb90da"
+      "source_sha256": "06564d0fd5a52a6be9a2aff8779515906f56dbba56017520f69a1ad8a74df6cf"
     },
     {
       "bytes": 10636,
@@ -1247,18 +1261,11 @@
       "source_sha256": "f9e37a24875433124e07421c62785e58286cb654fe2dfd0f973323f08d99d793"
     },
     {
-      "bytes": 12421,
+      "bytes": 12514,
       "mode": "100644",
-      "output_sha256": "0cfecbd21215d010ce675b081c00d8456f61e032258cd107500d7403faf91e24",
+      "output_sha256": "e539eeccdcc722c8868b536837bb1865d35656f2ae9db68e549c976b91ad5934",
       "path": "docs/AGENTIC_ARCHITECTURE_V1.md",
-      "source_sha256": "0cfecbd21215d010ce675b081c00d8456f61e032258cd107500d7403faf91e24"
-    },
-    {
-      "bytes": 10534,
-      "mode": "100644",
-      "output_sha256": "320d7ccbda81832a281389c6c96d4365a1da4ee02ab346f35992886e602a9018",
-      "path": "docs/ANISGUARD_ADAPTIVE_MEMORY_AND_RUNTIME_PLAN_2026-09-11.md",
-      "source_sha256": "320d7ccbda81832a281389c6c96d4365a1da4ee02ab346f35992886e602a9018"
+      "source_sha256": "e539eeccdcc722c8868b536837bb1865d35656f2ae9db68e549c976b91ad5934"
     },
     {
       "bytes": 71290,
@@ -1268,107 +1275,65 @@
       "source_sha256": "2c60eafd208cc6ccc987516effd161963f5e65d06dd91ff79f26edd2b53406ee"
     },
     {
-      "bytes": 16104,
+      "bytes": 6658,
       "mode": "100644",
-      "output_sha256": "e328b7df96fe46efbc37360dfb36da86867edd44f343d69bdc3c8630390ca796",
-      "path": "docs/ANISGUARD_CATALOGUE_CONTINUITY_PLAN_2026-10-09.md",
-      "source_sha256": "e328b7df96fe46efbc37360dfb36da86867edd44f343d69bdc3c8630390ca796"
-    },
-    {
-      "bytes": 6366,
-      "mode": "100644",
-      "output_sha256": "ade249e218b5fde6cf5b4abbf6b8fa6457cdeabda2fd174cbdb1df5f703a2c29",
+      "output_sha256": "13597b323c1a278c3a471618f96fb424ea548111f594920c941469a9bf8dd93f",
       "path": "docs/ANISGUARD_CLIENT_HOST_BINDING.md",
-      "source_sha256": "ade249e218b5fde6cf5b4abbf6b8fa6457cdeabda2fd174cbdb1df5f703a2c29"
+      "source_sha256": "13597b323c1a278c3a471618f96fb424ea548111f594920c941469a9bf8dd93f"
     },
     {
-      "bytes": 11224,
+      "bytes": 11107,
       "mode": "100644",
-      "output_sha256": "344a74214c5291161fe77e4ad42f5814641a6d96740708e53007c0c8a25f656c",
+      "output_sha256": "212d2bb316e5f472275bd663162a4f0787406e462ec0bdc9f87266bd38461a40",
       "path": "docs/ANISGUARD_COMMUNICATION_GUIDE.md",
-      "source_sha256": "344a74214c5291161fe77e4ad42f5814641a6d96740708e53007c0c8a25f656c"
+      "source_sha256": "212d2bb316e5f472275bd663162a4f0787406e462ec0bdc9f87266bd38461a40"
     },
     {
-      "bytes": 8072,
+      "bytes": 7975,
       "mode": "100644",
-      "output_sha256": "aa471c8bf82da0855b19a44ff0253b0b6700bc1b410707946b8c4c86c1de7d38",
+      "output_sha256": "35164ac67e69e737c2282dd9b365ed3fd6b071002d305c55802f4d1a35e12aeb",
       "path": "docs/ANISGUARD_COMPACTION_GUARD.md",
-      "source_sha256": "aa471c8bf82da0855b19a44ff0253b0b6700bc1b410707946b8c4c86c1de7d38"
+      "source_sha256": "35164ac67e69e737c2282dd9b365ed3fd6b071002d305c55802f4d1a35e12aeb"
     },
     {
-      "bytes": 41609,
+      "bytes": 10421,
       "mode": "100644",
-      "output_sha256": "5c5678b4e795dc9b63af17ef700e4267e47eab9f5fc094c206379c85f39dbd0d",
-      "path": "docs/ANISGUARD_CONTROLLER_HOST_ROUTE.md",
-      "source_sha256": "5c5678b4e795dc9b63af17ef700e4267e47eab9f5fc094c206379c85f39dbd0d"
-    },
-    {
-      "bytes": 45353,
-      "mode": "100644",
-      "output_sha256": "1b08fe14d9db815973a692ecbe427da06c8871ac436659b25505fd8a0063b1c6",
-      "path": "docs/ANISGUARD_CONTROLLER_IMPLEMENTATION_MATRIX.md",
-      "source_sha256": "1b08fe14d9db815973a692ecbe427da06c8871ac436659b25505fd8a0063b1c6"
-    },
-    {
-      "bytes": 34125,
-      "mode": "100644",
-      "output_sha256": "1a406828950793350c2f600c7641286391c043c2cfb852c5efa8e6f664ce1126",
-      "path": "docs/ANISGUARD_DELIVERY_BRIEF_2026-09-11.md",
-      "source_sha256": "1a406828950793350c2f600c7641286391c043c2cfb852c5efa8e6f664ce1126"
-    },
-    {
-      "bytes": 20412,
-      "mode": "100644",
-      "output_sha256": "88c2ac92664292878ac104336dddb00a4f1012e05723262ada7a744b90ffc25c",
+      "output_sha256": "3d9ae4a19efa79755f3f725081af5fe4b6e8d1138dfa3ec061e837187ffe850c",
       "path": "docs/ANISGUARD_DOCUMENT_REGISTER.md",
-      "source_sha256": "fed7a4679745b9c1468d29600355ba5877c65e9968935bffe53baeed417a2821"
+      "source_sha256": "27b09cb673b04254b75b2512b1dd48fb29d13397d4bc375806b1b7cdac7c5fb8"
     },
     {
-      "bytes": 14374,
+      "bytes": 6529,
       "mode": "100644",
-      "output_sha256": "eaf7ca81724602bb95e00eedb9584bc378df619a6d41b9ed8d187fef9659550b",
-      "path": "docs/ANISGUARD_EXECUTIVE_DOSSIER.md",
-      "source_sha256": "eb865a086e6d56ae4060f5f286b6f115dbacbd871d80329105267fa9888c22af"
-    },
-    {
-      "bytes": 29227,
-      "mode": "100644",
-      "output_sha256": "656c1b0ff5e9a0f8a84c996f30934331340c730660c47523190999b44d06d10c",
-      "path": "docs/ANISGUARD_EXPERIMENTAL_CONTEXT_CONTROLLER.md",
-      "source_sha256": "656c1b0ff5e9a0f8a84c996f30934331340c730660c47523190999b44d06d10c"
-    },
-    {
-      "bytes": 6531,
-      "mode": "100644",
-      "output_sha256": "1d1a323a8e462578bc95bca084a4f7163a522f49bc3b017d3dc599bc05049a13",
+      "output_sha256": "08cc05ac1d7dedcf33cbcb07fc843ac9d2634275306e2c12853b276db423a989",
       "path": "docs/ANISGUARD_GROUNDEDNESS_EVAL.md",
-      "source_sha256": "1d1a323a8e462578bc95bca084a4f7163a522f49bc3b017d3dc599bc05049a13"
+      "source_sha256": "08cc05ac1d7dedcf33cbcb07fc843ac9d2634275306e2c12853b276db423a989"
     },
     {
-      "bytes": 13355,
+      "bytes": 13023,
       "mode": "100644",
-      "output_sha256": "61e9b5314bc41c9e3a6e7caf659b8f24726bb86842aefacc1d09f62f3a5f7a96",
+      "output_sha256": "6caabc94dba909cdf199e681b0b80c2a245fcd4a6dc75c31485132051a108950",
       "path": "docs/ANISGUARD_LIVE_SETTINGS.md",
-      "source_sha256": "61e9b5314bc41c9e3a6e7caf659b8f24726bb86842aefacc1d09f62f3a5f7a96"
+      "source_sha256": "6caabc94dba909cdf199e681b0b80c2a245fcd4a6dc75c31485132051a108950"
     },
     {
-      "bytes": 23129,
+      "bytes": 22759,
       "mode": "100644",
-      "output_sha256": "e1f7c861abc5e028487f5e124bc3204f13edce5554b9bc10ddd8314dc721c9bf",
+      "output_sha256": "f9f71800774a8197c820cae44eedfa1ef67291aa1b69e75175a78f876cf4c160",
       "path": "docs/ANISGUARD_LOCAL_LIAISON_HOST.md",
-      "source_sha256": "e1f7c861abc5e028487f5e124bc3204f13edce5554b9bc10ddd8314dc721c9bf"
+      "source_sha256": "f9f71800774a8197c820cae44eedfa1ef67291aa1b69e75175a78f876cf4c160"
     },
     {
-      "bytes": 27698,
+      "bytes": 27670,
       "mode": "100644",
-      "output_sha256": "c39d51747865dede953dbf31c23a2fe8e4367002494d69a49f05a14eee947a75",
+      "output_sha256": "17c96381e51c9758bb9167ea684f834bcf2d6d08b212ee2c814289b1db56dedb",
       "path": "docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md",
-      "source_sha256": "c39d51747865dede953dbf31c23a2fe8e4367002494d69a49f05a14eee947a75"
+      "source_sha256": "17c96381e51c9758bb9167ea684f834bcf2d6d08b212ee2c814289b1db56dedb"
     },
     {
       "bytes": 28181,
       "mode": "100644",
-      "output_sha256": "f00eb6ba807e19a2f3039ccccd2e36ec83874c0f0579cc573423f8e6f710f874",
+      "output_sha256": "156ec78e6943cd22eb70325cd84507a275d63bf6fa2a38d2c4a6d3d59f106a55",
       "path": "docs/ANISGUARD_MASTER_TODO.md",
       "source_sha256": "2cadd928b4efe48ddb431ada9f82eb249fb185497fc113c0d6d0a279e7f3f71f"
     },
@@ -1380,25 +1345,18 @@
       "source_sha256": "cfdeba90dcfec9409e79eac0da4bf1fb1676acf401d1cc9be30ad53b65659fd6"
     },
     {
-      "bytes": 52744,
+      "bytes": 52700,
       "mode": "100644",
-      "output_sha256": "16323824e50422cd389c49e6dca6b1656b0ffa3b1d06ccb4f12696eee2033197",
+      "output_sha256": "2721261de49c470ff84e39620a572296dbc6a628813494529b70eced3bae524f",
       "path": "docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md",
-      "source_sha256": "16323824e50422cd389c49e6dca6b1656b0ffa3b1d06ccb4f12696eee2033197"
+      "source_sha256": "2721261de49c470ff84e39620a572296dbc6a628813494529b70eced3bae524f"
     },
     {
-      "bytes": 10490,
+      "bytes": 10492,
       "mode": "100644",
-      "output_sha256": "694fa6aff6848585e9ccbcc819b8ab1cd83b46db2e1947d64eb32c68a2b849cc",
+      "output_sha256": "13aff9b1a7f9366b3ad578abd3dd758e198a84d781a44af86be9be9254ef185d",
       "path": "docs/ANISGUARD_RELEVANCE_MODEL.md",
-      "source_sha256": "694fa6aff6848585e9ccbcc819b8ab1cd83b46db2e1947d64eb32c68a2b849cc"
-    },
-    {
-      "bytes": 4667,
-      "mode": "100644",
-      "output_sha256": "f36e2692c182186530f0b795f4e62a440ce374536e0dc90540244553ac8e0685",
-      "path": "docs/ANISGUARD_REPOSITORY_CLASSIFICATION_2026-10-30.md",
-      "source_sha256": "f36e2692c182186530f0b795f4e62a440ce374536e0dc90540244553ac8e0685"
+      "source_sha256": "13aff9b1a7f9366b3ad578abd3dd758e198a84d781a44af86be9be9254ef185d"
     },
     {
       "bytes": 7550,
@@ -1408,39 +1366,18 @@
       "source_sha256": "273f03716cea8928db83a8d5b0e0985e1cdc8128ac00ec706b3d75af59a87dce"
     },
     {
-      "bytes": 28374,
+      "bytes": 32483,
       "mode": "100644",
-      "output_sha256": "5c57f751c590730ee3b4c1a089f967ca87471ca485634bde1d59e338d7768e20",
-      "path": "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md",
-      "source_sha256": "5a7552211e1c118551babab016bae06144318ee986e7bf35ee0aa73b574d6848"
-    },
-    {
-      "bytes": 22844,
-      "mode": "100644",
-      "output_sha256": "a85826f508682de5ee2d0822cddb18c5129dc46eb416e67dfccd410292cad2ff",
-      "path": "docs/ANISGUARD_T507_RESTORATION_DESIGNS.md",
-      "source_sha256": "bffde7e35eef9592d079c6c2b3e3a9d352165c999d9fefa0a1873c6b6c8c143f"
-    },
-    {
-      "bytes": 32596,
-      "mode": "100644",
-      "output_sha256": "11bbc5b2eacfebc0d76143d483339d463bcf8afbe52c53edacee64b4a52cdd34",
+      "output_sha256": "c0d5ae5130eaf4aea3841b25bf4fce2072086eeb87bf4a6411ab9cb82d8f817d",
       "path": "docs/ANISGUARD_USER_PROCESSES.md",
-      "source_sha256": "11bbc5b2eacfebc0d76143d483339d463bcf8afbe52c53edacee64b4a52cdd34"
+      "source_sha256": "c0d5ae5130eaf4aea3841b25bf4fce2072086eeb87bf4a6411ab9cb82d8f817d"
     },
     {
-      "bytes": 2065,
+      "bytes": 2063,
       "mode": "100644",
-      "output_sha256": "be6c6ee813621870d944eb82db2ee89adb45ff57aed695a1f2475f07853b5c5b",
+      "output_sha256": "4e43c7c6122e7418ffed3e5ad0be3b660c9437c25a6430c0f613b8d1b1cd4319",
       "path": "docs/ANISGUARD_VERIFICATION_HARNESS.md",
-      "source_sha256": "be6c6ee813621870d944eb82db2ee89adb45ff57aed695a1f2475f07853b5c5b"
-    },
-    {
-      "bytes": 15901,
-      "mode": "100644",
-      "output_sha256": "7bda85418b86ee6c826014af5b6a8f4747f09a20044037e08734fb22c28f224e",
-      "path": "docs/ANISGUARD_WHOLE_BUILD_MAP.md",
-      "source_sha256": "7bda85418b86ee6c826014af5b6a8f4747f09a20044037e08734fb22c28f224e"
+      "source_sha256": "4e43c7c6122e7418ffed3e5ad0be3b660c9437c25a6430c0f613b8d1b1cd4319"
     },
     {
       "bytes": 3696,
@@ -1457,123 +1394,60 @@
       "source_sha256": "96bfa01e47baae4982d3e3c1de84d9aa0a523276644e87449038dff36f74f116"
     },
     {
-      "bytes": 4746,
+      "bytes": 1490,
       "mode": "100644",
-      "output_sha256": "6a4282a7ef49a18585b6f031cb18c61bd6ea9eaef41fa55425e59d9cc61b506b",
-      "path": "docs/CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md",
-      "source_sha256": "6a4282a7ef49a18585b6f031cb18c61bd6ea9eaef41fa55425e59d9cc61b506b"
-    },
-    {
-      "bytes": 8283,
-      "mode": "100644",
-      "output_sha256": "724f45b3d83a02c10dbc6f06084d03d0678a252bf84856cc6ca8ee852486211a",
-      "path": "docs/FUTURE_MOBILE_AND_CONSUMER_ROADMAP.md",
-      "source_sha256": "95b11a1cac246d05a8f69ea3d9dfe7be838201e3b8ee443ea6b2a365ae3a5c84"
-    },
-    {
-      "bytes": 1828,
-      "mode": "100644",
-      "output_sha256": "58ec04e023cbc692432bf2b466d5c73b9a66beb6c3f7e4b02b2e8f9df83ad546",
+      "output_sha256": "eb4cf2faf88addedaa55c0b651cf1113a8911268cdceafe669631e9e7d44926c",
       "path": "docs/LAN_TAILSCALE_GUIDE.md",
-      "source_sha256": "58ec04e023cbc692432bf2b466d5c73b9a66beb6c3f7e4b02b2e8f9df83ad546"
+      "source_sha256": "eb4cf2faf88addedaa55c0b651cf1113a8911268cdceafe669631e9e7d44926c"
     },
     {
-      "bytes": 4609,
+      "bytes": 4608,
       "mode": "100644",
-      "output_sha256": "009da26183a77421dc0ea02bcaa09fd09421908f7e6b4d8145257da630a95c95",
+      "output_sha256": "bdfdd8632eeb84e7a1a0023e68f19a13483e7a4241d12db6776905e38f52996f",
       "path": "docs/LIAISON_ACTIVITY_VIEWER.md",
-      "source_sha256": "009da26183a77421dc0ea02bcaa09fd09421908f7e6b4d8145257da630a95c95"
+      "source_sha256": "bdfdd8632eeb84e7a1a0023e68f19a13483e7a4241d12db6776905e38f52996f"
     },
     {
-      "bytes": 5808,
+      "bytes": 5827,
       "mode": "100644",
-      "output_sha256": "8e4a0e501e230d46e7748c4892b0397eb9b06318e396f509df93358c65ee082f",
+      "output_sha256": "8dd97e55d9990e8eb7993a737960640526c51cc588f29d43ebf3a8eca939c456",
       "path": "docs/LIAISON_COORDINATOR_CONTRACT.md",
-      "source_sha256": "8e4a0e501e230d46e7748c4892b0397eb9b06318e396f509df93358c65ee082f"
+      "source_sha256": "8dd97e55d9990e8eb7993a737960640526c51cc588f29d43ebf3a8eca939c456"
     },
     {
-      "bytes": 2809,
+      "bytes": 5025,
       "mode": "100644",
-      "output_sha256": "66edb7499d49b33656de2b75814f3c983ef43c514b2a6ae9f9e2f31c36a991ca",
-      "path": "docs/LIAISON_EVALUATION_NOTES.md",
-      "source_sha256": "66edb7499d49b33656de2b75814f3c983ef43c514b2a6ae9f9e2f31c36a991ca"
-    },
-    {
-      "bytes": 9271,
-      "mode": "100644",
-      "output_sha256": "c1db0ec24d3006e9e419de963f50fc4f10f8d8c39934070f260e6526dbc04cbf",
-      "path": "docs/LIAISON_SUPER_PLEB_ADAPTER.md",
-      "source_sha256": "c1db0ec24d3006e9e419de963f50fc4f10f8d8c39934070f260e6526dbc04cbf"
-    },
-    {
-      "bytes": 5292,
-      "mode": "100644",
-      "output_sha256": "9210d0332b2bd7b938e0fca5168c61f22565abcca33420b43bdf685dfaacef7f",
-      "path": "docs/LIAISON_SUPER_PLEB_PEER_PLAN.md",
-      "source_sha256": "9210d0332b2bd7b938e0fca5168c61f22565abcca33420b43bdf685dfaacef7f"
-    },
-    {
-      "bytes": 4297,
-      "mode": "100644",
-      "output_sha256": "9db8b2847319ee4321e14404f211bad9d971d0bb4f2d03551f5d3a7eb6b9c853",
+      "output_sha256": "cc705f9e56c34a5cf6d22d9559abaaa7984b0a28c25dc1edd8526ce32b0a61d3",
       "path": "docs/LINUX_INSTALL_GUIDE.md",
-      "source_sha256": "9db8b2847319ee4321e14404f211bad9d971d0bb4f2d03551f5d3a7eb6b9c853"
+      "source_sha256": "cc705f9e56c34a5cf6d22d9559abaaa7984b0a28c25dc1edd8526ce32b0a61d3"
     },
     {
-      "bytes": 14248,
+      "bytes": 10700,
       "mode": "100644",
-      "output_sha256": "24c20f544c1b555ea99f26c0c1eef776136d2675a5056f158aa251ce5a6cdd56",
-      "path": "docs/MODULE_MAP.md",
-      "source_sha256": "24c20f544c1b555ea99f26c0c1eef776136d2675a5056f158aa251ce5a6cdd56"
-    },
-    {
-      "bytes": 2367,
-      "mode": "100644",
-      "output_sha256": "2a592eb3e737d7269a97235ba8e81e2ec1a74351fd82468162f385e853822e0e",
-      "path": "docs/OWNER_DESIGN_PREFERENCES.md",
-      "source_sha256": "2a592eb3e737d7269a97235ba8e81e2ec1a74351fd82468162f385e853822e0e"
-    },
-    {
-      "bytes": 6875,
-      "mode": "100644",
-      "output_sha256": "963279c6cf561c6780c5282df867751c66b9709284f39fd1f0bdec7df480be0b",
-      "path": "docs/OWNER_DEVELOPMENT_PREFERENCES.md",
-      "source_sha256": "963279c6cf561c6780c5282df867751c66b9709284f39fd1f0bdec7df480be0b"
-    },
-    {
-      "bytes": 10296,
-      "mode": "100644",
-      "output_sha256": "a60f6b01cd71a799742ea70922f7c7ae936156e3e9a943cac8993bdc4c5d4975",
+      "output_sha256": "13aa815674cfe279f03cc678825ecea5e81168d1bf86b55f3f67473a6370a210",
       "path": "docs/PROJECT_FLOW_GUIDE.md",
-      "source_sha256": "a60f6b01cd71a799742ea70922f7c7ae936156e3e9a943cac8993bdc4c5d4975"
+      "source_sha256": "13aa815674cfe279f03cc678825ecea5e81168d1bf86b55f3f67473a6370a210"
     },
     {
-      "bytes": 3437,
+      "bytes": 3497,
       "mode": "100644",
-      "output_sha256": "91dbcf821bed2c9c6267ff3d2dfb4ceb8bba499ee0583eacf9d42ebd32e138e9",
+      "output_sha256": "0faaa335965fe3eab129d9e5226094e31fc110fb3608e1531a7bf535fdfab400",
       "path": "docs/RELEASE_MODEL.md",
-      "source_sha256": "91dbcf821bed2c9c6267ff3d2dfb4ceb8bba499ee0583eacf9d42ebd32e138e9"
+      "source_sha256": "0faaa335965fe3eab129d9e5226094e31fc110fb3608e1531a7bf535fdfab400"
     },
     {
-      "bytes": 6377,
+      "bytes": 13031,
       "mode": "100644",
-      "output_sha256": "e60f37d62152a17cb188af4dce0b407dd224c7466050edf1dee38e39e54d144b",
-      "path": "docs/RELEASE_READINESS.md",
-      "source_sha256": "e60f37d62152a17cb188af4dce0b407dd224c7466050edf1dee38e39e54d144b"
-    },
-    {
-      "bytes": 17184,
-      "mode": "100644",
-      "output_sha256": "2aa307af58ccad1b42b1cf072f52270d4bd551144ec8d899918043c48fd8693e",
+      "output_sha256": "f160e40120ec6e1c9b00a69f2e68777d673c10004d3c0bbcf9a838fe506e635a",
       "path": "docs/REPOSITORY_GUIDE.md",
-      "source_sha256": "2aa307af58ccad1b42b1cf072f52270d4bd551144ec8d899918043c48fd8693e"
+      "source_sha256": "f160e40120ec6e1c9b00a69f2e68777d673c10004d3c0bbcf9a838fe506e635a"
     },
     {
-      "bytes": 5515,
+      "bytes": 5279,
       "mode": "100644",
-      "output_sha256": "5c621715ce778b0d6338fce5b41b0570e3c14e201e2ef683d39f38857654a635",
+      "output_sha256": "b667ea73fc4e7c6d9080c8c18171bbcdbd11988563d04a88fa4be080066ae3ad",
       "path": "docs/REPO_LAYOUT.md",
-      "source_sha256": "5c621715ce778b0d6338fce5b41b0570e3c14e201e2ef683d39f38857654a635"
+      "source_sha256": "b667ea73fc4e7c6d9080c8c18171bbcdbd11988563d04a88fa4be080066ae3ad"
     },
     {
       "bytes": 10504,
@@ -1583,13 +1457,6 @@
       "source_sha256": "c50aee81cfc455e23af8e441a316992fad62981c23cd88a1f08d12f306b72cd4"
     },
     {
-      "bytes": 19434,
-      "mode": "100644",
-      "output_sha256": "147592fde290410946910e6fb3fc76017fa716f9d8a12fab0182ffcb5b988ace",
-      "path": "docs/SELF_HOSTING_DISCUSSION_GUIDE.md",
-      "source_sha256": "147592fde290410946910e6fb3fc76017fa716f9d8a12fab0182ffcb5b988ace"
-    },
-    {
       "bytes": 5945,
       "mode": "100644",
       "output_sha256": "e705a695d079618ccaaa1b82c1dad92305da70430cde47a322683608c223b59f",
@@ -1597,25 +1464,25 @@
       "source_sha256": "e705a695d079618ccaaa1b82c1dad92305da70430cde47a322683608c223b59f"
     },
     {
-      "bytes": 26059,
+      "bytes": 26330,
       "mode": "100644",
-      "output_sha256": "fe2123cad29aec4cac7b7395ee03e00a7cd81d617258451f7e68e1dcc5f2755a",
+      "output_sha256": "e354644ee75c785cae320719cc629ddfe15f99180549aff29e54d69e93fd8b20",
       "path": "docs/WINDOWS_AI_UPGRADE_RUNBOOK.md",
-      "source_sha256": "fe2123cad29aec4cac7b7395ee03e00a7cd81d617258451f7e68e1dcc5f2755a"
+      "source_sha256": "e354644ee75c785cae320719cc629ddfe15f99180549aff29e54d69e93fd8b20"
     },
     {
-      "bytes": 10256,
+      "bytes": 10075,
       "mode": "100644",
-      "output_sha256": "ff82517a605fad2d7274f5a884fd6d97b76c1d9c53b6db3451792a581e6d2e37",
+      "output_sha256": "90a75696b70a447c3fcfb151760e5e90334cbe7bd3c727eb4e5705cb556bec7c",
       "path": "docs/WINDOWS_DEV_SANDBOX_AND_CI_GUIDE.md",
-      "source_sha256": "ff82517a605fad2d7274f5a884fd6d97b76c1d9c53b6db3451792a581e6d2e37"
+      "source_sha256": "90a75696b70a447c3fcfb151760e5e90334cbe7bd3c727eb4e5705cb556bec7c"
     },
     {
-      "bytes": 5271,
+      "bytes": 5354,
       "mode": "100644",
-      "output_sha256": "4533ac9bbfc2a3c6dbadeae8f444425c9dde0b91467ccf670f96e9176111536b",
+      "output_sha256": "c8a30c177ce2853248e46c39b86193b7bb7358eb132431df61df9e6d9eed71ad",
       "path": "docs/WINDOWS_INSTALL_GUIDE.md",
-      "source_sha256": "4533ac9bbfc2a3c6dbadeae8f444425c9dde0b91467ccf670f96e9176111536b"
+      "source_sha256": "c8a30c177ce2853248e46c39b86193b7bb7358eb132431df61df9e6d9eed71ad"
     },
     {
       "bytes": 4005,
@@ -1625,193 +1492,39 @@
       "source_sha256": "ff3abf4fe29908023bbffd5477480e3a9237f3469dfbd4568cda0f741fc3730c"
     },
     {
-      "bytes": 9472,
+      "bytes": 5202,
       "mode": "100644",
-      "output_sha256": "363f2f96bd2416be7ed0b9595fbea8cd4a859eaa004932112bbe97337d5593fd",
-      "path": "docs/archive/ANISGUARD_DIRTY_WORKTREE_INVENTORY_2026-08-27.md",
-      "source_sha256": "d9d5398b0a47f51cac5ab38f46264a70e4d8f1ba9e6080947a1d502327fb3a98"
-    },
-    {
-      "bytes": 6441,
-      "mode": "100644",
-      "output_sha256": "e8c8b9b6c377e6ef92f40ca144d4551110797738bea6adc21f8bc248814e3f22",
-      "path": "docs/archive/ANISGUARD_EXECUTION_ORDER_2026-10-10.md",
-      "source_sha256": "e8c8b9b6c377e6ef92f40ca144d4551110797738bea6adc21f8bc248814e3f22"
-    },
-    {
-      "bytes": 27077,
-      "mode": "100644",
-      "output_sha256": "0b30ad0b95400627af18893af543a574e8adb0c2e3177f6b153b65b89bc8a140",
-      "path": "docs/archive/ANISGUARD_MODULE_CLASSIFICATION_2026-10-26.md",
-      "source_sha256": "0b30ad0b95400627af18893af543a574e8adb0c2e3177f6b153b65b89bc8a140"
-    },
-    {
-      "bytes": 17738,
-      "mode": "100644",
-      "output_sha256": "045708fa6cfb2b74bf9299b217a0bf0a3531b2bf76e6ca5231e60320ba0875b8",
-      "path": "docs/archive/ANISGUARD_MULTI_DAY_EXECUTION_PLAN_2026-08-01.md",
-      "source_sha256": "045708fa6cfb2b74bf9299b217a0bf0a3531b2bf76e6ca5231e60320ba0875b8"
-    },
-    {
-      "bytes": 9476,
-      "mode": "100644",
-      "output_sha256": "800b300619f96b9c270c879e741e1028a8328b4f80d31a6916ebd0ae2b8669e9",
-      "path": "docs/archive/ANISGUARD_ORIGINAL_DESIGN_CHRONOLOGY.md",
-      "source_sha256": "800b300619f96b9c270c879e741e1028a8328b4f80d31a6916ebd0ae2b8669e9"
-    },
-    {
-      "bytes": 29169,
-      "mode": "100644",
-      "output_sha256": "b99f62efcbfd009f2533e5ed88e685861b0546ae66cdee7bb812a72e9d03b8a6",
-      "path": "docs/archive/ANISGUARD_RECOVERY_ACCOUNTING.md",
-      "source_sha256": "b93316e1578de3c4d5a507400bee62bccb308272789bc5fbf80e1c7126d8a493"
-    },
-    {
-      "bytes": 83096,
-      "mode": "100644",
-      "output_sha256": "c12b788f459e59f511f82c8bde1b3f41b301ac83c83035acfd463ac5937f6d6e",
-      "path": "docs/archive/ANISGUARD_SYSTEM_CONTEXT_2026-10-18.md",
-      "source_sha256": "57b8b15012366e1c26c5af0b790428651fe486ebf65785363b8fd2aa97431259"
-    },
-    {
-      "bytes": 17964,
-      "mode": "100644",
-      "output_sha256": "6caa3f70a482fa39fb3c27487821d02fa263ab922d8848146e45db0e8fef2895",
-      "path": "docs/archive/ANISGUARD_WEEK_ONE_RECOVERY_PLAN_2026-08-27.md",
-      "source_sha256": "67d256aff7866eed625d812b453f5566120e0d8ff7f470cf46055f3d67c519a6"
-    },
-    {
-      "bytes": 8830,
-      "mode": "100644",
-      "output_sha256": "3452887fd8df939cb92f9e646895ef3052be96a93ed7bf38baf7fd08e4899f57",
-      "path": "docs/archive/ELITE_AGENT_BASELINE_DRAFT.md",
-      "source_sha256": "3452887fd8df939cb92f9e646895ef3052be96a93ed7bf38baf7fd08e4899f57"
-    },
-    {
-      "bytes": 12152,
-      "mode": "100644",
-      "output_sha256": "1e795e7c898c6cb06cb1498059fc0d8642958712daedacd92f413617588151ab",
-      "path": "docs/archive/FEATURE_READINESS_CENSUS_2026-07-28.md",
-      "source_sha256": "1e795e7c898c6cb06cb1498059fc0d8642958712daedacd92f413617588151ab"
-    },
-    {
-      "bytes": 4982,
-      "mode": "100644",
-      "output_sha256": "d4f0668d2a892f25ef31956583e305f689e0dfa510701e0e30d3565f3b583dff",
-      "path": "docs/archive/SOURCE_OF_TRUTH_MIGRATION_2026-07-28.md",
-      "source_sha256": "d4f0668d2a892f25ef31956583e305f689e0dfa510701e0e30d3565f3b583dff"
-    },
-    {
-      "bytes": 23281,
-      "mode": "100644",
-      "output_sha256": "6e0a4a159cfc3f9d4df2f270463505ecc8757eb62b11596ac1b9620929223759",
-      "path": "docs/archive/THREE_WEEK_PRODUCT_AUDIT_2026-08-01.md",
-      "source_sha256": "6e0a4a159cfc3f9d4df2f270463505ecc8757eb62b11596ac1b9620929223759"
-    },
-    {
-      "bytes": 14705,
-      "mode": "100644",
-      "output_sha256": "d9684f00d8437aaa49de64a3de6ac329fa9822f6587594ffc43deea3cea47121",
-      "path": "docs/research/ANISGUARD_CONTEXT_MODE_HINDSIGHT_REVIEW_2026-10-09.md",
-      "source_sha256": "fe8c9386ef2b04e188e75405ed06d7952fe572a6ed7969dde5543de673d015d4"
-    },
-    {
-      "bytes": 12004,
-      "mode": "100644",
-      "output_sha256": "4019dad36640cbfc1cb8b45cf4201528bf9f1494b6f6c3f652af1086c145b160",
-      "path": "docs/research/ANISGUARD_FREELLMAPI_REVIEW_2026-10-09.md",
-      "source_sha256": "4019dad36640cbfc1cb8b45cf4201528bf9f1494b6f6c3f652af1086c145b160"
-    },
-    {
-      "bytes": 51352,
-      "mode": "100644",
-      "output_sha256": "395f4859ad2edcf2cf573386ff1c7a0496c89bb15896d97eb2c30468315ed056",
-      "path": "docs/research/ANISGUARD_GRAND_LIBRARY_REVIEW_2026-10-22.md",
-      "source_sha256": "694c00fcf97e26afadc8ed67d3cff02fb5828b9a6d5ddea7075b3ac6b7d723f1"
-    },
-    {
-      "bytes": 78046,
-      "mode": "100644",
-      "output_sha256": "f8664c03abe00bd89c5281f9e6cb3582bae5a055f95bdbff148c0dde23d808d4",
-      "path": "docs/research/ANISGUARD_HYBRID_CONTEXT_REVIEW_2026-10-19.md",
-      "source_sha256": "3839731719218716daaa3099e0002451a2c7ffde2d6aeb57e9c2708221a0886c"
-    },
-    {
-      "bytes": 16498,
-      "mode": "100644",
-      "output_sha256": "3bc9813a11b3133d66357f3c62e8e74ce5e900a37dd89a48733001663df415f8",
-      "path": "docs/research/ANISGUARD_NATIVE_PERFORMANCE_AND_FLOW_REVIEW_2026-10-18.md",
-      "source_sha256": "3bc9813a11b3133d66357f3c62e8e74ce5e900a37dd89a48733001663df415f8"
-    },
-    {
-      "bytes": 13780,
-      "mode": "100644",
-      "output_sha256": "256781be9c09f71646157758b3a916cad417e05e368d4928cceb661ac69cfc37",
-      "path": "docs/research/ANISGUARD_OBSIDIAN_MIND_REVIEW_2026-10-12.md",
-      "source_sha256": "093fba540a158b758529b601c5dbe1440d5605dc61de0169cff27f4510cf55e3"
-    },
-    {
-      "bytes": 14670,
-      "mode": "100644",
-      "output_sha256": "fa0460ed1883f109dcc53a3ca7efb44c96be15221ca009a4646a102254cc6305",
-      "path": "docs/research/ANISGUARD_PEER_DECISIONS_2026-10-12.md",
-      "source_sha256": "1ed0e3da7fa208253baa551a7857eb71da514c3eabf32f67ce5c3ac19858c43f"
-    },
-    {
-      "bytes": 33933,
-      "mode": "100644",
-      "output_sha256": "f3f0e7cc953f7034df09e03c369d4e128eb52b388554acaf98d8f02fc8586f03",
-      "path": "docs/research/ANISGUARD_TOP70_FRONTIER_BENCHMARK_2026-11-22.md",
-      "source_sha256": "dd2a704753d2bd41452b7af345067405bfa70cfc1bafdcfeee3cb032b5b57ccf"
-    },
-    {
-      "bytes": 16356,
-      "mode": "100644",
-      "output_sha256": "e9f3ce00d00dae2acb244e263b735b6f1577b5255f59829c34b91aef8b5fa6cb",
-      "path": "docs/research/LIAISON_APPROVAL_RETRIEVAL_REVIEW_2026-10-18.md",
-      "source_sha256": "e9f3ce00d00dae2acb244e263b735b6f1577b5255f59829c34b91aef8b5fa6cb"
-    },
-    {
-      "bytes": 5651,
-      "mode": "100644",
-      "output_sha256": "7646650c1f8128f10e46f2afccd26182307566b9b21a720ea37b638ae580396c",
+      "output_sha256": "3f22b422294b7af214a50c3a7e7b7f6308f255470ba2a147c0e8319bdeb81e9c",
       "path": "docs/research/PROJECT_FLOW_TOOLS_2026-10-18.md",
-      "source_sha256": "0b38ec5c1e645fa16598c311061e73b26b81b838ed385cf1134af2fbfc9debf2"
+      "source_sha256": "3f22b422294b7af214a50c3a7e7b7f6308f255470ba2a147c0e8319bdeb81e9c"
     },
     {
-      "bytes": 27414,
+      "bytes": 14093,
       "mode": "100644",
-      "output_sha256": "8f4cf850d41f0b856821b50b7f918e55c6b747f547dc3b167dc0cb23dcac765b",
-      "path": "docs/research/SOURCE_LENS_DECOMPILER_REVIEW_2026-11-11.md",
-      "source_sha256": "8f4cf850d41f0b856821b50b7f918e55c6b747f547dc3b167dc0cb23dcac765b"
-    },
-    {
-      "bytes": 14224,
-      "mode": "100644",
-      "output_sha256": "fe3857b0adc91d08d3904a29bcfab76a4d85462a84ace4ebb3beb179c60c14c8",
+      "output_sha256": "0b9e4b5de36dee120b1e961ebc53e358797fe209be2e521084199d698f7e80aa",
       "path": "docs/research/anisguard-hybrid-research-2026-10-06.json",
-      "source_sha256": "f6a838bd7b173b474a5959fa732b6c7853da86900326301ccf219515b048d44d"
+      "source_sha256": "4891171f920844ca2a812d4af423ae8734be8a0f9f5366c53cf9848b694ab2fe"
     },
     {
-      "bytes": 31574,
+      "bytes": 2810,
       "mode": "100644",
-      "output_sha256": "d1388b51075edc6fc4be86e946f40ffe6dd433ef81ffda4ad189a6e0df65191b",
-      "path": "docs/research/anisguard-retrieval-landscape-2026-11-04.json",
-      "source_sha256": "c3caddc2c3c9a1752d6313005c06cefede6e69d1694a0d24a8354931e95f3ffe"
-    },
-    {
-      "bytes": 2966,
-      "mode": "100644",
-      "output_sha256": "15ce69658a79054a3a0a61952720c6eedfdf5f8101ae6b8ca98c9bb2cee0e674",
+      "output_sha256": "6d973082ab86654b3c9d5bbd3d0d0657ea5737f4525f78c6ca2e198cebfa5c0d",
       "path": "docs/templates/cross-app-windows-ci.yml",
-      "source_sha256": "15ce69658a79054a3a0a61952720c6eedfdf5f8101ae6b8ca98c9bb2cee0e674"
+      "source_sha256": "6d973082ab86654b3c9d5bbd3d0d0657ea5737f4525f78c6ca2e198cebfa5c0d"
     },
     {
-      "bytes": 2870,
+      "bytes": 2863,
       "mode": "100644",
-      "output_sha256": "e7d5474ed32df4dda4010733a6c28f22426985fc7449fe2e4824af3dbf5b861a",
+      "output_sha256": "6d41ddbb2ccd448cf797943783071408afa9bae04213fa390ffb6e7b9bfc7318",
       "path": "docs/windows-prompts/INSTALL_WINDOWS_QUICKSTART.md",
-      "source_sha256": "e7d5474ed32df4dda4010733a6c28f22426985fc7449fe2e4824af3dbf5b861a"
+      "source_sha256": "6d41ddbb2ccd448cf797943783071408afa9bae04213fa390ffb6e7b9bfc7318"
+    },
+    {
+      "bytes": 2294,
+      "mode": "100644",
+      "output_sha256": "f999d569cd30008fa6a01404bd97fbfe011651b0c20f4a5e087106785be9aa49",
+      "path": "docs/windows-prompts/WINDOWS_ACCEPTANCE_CHECKLIST.txt",
+      "source_sha256": "f999d569cd30008fa6a01404bd97fbfe011651b0c20f4a5e087106785be9aa49"
     },
     {
       "bytes": 2508,
@@ -1833,13 +1546,6 @@
       "output_sha256": "28d32856735e5f7a3069b58606bda1e451f06417470046d3f45c9e75ccd4930d",
       "path": "docs/windows-prompts/WINDOWS_AI_PROJECT_BINDING_PROMPT.txt",
       "source_sha256": "28d32856735e5f7a3069b58606bda1e451f06417470046d3f45c9e75ccd4930d"
-    },
-    {
-      "bytes": 2294,
-      "mode": "100644",
-      "output_sha256": "f999d569cd30008fa6a01404bd97fbfe011651b0c20f4a5e087106785be9aa49",
-      "path": "docs/windows-prompts/WINDOWS_FAMILY_ACCEPTANCE_CHECKLIST.txt",
-      "source_sha256": "f999d569cd30008fa6a01404bd97fbfe011651b0c20f4a5e087106785be9aa49"
     },
     {
       "bytes": 1471,
@@ -1982,11 +1688,11 @@
       "source_sha256": "fe654a2cdaeb2ff7bd3d89f2522e6715e04085be91faba553a2be3ec01f09608"
     },
     {
-      "bytes": 2826,
+      "bytes": 2846,
       "mode": "100644",
-      "output_sha256": "1ae4f9625818e5979a2e791fc9eb77e71dfd178783a1fdea7d4e78931e87629c",
+      "output_sha256": "e8d8ae8ab3392717a36ce341dc11cedc0f8ccb6389422a257d6f3c57ecef1e86",
       "path": "package.json",
-      "source_sha256": "1ae4f9625818e5979a2e791fc9eb77e71dfd178783a1fdea7d4e78931e87629c"
+      "source_sha256": "e8d8ae8ab3392717a36ce341dc11cedc0f8ccb6389422a257d6f3c57ecef1e86"
     },
     {
       "bytes": 91,
@@ -2003,11 +1709,11 @@
       "source_sha256": "b9488c12e20c691c085f182b469470382065589990914a3a7dee22c3cdabd504"
     },
     {
-      "bytes": 14010,
+      "bytes": 14324,
       "mode": "100644",
-      "output_sha256": "733e00fcef48f88ffa9181e9dda827d99d9c0dac1ca65596a0665ceb80015cf2",
+      "output_sha256": "5420113a4e7ca4e901cb8e34e9e72e89d62773a98ae3adfdd589d14c13c47b90",
       "path": "packaging/nfpm.yaml",
-      "source_sha256": "733e00fcef48f88ffa9181e9dda827d99d9c0dac1ca65596a0665ceb80015cf2"
+      "source_sha256": "5420113a4e7ca4e901cb8e34e9e72e89d62773a98ae3adfdd589d14c13c47b90"
     },
     {
       "bytes": 2474,
@@ -2073,11 +1779,11 @@
       "source_sha256": "a53e025076369fcdbab191f3eb9da2b4e2fabf9ff495ee4140692faffdc20e1e"
     },
     {
-      "bytes": 1579,
+      "bytes": 1586,
       "mode": "100644",
-      "output_sha256": "1d6e25069d304a70b4a8492ac05dd07bb239699ea6b060409470de6fdaf0af29",
+      "output_sha256": "a69c1a0dbcbf1ede8eff998477395f64c4c76c32eb58060440ad71b2b70b1afd",
       "path": "pyproject.toml",
-      "source_sha256": "1d6e25069d304a70b4a8492ac05dd07bb239699ea6b060409470de6fdaf0af29"
+      "source_sha256": "a69c1a0dbcbf1ede8eff998477395f64c4c76c32eb58060440ad71b2b70b1afd"
     },
     {
       "bytes": 11691,
@@ -2206,11 +1912,11 @@
       "source_sha256": "3e3005272599f07134ecb609aaa7845ee65e8da265dc58a464c917d5501432ed"
     },
     {
-      "bytes": 13328,
+      "bytes": 13434,
       "mode": "100644",
-      "output_sha256": "af1920e953e88b074e3662bc9cca38731dca3ef6f809e91b9170da4f3dbed45b",
+      "output_sha256": "e041f372f1a42010c802488e22d50c24d7a1fe3747d66f85bd10798a0e4cc0a1",
       "path": "scripts/audit_behavior_context_surfaces.py",
-      "source_sha256": "af1920e953e88b074e3662bc9cca38731dca3ef6f809e91b9170da4f3dbed45b"
+      "source_sha256": "e041f372f1a42010c802488e22d50c24d7a1fe3747d66f85bd10798a0e4cc0a1"
     },
     {
       "bytes": 35070,
@@ -2423,11 +2129,11 @@
       "source_sha256": "b8cafd413382c8eb28075f84c619a52283d1486ddfc031cad8838806972c8bef"
     },
     {
-      "bytes": 38999,
+      "bytes": 41659,
       "mode": "100644",
-      "output_sha256": "8f6146fb918f4575f66c2c26df53b3c9df8eaf7737c83374d60c33f5c297cf64",
+      "output_sha256": "9e7aa1f44f5634e0d6262ec344998f0ab010c7693d5a371215814ab163237d52",
       "path": "scripts/export_public_source.py",
-      "source_sha256": "8f6146fb918f4575f66c2c26df53b3c9df8eaf7737c83374d60c33f5c297cf64"
+      "source_sha256": "9e7aa1f44f5634e0d6262ec344998f0ab010c7693d5a371215814ab163237d52"
     },
     {
       "bytes": 12784,
@@ -2542,11 +2248,11 @@
       "source_sha256": "18c8c1cb9bd81c45a2e6a875599b9187e93e86b52dc434278b4d4ca26199cb6a"
     },
     {
-      "bytes": 33390,
+      "bytes": 33406,
       "mode": "100755",
-      "output_sha256": "173c69e543ba9546a25ec579ad1949ab6a6ac969aad8ed7b53dbbd445a88e6f0",
+      "output_sha256": "edb45960e271e80867e6d35b8c1d503d040fe6e137c3f22990758c94cbd0663a",
       "path": "scripts/package_release.py",
-      "source_sha256": "e6968d761f306d8cf8e56ce20bb0aea7e9dfa99995989963461899b0b91b10f5"
+      "source_sha256": "6c7143ece7fbc216c39bec1a57fff2cae633860c2e19984f7e027f231a1a5cb4"
     },
     {
       "bytes": 7946,
@@ -4208,11 +3914,11 @@
       "source_sha256": "0ea2ebf0252e86030aa9f38a52640f11070f26b31fa648f45ab41f1584f6d404"
     },
     {
-      "bytes": 38759,
+      "bytes": 38752,
       "mode": "100644",
-      "output_sha256": "a2f3474708851f52618f8466b8a447b55fd1a565021f1c5a7632bc4463cc5dbf",
+      "output_sha256": "d05e962a0f8cd3a21efa483ebd2e17347abccfad73e426bea8f54214a4a4bfd5",
       "path": "tests/test_package_release.py",
-      "source_sha256": "79ba8785bdc8936d7500efb6ddc7419387267acc4e1349a15806210cd78d6d80"
+      "source_sha256": "19d4763594d7de21f4e0d45bde4639f06a52153461a23c98b9b2a17cbbe5bf82"
     },
     {
       "bytes": 37740,
@@ -4369,11 +4075,11 @@
       "source_sha256": "6a8b0d5c8a454a84428aeaf875a66e77b1794b1f1a1d1ecb8235f6c22d1fb9ed"
     },
     {
-      "bytes": 25170,
+      "bytes": 25163,
       "mode": "100644",
-      "output_sha256": "6a71759f5500af11e50f7e12466165549941aa30c61dd5e7d16959011ede840e",
+      "output_sha256": "e2c5879eb9004f1b72d810adb02f8871160e04d78a109402cc9ff3100f1ce971",
       "path": "tests/test_release_package.sh",
-      "source_sha256": "6a71759f5500af11e50f7e12466165549941aa30c61dd5e7d16959011ede840e"
+      "source_sha256": "e2c5879eb9004f1b72d810adb02f8871160e04d78a109402cc9ff3100f1ce971"
     },
     {
       "bytes": 13159,
@@ -4558,11 +4264,11 @@
       "source_sha256": "a05d8b54bcb0360b3242dee7980b9a570611b21108403daf67a96897348bf61b"
     },
     {
-      "bytes": 200543,
+      "bytes": 200398,
       "mode": "100644",
-      "output_sha256": "fe8e51597a38a34cc6e600f8807ba693f2f7b863091f222c39ad1527e6d4acdb",
+      "output_sha256": "7a2e577b8b902d4741ae362926f3f9a840a50073f35ee93717f59b282c2a8b92",
       "path": "tests/test_server.py",
-      "source_sha256": "fe8e51597a38a34cc6e600f8807ba693f2f7b863091f222c39ad1527e6d4acdb"
+      "source_sha256": "7a2e577b8b902d4741ae362926f3f9a840a50073f35ee93717f59b282c2a8b92"
     },
     {
       "bytes": 27698,
@@ -6309,12 +6015,12 @@
     },
     {
       "bytes": 28181,
-      "output_sha256": "f00eb6ba807e19a2f3039ccccd2e36ec83874c0f0579cc573423f8e6f710f874",
+      "output_sha256": "156ec78e6943cd22eb70325cd84507a275d63bf6fa2a38d2c4a6d3d59f106a55",
       "path": "docs/ANISGUARD_MASTER_TODO.md"
     },
     {
-      "bytes": 20412,
-      "output_sha256": "88c2ac92664292878ac104336dddb00a4f1012e05723262ada7a744b90ffc25c",
+      "bytes": 10421,
+      "output_sha256": "3d9ae4a19efa79755f3f725081af5fe4b6e8d1138dfa3ec061e837187ffe850c",
       "path": "docs/ANISGUARD_DOCUMENT_REGISTER.md"
     },
     {
@@ -6371,6 +6077,22 @@
   "kind": "developer_source_candidate",
   "omissions": [
     {
+      "path_sha256": "01266201c92f05f0adb58852ac8d644a1025d9f574a8439b9b5c7b33c7981147",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "0356a2d26211be67036f37017074c25044f9299756f54d945c8c946615a35f3a",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "03b5cdadb1f7a3558cd759a759d87245f4f7b6b9b9d8e2100f279aa04f50de76",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "07d0be612698798a4d8cd9f2647352d572498881c9609240397bad0950625179",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "09607ed1abc880fae916f7b7fa2f3df0cf103b68add32f0d727df36898885463",
       "reason": "private audit, handoff, diary, or observation record"
     },
@@ -6379,7 +6101,35 @@
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "1105185eeef6032fa25572cff8f9e7e1ed37382f771c0f7f33adbc239d5cbb48",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "169b5e8188bb3fffe99a3d25e04e29bd11e5e8aa41e146f02adca10b67c39560",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "18288f6e4b76f7ef40cb757d5f4021a6196ea7c382503954eb251ab931fe423a",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "1a9e5b73edf238efabfca2494c3d576979235ce45c48ccc305d8bc0857fbc30a",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "1e47c611d5f887f8d7da11b2ce4e2c1363f9ce4a8e46dba364c74e928ba4f37f",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "1f0c6985c63f6610ab566400a0eb6ef9989c439eff59f692b39b207764b74f46",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "247f6b8f2357550a4133de26a635213b5d9767aa4c5b2d4c72b5861e54b729ff",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "276e82a41a5e902bb5b27ea7a1841917e018ecf5f8acbd685eabf353498955ef",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
@@ -6423,11 +6173,31 @@
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "458518f861c2ff9ebfd1c9911e9fa2293d4353800cfa805d20d1feabda5347e1",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "486dfe16127250c780cf9b01a62036c380310e23c851d042e799f7aff7b6e771",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "4a91200493e6b974f0a396b653645f12a4609b4397caf6b1a443ffea566ba25b",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
       "path_sha256": "4b7cf70a9cf34b28eb13f091c21591cfbb21c9f2a4e89f693615cf38134be164",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "52a2f9ad4b3d062ea006ef0284202e6f3283012a40f74f5c01607c2d886f8578",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "5c299bad15197a9d301197cf802e554f046286724168414ec861d14a580d91cd",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "621553792c81655d3fcfbee3e482f01232db68dc1f5f25e7b2febac662386643",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
@@ -6439,11 +6209,39 @@
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "67115aeb1bd74841f9c87e6a2e369da7ab8bc8bf68474759de0b520f0d7de549",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "689478ba925856084e65920dd41628eff000f76515aa2131eae23e104c1ee6c9",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "6998023b75ff5ca662553f1d88090c78fdd1787657e7d7163a1ffd9362d83734",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "6bf5c05d5438e700ad59a44b46fc17ac453c68d83d493676e6e6b098e61827ec",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "72b61d13b2fe5d7751a584a2ff49a489c331cdc6dbb6030f9969b00b8694c347",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "7cb443254445f8b7654ced6dd78352339c44cc339044b6615fc409a809fa4b5c",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "7d74be784280c5cf3f97cbb15ded39ec6c6cc73442174b17ec47b9ec78794cc5",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "7d96ecf73fdfd430414c6341ba5bd3b0c6791a78930cfdd7564956314f5b53a0",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "8435749086365b4d8acd4e77efa76ff2c4391245d8e141e75411210b4ec6784e",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
@@ -6459,11 +6257,47 @@
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "985a488fd3681d6c4f72ec35525fd260d12ed4687ad6d6b38743b8b9030993d7",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "9b4fd384daf3c832c4dd375d8e67cd9de38fe587c0317157169bf521177059db",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "9bd970b8efdc0b914626df14fa7294e3c40648861aa55c6736c74396ebe0a170",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "a62591dbffa903e8fdb7afca6d0a348e6797b5d09f285a6febf3ea85ff00312d",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "aa2e8e5e3e533e16e9321aeaab472ca713b780e020bc5e0af14229892aa10e0b",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "ad99446115ecaa3f13880b2ec4ce7b3be1e38c49b689135e8e577d523fceaeff",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "af7f3bde77aa48b772e8ae052f8600173ce19e66c08d1e95044fae121bffa081",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "b00816d34dc1622653ba2e09f93df4e4d75b10a7d251bb843f3a062e50265589",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "b329b3af8fcb5c2f31534d1c63aa7ade912c3fc27f62e296f081ae25a21807f4",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "b4e6a6501c45bdd79bc6d794e000daa257fb5d2a6891ac0a20287907a4bf13f4",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "b56a7dbf3c38fd02a2298989a33abd2ded54a2c70967151316f2f529134de2c4",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
@@ -6475,6 +6309,10 @@
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "bd273f0224d372e846e4db8d7bad070f763505eb9b63c6ee5a73ba53a3db0aa8",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "c55373f0961caa55ed0bd19d2a3056438d3ee9aaa30fb103b4ea1384e58054c2",
       "reason": "private audit, handoff, diary, or observation record"
     },
@@ -6483,11 +6321,47 @@
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "d20f75b34ec79bd110e0bed84eeb01c69a9676a835238c621b17c4ea12cc7aea",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "d36eaee9015eb74b429dc07e1f4364fed92b30a5b6cae2f37cf8431f71f9dc6a",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "d77f9cb7d44e0a6556e947308a6765895d3ae3d4972d6f5c49354bf210f79374",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "dd8a0eb94d6c85164b503b2eba817432c17f89782c809ae005e86bba4a683712",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
+      "path_sha256": "ddbb592685cfaf9d73967ea16adc6c4ab6ff34c31ae830da8dedce70a6903dc4",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "e105a381dd690eded5022257c268e72c2dd909c8447bb1d43e6d2149f56b85b3",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "e2fc77cfba2eac5aa1a07061a613eba68f30b74c9e8f9849c38e7ff6c6ea88ae",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "e3604c2491758530a4117331030f9a0cb0340db1b03bbe8370c507302f9cd1f3",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "eb52113c43ff3e6a8f85f165396df7869ee019258a81bb49503b422ed4181e98",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
       "path_sha256": "ec7ae46dc775bc77cb373f49005ee1c686ee6be3890c4922892c14b056e03b52",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "ec7bb6966808dc5dcf55ca9c454f865bd3619c3ab9478228c1e2386e3b302c35",
       "reason": "private audit, handoff, diary, or observation record"
     },
     {
@@ -6497,13 +6371,21 @@
     {
       "path_sha256": "f4cd7eb501ae90b8223b27437dd92723eacaba40cb5f4a99976a246063bd5aab",
       "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "f718d75d833b3e056c48a65143f762242466a4970967c02c98291ba99b8c656f",
+      "reason": "private audit, handoff, diary, or observation record"
+    },
+    {
+      "path_sha256": "ff37d343d21f6dc77dc9121e2468e51efa913ac9a8716a2d198424fe38ab50f2",
+      "reason": "private audit, handoff, diary, or observation record"
     }
   ],
   "owner_programme": "omitted_private",
   "privacy_boundary": "local candidate only; no independent credential or comprehensive PII clearance",
   "redaction_map_sha256": "d95de5f497891a352b5c841bc3b5e5323c898ff11bf8f246a575457a1a4c2f55",
   "schema_version": 1,
-  "source_commit": "59673474a1d1623811d91c24e8b8e19f8f0902e7",
+  "source_commit": "113d6d95954eef197a4da35701ef2cc753147467",
   "source_state": "tracked_worktree_overlay_plus_exact_untracked_includes",
   "transformations": [
     {
@@ -6571,19 +6453,6 @@
       ]
     },
     {
-      "path": "docs/ANISGUARD_EXECUTIVE_DOSSIER.md",
-      "replacements": [
-        {
-          "occurrences": 2,
-          "replacement_sha256": "1b5ffc52749b5414dd492950524f317a6fa75e67d15f19a5299846105ce00ae2"
-        },
-        {
-          "occurrences": 1,
-          "replacement_sha256": "db74c940d447e877d119df613edd2700c4a84cd1cf08beb7cbc319bcfaeab97a"
-        }
-      ]
-    },
-    {
       "path": "docs/ANISGUARD_MASTER_TODO.md",
       "replacements": [
         {
@@ -6627,153 +6496,10 @@
       "path": "docs/ANISGUARD_MASTER_TODO.md"
     },
     {
-      "operations": [
-        {
-          "kind": "private_programme_status_projection",
-          "occurrences": 1
-        }
-      ],
-      "path": "docs/ANISGUARD_SYSTEM_BOOK_AND_AUDIT.md"
-    },
-    {
-      "path": "docs/ANISGUARD_T507_RESTORATION_DESIGNS.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        }
-      ]
-    },
-    {
-      "path": "docs/FUTURE_MOBILE_AND_CONSUMER_ROADMAP.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "1b5ffc52749b5414dd492950524f317a6fa75e67d15f19a5299846105ce00ae2"
-        }
-      ]
-    },
-    {
-      "path": "docs/archive/ANISGUARD_DIRTY_WORKTREE_INVENTORY_2026-08-27.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        }
-      ]
-    },
-    {
-      "path": "docs/archive/ANISGUARD_RECOVERY_ACCOUNTING.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "46c6ca451d06c511aa4e36190a2f123a226cbf017a7fc68a0664daa87422bc9c"
-        }
-      ]
-    },
-    {
-      "path": "docs/archive/ANISGUARD_SYSTEM_CONTEXT_2026-10-18.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        }
-      ]
-    },
-    {
-      "path": "docs/archive/ANISGUARD_WEEK_ONE_RECOVERY_PLAN_2026-08-27.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/ANISGUARD_CONTEXT_MODE_HINDSIGHT_REVIEW_2026-10-09.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/ANISGUARD_GRAND_LIBRARY_REVIEW_2026-10-22.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "2143a3a60b0e8ced405c6d36721a066750d295841e608f01a3dfd59532859a54"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/ANISGUARD_HYBRID_CONTEXT_REVIEW_2026-10-19.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "2143a3a60b0e8ced405c6d36721a066750d295841e608f01a3dfd59532859a54"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/ANISGUARD_OBSIDIAN_MIND_REVIEW_2026-10-12.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        },
-        {
-          "occurrences": 1,
-          "replacement_sha256": "2143a3a60b0e8ced405c6d36721a066750d295841e608f01a3dfd59532859a54"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/ANISGUARD_PEER_DECISIONS_2026-10-12.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "2143a3a60b0e8ced405c6d36721a066750d295841e608f01a3dfd59532859a54"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/ANISGUARD_TOP70_FRONTIER_BENCHMARK_2026-11-22.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "5730f29500d9f96cfd32fa5bfb8ef5074304d26ea07e07ed4a149d0c0037b3c5"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/PROJECT_FLOW_TOOLS_2026-10-18.md",
-      "replacements": [
-        {
-          "occurrences": 1,
-          "replacement_sha256": "5c3f08a62405d950091a27bfb991763dd75f6ea78e410ce1bfabf198267965b1"
-        },
-        {
-          "occurrences": 2,
-          "replacement_sha256": "3fb7b39416f1d067268747fc214494d759d2609f863ace1a8a76705618d5c80b"
-        }
-      ]
-    },
-    {
       "path": "docs/research/anisguard-hybrid-research-2026-10-06.json",
       "replacements": [
         {
           "occurrences": 2,
-          "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
-        }
-      ]
-    },
-    {
-      "path": "docs/research/anisguard-retrieval-landscape-2026-11-04.json",
-      "replacements": [
-        {
-          "occurrences": 1,
           "replacement_sha256": "7e5f76c94a635c217e282f79db4fc7ee4bfd9b64044166714067602cc4be620c"
         }
       ]

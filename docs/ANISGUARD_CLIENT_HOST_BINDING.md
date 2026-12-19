@@ -1,5 +1,7 @@
 # AnisGuard desktop client-host binding
 
+> **Looking for current client support?** Jump straight to [Current client capability matrix](#current-client-capability-matrix) below. The section immediately below preserves the historical 2026-08-15 diagnosis explaining why desktop host bindings exist separately from repository configs.
+
 ## Why repository configuration was not enough
 
 Fresh-client acceptance on 2026-08-15 proved two separate discovery failures:

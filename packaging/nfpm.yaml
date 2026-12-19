@@ -7,7 +7,7 @@ priority: "optional"
 maintainer: "PatonDynamics / AnisGuard Maintainers <noreply@github.com>"
 description: "AnisGuard v3.5.0 — local-first compiler-learned RAG & scoped memory MCP engine"
 homepage: "https://github.com/PatonDynamics/AnisGuard"
-license: "MIT"
+license: "Apache-2.0"
 depends:
   - libc6 (>= 2.38)
   - libstdc++6
@@ -419,6 +419,18 @@ contents:
       mode: 0644
   - src: ./ui/vendor
     dst: /usr/local/lib/anisguard/ui/vendor
+    file_info:
+      mode: 0644
+  - src: ./LICENSE
+    dst: /usr/local/lib/anisguard/LICENSE
+    file_info:
+      mode: 0644
+  - src: ./NOTICE
+    dst: /usr/local/lib/anisguard/NOTICE
+    file_info:
+      mode: 0644
+  - src: ./THIRD_PARTY_NOTICES.md
+    dst: /usr/local/lib/anisguard/THIRD_PARTY_NOTICES.md
     file_info:
       mode: 0644
   - src: ./packaging/anisguard-doctor-wrapper.sh

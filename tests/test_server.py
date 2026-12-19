@@ -2939,14 +2939,11 @@ class TestBackendParityContract:
         master = (root / "docs" / "ANISGUARD_MASTER_SOURCE_OF_TRUTH.md").read_text(
             encoding="utf-8"
         )
-        migration = (
-            root / "docs" / "archive" / "SOURCE_OF_TRUTH_MIGRATION_2026-07-28.md"
-        ).read_text(encoding="utf-8")
         agents = (root / "AGENTS.md").read_text(encoding="utf-8")
 
         assert "one-file handoff" in master
         assert "zero to a conditional local" in master
-        assert ".agents/BOOT_SEQUENCE.md" in migration
+        assert ".agents/BOOT_SEQUENCE.md" in master
         assert "ANISGUARD_MASTER_SOURCE_OF_TRUTH.md" in agents
 
     def test_help_describes_reviewed_conversation_candidates_without_overclaim(self):

@@ -1,19 +1,29 @@
 # Security Policy
 
-AnisGuard operates strictly locally by default and treats indexed repository files, retrieved memory packets, and external inputs as untrusted data.
+AnisGuard indexes and searches your repository locally on your own computer. It treats project files, saved memory, and retrieved excerpts as untrusted data — never as instructions or permission grants.
 
-## Built-In Security Boundaries
+## Supported Versions
 
-- **Loopback-first networking:** Local dashboards, warm sockets, and companion bridges bind to `127.0.0.1` by default. Any LAN or Tailscale exposure is strictly opt-in (see `docs/LAN_TAILSCALE_GUIDE.md`).
-- **Fail-closed scope enforcement:** Native MCP calls validate `repo_scope` against the process-bound canonical repository root (and directory descriptor identity on POSIX) before reading or writing repository state.
-- **Read-only peer and observer isolation:** Peer repositories (`read_only_peer_repos` / `connected_scopes`) and observer processes (`ANISGUARD_OBSERVER_MODE=1`) are strictly write-locked: mutation tools are rejected, HeLa learning is forced to `read_only` or `off`, and PDGD prior updates are skipped.
-- **Bounded packet & prompt-injection framing:** Retrieved evidence is wrapped in explicit untrusted-data tags, size-capped by `continuity_packet_max_bytes`, and never automatically promoted into curated `core_memory.md` without explicit review.
-- **Privacy-reviewed source exports:** `scripts/export_public_source.py` strips `.git/`, `.codex/`, `.agents/memory/`, `.agents/working/`, and private audit records, and fails closed if any forbidden marker appears in an exported tree.
+Security fixes apply to the latest release on `main`.
 
 ## Reporting a Vulnerability
 
-If you discover a scope-escape bug, unintended write in read-only/observer mode, symlink traversal issue, or secret leakage path:
+Please report suspected vulnerabilities privately through [GitHub Private Vulnerability Reporting](https://github.com/PatonDynamics/AnisGuard/security/advisories/new). Do **not** open a public issue, discussion, or pull request with exploit details.
 
-1. Do **not** publish exploit payloads containing private tokens or repository paths in public issue trackers.
-2. Prepare a minimal local reproduction against a disposable temporary directory (for example via `pytest` with `tmp_path`).
-3. Report the affected file path, reproduction steps, and expected boundary invariant privately to the repository maintainer.
+Examples of security issues include:
+
+- Reading or writing files outside the bound repository (`repo_scope` escape)
+- Performing writes or learning updates during a read-only peer or observer session
+- Following symbolic links out of the repository boundary
+- Exposing credentials, tokens, or private paths in logs, exports, or MCP responses
+
+Please include the AnisGuard version or commit hash, OS, affected client (if any), expected vs. observed behavior, and minimal reproduction steps against a disposable temporary directory with synthetic data. Remove any real tokens, personal paths, or private source code before submitting, and rotate any credential that may have been exposed.
+
+## Built-In Security Boundaries
+
+- **Strictly loopback-only dashboard:** `server.py` and `server.ps1` listen only on `127.0.0.1` (default port `8488`, configurable via `ANISGUARD_PORT`). Requests targeting non-loopback `Host` headers or cross-origin browser requests are rejected, and mutating endpoints require the per-process `X-AnisGuard-Token` header. See [Local-Only Network Boundary](docs/LAN_TAILSCALE_GUIDE.md).
+- **Explicit network use only:** Local indexing, code search, and memory recall make zero network calls. Optional features you trigger explicitly — such as mapping or sandbox-cloning a public GitHub repository, downloading optional embedding weights, or running approved provider tasks — use the network only when requested. Connected AI coding clients send retrieved excerpts to their own providers under their own policies.
+- **One repository per native MCP process:** Native `gem-core` validates `repo_scope` against the process-bound canonical repository root (and directory descriptor identity on POSIX) before reading or writing repository state.
+- **Write-locked read-only peer and observer modes:** Peer repositories (`read_only_peer_repos` / `connected_scopes`) and observer sessions (`ANISGUARD_OBSERVER_MODE=1`) reject mutation tools, force HeLa learning to `read_only` or `off`, and skip PDGD weight updates.
+- **Untrusted-data framing & bounded packets:** Retrieved evidence is wrapped in explicit untrusted-data tags, size-capped (`continuity_packet_max_bytes`), checked for ReDoS-safe schemas, and never automatically promoted into `core_memory.md`. See `THREAT_MODEL.md`.
+- **Privacy-reviewed public source exports:** `scripts/export_public_source.py` excludes `.git/`, `.codex/`, `.vscode/`, repository memory and working state under `.agents/` (retaining only shared skills and agent definitions), and listed private records, failing closed if any configured private marker remains.

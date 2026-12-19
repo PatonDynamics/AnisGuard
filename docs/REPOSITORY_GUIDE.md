@@ -18,42 +18,15 @@ backups, release bundles and recovery receipts are evidence and outputs.
    current next action. Reconcile the ledger and temporary working frontier;
    a dated handoff is supporting evidence, not another live task list.
 
-The 12 October whole-build review (archived local recovery record: `.codex/recovery/20261012T-owner-organization/review-pack/BUILD_REVIEW.md`)
-is a dated assessment for you or another reviewer. Its portable pack describes
-features, source locations, failures, runtime connections and the proposed
-cleanup sequence. Return to this guide and the live ledger afterward.
-
-The source-and-verification collection note (archived local recovery record: `.codex/recovery/20261012T-source-review-bundle/bundle/COLLECTION_NOTE.md`)
-records the next small review export, its source identity and the original
-report dates. The source candidate is captured. The current intent and completion review (archived local recovery record: `.codex/recovery/20261012T-checkpoint-candidate/intent-and-completion/RESULT.md`)
-records the original-owner evidence, full-stack coverage, corrected rotation checks,
-exact interrupted-case follow-up and proposed Git source checkpoint. The generated
-TODO carries the live next action and the preserved client, continuity, family and
-public gates; these dated reports are evidence rather than another planner.
-
-The selected implementation report (archived local recovery record: `.codex/recovery/20261012T-selected-implementation/RESULT.md`)
-now includes the 13 October restarted-connection, quote-overlap, catalogue and
-report-only maintenance continuation. The generated TODO exposes
-the complete canonical task register and every unfinished item's disposition.
-Its dated progress section separates verified engineering work from the four
-owner-acceptance outcomes. The latest native fix
-is identified by its executable hash; the same version label can describe an
-earlier process still loaded in an editor. Resume from the live ledger and the
-verified project handoff rather than replaying an old restart instruction.
+The latest native build is identified by its executable hash; the same version
+label can describe an earlier process still loaded in an editor. Resume from
+the live ledger and a verified project checkpoint rather than replaying an old
+restart instruction.
 
 ## Your everyday entry points
 
-The [30 October classification refresh](ANISGUARD_REPOSITORY_CLASSIFICATION_2026-10-30.md)
-compares the current 64 root Python modules and 20 top-level UI assets with the
-dated baseline and links the preliminary source/Git proposal. T707–T710 remain
-accepted 4/4 (100%); T715 source inclusion and reproducibility review remain open.
-
-The [26 October module classification](archive/ANISGUARD_MODULE_CLASSIFICATION_2026-10-26.md)
-accounts for all 63 root Python files and 20 top-level UI assets. It separates
-connected subsystems, optional/reference entry points and the one detector
-duplication candidate. It authorizes no cleanup. It also records the actual
-Records archive-size failure and bounded read repair; source wiring, live use
-and owner acceptance remain separate.
+See [Repository Layout](REPO_LAYOUT.md) for the current module map and layout
+across root entrypoints, `anisguard/`, `scripts/`, `src/core/`, and `ui/`.
 
 | Need | Open |
 | --- | --- |
@@ -61,15 +34,9 @@ and owner acceptance remain separate.
 | What actually works, and what is still unverified? | [Generated capability view](ANISGUARD_CAPABILITIES.md) |
 | How should an agent work here? | [Root AGENTS.md](../AGENTS.md) |
 | How does the application fit together? | [Master source of truth](ANISGUARD_MASTER_SOURCE_OF_TRUTH.md) |
-| How should the engine learn my habits and handle urgent task changes? | [Owner-steerable developer learning](research/ANISGUARD_GRAND_LIBRARY_REVIEW_2026-10-22.md#24-october-direction-owner-steerable-developer-learning) |
-| Can our computers or a business learn from selected experience together? | [Enterprise and Linux/Windows pilot plan](research/ANISGUARD_ENTERPRISE_LEARNING_PLAN_2026-10-25.md) — proposed; no sharing service is activated |
-| What should Antigravity continue next? | 24 October continuation prompt (archived local recovery record: `.codex/recovery/20261024T041526Z-owner-steering-plan/ANTIGRAVITY_CONTINUATION_PROMPT.txt`), reconciled against the live ledger |
-| What happened in the current cleanup? | October 12 results and recovery (archived local recovery record: `.codex/recovery/20261012T-repository-order-and-context/RESULT.md`) |
-| Where can useful context improve? | [Obsidian Mind comparison and proposed experiment](research/ANISGUARD_OBSIDIAN_MIND_REVIEW_2026-10-12.md) |
-| What should we keep, repair or borrow from other projects? | [Peer decisions and ranked delivery gates](research/ANISGUARD_PEER_DECISIONS_2026-10-12.md) |
 | How should we write a clear task brief or handoff? | [Optional communication guide](ANISGUARD_COMMUNICATION_GUIDE.md) |
-| How does research become working upgrades? | [Research execution in the generated planner](ANISGUARD_MASTER_TODO.md#research-execution), with state kept in the ledger |
-| Can I save, review and compact in this Codex chat? | [Verified VS Code procedure and hook boundaries](CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md) |
+| Engineering tasks | [Task register in the generated planner](ANISGUARD_MASTER_TODO.md#task-register), with state kept in the ledger |
+| How does save-first compaction work? | [Save-first compaction guard and boundaries](ANISGUARD_COMPACTION_GUARD.md) |
 | Can settings change during an existing conversation? | [Live settings, client acknowledgements and desktop launch boundaries](ANISGUARD_LIVE_SETTINGS.md) |
 | How do modules, files and functions connect? | [Interactive source-flow guide](PROJECT_FLOW_GUIDE.md) and [tool comparison](research/PROJECT_FLOW_TOOLS_2026-10-18.md) |
 
@@ -207,17 +174,9 @@ context window. It exports metadata, not message or tool contents.
 
 Repeated input across responses is cumulative work, not unique retained text.
 Reasoning is a subset of output where reported; do not add it twice. Dollar
-cost, unrecorded retries and host tool-definition tokens remain unknown. The
-closeout snapshot includes 249 recorded responses (archived local recovery record: `.codex/recovery/20261012T-repository-order-and-context/per-response-usage-final.csv`).
-The earlier 129-response snapshot remains preserved with the context-growth
-analysis; neither snapshot includes subsequent responses or every child session.
+cost, unrecorded retries and host tool-definition tokens remain unknown.
 
 ## Older versions and feature continuity
-
-The filesystem discovery summary (archived local recovery record: `.codex/recovery/20261012T-repository-order-and-context/discovery/system-inventory-summary.json`)
-records scan limits, inaccessible locations, candidate copies, archive hashes,
-and purpose-by-purpose comparison. The separate historical checkout and
-selected archives supplied provenance, not a replacement application.
 
 Earlier project-tree, launcher, Lite and health-monitor purposes map to current
 ledger capabilities R03, R04, R05 and R07. Their remaining gates stay visible.

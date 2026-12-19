@@ -4,14 +4,13 @@
 supports manual `/compact` and the documented blocking `PreCompact` event.
 The explicit save, complete readback and factual review workflow is usable;
 the controller below remains detached and its historical binding is obsolete.
-See [the current verdict and usable procedure](CODEX_SAVE_REVIEW_COMPACT_2026-10-12.md)
+See [the save-before-compaction procedure](../.agents/skills/clear-context/references/save-before-compaction.md)
 before interpreting the older qualification notes.
 
 **Recovery, 9 October 2026:** The project `PreCompact` and companion
 `UserPromptSubmit` hooks are detached. The installed Codex app-server's
 `hooks/list` returned no hooks, warnings or errors for this exact repository,
-without a model request. The original definitions and hash-bound reversal
-receipt are in `.codex/recovery/20261009T-compaction-blocker-recovery/`.
+without a model request.
 Normal host compaction is no longer intercepted by this controller. Automatic
 save-first enforcement remains unfinished: its preparation/save/refresh path
 must pass a complete real-client qualification before the blocker is activated.

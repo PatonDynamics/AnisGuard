@@ -40,8 +40,8 @@ Moved out of root `AGENTS.md` for progressive disclosure so ordinary turns stay 
   4. Record `closure_receipt` and `closure_source_revision` in `capability_ledger.json`, regenerate views, and verify readback.
 - Keep owner-outcome acceptance separate from unit-test or subtask counts. Never claim completion from placeholders, fake green banners, or disconnected modules.
 
-## Owner UI & Development Preferences
+## UI & Performance Guidelines
 
-- For substantial frontend or visual redesigns, consult `docs/OWNER_DESIGN_PREFERENCES.md` (polished modular glass with opaque readable text or deliberate tactile craft; verify scrolling at normal, short, and narrow sizes).
+- For substantial frontend or visual redesigns, keep modular panels readable with opaque high-contrast text and deliberate craft, and verify scrolling at normal, short, and narrow viewport sizes.
 - When reusing upstream UI, record exact repo/pin, copied files, changes, and license.
-- For deep performance work, consult `docs/OWNER_DEVELOPMENT_PREFERENCES.md` (fast startup `< 1 s` on older hardware, C++/WASM on hot paths, compact on-demand tool/skill discovery).
+- For deep performance work, keep startup fast (`< 1 s` on older hardware), keep C++ on hot retrieval paths, and keep tool/skill discovery compact and on-demand.

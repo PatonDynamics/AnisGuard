@@ -1,4 +1,6 @@
-# Windows USB upgrade with an AI assistant
+# Windows upgrade with an AI assistant
+
+> **Prefer a direct manual install/upgrade?** Start with [Windows installation and upgrade](WINDOWS_INSTALL_GUIDE.md). Use this runbook if you want an AI assistant to guide the inventory, backup, and verification steps (from a downloaded release ZIP or optional USB drive).
 
 Status: **source-verified preparation; target Windows acceptance open.**
 Prepared 2026-09-11; installer/recovery guidance reviewed 2026-10-06.

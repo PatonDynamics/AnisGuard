@@ -228,8 +228,10 @@ def audit(
         repo / ".agents/skills/clear-context/SKILL.md",
         repo / ".agents/skills/clear-context/references/finite-context.md",
         codex_home / "skills/finite-context/SKILL.md",
-        repo / "docs/OWNER_DEVELOPMENT_PREFERENCES.md",
     ]
+    owner_prefs = repo / "docs/OWNER_DEVELOPMENT_PREFERENCES.md"
+    if owner_prefs.is_file() and not owner_prefs.is_symlink():
+        paths.append(owner_prefs)
     surfaces = [measure_file(path) for path in paths]
     exact_agents = [paths[0].read_text().strip(), paths[1].read_text().strip()]
     measurements = SessionMeasurements(exact_agents)
