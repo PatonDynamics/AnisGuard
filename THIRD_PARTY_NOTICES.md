@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-AnisGuard's original source code is licensed under the MIT License ([`LICENSE`](LICENSE)). Third-party libraries, vendored frontend bundles, fonts, static analysis components, and adapted communication prose retain their own copyrights, licenses, and notice files as recorded below. Project and product names identify provenance or compatibility only and do not imply endorsement.
+AnisGuard's original source code is licensed under the Apache License, Version 2.0 ([`LICENSE`](LICENSE)). Third-party libraries, vendored frontend bundles, fonts, static analysis components, and adapted communication prose retain their own copyrights, licenses, and notice files as recorded below. Project and product names identify provenance or compatibility only and do not imply endorsement.
 
 ---
 
