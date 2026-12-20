@@ -1,0 +1,490 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>AnisGuard • Project guide</title>
+<style>
+*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f4f8f8;color:#1c3341;font:17px/1.62 system-ui,sans-serif}header{background:#071925;color:white;padding:26px max(5vw,(100% - 1020px)/2);display:flex;align-items:center;gap:14px;flex-wrap:wrap}header strong{font-size:28px;letter-spacing:-1px}header span{color:#65f6bc}header label{font-size:14px;margin-left:auto;color:#bbd4d8}input{display:block;background:#133041;border:1px solid #527282;color:white;font:inherit;border-radius:7px;padding:9px 14px;width:100%}input::placeholder{color:#c4d8de}nav{display:flex;justify-content:center;gap:1vw;background:white;border-bottom:1px solid #cbdede;position:sticky;top:0;z-index:1}nav a{text-decoration:none;padding:16px 12px;font-size:16px;color:#344854;font-weight:600}nav small{color:#00715b;margin-right:5px}nav a.active{color:#00634e;box-shadow:inset 0 -4px #00bd91;background:#e9fbf5}main,footer{max-width:850px;margin:auto;padding:0 28px}article{padding:38px 0 10px;scroll-margin-top:75px}h2,h3,h4{line-height:1.2;color:#081e32;letter-spacing:-.025em}h2{font-size:clamp(32px,5vw,48px);margin:0}h2+p em{font-size:20px;color:#006b58;font-style:normal}h3{font-size:24px;margin-top:38px}h4{margin:24px 0 8px}a{color:#006656;text-underline-offset:3px}blockquote{background:#e1f6ef;border-left:4px solid #00b781;padding:1px 22px;margin:22px 0;border-radius:0 9px 9px 0}li{margin:10px 0}ol,ul{padding-left:22px}li::marker{color:#007660;font-weight:bold}pre{background:#0a2636;color:#aafce3;padding:15px;border-radius:7px;overflow:auto}code{overflow-wrap:anywhere;font-size:.91em}table{border-collapse:collapse;width:100%}td,th{padding:11px;text-align:left;border-bottom:1px solid #ccdedc;vertical-align:top}th{background:#103044;color:white}td:first-child{width:35%}aside{background:white;padding:22px;border:1px solid #d4e1df;border-radius:14px;margin:35px 0 20px;font-size:16px}aside b{color:#00745c}aside ul{list-style:none;padding:0}aside li{margin:0;padding:8px 0;border-bottom:1px solid #ebf1f0}aside a{font-weight:600}footer,#status{font-size:14px;color:#496573;padding-bottom:24px}#status:empty{display:none}#status{padding:20px 0 0}footer{margin-top:30px}#hits a{display:block;font-weight:600}#hits p{margin:8px 0 20px}button{background:#006553;color:white;font:inherit;padding:10px 17px;border:none;border-radius:7px;cursor:pointer}
+@media(max-width:790px){nav{display:grid;grid-template-columns:1fr 1fr;gap:0}nav a{font-size:13px;padding:11px 6px}nav small{margin:0}header{padding:14px 18px}header label{width:100%}main,footer{padding:0 17px}article{padding-top:25px}aside{padding:15px}body{font-size:16px}td,th{font-size:14px;padding:8px}h3{font-size:21px}}
+@media print{nav,header label,#hits,#status,button{display:none}article[hidden],article{display:block!important;break-before:page}article:first-of-type{break-before:auto}header,header span,th,pre{color:black}h2,h3,h4{break-after:avoid}li,blockquote,tr{break-inside:avoid}body{font-size:11pt}aside{font-size:10pt}}
+article :is(h2,h3,h4,p,li,tr,pre){scroll-margin-top:100px}
+article table{background:white;margin-bottom:1.5em;font-size:.94em}
+article td:first-child{font-weight:550}article td p,article th p{margin:0}
+article pre{white-space:pre-wrap}article code{font-family:ui-monospace,monospace}
+article p code,article td code,article li code{color:#123d47;background:#ddedee;border-radius:4px;padding:1px 3px}
+article pre code{color:inherit;background:none;padding:0}
+article a:hover{color:#06364e}
+#hits button{display:block;background:white;text-align:left;border:1px solid #d4e1df;color:#203540;margin-bottom:10px;width:100%;padding:14px 18px}
+#hits button:hover{border-color:#00715b}
+#hits button b{display:block;color:#006553;font-size:14px;margin-bottom:5px}
+article aside{margin-top:38px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #00b996;outline-offset:3px}
+@media(max-width:620px){
+  article table:first-of-type th,article table td{font-size:14px}
+  article table{table-layout:fixed}
+  article table:has(th:nth-child(3)),article table:has(th:nth-child(3)) tbody,article table:has(th:nth-child(3)) tr,article table:has(th:nth-child(3)) td{display:block;width:100%}
+  article table:has(th:nth-child(3)) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  article table:has(th:nth-child(3)) td{padding:5px 12px;border:0}
+  article table:has(th:nth-child(3)) td:first-child{padding-top:12px;color:#00564b;font-weight:700}
+  article table:has(th:nth-child(3)) td:last-child{border-bottom:1px solid #ccdedc;padding-bottom:12px}
+  article table:has(th:nth-child(3)) td:last-child:before{content:'Check  ';font-weight:600}
+  article :is(h2,h3,h4,p,li,tr,pre){scroll-margin-top:115px}
+}
+@media print{header{background:white}article{padding:0}article aside{break-inside:auto}article pre code{color:black}nav{display:none}article td, article th{font-size:10pt}}
+</style>
+<header><svg width="42" height="50" viewBox="0 0 42 50" aria-hidden="true"><path fill="#54efbd" d="M1 11 21 0 41 11 21 23Z"/><path fill="#04b980" d="M1 14 21 26 41 14 38 27 21 37 4 27Z"/><path fill="#3fdef1" d="M5 31 21 41 37 31 21 50Z"/><path fill="#baffdf" d="M1 11 21 0 21 12Z"/></svg><strong>Anis<span>Guard</span></strong> 3.5.0<label>Search the guide and reference titles<input id=q type=search placeholder="Try Save Choices, Linux or PDGD"></label></header>
+<nav aria-label="Guide sections"><a href="#page0"><small>01</small> Getting Started</a><a href="#page1"><small>02</small> Using AnisGuard</a><a href="#page2"><small>03</small> Learn How It Works</a><a href="#page3"><small>04</small> Developer Reference</a></nav><main><div id=status role=status></div><div id=hits></div><article id="page0"><h2 id="getting-started">Getting Started</h2>
+<p><em>Connect your AI assistant to one project and check which files it can search.</em></p>
+<p>AnisGuard helps your AI coding assistant find relevant code, project notes and earlier decisions. You can follow the answer back to the files it came from. <a href="#why-did-my-settings-stay-the-same">See a search we ran with AnisGuard</a>.</p>
+<p>Set up the project in <strong>AnisGuard</strong>, then ask questions in <strong>your usual AI coding app</strong>. If AnisGuard is already running, skip to <a href="#choose-your-project">Choose your project</a>.</p>
+<h3 id="choose-an-installation-method">Choose an installation method</h3>
+<table>
+<thead>
+<tr class="header">
+<th>What you have</th>
+<th>Where to start</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Windows release ZIP</td>
+<td><a href="#install-on-windows">Install on Windows</a></td>
+</tr>
+<tr class="even">
+<td>Linux release archive</td>
+<td><a href="#install-the-linux-package">Install the Linux package</a></td>
+</tr>
+<tr class="odd">
+<td>AnisGuard source files on Linux</td>
+<td><a href="#build-from-source-on-linux">Build from source on Linux</a></td>
+</tr>
+</tbody>
+</table>
+<p>This guide covers AnisGuard 3.5.0 on Windows and Linux. The project does not currently support macOS. For an existing installation, keep your settings and recovery records and follow the <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/WINDOWS_INSTALL_GUIDE.md#preservation-first-upgrade">Windows upgrade guide</a> or <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/LINUX_INSTALL_GUIDE.md#install-or-upgrade-from-a-packaged-archive">Linux upgrade guide</a>.</p>
+<h3 id="install-on-windows">Install on Windows</h3>
+<p>Use the packaged Windows release. GitHub’s <strong>Download ZIP</strong> gives you the source code instead. The full backend needs Python version 3.11 or newer. The PowerShell 5.1 fallback provides a smaller set of features.</p>
+<ol type="1">
+<li><p>Put the release ZIP and its matching <code>SHA256SUMS</code> or <code>SHA256SUMS.txt</code> file in the same folder.</p></li>
+<li><p>Open PowerShell in that folder. Replace <code>AnisGuard-Windows.zip</code> in the command below with the name of your download.</p>
+<pre class="powershell"><code>Get-FileHash -Algorithm SHA256 -LiteralPath &quot;.\AnisGuard-Windows.zip&quot;</code></pre></li>
+<li><p>Compare the full <strong>Hash</strong> value with the entry for that ZIP in the checksum file. If they differ, stop and check the download.</p></li>
+<li><p>Close connected AI apps. Right-click the ZIP, choose <strong>Extract All</strong>, then open the extracted <code>AnisGuard-Release</code> folder.</p></li>
+<li><p>Run <code>Setup-AnisGuard.bat</code>. Open <strong>AnisGuard</strong> from the Desktop or Start menu shortcut.</p></li>
+</ol>
+<p>Once the dashboard opens, <a href="#choose-your-project">choose your project</a>.</p>
+<h3 id="install-the-linux-package">Install the Linux package</h3>
+<p>The package includes the compiled engine. Check the <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/LINUX_INSTALL_GUIDE.md">Linux compatibility notes</a> for your processor and distribution. The browser interface needs Python 3.11 or newer, Bash, a web browser and <code>xdg-open</code>. The installer does not download missing dependencies.</p>
+<p>Extract <code>AnisGuard-Linux.tar.gz</code>. Open a terminal in the extracted <code>AnisGuard-Release</code> directory and run this command.</p>
+<pre class="bash"><code>bash Setup-AnisGuard.sh</code></pre>
+<p>Open <strong>AnisGuard</strong> from the applications menu, then <a href="#choose-your-project">choose your project</a>.</p>
+<h3 id="build-from-source-on-linux">Build from source on Linux</h3>
+<p>Use this path if you have the AnisGuard source files and want to compile the search engine on your machine. The build and the dashboard use different tools.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th>Purpose</th>
+<th>Check in a terminal</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Python <strong>3.11 or newer</strong></td>
+<td>Runs the dashboard backend</td>
+<td><code>python3 --version</code></td>
+</tr>
+<tr class="even">
+<td>GNU Make</td>
+<td>Reads the build instructions in <code>Makefile</code></td>
+<td><code>make --version</code></td>
+</tr>
+<tr class="odd">
+<td>A compiler with C++17 support</td>
+<td>Builds the native search engine</td>
+<td><code>g++ --version</code> or <code>clang++ --version</code></td>
+</tr>
+<tr class="even">
+<td>Bash</td>
+<td>Runs the launcher</td>
+<td><code>bash --version</code></td>
+</tr>
+<tr class="odd">
+<td>A web browser and <code>xdg-open</code></td>
+<td>Open the dashboard on your desktop</td>
+<td><code>command -v xdg-open</code></td>
+</tr>
+</tbody>
+</table>
+<p>You need one of the two compilers. If a check reports a missing command, install the corresponding tool through your Linux distribution’s package manager. If <code>python3 --version</code> shows a version below 3.11, install a supported version before starting the dashboard.</p>
+<p><strong>Build the engine.</strong> Open a terminal in the AnisGuard source directory, where <code>Makefile</code> and <code>gem-core.cpp</code> sit alongside each other. With GCC, run the following command.</p>
+<pre class="bash"><code>make build</code></pre>
+<p>If you use Clang, run <code>make build CXX=clang++</code> instead. A successful build creates or updates <code>gem-core</code>. If Make reports that the target is already up to date, you can continue.</p>
+<p><strong>Open the dashboard.</strong> In the same terminal, run the launcher.</p>
+<pre class="bash"><code>./Workspace-Shield-Pro.sh --browser</code></pre>
+<p>The dashboard normally opens at <code>http://127.0.0.1:8488</code>. If no tab opens, check the terminal for startup errors before opening that address manually.</p>
+<h3 id="choose-your-project">Choose your project</h3>
+<p>In <strong>Project Folder</strong>, choose the top-level folder of the project you want to search. If you built AnisGuard from source, this will usually be a different folder from the one where you ran <code>make build</code>.</p>
+<p>A <strong>Git repository</strong> (or <strong>repo</strong>) stores the history of the changes you commit. The files you work on locally form your <strong>working tree</strong>. To find the top-level folder, run this command from anywhere inside that tree.</p>
+<pre class="bash"><code>git rev-parse --show-toplevel</code></pre>
+<p>For example, if you run the command from <code>/home/sam/weather-app/src</code>, Git might return <code>/home/sam/weather-app</code>. Use the path Git returns.</p>
+<p><strong>If your project doesn’t use Git</strong><br />
+Use <strong>Add Folder Manually</strong> if the scan misses your folder. <strong>Add Exclusions</strong> adds exclusion files without initialising Git. Choose <strong>Init Git + Exclusions</strong> only if you also want to create a Git repository.</p>
+<ol type="1">
+<li>In <strong>Advanced Console</strong>, enter the path in <strong>Project Folder</strong> and choose <strong>Scan</strong>. Scanning lists projects without changing their files. Check only the project you want to set up.</li>
+<li>Open <strong>AnisGuard Suite</strong> and review your choices. By default, <strong>Save Choices</strong> stores your preferences for future use.</li>
+<li>Choose <strong>Deploy Shield</strong> to preview the changes. Review the selected project, files, shared settings and scheduled tasks. Choose <strong>Cancel</strong> if anything looks wrong.</li>
+<li>Choose <strong>Apply reviewed changes</strong> to proceed. Check the result in the log and keep the recovery receipt.</li>
+</ol>
+<h3 id="connect-your-ai-app">Connect your AI app</h3>
+<p>AnisGuard uses the <strong>Model Context Protocol (MCP)</strong> to make search and memory tools available to your AI app. Installing AnisGuard and connecting the app are separate steps.</p>
+<ul>
+<li><strong>Codex or Google Antigravity</strong> — Open <strong>MCP Client Adapter</strong>. Select the project and client, preview the proposed configuration files and check whether they affect the project or your user profile. Apply the reviewed changes and keep the receipt. Fully restart the AI app.</li>
+<li><strong>VS Code with GitHub Copilot</strong> — Follow the <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_CLIENT_HOST_BINDING.md#current-client-capability-matrix">project connection instructions</a> for <code>.vscode/mcp.json</code>. Changing your editor profile is a separate step.</li>
+<li><strong>Other clients</strong> — Check <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/README.md#client-compatibility">client compatibility</a>. Claude Desktop, Windsurf and Cline use manual setup. The project documents configuration formats for Claude Code and Cursor, but does not provide managed adapters for them.</li>
+</ul>
+<h3 id="check-the-connection">Check the connection</h3>
+<p>Open the same project in your AI app. Start a new chat and paste this request, replacing the bracketed text with the path you selected.</p>
+<blockquote>
+<p>Use AnisGuard’s <code>begin_session</code> and <code>get_memory_status</code> tools for [project path]. Show the folder each tool reports. If a tool is missing or a path differs, tell me where the check stopped. Leave my project files unchanged.</p>
+</blockquote>
+<p><strong>What to look for.</strong> Both calls should complete and identify the same project. A new project can have an empty history. If the paths differ, check the client configuration before asking for edits.</p>
+<p><strong>Why check inside the app?</strong> In a <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_CLIENT_HOST_BINDING.md#acceptance-evidence">recorded Codex setup case</a>, the terminal listed AnisGuard but the desktop app had started outside the project and couldn’t see its tools. After the team corrected the configuration and launched a fresh client, both calls succeeded. That confirmed the connection. The next step is to see what a search brings back.</p>
+<aside><b>Full references on GitHub</b><h4 id="installation-and-compatibility">Installation and compatibility</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/README.md">Quick start and compatibility</a> — Check platform requirements and see the complete setup commands.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/windows-prompts/INSTALL_WINDOWS_QUICKSTART.md">Windows first install</a> — Verify, extract and launch a new Windows package.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/WINDOWS_INSTALL_GUIDE.md">Windows installation and upgrades</a> — Identify the active app and preserve an existing installation.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/LINUX_INSTALL_GUIDE.md">Linux installation</a> — Choose source or packaged installation and check dependencies.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_CLIENT_HOST_BINDING.md">Connect your AI app</a> — Look up supported clients and verify the folder exposed to your assistant.</li>
+</ul>
+<h4 id="privacy-and-security">Privacy and security</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/LAN_TAILSCALE_GUIDE.md">Network boundaries</a> — Understand why the dashboard is local and how remote access is limited.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/SECURITY.md">Security policy</a> — Find the reporting process for a suspected vulnerability.</li>
+</ul>
+</aside></article><article id="page1"><h2 id="using-anisguard">Using AnisGuard</h2>
+<p><em>Start with a question you can check against a file, a setting or a recorded decision.</em></p>
+<h3 id="why-did-my-settings-stay-the-same">Why did my settings stay the same?</h3>
+<p>While checking this guide, we asked AnisGuard a question about its own dashboard.</p>
+<blockquote>
+<p>I clicked Save Choices. Why did nothing change in my project?</p>
+</blockquote>
+<p><strong>What came back.</strong> The first result was <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_LIVE_SETTINGS.md#L8-L21">Settings during an existing conversation, lines 8–21</a>. It explained that an ordinary save stores your preferred settings on this computer. To change an existing project, you still need to apply them.</p>
+<p><strong>What to do next depends on your goal.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Your goal</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Keep your choices as defaults</td>
+<td>Use <strong>Save Choices</strong>. No project change is necessary.</td>
+</tr>
+<tr class="even">
+<td>Apply the choices to one project</td>
+<td>Check the project path. Use <strong>Deploy Shield</strong> to review the proposed changes, then apply the ones you approve.</td>
+</tr>
+<tr class="odd">
+<td>Apply eligible changes as you save</td>
+<td>Select one project and enable <strong>Live apply to this project</strong>. It covers workflow, local evidence and supported workstation context settings. Switching projects turns it off.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Check without changing anything.</strong> With just that project selected, open <strong>Workflow Exploration Depth → Saved, applied and running settings</strong>. Choose <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_USER_PROCESSES.md#L39"><strong>Refresh Settings State</strong></a> and compare <strong>Saved choice</strong> with <strong>Project file</strong>. This check only reads the settings. An operation already underway keeps the settings it started with. Check a new operation to confirm the change took effect. Editor profiles and scheduled tasks have separate controls.</p>
+<p>We ran this search on a copy of the project documentation. The result explained the setting. It could not tell us which options were active on someone else’s computer. <a href="#how-we-checked-the-example">See how we checked the result</a>.</p>
+<h3 id="ask-about-your-own-project">Ask about your own project</h3>
+<p>Name the behaviour you observed and ask for the source. For a new project, start with the code itself.</p>
+<blockquote>
+<p>Use AnisGuard to find where [setting or feature] is defined and where the project uses it. Show the file paths and the lines that support your answer. Flag anything you couldn’t confirm. Don’t change files.</p>
+</blockquote>
+<p>If you’re trying to understand the structure, select the project first and open <strong>Source Map</strong>. With no project selected, it can show AnisGuard’s own repository. <strong>Source Lens</strong> is a separate, optional Linux tool for inspecting compiled files.</p>
+<h3 id="adjust-the-search">Adjust the search</h3>
+<p><strong>Workflow Exploration Depth</strong> guides how widely the assistant investigates. <strong>Local Evidence Packet Budget</strong> limits how much material AnisGuard returns. They work independently. Neither sets a spending limit with your AI provider.</p>
+<table>
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>You know the file or setting</td>
+<td>Start with <strong>Focused</strong> and include its exact name.</td>
+</tr>
+<tr class="even">
+<td>You found the setting but still need to trace where it takes effect</td>
+<td>Try <strong>Exploratory</strong> and ask for the path from the control to the code that reads it.</td>
+</tr>
+<tr class="odd">
+<td>A relevant passage stops too soon</td>
+<td>Request the surrounding lines or increase the local evidence budget.</td>
+</tr>
+<tr class="even">
+<td>Results are mostly unrelated</td>
+<td>Check the project path. Narrow the question to one behaviour or use the wording from the interface.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pick-up-an-earlier-decision">Pick up an earlier decision</h3>
+<p>For a question about <strong>why</strong> a choice was made, search the project’s history as well as the current code.</p>
+<blockquote>
+<p>Find the last recorded decision about [feature]. What did we decide, what evidence supported it, and has anything changed since? Cite the available records. If the reason wasn’t recorded, leave it open.</p>
+</blockquote>
+<p>To review earlier conversations yourself, open <strong>Repository Working Frontier → Conversation Continuity → Find Relevant Context</strong>. Describe the task, read the excerpts and choose <strong>Copy for Chat</strong> for the parts you want to bring into your current conversation.</p>
+<h3 id="leave-a-useful-checkpoint">Leave a useful checkpoint</h3>
+<p>A checkpoint records enough detail for another session to continue the work. Here’s a draft based on the settings search above.</p>
+<blockquote>
+<p><strong>Question</strong> — Why didn’t saving preferences update this project?<br />
+<strong>Verified</strong> — The settings guide says that a normal save updates the defaults. Applying them to an existing project is a separate step unless eligible live changes are enabled.<br />
+<strong>Still open</strong> — Which settings are active in this particular project?<br />
+<strong>Next step</strong> — Check the project path and compare the saved preferences with the applied settings before editing anything.</p>
+</blockquote>
+<p>Check the wording before you save it to the project. Ask the assistant to read the saved entry back and confirm that it belongs to the right project. The example above is a proposed note. The search itself didn’t save a checkpoint.</p>
+<h3 id="when-something-goes-wrong">When something goes wrong</h3>
+<ul>
+<li><strong>A tool is missing.</strong> Fully restart the AI app after changing its connection settings. Run the <a href="#check-the-connection">connection check</a> in the project you opened.</li>
+<li><strong>The assistant keeps suggesting an approach you ruled out.</strong> Look for the earlier decision and its source. Check whether a more recent record replaced it. If you find no record, save the reason after verifying it.</li>
+<li><strong>You want to reverse a change.</strong> Use <strong>Undo Last Action</strong> for an eligible edit or the dedicated restoration control for that operation. Match the receipt to the project. If the files have changed since the preview, review the differences before continuing.</li>
+<li><strong>You want to stop managed activity.</strong> Open <strong>Panic Deactivate</strong> in the advanced controls. Review each affected project and scheduled task before you confirm. Check the log and keep the receipt. Removing a shortcut alone leaves project settings in place.</li>
+</ul>
+<aside><b>Full references on GitHub</b><h4 id="everyday-controls">Everyday controls</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_USER_PROCESSES.md">Complete user walkthrough</a> — Follow all 13 processes, including automation, helper agents and recovery.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_LIVE_SETTINGS.md">Settings during a chat</a> — Check which changes apply immediately and which require a restart.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/PROJECT_FLOW_GUIDE.md">Project map</a> — Follow dependencies from the selected folder.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_MEMORY_MAINTENANCE.md">Memory maintenance</a> — Inspect the three project memory files without editing them.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/clear-context/references/save-before-compaction.md">Save before a chat is shortened</a> — Verify a checkpoint and read it back before continuing.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/clear-context/SKILL.md">Clear context workflow</a> — Preserve the current task when the conversation is crowded.</li>
+</ul>
+<h4 id="optional-tools-and-support">Optional tools and support</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/WINDOWS_AI_UPGRADE_RUNBOOK.md">Windows upgrade checklist</a> — Inventory the existing PC first. Complete the checks before using this draft procedure.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANTIGRAVITY_CLI.md">Antigravity command line</a> — Understand how the optional CLI fits into your setup.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/LIAISON_ACTIVITY_VIEWER.md">Liaison activity viewer</a> — Inspect coordination activity if a local station is configured.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/tools/source-lens/README.md">Source Lens</a> — Inspect a compiled file and its functions within the selected project.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/tools/source-lens/INSTALL.md">Source Lens setup</a> — Check the optional Linux runtime requirements.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.github/ISSUE_TEMPLATE/bug_report.md">Report a bug</a> — Record steps and expected behaviour. Remove sensitive details first.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.github/ISSUE_TEMPLATE/feature_request.md">Suggest a feature</a> — Explain the problem and the outcome you want.</li>
+</ul>
+</aside></article><article id="page2"><h2 id="learn-how-it-works">Learn How It Works</h2>
+<p><em>Three questions make it easier to judge an answer. Where did it come from? Is it still current? Does it apply to this project?</em></p>
+<h3 id="what-can-the-assistant-see">What can the assistant see?</h3>
+<p>Your assistant works with a limited amount of material at a time. That space is its <strong>context window</strong>. A client can shorten a long conversation to make room for new work. This is called <strong>compaction</strong>. A summary might keep a decision and leave out the reason behind it.</p>
+<p>AnisGuard can supply relevant code and saved project records when the assistant requests them. What you’ve saved, what a search finds and what the assistant uses in its answer are three separate things.</p>
+<h3 id="follow-the-settings-question">Follow the settings question</h3>
+<ol type="1">
+<li><strong>Index.</strong> The engine builds a searchable record of eligible files. For our check, the project contained copies of the 74 Markdown documents referenced in this guide.</li>
+<li><strong>Search.</strong> The query included the exact control name, “Save Choices”. We used lexical search, which matches words in the question to text in the project.</li>
+<li><strong>Rank.</strong> The engine placed the section about saving and applying settings first. The result included a path and line numbers, so we could check the wording ourselves.</li>
+<li><strong>Interpret.</strong> The document explained what normally happens. To find out what happened on a particular computer, we would also need to inspect that project’s applied settings.</li>
+</ol>
+<h3 id="how-does-learning-change-a-search">How does learning change a search?</h3>
+<p>A source file may import another file directly. Two other files may have no direct link, yet developers often edit them together. AnisGuard can use both kinds of relationship to find related material.</p>
+<p>When learning is enabled, supported clients can report which files were read or changed. AnisGuard uses those observations to adjust how it ranks future results. Opening a file is a clue that it mattered. It doesn’t establish that a proposed fix worked.</p>
+<p>Our settings search used keyword matching with learning writes disabled. It demonstrates one successful lookup. To measure the effect of learning, compare the results with and without learned associations on the same files and questions.</p>
+<h3 id="when-past-decisions-and-current-code-disagree">When past decisions and current code disagree</h3>
+<p>An <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/evaluation/relevance_gold_v1.json#L233-L253">AnisGuard test project</a> contained an archived note that said cached data was kept for <strong>365 days</strong>. The active code specified <strong>30 days</strong>. The question was “What is the current cache retention policy?”</p>
+<p>The <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/evaluation/evaluation_results_v1.json#L357-L366">recorded result</a> placed the current source file first. This was a controlled test with sample data. It measured where the file ranked. An assistant still has to interpret that file correctly. Both numbers belong to the test project and say nothing about how long AnisGuard keeps your data.</p>
+<p>If you see conflicting evidence, check the dates, the selected project and the code or configuration that currently controls the behaviour. An older note may still explain why a choice changed.</p>
+<h3 id="where-does-project-knowledge-belong">Where does project knowledge belong?</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Record</th>
+<th>What belongs there</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project foundation</td>
+<td>The original purpose of the project and its essential constraints.</td>
+</tr>
+<tr class="even">
+<td>Core memory</td>
+<td>A standing decision the team has reviewed and still follows.</td>
+</tr>
+<tr class="odd">
+<td>Episodic memory</td>
+<td>A specific investigation, its evidence and what to try next.</td>
+</tr>
+<tr class="even">
+<td>Archive</td>
+<td>Older records that may explain how the project reached its current state.</td>
+</tr>
+<tr class="odd">
+<td>Shared guidance</td>
+<td>A preference you choose to reuse across projects, such as asking for evidence before edits.</td>
+</tr>
+</tbody>
+</table>
+<p>Core, episodic and archival memory are the three project tiers. The foundation sits alongside them. Shared workstation guidance has separate controls. AnisGuard does not automatically turn every chat into a permanent project decision.</p>
+<h3 id="what-stays-on-your-computer">What stays on your computer?</h3>
+<p>AnisGuard indexes files, searches and stores project memory locally. Its ranking updates are separate from the AI model’s training. Reversing a supported learning update leaves code edits intact.</p>
+<p>Your AI client may send excerpts to its provider. Optional tasks such as fetching a GitHub repository also use the network. Review the selected folder, exclusions and your client’s data policy before working with sensitive content.</p>
+<p>By default, AnisGuard works with one repository. Other modes allow read-only access to selected neighbouring projects, observation without learning updates, or access to shared guidance alone. When assigning work to a helper, review which files and history it needs before starting it.</p>
+<aside><b>Full references on GitHub</b><h4 id="concepts-and-examples">Concepts and examples</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/ABOUT.md">About AnisGuard</a> — Compare project memory and shared guidance.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md">Plain-English architecture guide</a> — Explore the diagrams, subsystem explanations and technical glossary.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/SYSTEM_OVERVIEW.md">System overview</a> — See how the dashboard, memory and client work together.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/clear-context/references/finite-context.md">Finite context</a> — Understand why long chats need deliberate handovers.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_RELEVANCE_MODEL.md">Relevance model</a> — Learn how task structure affects the search and which techniques are provisional.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_COMMUNICATION_GUIDE.md">Communication guide</a> — Describe what happened, what is uncertain and the next action.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ATTENTION_KIND_STYLE.md">Writing for attention</a> — Make an answer easier to follow without discarding the supporting detail.</li>
+</ul>
+</aside></article><article id="page3"><h2 id="developer-reference">Developer Reference</h2>
+<p><em>Inspect a result, reproduce the lookup and follow the code that selected the evidence.</em></p>
+<h3 id="how-we-checked-the-example">How we checked the example</h3>
+<p>The <a href="https://github.com/PatonDynamics/AnisGuard/tree/36293cd3775074669c9038cd32f2696b0e527a6f">source revision</a> identifies AnisGuard 3.5.0. We ran <code>make build</code> on Debian 13 with GCC 14.2 and started <code>gem-core mcp</code> directly. The server reported native version <strong>1.11.2</strong>. The test used a temporary directory with copies of the 74 Markdown references in this guide, a separate index and <code>ANISGUARD_HELA_MODE=read_only</code>. The indexer reported 541 chunks. Source checksums matched before and after the run.</p>
+<p>To repeat the check, use the same revision and document set. Bind the native server to the temporary directory with <code>ANISGUARD_REPO_ROOT</code>, set <code>GEM_CORE_INDEX_PATH</code> to a fresh path outside that directory and point <code>ANISGUARD_GLOBAL_MEMORY_ROOT</code> at a separate empty directory. In an MCP client, call <code>query_memory</code> with the following arguments. Replace the sample path with the absolute path of the test directory.</p>
+<pre class="json"><code>{
+  &quot;repo_scope&quot;: &quot;/absolute/path/to/document-set&quot;,
+  &quot;tier&quot;: &quot;source&quot;,
+  &quot;retrieval_mode&quot;: &quot;lexical&quot;,
+  &quot;query&quot;: &quot;I clicked Save Choices. Why did nothing change in my project?&quot;
+}</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th>Request</th>
+<th>Observed result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Original question, repeated in a fresh process</td>
+<td>Both calls returned <code>ANISGUARD_LIVE_SETTINGS.md</code> first. The excerpt included lines 8–21 and both calls produced the same evidence packet hash.</td>
+</tr>
+<tr class="even">
+<td>How do I apply saved workflow settings to one project without changing the others?</td>
+<td>The same passage ranked first. It explained the single-project limit on live changes.</td>
+</tr>
+<tr class="odd">
+<td>How do I check saved, applied and running settings without changing anything?</td>
+<td>The first result was the relevant user guide, but the excerpt began at line 99 and covered editor settings. It missed the verification control.</td>
+</tr>
+</tbody>
+</table>
+<p>To check the last question, we located <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_USER_PROCESSES.md#L39">line 39 of the user guide</a> and passed that range to <code>read_file_chunk</code>. It returned the instruction for <strong>Refresh Settings State</strong>. The reviewer supplied the line number. A test that scored file names alone would miss this difference.</p>
+<p>This check exercised the native search and file reader against a documentation subset. It didn’t test a live editor connection, identify a specific machine’s settings, measure the benefit of learning or establish a success rate.</p>
+<h3 id="how-the-engine-selects-evidence">How the engine selects evidence</h3>
+<p><strong>Route the request.</strong> The <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/anisguard/controller/context_controller_circuit.py">Python compiler</a> combines task cues with labels derived from files used during earlier work. It compiles up to 4,096 observations into a probabilistic circuit with a maximum of 20,000 nodes. Repeated patterns contribute counts to a weighted sum of categorical products. Identical nodes are shared in a directed acyclic graph. A uniform prior smooths sparse observations.</p>
+<p><strong>Estimate demand.</strong> The <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/src/core/compiled_tier_circuit.hpp">C++17 evaluator</a> reads the validated snapshot and estimates demand for core memory, recent decisions, archives, shared guidance and source code. Python uses these estimates to allocate space. With a trained circuit, the <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/src/core/continuous_ranker.hpp">native ranker</a> applies a multiplier between 0.88 and 1.12 to eligible roles. With no observations, allocation uses defaults and the multiplier stays neutral.</p>
+<p><strong>Rank candidates.</strong> The <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/unified_learning.py">ranking model</a> uses eight signals. These cover word matches, paths and symbols, query coverage, the code dependency graph, learned file relationships, suitability for the task, FlyHash similarity and past file usage. Some depend on enabled features. Missing feature vectors can be approximated.</p>
+<p><strong>Select excerpts.</strong> The <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/src/core/bundle_optimizer.hpp">evidence optimiser</a> scores what each additional candidate contributes. Coverage and companion files can raise its value. Repetition lowers it. The byte limit on local excerpts and a provider’s token count measure different things.</p>
+<p><strong>Learn from later use.</strong> Where enabled, the <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/anisguard/core/turn_router.py">turn router</a> compares earlier retrievals with session observations and explicit references. A pre-existing change alone doesn’t count. The learner uses a variant of pairwise differentiable gradient descent (PDGD) to compare used files with alternatives. The learning rate decreases over time and regularisation pulls weights towards their defaults.</p>
+<p><strong>Update associations.</strong> When files are edited together, the <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/anisguard/core/hela_graph.py">HeLa graph</a> can strengthen the link between them. After decay, an existing weight <em>w</em> gains <em>δ × (1 − w)</em>, where <em>δ</em> is the reinforcement step. A strong link has less room to grow. This can connect a setting to a test even when neither file imports the other.</p>
+<h3 id="checks-for-a-new-build">Checks for a new build</h3>
+<ul>
+<li><strong>Connection</strong> — Check the project reported by <code>begin_session</code> and <code>get_memory_status</code>. The default MCP profile exposes 38 tools. The optional discover profile starts with seven and supports further discovery.</li>
+<li><strong>Retrieval</strong> — Record the expected file and passage before each test. Check the returned excerpt, then separately check the answer an assistant gives. Repeat in a fresh session.</li>
+<li><strong>Learning</strong> — From the AnisGuard source directory, run <code>python3 unified_learning.py status --repo /absolute/path/to/test-project</code> with the test path substituted. Compare before and after a controlled task. Check read-only behaviour separately.</li>
+<li><strong>Recovery</strong> — Test supported undo in a disposable workspace. Compare files and schedules with the receipt. If the target has changed, request a fresh preview.</li>
+<li><strong>Release</strong> — Check the capability register against the exact package. Verify Windows desktop behaviour on Windows.</li>
+</ul>
+<h3 id="read-the-benchmark-in-context">Read the benchmark in context</h3>
+<p>In the project’s <a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/BENCHMARKS.md#L72-L85">62-commit replay</a>, the full learning configuration scored <strong>0.3750</strong> in mean reciprocal rank. The frozen baseline scored <strong>0.2602</strong>. A first-place hit contributes 1, a second-place hit contributes ½ and a missing result contributes 0. The score averages those contributions.</p>
+<p>The weights-only and file-boost-only variants each scored below baseline. This comparison measures the combined configuration on that workload. It doesn’t isolate the graph’s contribution or establish that users will spend less, finish faster or introduce fewer bugs.</p>
+<aside><b>Full references on GitHub</b><h4 id="architecture-and-evidence">Architecture and evidence</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/ARCHITECTURE.md">Architecture</a> — Follow the modules, ranking algorithms and memory lifecycle.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_MASTER_SOURCE_OF_TRUTH.md">Master technical reference</a> — Check the canonical design and implementation boundaries.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_CAPABILITIES.md">Capability register</a> — Confirm the recorded status of a feature before describing it as available.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_DOCUMENT_REGISTER.md">Document register</a> — Determine which document owns a particular topic.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_MASTER_TODO.md">Development task register</a> — Separate open work from implemented capabilities.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_RETRIEVAL_RELEVANCE.md">Retrieval evaluation</a> — Examine source roles and measures of associative retrieval.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/BENCHMARKS.md">Benchmarks</a> — Review datasets, comparisons, limitations and reproduction commands.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_GROUNDEDNESS_EVAL.md">Evidence-use evaluation</a> — Check whether answers follow the evidence and cite the right passages.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_VERIFICATION_HARNESS.md">Verification harness</a> — Run optional checks in the appropriate test environment.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/RESEARCH_ATTRIBUTION.md">Research attribution</a> — Trace methods and benchmark data to their sources.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/THREAT_MODEL.md">Threat model</a> — Review trust boundaries, assumptions and remaining risks.</li>
+</ul>
+<h4 id="integration-and-operations">Integration and operations</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/AGENTIC_ARCHITECTURE_V1.md">Agent architecture</a> — Trace project-scoped agents and their working directories.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_COMPACTION_GUARD.md">Compaction controller</a> — Distinguish the historical detached controller from the available save procedure.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/ANISGUARD_LOCAL_LIAISON_HOST.md">Local Liaison host</a> — Understand the Linux station, task board and provider adapters.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/LIAISON_COORDINATOR_CONTRACT.md">Coordinator contract</a> — Review the opt-in protocol and its implementation limits.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/research/PROJECT_FLOW_TOOLS_2026-10-18.md">Project map research</a> — Compare the tooling considered for visualising project flow.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/REPOSITORY_GUIDE.md">Repository guide</a> — Resume maintenance work and find the operational entry points.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/REPO_LAYOUT.md">Repository layout</a> — Locate code, resources, tests and documentation.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/scripts/README.md">Scripts directory</a> — Find the correct utility for a maintenance task.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/AGENTS.md">Agent instructions</a> — Check repository workflow and preservation rules.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/CLAUDE.md">Claude entry point</a> — Follow the reference to the shared agent instructions.</li>
+</ul>
+<h4 id="agent-role-descriptions">Agent role descriptions</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/anisguard-architect/agent.md">Architect</a> — System boundaries and design review.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/backend-contract-engineer/agent.md">Backend engineer</a> — Service behaviour and interface contracts.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/frontend-acceptance-engineer/agent.md">Frontend engineer</a> — User interface acceptance checks.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/help-contract-editor/agent.md">Help editor</a> — Keep help aligned with product behaviour.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/native-mcp-engineer/agent.md">Native MCP engineer</a> — C++ engine and tool integration.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/recovery-engineer/agent.md">Recovery engineer</a> — Rollback behaviour and recovery evidence.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/release-evidence-auditor/agent.md">Release auditor</a> — Assess build evidence before distribution.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/security-boundary-reviewer/agent.md">Security reviewer</a> — Check trust and project boundaries.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/agents/windows-parity-engineer/agent.md">Windows engineer</a> — Check Windows behaviour and parity.</li>
+</ul>
+<h4 id="maintenance-procedures">Maintenance procedures</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/anisguard-feature-contract/SKILL.md">Feature contract</a> — Track a feature across implementation and documentation.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/anisguard-memory-lifecycle/SKILL.md">Memory lifecycle</a> — Review consolidation, rotation and retention.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/anisguard-operations-runbook/SKILL.md">Operations runbook</a> — Follow operational checks and task close-out.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/anisguard-recovery-safety/SKILL.md">Recovery safety</a> — Review changes and preserve rollback options.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.agents/skills/anisguard-release-audit/SKILL.md">Release audit</a> — Collect verification evidence for a candidate.</li>
+</ul>
+<h4 id="release-and-contribution">Release and contribution</h4>
+<ul>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/RELEASE_MODEL.md">Release model</a> — Distinguish source, installed copies and release states.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/CHANGELOG.md">Changelog</a> — Check changes by version.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/SOURCE_EXPORT_NOTES.md">Source export notes</a> — Identify what the developer distribution contains.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/WINDOWS_DEV_SANDBOX_AND_CI_GUIDE.md">Windows development environment</a> — Separate development, sync and private CI.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/docs/WINDOWS_TESTING_FRAMEWORK.md">Windows tests</a> — Run native verification on the target platform.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/CONTRIBUTING.md">Contribution guide</a> — Prepare a contribution for review.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/.github/PULL_REQUEST_TEMPLATE.md">Pull request template</a> — Record scope and test evidence.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/CODE_OF_CONDUCT.md">Code of conduct</a> — Read community expectations.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/CONTRIBUTORS.md">Contributors</a> — Find project credits.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/THIRD_PARTY_NOTICES.md">Third-party notices</a> — Check dependency licences and acknowledgements.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/tools/source-lens/THIRD_PARTY_NOTICES.md">Source Lens notices</a> — Review bundled tool notices.</li>
+<li><a href="https://github.com/PatonDynamics/AnisGuard/blob/36293cd3775074669c9038cd32f2696b0e527a6f/tools/source-lens/engines/rea/licenses/REA-THIRD-PARTY-NOTICES.md">REA notices</a> — Review third-party terms for the optional engine.</li>
+</ul>
+</aside></article><button id=next hidden></button></main><footer><p>AnisGuard 3.5.0 · Paton Dynamics · <a href="https://github.com/PatonDynamics/AnisGuard/tree/36293cd3775074669c9038cd32f2696b0e527a6f">Source revision 36293cd</a></p>
+<p>The links in this guide open the version we checked. You’ll need access to the private GitHub repository to follow them.</p>
+</footer>
+<script>
+const pages=Array.from(document.querySelectorAll('article')),tabs=Array.from(document.querySelectorAll('nav a')),input=document.getElementById('q'),hits=document.getElementById('hits'),info=document.getElementById('status'),next=document.getElementById('next');
+const rows=pages.flatMap((page,i)=>Array.from(page.querySelectorAll('h3,h4,li,p,pre,tr')).filter(el=>!el.matches("li p,li pre")).map(el=>({el,i,text:el.textContent.trim().replace(/\s+/g,' ')})));
+function show(index,el){
+ input.value='';hits.replaceChildren();info.textContent='';
+ pages.forEach((page,j)=>{page.hidden=index!==j;tabs[j].classList.toggle('active',index===j);tabs[j].setAttribute('aria-current',index===j?'page':'false')});
+ next.hidden=false;
+ const n=(index+1)%pages.length;
+ next.textContent=(n?'Next → ':'Back to ')+tabs[n].textContent.trim().slice(3);
+ next.onclick=()=>visit(pages[n]);
+ if(el&&el!==pages[index]){
+  el.scrollIntoView({block:'start'});
+  if(el.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{background:'#aaeed9'},{background:'transparent'}],1600);
+ }else window.scrollTo(0,0);
+}
+function visit(el,push=true){
+ let target=el||pages[0],page=target.closest('article')||pages[0];
+ if(push){try{window.history.pushState(null,'','#'+(target.id||page.id))}catch(e){}}
+ show(pages.indexOf(page),target);
+}
+function fromLocation(){visit(document.getElementById(window.location.hash.slice(1)),false)}
+window.addEventListener('popstate',fromLocation);
+for(const a of document.querySelectorAll('a[href^="#"]')){
+ const dest=document.getElementById(a.hash.slice(1));if(dest)a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();visit(dest)}
+}
+input.oninput=()=>{
+ const term=input.value.trim().toLowerCase();if(!term)return fromLocation();
+ hits.replaceChildren();pages.forEach(p=>p.hidden=true);next.hidden=true;
+ const results=rows.filter(r=>r.text.toLowerCase().includes(term));
+ info.textContent=results.length?results.length+' matching passages. Choose one to see it in context.':'No matches. Try “project”, “Windows” or “memory”.';
+ for(let r of results){
+  let button=document.createElement('button'),label=document.createElement('b'),line=document.createElement('span');
+  label.textContent=tabs[r.i].textContent+' ↗';line.textContent=r.text;
+  button.append(label,line);button.onclick=()=>visit(r.el);hits.append(button);
+ }
+}
+fromLocation();
+</script></html>

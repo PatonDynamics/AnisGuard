@@ -11,6 +11,8 @@ It connects your code, development history and previous decisions, helping your 
 
 As you work, AnisGuard adapts how it searches, prioritises and delivers information without requiring additional AI model training.
 
+[Read the AnisGuard guide](docs/AnisGuard-Guide.md) for setup, everyday use, how search works and the developer reference. For a searchable copy, [open the HTML file](docs/AnisGuard-Guide.html), choose **Download raw file** and open it in your browser.
+
 ## What AnisGuard does
 
 | Feature | What it means for you |
