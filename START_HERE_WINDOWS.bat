@@ -1,4 +1,5 @@
 @echo off
+rem Start the extracted Windows bundle with Python or the PowerShell fallback.
 setlocal enabledelayedexpansion
 title AnisGuard Pro
 color 0A

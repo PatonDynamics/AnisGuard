@@ -1,4 +1,5 @@
 @echo off
+rem Preview legacy AnisGuard repair and run it only after confirmation.
 setlocal
 title AnisGuard Repair Utility
 color 0B

@@ -568,8 +568,42 @@ export function createFloatingExplainer({ onDismiss } = {}) {
     window.cancelAnimationFrame(resizeFrame);
     resizeFrame = window.requestAnimationFrame(reposition);
   }
-  function onScroll() {
-    if (open && !cardHovered) hideImmediate();
+  function onScroll(event) {
+    if (!open || cardHovered) return;
+    if (
+      activeAnchor instanceof window.Element &&
+      activeAnchor.isConnected &&
+      document.activeElement === activeAnchor &&
+      !lastCustomRect
+    ) {
+      const rect = activeAnchor.getBoundingClientRect();
+      const vw = window.innerWidth || 1024;
+      const vh = window.innerHeight || 768;
+      let visible =
+        rect.width > 0 &&
+        rect.height > 0 &&
+        rect.bottom > 0 &&
+        rect.top < vh &&
+        rect.right > 0 &&
+        rect.left < vw;
+      if (
+        visible &&
+        event?.target instanceof window.Element &&
+        event.target.contains(activeAnchor)
+      ) {
+        const box = event.target.getBoundingClientRect();
+        visible =
+          rect.bottom > box.top &&
+          rect.top < box.bottom &&
+          rect.right > box.left &&
+          rect.left < box.right;
+      }
+      if (visible) {
+        reposition();
+        return;
+      }
+    }
+    hideImmediate();
   }
   window.addEventListener("resize", onResize);
   window.addEventListener("scroll", onScroll, { capture: true, passive: true });
@@ -834,15 +868,27 @@ export function mountSourceSpatial(
   const legend = node(
     "div",
     "ag-source-spatial-legend",
-    "Solid links: excerpt similarity · Dashed links: nearby items in the source tree · Hover or focus any node for a plain-English summary",
+    "Solid links: excerpt similarity · Dashed links: nearby items in the source tree · Scroll to zoom · Drag to pan · Drag bottom bar or click Expand to enlarge · Hover or focus any node for a plain-English summary",
   );
+  const plotFrame = node("div", "ag-source-spatial-plot-frame");
+  const plotToolbar = node("div", "ag-source-spatial-plot-toolbar");
+  plotToolbar.setAttribute("role", "toolbar");
+  plotToolbar.setAttribute("aria-label", "Spatial clusters view controls");
   const plot = node("div", "ag-source-spatial-plot");
   plot.setAttribute("role", "img");
   plot.setAttribute(
     "aria-label",
-    "Spatial source map. Hover dots for summaries or use the grouped list below for keyboard access.",
+    "Spatial source map. Scroll to zoom, drag to pan, hover dots for summaries, or use the grouped list below for keyboard access.",
   );
-  plot.hidden = legend.hidden = true;
+  const resizer = node("div", "ag-source-spatial-resizer");
+  resizer.setAttribute("role", "separator");
+  resizer.setAttribute("aria-orientation", "horizontal");
+  resizer.setAttribute("aria-label", "Resize spatial clusters canvas height");
+  resizer.setAttribute("aria-valuemin", "200");
+  resizer.setAttribute("aria-valuemax", "900");
+  resizer.tabIndex = 0;
+  resizer.title = "Drag to resize canvas height (double-click to reset)";
+  plotFrame.hidden = plot.hidden = legend.hidden = true;
   const groups = node("div", "ag-source-spatial-groups");
   const back = button("← Source graph", onBack, "ag-source-spatial-button");
   const safeVisible = Array.isArray(visible) ? visible : [];
@@ -859,7 +905,169 @@ export function mountSourceSpatial(
   let activeSelectedId = selectedId;
   let request,
     cy,
-    plotRevision = 0;
+    plotRevision = 0,
+    expanded = false,
+    resizeObserver = null;
+
+  const dialog = host.closest?.(".sm-dialog") || null;
+
+  function stepZoom(factor) {
+    if (!cy) return;
+    const next = Math.min(6, Math.max(0.2, cy.zoom() * factor));
+    cy.zoom({
+      level: next,
+      renderedPosition: {
+        x: Math.round(plot.clientWidth / 2),
+        y: Math.round(plot.clientHeight / 2),
+      },
+    });
+    explainer.hide();
+  }
+
+  function fitPlot() {
+    if (!cy) return;
+    cy.resize();
+    cy.fit(undefined, 32);
+    explainer.hide();
+  }
+
+  function setExpanded(next) {
+    expanded = Boolean(next);
+    panel.classList.toggle("is-expanded", expanded);
+    host.classList.toggle("is-spatial-expanded", expanded);
+    dialog?.classList.toggle("is-spatial-expanded", expanded);
+    expandBtn.textContent = expanded ? "Restore" : "Expand";
+    expandBtn.title = expanded
+      ? "Restore controls and cluster list"
+      : "Expand spatial canvas over controls";
+    expandBtn.setAttribute("aria-label", expandBtn.title);
+    expandBtn.setAttribute("aria-pressed", String(expanded));
+    explainer.hide();
+    if (cy) {
+      window.requestAnimationFrame(() => {
+        if (!cy) return;
+        cy.resize();
+        cy.fit(undefined, 32);
+      });
+    }
+  }
+
+  function setPlotHeight(px) {
+    const maxPx = Math.max(420, Math.round(window.innerHeight * 0.85));
+    const clamped = Math.round(Math.min(maxPx, Math.max(200, px)));
+    plot.style.setProperty("--ag-spatial-plot-height", `${clamped}px`);
+    resizer.setAttribute("aria-valuemax", String(maxPx));
+    resizer.setAttribute("aria-valuenow", String(clamped));
+    if (cy) cy.resize();
+  }
+
+  const handlePlotWheel = (event) => {
+    if (!cy || event.deltaY === 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const rect = plot.getBoundingClientRect();
+    const factor = event.deltaY < 0 ? 1.15 : 1 / 1.15;
+    const nextZoom = Math.min(6, Math.max(0.2, cy.zoom() * factor));
+    cy.zoom({
+      level: nextZoom,
+      renderedPosition: {
+        x: event.clientX - rect.left,
+        y: event.clientY - rect.top,
+      },
+    });
+    explainer.hide();
+  };
+  plot.addEventListener("wheel", handlePlotWheel, {
+    passive: false,
+    capture: true,
+  });
+
+  let dragState = null;
+  const finishResizeDrag = () => {
+    if (!dragState) return;
+    resizer.classList.remove("is-resizing");
+    dragState = null;
+  };
+  resizer.addEventListener("pointerdown", (event) => {
+    if (expanded || event.button !== 0) return;
+    event.preventDefault();
+    dragState = {
+      pointerId: event.pointerId,
+      startY: event.clientY,
+      startHeight: plot.getBoundingClientRect().height,
+    };
+    resizer.classList.add("is-resizing");
+    resizer.setPointerCapture?.(event.pointerId);
+  });
+  resizer.addEventListener("pointermove", (event) => {
+    if (!dragState || event.pointerId !== dragState.pointerId) return;
+    setPlotHeight(dragState.startHeight + (event.clientY - dragState.startY));
+  });
+  resizer.addEventListener("pointerup", finishResizeDrag);
+  resizer.addEventListener("pointercancel", finishResizeDrag);
+  resizer.addEventListener("dblclick", () => {
+    plot.style.removeProperty("--ag-spatial-plot-height");
+    resizer.removeAttribute("aria-valuenow");
+    if (cy) {
+      cy.resize();
+      cy.fit(undefined, 32);
+    }
+  });
+  resizer.addEventListener("keydown", (event) => {
+    if (expanded) return;
+    const currentHeight = plot.getBoundingClientRect().height;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setPlotHeight(currentHeight + 32);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setPlotHeight(currentHeight - 32);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      plot.style.removeProperty("--ag-spatial-plot-height");
+      resizer.removeAttribute("aria-valuenow");
+      fitPlot();
+    }
+  });
+
+  const zoomOutBtn = button(
+    "−",
+    () => stepZoom(1 / 1.25),
+    "ag-source-spatial-button",
+    "Zoom out spatial clusters",
+  );
+  zoomOutBtn.setAttribute("aria-label", "Zoom out spatial clusters");
+  const fitBtn = button(
+    "Fit",
+    () => fitPlot(),
+    "ag-source-spatial-button",
+    "Fit spatial clusters to view",
+  );
+  fitBtn.setAttribute("aria-label", "Fit spatial clusters to view");
+  const zoomInBtn = button(
+    "+",
+    () => stepZoom(1.25),
+    "ag-source-spatial-button",
+    "Zoom in spatial clusters",
+  );
+  zoomInBtn.setAttribute("aria-label", "Zoom in spatial clusters");
+  const expandBtn = button(
+    "Expand",
+    () => setExpanded(!expanded),
+    "ag-source-spatial-button",
+    "Expand spatial canvas over controls",
+  );
+  expandBtn.setAttribute("aria-label", "Expand spatial canvas over controls");
+  expandBtn.setAttribute("aria-pressed", "false");
+  plotToolbar.append(zoomOutBtn, fitBtn, zoomInBtn, expandBtn);
+  plotFrame.append(plotToolbar, plot, resizer);
+
+  if (typeof window.ResizeObserver === "function") {
+    resizeObserver = new window.ResizeObserver(() => {
+      if (cy && !plot.hidden) cy.resize();
+    });
+    resizeObserver.observe(plot);
+  }
 
   function spatialCacheKey() {
     if (!graph) return "";
@@ -893,7 +1101,8 @@ export function mountSourceSpatial(
     delete plot._agCy;
     cy?.destroy();
     cy = null;
-    plot.hidden = legend.hidden = true;
+    if (expanded) setExpanded(false);
+    plotFrame.hidden = plot.hidden = legend.hidden = true;
     delete plot.dataset.spatialEdges;
   }
 
@@ -979,12 +1188,16 @@ export function mountSourceSpatial(
       const theme = window.getComputedStyle(panel);
       const color = (name, fallback) =>
         theme.getPropertyValue(name).trim() || fallback;
-      plot.hidden = legend.hidden = false;
+      plotFrame.hidden = plot.hidden = legend.hidden = false;
       cy = renderer({
         container: plot,
         elements,
         layout: { name: "preset", padding: 32 },
-        userZoomingEnabled: false,
+        userZoomingEnabled: true,
+        userPanningEnabled: true,
+        minZoom: 0.2,
+        maxZoom: 6,
+        wheelSensitivity: 0.2,
         boxSelectionEnabled: false,
         autoungrabify: true,
         style: [
@@ -1303,7 +1516,7 @@ export function mountSourceSpatial(
     "ag-source-spatial-button",
   );
   controls.append(back, action);
-  panel.append(controls, status, legend, plot, groups);
+  panel.append(controls, status, legend, plotFrame, groups);
   host.append(panel);
   const missingGraph = !graph || !/^[a-f0-9]{64}$/u.test(graph.graph_id || "");
   const staleGraph =
@@ -1345,7 +1558,12 @@ export function mountSourceSpatial(
 
   return () => {
     request?.abort();
+    plot.removeEventListener("wheel", handlePlotWheel, { capture: true });
+    resizeObserver?.disconnect();
+    resizeObserver = null;
     clearPlot();
+    host.classList.remove("is-spatial-expanded");
+    dialog?.classList.remove("is-spatial-expanded");
     explainer.destroy();
     request = null;
     panel.remove();
@@ -1475,6 +1693,19 @@ export function createSourceMapTool({ mountViewer, buildDiagram }) {
         ) {
           event.preventDefault();
           event.stopPropagation();
+          return;
+        }
+        const restoreSpatial =
+          state.mode === "spatial" &&
+          state.dialog.classList.contains("is-spatial-expanded")
+            ? state.main.querySelector(
+                '.ag-source-spatial-plot-toolbar button[aria-pressed="true"]',
+              )
+            : null;
+        if (restoreSpatial) {
+          event.preventDefault();
+          event.stopPropagation();
+          restoreSpatial.click();
           return;
         }
         event.preventDefault();

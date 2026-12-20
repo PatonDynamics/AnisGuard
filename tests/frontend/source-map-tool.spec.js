@@ -1014,3 +1014,146 @@ test("Public repository tab supports reviewed sandbox clone into Source Map", as
   );
   await expect(page.locator(".sm-status")).toHaveText("STATIC SOURCE MAP");
 });
+
+test("Spatial Clusters (64-D) supports wheel zoom, drag resizing, and expanding above controls", async ({
+  page,
+}) => {
+  await install(page, richGraph);
+  await page.route("**/api/project-flow/spatial", (route) =>
+    route.fulfill({
+      json: {
+        schema_version: 1,
+        repo_scope: SCOPE,
+        selection: ".",
+        graph_id: richGraph.graph_id,
+        dimensions: 64,
+        status: "available",
+        grouped_nodes: 3,
+        unplaced_nodes: 0,
+        clusters: [
+          {
+            id: 1,
+            label: "Interface & API Flow",
+            members: [
+              {
+                node_id: "mod_ui",
+                similarity: 0.92,
+                sample_count: 2,
+                x: 120,
+                y: 120,
+              },
+              {
+                node_id: "mod_api",
+                similarity: 0.89,
+                sample_count: 2,
+                x: 240,
+                y: 130,
+              },
+            ],
+          },
+          {
+            id: 2,
+            label: "Storage Layer",
+            members: [
+              {
+                node_id: "mod_mem",
+                similarity: 0.94,
+                sample_count: 1,
+                x: 420,
+                y: 160,
+              },
+            ],
+          },
+        ],
+        edges: [
+          { source: "mod_ui", target: "mod_api", kind: "spatial_cosine" },
+          { source: "mod_api", target: "mod_mem", kind: "topological" },
+        ],
+      },
+    }),
+  );
+
+  await tab(page, "Spatial Clusters (64-D)").click();
+  const plot = page.locator(".ag-source-spatial-plot");
+  await expect(plot.locator("canvas").first()).toBeVisible();
+
+  const zoom = () => plot.evaluate((el) => el._agCy.zoom());
+  const box = async (loc) => {
+    const rect = await loc.boundingBox();
+    expect(rect).not.toBeNull();
+    return rect;
+  };
+
+  // 1. Wheel zoom in & out without scrolling .sm-main
+  const initialZoom = await zoom();
+  const plotRect = await box(plot);
+  const initialScrollTop = await page
+    .locator(".sm-main")
+    .evaluate((el) => el.scrollTop);
+  await page.mouse.move(
+    plotRect.x + plotRect.width / 2,
+    plotRect.y + plotRect.height / 2,
+  );
+  await page.mouse.wheel(0, -120);
+  await expect.poll(zoom).toBeGreaterThan(initialZoom);
+  const zoomedIn = await zoom();
+  expect(await page.locator(".sm-main").evaluate((el) => el.scrollTop)).toBe(
+    initialScrollTop,
+  );
+
+  await page.mouse.wheel(0, 120);
+  await expect.poll(zoom).toBeLessThan(zoomedIn);
+
+  // Toolbar Zoom in / Fit buttons work too
+  await page.getByRole("button", { name: "Zoom in spatial clusters" }).click();
+  await expect.poll(zoom).toBeGreaterThan(initialZoom);
+  await page
+    .getByRole("button", { name: "Fit spatial clusters to view" })
+    .click();
+
+  // 2. Drag bottom resize bar to increase canvas height
+  const resizer = page.locator(".ag-source-spatial-resizer");
+  const beforeResize = await box(plot);
+  const resizerRect = await box(resizer);
+  await page.mouse.move(
+    resizerRect.x + resizerRect.width / 2,
+    resizerRect.y + resizerRect.height / 2,
+  );
+  await page.mouse.down();
+  await page.mouse.move(
+    resizerRect.x + resizerRect.width / 2,
+    resizerRect.y + resizerRect.height / 2 + 120,
+  );
+  await page.mouse.up();
+  const afterResize = await box(plot);
+  expect(afterResize.height).toBeGreaterThan(beforeResize.height + 80);
+
+  // 3. Expand canvas moves plot UP above Group visible items and hides clutter
+  const groupBtnRect = await box(
+    page.getByRole("button", { name: "Group visible items" }),
+  );
+  await page
+    .getByRole("button", { name: "Expand spatial canvas over controls" })
+    .click();
+  await expect(page.locator(".ag-source-spatial-controls")).toBeHidden();
+  await expect(page.locator(".ag-source-spatial-groups")).toBeHidden();
+  const expandedRect = await box(plot);
+  expect(expandedRect.y).toBeLessThanOrEqual(groupBtnRect.y);
+  expect(expandedRect.height).toBeGreaterThan(beforeResize.height + 100);
+
+  // Restore brings controls, status, and cards back cleanly
+  await page
+    .getByRole("button", { name: "Restore controls and cluster list" })
+    .click();
+  await expect(page.locator(".ag-source-spatial-controls")).toBeVisible();
+  await expect(page.locator(".ag-source-spatial-groups")).toBeVisible();
+
+  // Pressing Escape while expanded restores first without closing the Source Map dialog
+  await page
+    .getByRole("button", { name: "Expand spatial canvas over controls" })
+    .click();
+  await expect(page.locator(".ag-source-spatial-controls")).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".sm-dialog")).toBeVisible();
+  await expect(page.locator(".ag-source-spatial-controls")).toBeVisible();
+});

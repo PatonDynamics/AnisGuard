@@ -198,6 +198,16 @@
   overflow: hidden;
   padding: 10px;
 }
+.sm-main.is-spatial-expanded {
+  overflow: hidden;
+  padding: 6px 10px 8px;
+}
+.sm-dialog.is-spatial-expanded {
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+.sm-dialog.is-spatial-expanded .sm-message {
+  display: none;
+}
 .sm-side {
   min-width: 0;
   min-height: 0;

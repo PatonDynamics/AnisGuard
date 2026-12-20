@@ -2,13 +2,13 @@
 
 AnisGuard is a local-first adaptive learning engine for AI coding assistants. It combines persistent project memory, intelligent code search and context management to connect your code, decisions and development history across sessions.
 
-Ask something like *"Why did we rule out the previous retry design?"* and your tool receives bounded, verifiable excerpts directly from your local code and project memory — without sending your source tree to an external indexing service.
+Ask something like *"Why did we rule out the previous retry design?"* AnisGuard can return source excerpts and any relevant recorded decision, within the configured evidence limit. It does not send the source tree to an external indexing service; your coding assistant controls what it sends to its own provider.
 
 ## Core Architecture
 
 1. **Native C++17 Search & MCP Engine (`gem-core` / `gem-core.exe`):**
    - Portable C++17 MCP server and local retrieval engine for Linux with a statically linked Windows build.
-   - Ranks candidate files using exact BM25F field scoring, AST import/test graph PageRank, near-duplicate deduplication, and Zstd cold archival storage (algorithm details live in `ARCHITECTURE.md`).
+   - Ranks candidates from lexical matches and optional structural or learned relationships. Near-duplicate filtering shapes the returned packet; compressed archive retrieval adds older memory when the selected policy includes it. See `ARCHITECTURE.md` for the algorithms.
    - Enforces fail-closed repository boundaries (`repo_scope`, POSIX directory descriptor checks, read-only peer locks, and byte-capped packets).
 
 2. **Memory: 3 + 3 Tiers & Foundation:**
@@ -26,4 +26,4 @@ Ask something like *"Why did we rule out the previous retry design?"* and your t
 
 Public source distributions bundle only minimal portable starter skills (such as `.agents/skills/clear-context/`) and omit personal skill collections. Your personal skills stay outside the repository: the on-demand skill-vault scanner indexes installed plugins (`~/.gemini/config/plugins/`), your local vault (`~/.gemini/skill_vault/`), user skills (`~/.gemini/config/skills/`), and optional repository skills into `~/.anisguard/skill-vault-index.json`.
 
-**Next:** See `README.md` (Quick Start), [Security Policy](SECURITY.md), and `docs/ANISGUARD_USER_PROCESSES.md`.
+Start with the user guide (`docs/AnisGuard-Guide.md`) in the source repository or the Quick Start in `README.md`. See also the [security policy](SECURITY.md).

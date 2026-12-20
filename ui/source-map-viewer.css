@@ -57,12 +57,126 @@
   font-size: 11px;
 }
 
+.ag-source-spatial-plot-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin-block-end: 10px;
+}
+
+.ag-source-spatial-plot-frame[hidden] {
+  display: none;
+}
+
+.ag-source-spatial-plot-toolbar {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--glass-hi, rgba(255, 255, 255, 0.16));
+  border-radius: 9px;
+  background: rgba(13, 15, 20, 0.88);
+}
+
+.ag-source-spatial-plot-toolbar .ag-source-spatial-button {
+  min-block-size: 28px;
+  min-inline-size: 28px;
+  padding: 3px 8px;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+
 .ag-source-spatial-plot {
-  height: clamp(220px, 38vh, 420px);
-  margin-bottom: 10px;
+  height: var(--ag-spatial-plot-height, clamp(220px, 38vh, 420px));
+  min-block-size: 200px;
+  width: 100%;
   border: 1px solid var(--glass-hi, rgba(255, 255, 255, 0.14));
-  border-radius: var(--radius-sm, 10px);
+  border-radius: var(--radius-sm, 10px) var(--radius-sm, 10px) 4px 4px;
   background: var(--bg-0, #0d0f14);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.ag-source-spatial-plot:active {
+  cursor: grabbing;
+}
+
+.ag-source-spatial-resizer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 14px;
+  border: 1px solid var(--glass-hi, rgba(255, 255, 255, 0.14));
+  border-block-start: 0;
+  border-radius: 0 0 var(--radius-sm, 10px) var(--radius-sm, 10px);
+  background: rgba(27, 32, 42, 0.8);
+  cursor: ns-resize;
+  user-select: none;
+  touch-action: none;
+}
+
+.ag-source-spatial-resizer::before {
+  content: "";
+  inline-size: 52px;
+  block-size: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: background-color 120ms ease;
+}
+
+.ag-source-spatial-resizer:hover::before,
+.ag-source-spatial-resizer:focus-visible::before,
+.ag-source-spatial-resizer.is-resizing::before {
+  background: var(--accent, #4ade80);
+}
+
+.ag-source-spatial-resizer:focus-visible {
+  outline: 2px solid var(--accent, #4ade80);
+  outline-offset: 2px;
+}
+
+.ag-source-spatial.is-expanded {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.pf-diagram-viewer > .ag-source-spatial.is-expanded {
+  overflow: hidden;
+  padding: 6px;
+}
+
+.ag-source-spatial.is-expanded
+  :is(
+    .ag-source-spatial-controls,
+    .ag-source-spatial-status,
+    .ag-source-spatial-legend,
+    .ag-source-spatial-groups,
+    .ag-source-spatial-resizer
+  ) {
+  display: none;
+}
+
+.ag-source-spatial.is-expanded .ag-source-spatial-plot-frame {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  margin-block-end: 0;
+}
+
+.ag-source-spatial.is-expanded .ag-source-spatial-plot {
+  flex: 1 1 auto;
+  height: 100%;
+  min-block-size: 0;
+  border-radius: var(--radius-sm, 10px);
 }
 
 .ag-source-spatial-groups {

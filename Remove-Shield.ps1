@@ -1,3 +1,7 @@
+<#
+.SYNOPSIS
+Reviews, applies, or reverses Windows deactivation of managed AnisGuard behavior.
+#>
 param(
     [string]$TargetDirectory,
     [switch]$NonInteractive,

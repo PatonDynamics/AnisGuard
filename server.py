@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+"""Serve the local dashboard and its project, settings, and recovery APIs."""
+
 import atexit
 import copy
 import hashlib

@@ -1,3 +1,5 @@
+"""Track managed file backups and review or restore changes within a project."""
+
 import datetime
 import hashlib
 import json

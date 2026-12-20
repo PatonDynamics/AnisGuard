@@ -1,9 +1,14 @@
 # AnisGuard Reproducible Retrieval & Learning Benchmarks
 
-Every number in this document is generated directly from live execution of the compiled C++17
-`gem-core` engine over stdio MCP JSON-RPC, `cold_archive.py`, `unified_learning.py`,
-`turn_router.py`, and `conversation_insights.py` — **zero mocks, zero hand-edited metrics, and
-zero benchmark-specific query vocabulary inside the ranker**.
+The tables below report measured retrieval and learning runs. Each reproducer
+specifies its dataset and comparison arms; some call the compiled `gem-core`
+engine over stdio MCP, while baselines may use a different implementation.
+These are retrieval measurements, not scores for the coding assistant's answers.
+
+**Reading the tables:** Recall@k measures how much expected evidence appears
+within the first k results (with the exact grading unit defined by the runner).
+Mean reciprocal rank (MRR) rewards finding the first relevant result earlier;
+nDCG rewards ranking relevant results near the top.
 
 - **Generated:** `2026-12-15` on `Linux x86_64` (`Intel i7-3630QM`, 16 GB RAM, CPU-only, no AVX2/GPU, Python `3.12.3`)
 - **Product / Engine:** AnisGuard `v3.5.0` (`gem-core` native MCP `1.11.2`)
@@ -11,13 +16,15 @@ zero benchmark-specific query vocabulary inside the ranker**.
 
 ---
 
-## 1. External Public Benchmarks (Zero Overfitting, Independent Datasets)
+## 1. Public Datasets and Chronological Learning Replay
 
 ### 1.1 Official `princeton-nlp/SWE-bench_Lite` File Localization (`stratified60`, all 12 OSS repos)
 
 Reproduce: `python3 scripts/eval_swebench_localization.py --mode stratified60 --compare-semantic --ablate-flyhash`
 
-Each issue checks out its exact `base_commit` via `git archive`, indexes cleanly from scratch, passes the unmodified GitHub `problem_statement` (up to `2,000` chars via `query_focus.hpp` top-40 IDF focusing; `baseline_repo_map` sees the full unmodified issue), and grades retrieved files strictly against the real merged PR gold `patch` files.
+For each issue, the runner exports the exact `base_commit` with `git archive` and builds a fresh index. Repo-Map receives the full issue statement. The native arms receive whitespace-normalized text; for long issues the runner keeps the opening text and selected code-like terms from the rest, capped at 1,950 characters. The expected files are the files changed in the merged patch.
+
+Recall@1 is the share of each issue's expected files recovered by the first result, averaged across issues. An issue that changed multiple files contributes only partial recall even when the first result is relevant.
 
 | System | MRR | nDCG@5 | Recall@1 | Recall@3 | Recall@5 | Recall@10 | Latency p50 / p95 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -28,7 +35,7 @@ Each issue checks out its exact `base_commit` via `git archive`, indexes cleanly
 | **AnisGuard V3 + Pillar 1 Static Semantic (`FLYHASH_SCAN=1`)** | `0.4575` | `0.4745` | `0.3833` | `0.5167` | `0.5500` | `0.6000` | `131.4 / 297.3 ms` |
 
 - **Statistical significance (`n = 60`):** `V3 (FLYHASH_SCAN=1) vs Pure BM25`: `MRR +0.1008` (95% CI `[+0.0162, +0.1879]`, `p_bootstrap = 0.018`, `p_wilcoxon = 0.0251`); `Recall@5 +0.1000` (`p_bootstrap = 0.070`). Disabling FlyHash full-corpus scan lifts V3 further to `MRR 0.4686` (`+0.1119` over BM25) and `Recall@1 40.0%`. `Pillar 1 vs V3` (paired `FLYHASH_SCAN=1`) has `0.0000` MRR regression (`p = 0.992`).
-- **Honest limit:** `Recall@10` (`0.6000`) still trails Repo-Map (`0.6167`) by `1.67 pp` because bounded evidence packets pack full source code blocks (`24 KB` cap) rather than bare file path lists.
+- **Trade-off:** `Recall@10` (`0.6000`) trails Repo-Map (`0.6167`) by `1.67 pp`. The engine returns bounded packets of source excerpts (`24 KB` cap); Repo-Map returns file paths. This comparison does not isolate the effect of that difference.
 
 ---
 
@@ -46,7 +53,7 @@ Reproduce: `python3 scripts/eval_cosqa_semantic.py --compare-semantic --ablate-f
 
 - **Statistical significance (`Pillar 1 vs V3`, paired `FLYHASH_SCAN=1`, `n = 500`):** `MRR@10 +0.0106` (95% CI `[+0.0002, +0.0215]`, `p_bootstrap = 0.045`, `p_wilcoxon = 0.0109`); `nDCG@10 +0.0133` (95% CI `[+0.0030, +0.0235]`, `p_bootstrap = 0.009`, `p_wilcoxon = 0.0053`). Disabling FlyHash full-corpus scan lifts Pillar 1 further to `MRR@10 0.3384` (`+0.0180` over BM25) and `nDCG@10 0.3843` (`+0.0183` over BM25) while cutting latency from `44.5 ms` to `40.8 ms`.
 - **FlyHash ablation decision:** Because disabling the `O(N)` full-corpus character-trigram FlyHash scan improved MRR, nDCG, and latency on both SWE-bench_Lite and CoSQA, full-corpus FlyHash recall is now **opt-in** (`ANISGUARD_V3_FLYHASH_SCAN=1`); FlyHash remains focused on bundle near-duplicate deduplication (`bundle_optimizer.hpp`) and cold-archive indexing (`cold_archive.py`).
-- **Honest limit:** On zero/low-lexical-overlap code search (`n=183`), `MRR@10` (`0.1195`) roughly ties BM25 (`0.1202`) even though `R@5` (`+1.09 pp`) and `R@10` (`+1.64 pp`) improve, because static English `potion-base-8M` embeddings are not a code-pretrained bi-encoder.
+- **Trade-off:** On the low-lexical-overlap subset (`n=183`), `MRR@10` with the static model and full-corpus scan off (`0.1195`) is close to BM25 (`0.1202`), while `R@5` and `R@10` rise by `1.09 pp`. The paired setup with the scan on has a different trade-off (`MRR@10 0.1156`, `R@10 +1.64 pp`).
 
 ---
 
@@ -63,9 +70,9 @@ Fairness protocol: `baseline_bm25` receives **100% of sessions uncompressed** in
 | **AnisGuard V3 + 50% Zstd Iceberg + Pillar 1** | `0.8690` | **`0.7715`** | **`0.8033`** | **`0.8408`** | **`0.4333`** (`13/30`) | `0.2660` | **`0.5837`** | `97.4 ms` |
 
 - **Statistical significance (`n = 470`):**
-  - `V3 Iceberg vs Pure BM25 Recall@5`: **`+0.1711`** (95% CI `[+0.1446, +0.1982]`, **`p < 0.0001`**) while running **21.5% faster** (`97.4 ms` vs `124.0 ms`).
+  - `V3 Iceberg vs Pure BM25 Recall@5`: **`+0.1711`** (95% CI `[+0.1446, +0.1982]`, **`p < 0.0001`**). Median latency for those same arms was `95.4 ms` vs `124.0 ms`.
   - `Pillar 1 vs V3 Iceberg`: **`Recall@5 +0.0192`** (`p_bootstrap = 0.005`, `p_wilcoxon = 0.011`), **`MRR +0.0186`** (`p_bootstrap = 0.010`, `p_wilcoxon = 0.0067`).
-- **Honest trade-offs:** Compressing 50% of history into cold archive and fusing hot+cold lists trades `-2.99 pp` top-1 MRR (`0.8690` vs `0.8989`) in exchange for `+19.03 pp` Recall@5, `+22.78 pp` Recall@10, `+9.86 pp` nDCG@5, and lower hot-index latency. CRAG `[CRAG: LOW_CONFIDENCE]` abstention is an advisory warning banner (evidence blocks are still delivered, preserving `80.33%` Recall@5) and carries a `26.6%` false-abstention rate on multi-session answerable queries.
+- **Trade-offs:** Compared with plain BM25, the archived-history arm with the static model records `-0.0299` MRR (`0.8690` vs `0.8989`), `+19.03 pp` Recall@5, `+22.78 pp` Recall@10, `+9.86 pp` nDCG@5, and lower median query latency. The `[CRAG: LOW_CONFIDENCE]` banner is advisory: the engine still delivers evidence. This arm flagged `26.6%` of answerable queries.
 
 ---
 
@@ -82,7 +89,7 @@ Indexed strictly at the pre-window commit `2725ed813d61` (`lookahead_free = True
 | **Ablation: `path_boosts_only` (`HeLa=off`, frozen weights)** | `0.2517` | `-0.0085` | `0.0870` | `0` | — |
 | **Full Learned (`HeLa` co-edit graph + PDGD + `path_boosts`)** | **`0.3750`** | **`+0.1148`** | **`< 0.0001`** | `38` | **PASS** |
 
-- **Takeaway:** The 3-way component ablation proves the **`+11.48 pp`** longitudinal MRR gain comes from the **HeLa co-edit association graph** rather than per-file frequency memorization (`path_boosts_only = -0.0085`) or 8-float weight drift (`pdgd_weights_only = -0.0071`).
+- **Takeaway:** The combined learner gained **`+0.1148` MRR** over the frozen baseline in this replay. Neither the ranking-weight-only nor the per-file-boost-only arm improved on the baseline. There is no graph-only arm or full-learner-minus-graph arm, so this result does not isolate the graph's contribution or its interactions with the other components.
 
 ---
 

@@ -1,4 +1,5 @@
 @echo off
+rem Check that the release is extracted, then run the Windows installer.
 setlocal
 title AnisGuard - Setup
 color 0A

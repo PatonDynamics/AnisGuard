@@ -5,13 +5,11 @@
 
 **Adaptive learning and persistent memory for AI-assisted development.**
 
-AnisGuard works alongside your AI coding assistant to maintain project knowledge, learn from your workflow and retrieve relevant information across sessions.
+AnisGuard gives your coding assistant local search across your project files and recorded decisions. Ask where a setting takes effect, which test covers it, or why an earlier approach was rejected. AnisGuard returns excerpts with source references so you can check the answer against the project.
 
-It connects your code, development history and previous decisions, helping your AI understand what you're building, why decisions were made and which approaches have already been explored.
+When learning is enabled, AnisGuard can use project activity and feedback to improve what it brings back, without retraining your coding assistant.
 
-As you work, AnisGuard adapts how it searches, prioritises and delivers information without requiring additional AI model training.
-
-[Read the AnisGuard guide](docs/AnisGuard-Guide.md) for setup, everyday use, how search works and the developer reference. For a searchable copy, [open the HTML file](docs/AnisGuard-Guide.html), choose **Download raw file** and open it in your browser.
+[Start with the user guide](docs/AnisGuard-Guide.md) for setup, everyday workflows and reproducible examples. For offline search within the guide, open [the HTML edition](docs/AnisGuard-Guide.html) from a local copy of this repository so its reference links can open the accompanying files.
 
 ## What AnisGuard does
 
@@ -19,9 +17,9 @@ As you work, AnisGuard adapts how it searches, prioritises and delivers informat
 |---|---|
 | **Persistent memory** | Retains project knowledge, decisions and development history across sessions. |
 | **Adaptive learning** | Learns from your development activity to refine future searches. |
-| **Intelligent code search** | Finds relevant code, dependencies and related files. |
+| **Code search** | Returns source excerpts and can surface related files through indexed relationships. |
 | **Context management** | Controls how much information is retrieved for each task. |
-| **Historical recall** | Recovers previous approaches, reasoning and rejected solutions. |
+| **Historical recall** | Searches recorded decisions and archived checkpoints when included in the selected memory policy. |
 | **Project isolation** | Keeps individual projects separate unless you choose to connect them. |
 | **Reversible learning** | Allows you to inspect and reverse learned adjustments. |
 | **Safety controls** | Lets you preview, approve and reverse supported configuration changes. |
@@ -36,10 +34,10 @@ As you work, AnisGuard adapts how it searches, prioritises and delivers informat
 
 ## Under the hood
 
-AnisGuard combines several computational systems into a single local engine.
+The native engine handles search and retrieval; the dashboard, project hooks and helper modules connect it to your workflow.
 
 - **Native C++17 engine** for code indexing, search and retrieval.
-- **Probabilistic circuit compiler** for predicting which information sources a task may require.
+- **Compiled tier circuit** for ranking which memory tiers to consult for a request.
 - **Online learning-to-rank (PDGD)** for adapting search relevance.
 - **HeLa associative memory** for learning relationships between files.
 - **Graph-based analysis** for understanding code structure and dependencies.

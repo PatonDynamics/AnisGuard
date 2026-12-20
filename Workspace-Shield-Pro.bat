@@ -1,4 +1,5 @@
 @echo off
+rem Launch the installed Windows dashboard with Python or the PowerShell fallback.
 setlocal enabledelayedexpansion
 title AnisGuard Pro
 color 0A

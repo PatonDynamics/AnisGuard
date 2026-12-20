@@ -1,3 +1,5 @@
+"""Apply and verify managed VS Code settings without replacing unrelated settings."""
+
 import os
 import re
 import sys

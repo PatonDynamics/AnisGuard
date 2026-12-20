@@ -69,6 +69,17 @@ identities; it is omitted from portable release archives.
 Schema version 1 retains existing fields and adds language/parser identity,
 declarations/calls and application evidence.
 
+### Source modules
+
+| Files in `src/` | Role |
+|---|---|
+| `index.ts`, `types.ts`, `cli.ts` | Bounded workspace analysis, its report types and its command-line entry point. |
+| `languages.ts`, `parser-worker.ts` | Select the parser for each language and run bounded parsing in a worker. |
+| `native-parser.ts`, `structural-parser.ts`, `rea-analysis.ts` | Extract facts with Tree-sitter, structural lexing, or the vendored REA JavaScript and TypeScript extractor. |
+| `resolve.ts`, `cargo.ts` | Resolve observed file dependencies and plan Rust modules from Cargo manifests without running a build. |
+| `graph.ts`, `graph-native.ts`, `graph-types.ts`, `graph-cli.ts` | Build the hierarchical symbol and file graph, supply native-language edges, define graph records and expose the graph command. |
+| `labels.ts` | Produce bounded display labels for analysis results. |
+
 Each source row has its exact SHA-256, bytes, line-addressed facts, parse-error
 count and clipping counters. Language summaries distinguish inventoried, parsed
 and returned files and name observed unsupported source extensions. Reports

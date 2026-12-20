@@ -1,3 +1,7 @@
+<#
+.SYNOPSIS
+Deploys managed AnisGuard settings, hooks, and optional memory to selected projects.
+#>
 param(
     [string]$TargetDirectory,
     [string]$AiKeywords,
@@ -31,11 +35,6 @@ $ErrorActionPreference = 'Stop'
 if (-not [string]::IsNullOrWhiteSpace($RepositoryLibraryMode) -and $RepositoryLibraryMode -notin @('off', 'manual', 'auto')) {
     throw 'RepositoryLibraryMode must be off, manual, or auto.'
 }
-
-<#
-.SYNOPSIS
-Deploys the Graph Evolving Memory (GEM) Architecture, Neutral Workspace Protocol, and Cognitive Memory Engine.
-#>
 
 Write-Host "================================================" -ForegroundColor Cyan
 Write-Host "     ANISGUARD V6 (NEURAL GRAPH SHIELD)         " -ForegroundColor Cyan

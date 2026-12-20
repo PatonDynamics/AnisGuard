@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+"""Provide the Python reference MCP gateway and dispatch native sidecar tools."""
+
 from __future__ import annotations
 
 import argparse

@@ -260,11 +260,11 @@
       "source_sha256": "01b97e2465b4bc221a47cbc3e4230d618b66a29cef8622a53bb23a688338dc59"
     },
     {
-      "bytes": 3074,
+      "bytes": 3385,
       "mode": "100644",
-      "output_sha256": "c955368cb711b8f6e223c9c40ee689753959e947c8ae87a618ed6c2ccabdbd32",
+      "output_sha256": "8293fbec2bac72533fa57a03a039f7875f49c0413bec6bd9f56e3dbb5ba74802",
       "path": "ABOUT.md",
-      "source_sha256": "c955368cb711b8f6e223c9c40ee689753959e947c8ae87a618ed6c2ccabdbd32"
+      "source_sha256": "8293fbec2bac72533fa57a03a039f7875f49c0413bec6bd9f56e3dbb5ba74802"
     },
     {
       "bytes": 4781,
@@ -274,18 +274,18 @@
       "source_sha256": "46d3861894fb7155da031902666d2688a75723684fd8b557c181e08ae547aa32"
     },
     {
-      "bytes": 13072,
+      "bytes": 12833,
       "mode": "100644",
-      "output_sha256": "7d466b02a4b1b8be9ca872c08d7c3248a73877bf427bbcb7c833f350ba095117",
+      "output_sha256": "4dff80c7af5f8efec8ace0e5c416361a41a14930890fbb8ac26c0197f16829b8",
       "path": "ARCHITECTURE.md",
-      "source_sha256": "7d466b02a4b1b8be9ca872c08d7c3248a73877bf427bbcb7c833f350ba095117"
+      "source_sha256": "4dff80c7af5f8efec8ace0e5c416361a41a14930890fbb8ac26c0197f16829b8"
     },
     {
-      "bytes": 12827,
+      "bytes": 13373,
       "mode": "100644",
-      "output_sha256": "3ce554ff1144402ac8b86f8d0e2be47f2ac5ac4a10965e854a166a9c24577edb",
+      "output_sha256": "e92e25378466ece2a211fd311f74c79994cdec4920b7ae5408f705ea33a2219c",
       "path": "BENCHMARKS.md",
-      "source_sha256": "3ce554ff1144402ac8b86f8d0e2be47f2ac5ac4a10965e854a166a9c24577edb"
+      "source_sha256": "e92e25378466ece2a211fd311f74c79994cdec4920b7ae5408f705ea33a2219c"
     },
     {
       "bytes": 9955,
@@ -337,11 +337,11 @@
       "source_sha256": "9218d285a53879592e00d17e8d0924fef720f1fa817675c00871d652fda51f92"
     },
     {
-      "bytes": 67779,
+      "bytes": 67752,
       "mode": "100644",
-      "output_sha256": "4a76d7e9685512f14081d4468c9153d615563b8efb15ca63173ccba43581aaf7",
+      "output_sha256": "6d313470492d7b475920e1ada5faea2e32fb03057564541e39940ccb0b6f8241",
       "path": "Deploy-Shield.ps1",
-      "source_sha256": "4a76d7e9685512f14081d4468c9153d615563b8efb15ca63173ccba43581aaf7"
+      "source_sha256": "6d313470492d7b475920e1ada5faea2e32fb03057564541e39940ccb0b6f8241"
     },
     {
       "bytes": 31935,
@@ -407,11 +407,11 @@
       "source_sha256": "68c18ee022d0b1a68157f807b2dc73cdf864ea52c545f4806ddbf310fd3f39d1"
     },
     {
-      "bytes": 14010,
+      "bytes": 17270,
       "mode": "100644",
-      "output_sha256": "4f6e15a7aca5380f7dc31d5fd466ec6942d6050af96e4bc5a3fb25b4410207ba",
+      "output_sha256": "1303b956e5701587cee029a5088ca1cfcd8f20799ffb21bf85091b245acbe97e",
       "path": "README.md",
-      "source_sha256": "4f6e15a7aca5380f7dc31d5fd466ec6942d6050af96e4bc5a3fb25b4410207ba"
+      "source_sha256": "1303b956e5701587cee029a5088ca1cfcd8f20799ffb21bf85091b245acbe97e"
     },
     {
       "bytes": 10120,
@@ -421,11 +421,11 @@
       "source_sha256": "a62e2c2ce05cfc54fd84d98c5a76a998c2c2ff6e19ad5cca06c16fe613e9ac04"
     },
     {
-      "bytes": 42289,
+      "bytes": 42387,
       "mode": "100644",
-      "output_sha256": "2364542528806f1faccc3fccb59a74c09ad711a19fc0af19b4d4e4b2baf6a454",
+      "output_sha256": "842d705db7adde695dda442ae0aac7a9920e399f91e8084093e74ca2d2421427",
       "path": "Remove-Shield.ps1",
-      "source_sha256": "2364542528806f1faccc3fccb59a74c09ad711a19fc0af19b4d4e4b2baf6a454"
+      "source_sha256": "842d705db7adde695dda442ae0aac7a9920e399f91e8084093e74ca2d2421427"
     },
     {
       "bytes": 46666,
@@ -435,11 +435,11 @@
       "source_sha256": "3a38ce9e2e1bdf9a2a166d28104bba6a697fdb0141d8a394172fae76dc50903a"
     },
     {
-      "bytes": 1813,
+      "bytes": 1885,
       "mode": "100644",
-      "output_sha256": "7fd3d18a8beef7eee7f8fc502db9174541232e8efb0cd8fb045924af43d471d9",
+      "output_sha256": "b876af3367d84ee3f686cbdd40a7803927a88b83f00dd2d4a86b68dd660fca31",
       "path": "Repair-My-PC.bat",
-      "source_sha256": "7fd3d18a8beef7eee7f8fc502db9174541232e8efb0cd8fb045924af43d471d9"
+      "source_sha256": "b876af3367d84ee3f686cbdd40a7803927a88b83f00dd2d4a86b68dd660fca31"
     },
     {
       "bytes": 34819,
@@ -456,11 +456,11 @@
       "source_sha256": "1896c1b634b38e51d77d4c2322cb76db83ff0b9f5a7dd2adaa4aadb7d4e94016"
     },
     {
-      "bytes": 4409,
+      "bytes": 4488,
       "mode": "100644",
-      "output_sha256": "fad49f74f09b988e065a499ff2ff474c1a19481ddaa2e485efafee47547e8188",
+      "output_sha256": "56d468a3c2658bbeb25a80d32ff6f159f5d7c53cb73b98901fbfdfc0e4a9f183",
       "path": "START_HERE_WINDOWS.bat",
-      "source_sha256": "fad49f74f09b988e065a499ff2ff474c1a19481ddaa2e485efafee47547e8188"
+      "source_sha256": "56d468a3c2658bbeb25a80d32ff6f159f5d7c53cb73b98901fbfdfc0e4a9f183"
     },
     {
       "bytes": 1359,
@@ -470,11 +470,11 @@
       "source_sha256": "dc43f0903c07b119d10ee09ebeb95c662c1ea6befe2a5f78bc96ace60150c0ed"
     },
     {
-      "bytes": 825,
+      "bytes": 898,
       "mode": "100644",
-      "output_sha256": "e2e502e3d1764b8dda74fd375acb630234606a7b57250d265a1d2db2d23db44d",
+      "output_sha256": "5f27403b5013ab1bbf7144ca0dc7313f09207e943097cf0e81b8786f16c70a66",
       "path": "Setup-AnisGuard.bat",
-      "source_sha256": "e2e502e3d1764b8dda74fd375acb630234606a7b57250d265a1d2db2d23db44d"
+      "source_sha256": "5f27403b5013ab1bbf7144ca0dc7313f09207e943097cf0e81b8786f16c70a66"
     },
     {
       "bytes": 27572,
@@ -491,11 +491,11 @@
       "source_sha256": "7fc8daba19675cddadabea1a7a6a162aed63f993d01d34a56abd4398c0700d74"
     },
     {
-      "bytes": 11675,
+      "bytes": 11691,
       "mode": "100644",
-      "output_sha256": "b858c76acc11d920ef9e6b14e8f6ad265990d32de05d91aaab2ad6a59ac4a94f",
+      "output_sha256": "1fafadc61b40a3814ffe958acead6a378dd62aa35ff200faefb61111f3af8782",
       "path": "THIRD_PARTY_NOTICES.md",
-      "source_sha256": "b858c76acc11d920ef9e6b14e8f6ad265990d32de05d91aaab2ad6a59ac4a94f"
+      "source_sha256": "1fafadc61b40a3814ffe958acead6a378dd62aa35ff200faefb61111f3af8782"
     },
     {
       "bytes": 9700,
@@ -505,11 +505,11 @@
       "source_sha256": "ebba13e5974706e10b7cb6bddf8f51940ca216df8f1a82b5b17d21e8e8675a67"
     },
     {
-      "bytes": 2542,
+      "bytes": 2625,
       "mode": "100644",
-      "output_sha256": "823e237980e903e994739eed488b010d6ae1f786fdf7191dc5a2c5b46afcd2d4",
+      "output_sha256": "d4ef7579bb8a01c0507fa2cbc611cb6745751bed5ae69e2b40c0d6e27b441c4d",
       "path": "Workspace-Shield-Pro.bat",
-      "source_sha256": "823e237980e903e994739eed488b010d6ae1f786fdf7191dc5a2c5b46afcd2d4"
+      "source_sha256": "d4ef7579bb8a01c0507fa2cbc611cb6745751bed5ae69e2b40c0d6e27b441c4d"
     },
     {
       "bytes": 3469,
@@ -645,11 +645,11 @@
       "source_sha256": "00b544dcac15e3be6f70c00e5184793cdc53b0965890d85aa8ceea96de357a1f"
     },
     {
-      "bytes": 29018,
+      "bytes": 29100,
       "mode": "100644",
-      "output_sha256": "e1f9ced00ba3197e132578f226279d0b230b0b70b4a3777ed07592ba9fb4e2f9",
+      "output_sha256": "b08ba8d6b524c956869c8020e8ba1961178076bd0009cd4d218e47ec2c270495",
       "path": "anisguard/core/backup_manager.py",
-      "source_sha256": "e1f9ced00ba3197e132578f226279d0b230b0b70b4a3777ed07592ba9fb4e2f9"
+      "source_sha256": "b08ba8d6b524c956869c8020e8ba1961178076bd0009cd4d218e47ec2c270495"
     },
     {
       "bytes": 7063,
@@ -1072,11 +1072,11 @@
       "source_sha256": "7bdadbb267ceb21b64144aa50715981f275bb9155996da801391b8d5fb3dcfda"
     },
     {
-      "bytes": 7213,
+      "bytes": 7300,
       "mode": "100644",
-      "output_sha256": "8a747180eda556493782893c1f5236b329e8c370eebe5a93691a259f190f0773",
+      "output_sha256": "82617e1e729f0e15c5567104ec769edeb94ca557b8af3ef4d0eab0cc46c7ffb5",
       "path": "anisguard/platform/settings_optimizer.py",
-      "source_sha256": "8a747180eda556493782893c1f5236b329e8c370eebe5a93691a259f190f0773"
+      "source_sha256": "82617e1e729f0e15c5567104ec769edeb94ca557b8af3ef4d0eab0cc46c7ffb5"
     },
     {
       "bytes": 18682,
@@ -1193,7 +1193,7 @@
     {
       "bytes": 187849,
       "mode": "100644",
-      "output_sha256": "07ff58c87441c41fa2b92e77165d1f79277e9005308c5634d2c7f21b726f2599",
+      "output_sha256": "22f1beaac1c043e8fbda7d575e142ca248839c5ebd4c5bef984c68db72ed4e21",
       "path": "capability_ledger.json",
       "source_sha256": "06564d0fd5a52a6be9a2aff8779515906f56dbba56017520f69a1ad8a74df6cf"
     },
@@ -1333,7 +1333,7 @@
     {
       "bytes": 28181,
       "mode": "100644",
-      "output_sha256": "156ec78e6943cd22eb70325cd84507a275d63bf6fa2a38d2c4a6d3d59f106a55",
+      "output_sha256": "3011fbee1cbefd817555bf0ba1a0d951439a32fc523a61dbfb7090fe6aec1715",
       "path": "docs/ANISGUARD_MASTER_TODO.md",
       "source_sha256": "2cadd928b4efe48ddb431ada9f82eb249fb185497fc113c0d6d0a279e7f3f71f"
     },
@@ -1394,6 +1394,20 @@
       "source_sha256": "96bfa01e47baae4982d3e3c1de84d9aa0a523276644e87449038dff36f74f116"
     },
     {
+      "bytes": 21156,
+      "mode": "100644",
+      "output_sha256": "8c68a3ab485e8f8ba6702aaada63ce082a192bf2b90cf41926a7aba3d05453d1",
+      "path": "docs/AnisGuard-Guide.html",
+      "source_sha256": "8c68a3ab485e8f8ba6702aaada63ce082a192bf2b90cf41926a7aba3d05453d1"
+    },
+    {
+      "bytes": 10861,
+      "mode": "100644",
+      "output_sha256": "350bad1f144a235c17eeba0ce845eab3c8ea7096728a90dfdc3d236c4a57cefc",
+      "path": "docs/AnisGuard-Guide.md",
+      "source_sha256": "350bad1f144a235c17eeba0ce845eab3c8ea7096728a90dfdc3d236c4a57cefc"
+    },
+    {
       "bytes": 1490,
       "mode": "100644",
       "output_sha256": "eb4cf2faf88addedaa55c0b651cf1113a8911268cdceafe669631e9e7d44926c",
@@ -1443,11 +1457,11 @@
       "source_sha256": "f160e40120ec6e1c9b00a69f2e68777d673c10004d3c0bbcf9a838fe506e635a"
     },
     {
-      "bytes": 5279,
+      "bytes": 6935,
       "mode": "100644",
-      "output_sha256": "b667ea73fc4e7c6d9080c8c18171bbcdbd11988563d04a88fa4be080066ae3ad",
+      "output_sha256": "951fca4ae601959187d43fb5ac347e176a28c2b6833f85c2b8ec2a25506f2d55",
       "path": "docs/REPO_LAYOUT.md",
-      "source_sha256": "b667ea73fc4e7c6d9080c8c18171bbcdbd11988563d04a88fa4be080066ae3ad"
+      "source_sha256": "951fca4ae601959187d43fb5ac347e176a28c2b6833f85c2b8ec2a25506f2d55"
     },
     {
       "bytes": 10504,
@@ -1660,11 +1674,11 @@
       "source_sha256": "b0267b99327c60520254a3a14ddf324a89cac2cbd23e9ade21134d18d9339c6c"
     },
     {
-      "bytes": 133329,
+      "bytes": 133412,
       "mode": "100755",
-      "output_sha256": "cf5b509038a1ba03e877d01794abbef8cb27ff0fadb39d69721247434853f445",
+      "output_sha256": "1dfa2d38338e222553a58b704979908de0a6c6fe761ecb464c2a4ebb88c97097",
       "path": "mcp_server.py",
-      "source_sha256": "cf5b509038a1ba03e877d01794abbef8cb27ff0fadb39d69721247434853f445"
+      "source_sha256": "1dfa2d38338e222553a58b704979908de0a6c6fe761ecb464c2a4ebb88c97097"
     },
     {
       "bytes": 58782,
@@ -1681,11 +1695,11 @@
       "source_sha256": "062c03183d42494b5173f186af85e37e7172f77e977408c0357d7f6758d5f953"
     },
     {
-      "bytes": 94315,
+      "bytes": 94322,
       "mode": "100644",
-      "output_sha256": "fe654a2cdaeb2ff7bd3d89f2522e6715e04085be91faba553a2be3ec01f09608",
+      "output_sha256": "2d00b32234db21c072bc1b9bd39fc03f53f23705bf0b211f50ffbc4efd545db2",
       "path": "package-lock.json",
-      "source_sha256": "fe654a2cdaeb2ff7bd3d89f2522e6715e04085be91faba553a2be3ec01f09608"
+      "source_sha256": "2d00b32234db21c072bc1b9bd39fc03f53f23705bf0b211f50ffbc4efd545db2"
     },
     {
       "bytes": 2846,
@@ -2479,11 +2493,11 @@
       "source_sha256": "5e292795b9469f8c92b5b8c166b984d6c33a4635db77dfd9726270f8fe9409ae"
     },
     {
-      "bytes": 297673,
+      "bytes": 297752,
       "mode": "100644",
-      "output_sha256": "0d6248d0bc93684c004c7a791870ec073ddf3737874796209f3a5155212d7206",
+      "output_sha256": "5745afb9dba82459d1aba2ed3e260b32c06638878bb12f606d4c87d21f3a9cbb",
       "path": "server.py",
-      "source_sha256": "0d6248d0bc93684c004c7a791870ec073ddf3737874796209f3a5155212d7206"
+      "source_sha256": "5745afb9dba82459d1aba2ed3e260b32c06638878bb12f606d4c87d21f3a9cbb"
     },
     {
       "bytes": 5322,
@@ -2752,11 +2766,11 @@
       "source_sha256": "44dc5f8733a5acb06f4e6a1734cb111547c66f359d09d2e3c0592ba00840ff54"
     },
     {
-      "bytes": 33452,
+      "bytes": 38195,
       "mode": "100644",
-      "output_sha256": "d1c0f114efb6053d1dc784805acc5c8862a1778ef48c8f2a40cafabed60bbced",
+      "output_sha256": "f7e338ce790229e0752e639d28dfc86f87ef328035cb21c0e4ce68fa4818f95d",
       "path": "tests/frontend/source-map-tool.spec.js",
-      "source_sha256": "d1c0f114efb6053d1dc784805acc5c8862a1778ef48c8f2a40cafabed60bbced"
+      "source_sha256": "f7e338ce790229e0752e639d28dfc86f87ef328035cb21c0e4ce68fa4818f95d"
     },
     {
       "bytes": 12798,
@@ -4670,11 +4684,11 @@
       "source_sha256": "e9cca90e4ba7bf42074ec2e5a860372454209c3fd635eea6817ad74835b47290"
     },
     {
-      "bytes": 11072,
+      "bytes": 11940,
       "mode": "100644",
-      "output_sha256": "c4d1e3b5ae4cce95f56efc31d0180b863e6b62dc8bf46aecd2525a2689848c45",
+      "output_sha256": "200446d11c2abb4ed7d1fb531a78d9f025916a24ab5d28284e73c3c87b6574c2",
       "path": "tools/source-lens/README.md",
-      "source_sha256": "c4d1e3b5ae4cce95f56efc31d0180b863e6b62dc8bf46aecd2525a2689848c45"
+      "source_sha256": "200446d11c2abb4ed7d1fb531a78d9f025916a24ab5d28284e73c3c87b6574c2"
     },
     {
       "bytes": 2320,
@@ -5797,25 +5811,25 @@
       "source_sha256": "9d36245d6c3ffe7c8b5a1ed4cbfa1ca20a9ea4d932f6ecb31f26f9378860ceaf"
     },
     {
-      "bytes": 22788,
+      "bytes": 23018,
       "mode": "100644",
-      "output_sha256": "c79421a915810fe5efbb56f8a2c1353f5514b589e0e3dba472cc26eaad898f37",
+      "output_sha256": "3fe8a6b0f0132e687cfec089e3d8c44571fca3eca6670f73903524e26f1d8547",
       "path": "ui/source-map-tool.css",
-      "source_sha256": "c79421a915810fe5efbb56f8a2c1353f5514b589e0e3dba472cc26eaad898f37"
+      "source_sha256": "3fe8a6b0f0132e687cfec089e3d8c44571fca3eca6670f73903524e26f1d8547"
     },
     {
-      "bytes": 106803,
+      "bytes": 114532,
       "mode": "100644",
-      "output_sha256": "06f52e8bd7958c03a9e6e9465734cfe53317163609ba4d32eb425bc7e0f1b4da",
+      "output_sha256": "110849f5504dd7287a793f998e9a92dbb95e2421aa456c3619ddf3d46d7c5b76",
       "path": "ui/source-map-tool.js",
-      "source_sha256": "06f52e8bd7958c03a9e6e9465734cfe53317163609ba4d32eb425bc7e0f1b4da"
+      "source_sha256": "110849f5504dd7287a793f998e9a92dbb95e2421aa456c3619ddf3d46d7c5b76"
     },
     {
-      "bytes": 10219,
+      "bytes": 12727,
       "mode": "100644",
-      "output_sha256": "bc7fb626da2bbbd0f9cb1b3fe1cff19902c7a28c1f5e8309e6066c56c61cbb51",
+      "output_sha256": "3075a2b4f3afb3adf9ced3c8fd7e34989b71f3639e45fa8cb1adfb2e80027740",
       "path": "ui/source-map-viewer.css",
-      "source_sha256": "bc7fb626da2bbbd0f9cb1b3fe1cff19902c7a28c1f5e8309e6066c56c61cbb51"
+      "source_sha256": "3075a2b4f3afb3adf9ced3c8fd7e34989b71f3639e45fa8cb1adfb2e80027740"
     },
     {
       "bytes": 17613,
@@ -5923,11 +5937,11 @@
       "source_sha256": "876fd41fd9ac383b87c3c64ff47119909f25a23f725f0fce476d179363b22e82"
     },
     {
-      "bytes": 5339193,
+      "bytes": 5343860,
       "mode": "100644",
-      "output_sha256": "3465d9eab7e75db63d1f85524e2a718521c0b0dadf44c8e294b6f64de49fa3d1",
+      "output_sha256": "0751db2666a07eeefd700c82cfecf4796022eae3e6f29495173a61a320dd49c0",
       "path": "ui/vendor/gitdiagram/source-map-viewer.js",
-      "source_sha256": "3465d9eab7e75db63d1f85524e2a718521c0b0dadf44c8e294b6f64de49fa3d1"
+      "source_sha256": "0751db2666a07eeefd700c82cfecf4796022eae3e6f29495173a61a320dd49c0"
     },
     {
       "bytes": 1757,
@@ -6015,7 +6029,7 @@
     },
     {
       "bytes": 28181,
-      "output_sha256": "156ec78e6943cd22eb70325cd84507a275d63bf6fa2a38d2c4a6d3d59f106a55",
+      "output_sha256": "3011fbee1cbefd817555bf0ba1a0d951439a32fc523a61dbfb7090fe6aec1715",
       "path": "docs/ANISGUARD_MASTER_TODO.md"
     },
     {
@@ -6385,7 +6399,7 @@
   "privacy_boundary": "local candidate only; no independent credential or comprehensive PII clearance",
   "redaction_map_sha256": "d95de5f497891a352b5c841bc3b5e5323c898ff11bf8f246a575457a1a4c2f55",
   "schema_version": 1,
-  "source_commit": "113d6d95954eef197a4da35701ef2cc753147467",
+  "source_commit": "9fdaaea8ac2c56fdc285070dfdc14371909683b0",
   "source_state": "tracked_worktree_overlay_plus_exact_untracked_includes",
   "transformations": [
     {
