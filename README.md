@@ -3,11 +3,65 @@
 [![AnisGuard CI](https://github.com/PatonDynamics/AnisGuard/actions/workflows/ci.yml/badge.svg)](https://github.com/PatonDynamics/AnisGuard/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-AnisGuard is a local-first memory, code search, and safety-guardrail layer for AI coding assistants. It searches the repository you choose and hands your coding tool the relevant code, past decisions, and causal history — so you do not have to re-explain your codebase every session or lose context across compactions.
+**Adaptive learning and persistent memory for AI-assisted development.**
 
-**Privacy for local indexing and recall:** Nothing leaves your machine for indexing, memory, or search; the local dashboard binds strictly to loopback (`127.0.0.1`).
+AnisGuard works alongside your AI coding assistant to maintain project knowledge, learn from your workflow and retrieve relevant information across sessions.
 
-> **New here?** Start with [Quick Start](#quick-start) below, or read the [Plain-English Architecture Guide](docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md).
+It connects your code, development history and previous decisions, helping your AI understand what you're building, why decisions were made and which approaches have already been explored.
+
+As you work, AnisGuard adapts how it searches, prioritises and delivers information without requiring additional AI model training.
+
+## What AnisGuard does
+
+| Feature | What it means for you |
+|---|---|
+| **Persistent memory** | Retains project knowledge, decisions and development history across sessions. |
+| **Adaptive learning** | Learns from your development activity to refine future searches. |
+| **Intelligent code search** | Finds relevant code, dependencies and related files. |
+| **Context management** | Controls how much information is retrieved for each task. |
+| **Historical recall** | Recovers previous approaches, reasoning and rejected solutions. |
+| **Project isolation** | Keeps individual projects separate unless you choose to connect them. |
+| **Reversible learning** | Allows you to inspect and reverse learned adjustments. |
+| **Safety controls** | Lets you preview, approve and reverse supported configuration changes. |
+
+## How it works
+
+1. **Connect** — Select your project and connect a compatible AI coding assistant.
+2. **Index** — AnisGuard maps your codebase and organises existing project knowledge.
+3. **Learn** — It observes development activity and builds associations between related files.
+4. **Retrieve** — It supplies relevant code and historical information according to your configured limits.
+5. **Adapt** — It updates retrieval behaviour as your project develops.
+
+## Under the hood
+
+AnisGuard combines several computational systems into a single local engine.
+
+- **Native C++17 engine** for code indexing, search and retrieval.
+- **Probabilistic circuit compiler** for predicting which information sources a task may require.
+- **Online learning-to-rank (PDGD)** for adapting search relevance.
+- **HeLa associative memory** for learning relationships between files.
+- **Graph-based analysis** for understanding code structure and dependencies.
+- **Adaptive context allocation** for managing the amount of information returned.
+- **Tiered memory storage** for permanent knowledge, recent activity and archived history.
+
+Local indexing and retrieval require no additional language model calls, dedicated GPU, Docker installation or external vector database.
+
+## Privacy and control
+
+AnisGuard performs indexing, memory management, learning and code searches locally on your computer. The dashboard runs on your machine at `127.0.0.1`.
+
+You choose which projects it can access, how deeply it searches and how much information it retrieves.
+
+Your connected AI assistant remains responsible for any information it sends to its own model provider.
+
+## Getting started
+
+- [Linux installation](docs/LINUX_INSTALL_GUIDE.md) · [Windows installation](docs/WINDOWS_INSTALL_GUIDE.md) · [Quick Start](#quick-start)
+- [Client compatibility](#client-compatibility) · [Connecting your AI assistant](docs/ANISGUARD_CLIENT_HOST_BINDING.md)
+- [Architecture and algorithms](ARCHITECTURE.md) · [Plain-English guide](docs/ANISGUARD_PLAIN_ENGLISH_GUIDE.md)
+- [Capabilities](docs/ANISGUARD_CAPABILITIES.md) · [Benchmarks](BENCHMARKS.md)
+
+**Developed by Paton Dynamics · Apache 2.0 Licence**
 
 ---
 

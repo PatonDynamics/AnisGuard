@@ -1,6 +1,8 @@
 # About AnisGuard
 
-AnisGuard helps AI coding assistants find the right files, past decisions, and causal history inside your repository. Ask something like *"Why did we rule out the previous retry design?"* and your tool receives bounded, verifiable excerpts directly from your local code and project memory — without sending your source tree to an external indexing service.
+AnisGuard is a local-first adaptive learning engine for AI coding assistants. It combines persistent project memory, intelligent code search and context management to connect your code, decisions and development history across sessions.
+
+Ask something like *"Why did we rule out the previous retry design?"* and your tool receives bounded, verifiable excerpts directly from your local code and project memory — without sending your source tree to an external indexing service.
 
 ## Core Architecture
 
