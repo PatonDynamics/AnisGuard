@@ -14,8 +14,9 @@ Runs only on Windows. Every server test receives a newly created temporary
 profile, state directory, workspace, port, and MCP index. It does not install
 AnisGuard, create shortcuts, start a browser, write the real profile, or claim
 that an IDE loaded AnisGuard. Pass -PackagePath to exercise an extracted ZIP as
-well as the source tree. Pass -RequireNativeMcp in CI/release acceptance to
-make a missing or failing gem-core.exe probe fatal.
+well as the source tree. The HTTP and MCP checks both require the engine.
+Pass -NativeBinaryPath to use gem-core.exe from an extracted Windows candidate.
+Pass -RequireNativeMcp in CI/release acceptance to make a missing MCP probe fatal.
 #>
 
 $ErrorActionPreference = "Stop"
@@ -509,24 +510,34 @@ public static class AnisGuardTestLongPath {
 }
 
 $sourceRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
+$sourceNativeTarget = Join-Path $sourceRoot "gem-core.exe"
+$resolvedNative = if ([string]::IsNullOrWhiteSpace($NativeBinaryPath)) {
+    $sourceNativeTarget
+} else {
+    [IO.Path]::GetFullPath($NativeBinaryPath)
+}
+if (-not (Test-Path -LiteralPath $resolvedNative -PathType Leaf)) {
+    throw "The Windows contract requires gem-core.exe for its dashboard and MCP checks. Missing file: $resolvedNative. Extract the Windows candidate ZIP and pass -NativeBinaryPath with the full path to its gem-core.exe."
+}
+if ((Test-Path -LiteralPath $sourceNativeTarget -PathType Leaf) -and
+    (Get-AnisGuardTestHash $sourceNativeTarget) -cne (Get-AnisGuardTestHash $resolvedNative)) {
+    throw "The source checkout already has a different gem-core.exe at $sourceNativeTarget. Use a clean checkout to qualify the candidate with -NativeBinaryPath."
+}
+
 $testRoot = Join-Path (Resolve-AnisGuardLongTempPath) ("anisguard-windows-contract-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $testRoot | Out-Null
 
 $stagedSourceNative = $null
 try {
-    $sourceNativeTarget = Join-Path $sourceRoot "gem-core.exe"
-    if (-not [string]::IsNullOrWhiteSpace($NativeBinaryPath) -and -not (Test-Path -LiteralPath $sourceNativeTarget)) {
-        $resolvedNative = [IO.Path]::GetFullPath($NativeBinaryPath)
-        if (Test-Path -LiteralPath $resolvedNative -PathType Leaf) {
-            Copy-Item -LiteralPath $resolvedNative -Destination $sourceNativeTarget -Force
-            $stagedSourceNative = $sourceNativeTarget
-        }
+    if (-not (Test-Path -LiteralPath $sourceNativeTarget -PathType Leaf)) {
+        [IO.File]::Copy($resolvedNative, $sourceNativeTarget, $false)
+        $stagedSourceNative = $sourceNativeTarget
     }
     $results = [ordered]@{
         schema = 1
         platform = "windows_native"
         source_server = Test-AnisGuardPowerShellServer $sourceRoot $testRoot "source"
-        source_native_mcp = Test-AnisGuardNativeMcp $sourceRoot $testRoot "source" $NativeBinaryPath
+        source_native_mcp = Test-AnisGuardNativeMcp $sourceRoot $testRoot "source" $resolvedNative
         client_loaded = "not_tested_requires_fresh_client"
         behavior_accepted = "not_tested_requires_user_visible_task"
     }

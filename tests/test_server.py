@@ -51,11 +51,14 @@ def test_strip_comments_no_comments():
 
 def test_update_check_honors_isolated_anisguard_user_home(monkeypatch, tmp_path):
     isolated_home = tmp_path / "isolated-home"
+    isolated_state = tmp_path / "isolated-state"
     monkeypatch.setenv("ANISGUARD_USER_HOME", str(isolated_home))
+    monkeypatch.setenv("ANISGUARD_STATE_DIR", str(isolated_state))
 
     srv._run_update_check_in_background()
 
-    status_path = isolated_home / ".gemini" / "config" / "update_status.json"
+    assert not (isolated_home / ".gemini").exists()
+    status_path = isolated_state / "update_status.json"
     assert json.loads(status_path.read_text(encoding="utf-8")) == {
         "status": "up_to_date",
         "warnings": [],
