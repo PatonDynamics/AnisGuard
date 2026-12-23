@@ -165,6 +165,7 @@ COMMON_FILES = (
     "anisguard/controller/context_controller_circuit.py",
     "anisguard/core/nuance_harvest.py",
     "anisguard/core/skill_vault.py",
+    "anisguard/core/model_context.py",
     "anisguard/core/token_budget.py",
     "anisguard/core/turn_router.py",
     "unified_learning.py",

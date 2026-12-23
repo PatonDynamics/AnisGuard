@@ -60,7 +60,10 @@ class Harness:
         for path in (self.runtime, self.repo, self.home, self.bin):
             path.mkdir(parents=True)
         (self.repo / ".git").mkdir()
-        names = set(scheduler.SOURCE_NAMES) | {"Remove-Shield.sh"}
+        names = set(scheduler.SOURCE_NAMES) | {
+            "Remove-Shield.sh",
+            "anisguard/platform/hook_harnesses.py",
+        }
         for name in names:
             source = ROOT / name
             if source.is_file() and name != "gem-core":

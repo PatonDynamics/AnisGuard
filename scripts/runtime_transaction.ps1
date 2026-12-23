@@ -3,7 +3,7 @@
 . (Join-Path $PSScriptRoot 'deployment_transaction.ps1') -LibraryOnly
 $recoveryName = '.anisguard-runtime-recovery'
 $receiptOperation = 'runtime_client_files_powershell'
-$projectFiles = @('.agents/mcp_config.json', '.codex/config.toml')
+$projectFiles = @('.agents/mcp_config.json', '.codex/config.toml', '.mcp.json')
 $globalFiles = @()
 
 function Get-SourceIdentity {
@@ -47,7 +47,13 @@ function New-RuntimeEntry([string]$Repo, [string]$Client, $Resolved, [string]$Gl
         $property = $data.PSObject.Properties['mcpServers']
         if ($property) { $servers=$property.Value } else { $servers=[pscustomobject]@{}; $data | Add-Member NoteProperty mcpServers $servers }
         if (-not (Test-AnisGuardJsonObject $servers)) { throw 'mcpServers must contain an object.' }
-        $servers | Add-Member NoteProperty 'anisguard-memory' (Get-AnisGuardAntigravityPayload $Repo $Resolved.command $GlobalRoot $mode) -Force
+        if ($Client -eq 'claude') {
+            $existing = $servers.PSObject.Properties['anisguard-memory']
+            if ($existing -and -not (Test-AnisGuardClaudeServer $existing.Value $Repo)) { throw 'Unmanaged anisguard-memory entry requires manual review.' }
+            $payload = Get-AnisGuardClaudePayload $Repo $Resolved.command $GlobalRoot $mode
+            if ($existing) { $payload = Merge-AnisGuardClaudeServer $existing.Value $payload }
+        } else { $payload = Get-AnisGuardAntigravityPayload $Repo $Resolved.command $GlobalRoot $mode }
+        $servers | Add-Member NoteProperty 'anisguard-memory' $payload -Force
         $updated = (ConvertTo-Json $data -Depth 100 -WarningAction Stop) + "`n"
     }
     $after = $utf8.GetBytes($updated)
@@ -88,6 +94,8 @@ function Invoke-ReviewedRuntime($Params, [string]$Operation, $Repos, $Clients, $
             $result = Get-PublicPreview $plan
             $result.recovery_scope = 'Selected client configuration files only. No global client settings or running processes are changed.'
             $result.followups = @{running_client_verified=$false}
+            # The Claude Code hooks need Linux; this server connects memory only.
+            if (@($plan.clients) -contains 'claude') { $result.followups.claude_code_hooks = 'memory_server_only' }
             $result.clients = $plan.clients
         } else {
             $result = [ordered]@{success=$true;receipt_dir=(Apply-DeploymentPlan $plan $Params.preview_id);files_applied=$true;restart_required=$true}

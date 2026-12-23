@@ -16,7 +16,8 @@ jobs:
   full-stack-contract:
     name: Non-publishing full-stack contract
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Scheduled and manual runs repeat the Python tests to measure coverage.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 150 || 90 }}
 
     steps:
       - name: Checkout source
@@ -89,7 +90,10 @@ jobs:
 
       - name: Scheduled non-publishing package contract
         if: github.event_name == 'schedule'
-        run: PYTHON=python bash scripts/ci.sh release
+        run: |
+          # The Python step staged the Linux engine; the Windows package needs its own.
+          make build-windows
+          PYTHON=python bash scripts/ci.sh release
 
       - name: Confirm release remains manual
         run: |

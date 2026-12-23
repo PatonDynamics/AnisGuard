@@ -444,9 +444,9 @@ Bind the selected repository to the actual client configuration the host consume
 - User control: preview, apply, reverse per client and repository
 - Default: no host mutation without apply
 - Scope: selected repository and client profile
-- Supported clients: `Antigravity`, `Codex`
+- Supported clients: `Antigravity`, `Codex`, `Claude Code`
 - Evidence: None recorded
-- Known gaps: GUI uses project adapter rather than host binding; dynamic repository switching; managed Claude and Cursor adapters; VS Code remains project-binding only
+- Known gaps: GUI uses project adapter rather than host binding; dynamic repository switching; managed Cursor adapter; VS Code remains project-binding only; Claude Code hooks need Linux
 - Tasks: `T501`, `T503`, `T504`, `T502`, `T707`, `T709`, `T710`
 
 | Surface | State |

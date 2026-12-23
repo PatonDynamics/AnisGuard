@@ -146,10 +146,18 @@ _BRIEF_RE = re.compile(
 
 _NEGATED_CLAUSE_RE = re.compile(
     r"(?i)\b(?:do\s+not|don'?t|never|without|avoid|leave|ignore|exclude)\s+"
-    r"(?:touch(?:ing)?|edit(?:ing)?|modify(?:ing)?|chang(?:e|ing)|"
+    r"(?P<verb>(?:touch(?:ing)?|edit(?:ing)?|modify(?:ing)?|chang(?:e|ing)|"
     r"delet(?:e|ing)|updat(?:e|ing)|mix(?:ing)?|break(?:ing)?|refactor(?:ing)?|"
-    r"pollut(?:e|ing)|includ(?:e|ing))?\s*"
-    r"([`'\"]?[A-Za-z0-9_./:-]{2,64}[`'\"]?(?:\s+(?:or|and)\s+[`'\"]?[A-Za-z0-9_./:-]{2,64}[`'\"]?)?)"
+    r"pollut(?:e|ing)|includ(?:e|ing))\b\s*)?"
+    r"(?P<determiner>(?:the|my|our|your|any|this|that|these|those)\s+)?"
+    r"(?P<targets>[`'\"]?[A-Za-z0-9_./:-]{2,64}[`'\"]?"
+    r"(?:\s+(?:or|and)\s+(?!(?:do|don'?t|never|without|avoid|leave|ignore|exclude)\b)"
+    r"[`'\"]?[A-Za-z0-9_./:-]{2,64}[`'\"]?)?)"
+    r"(?P<folder>\s+(?:folder|directory)\b)?"
+)
+_NAMED_FILE_RE = re.compile(
+    r"^`[^`]+`$|[/\\_]|[a-z][A-Z]|^\.[A-Za-z][\w-]+$|\w\.(?:py|tsx?|jsx?|[cm]js|cc?|h|"
+    r"[ch]pp|rs|go|java|cs|json|ya?ml|toml|md|txt|sh|ps1|css|html|sql|desktop)$"
 )
 
 _INVARIANT_LINE_RE = re.compile(
@@ -410,16 +418,32 @@ def _clean_target_token(raw: str) -> str:
     return cleaned
 
 
+def _negated_target(raw: str, clause: re.Match[str]) -> str:
+    """Return a protected target, or "" when the words are ordinary prose.
+
+    "Don't" usually negates a thought ("I don't think", "I don't know why X
+    fails"), so a plain word counts only after a verb such as "touch" or "edit".
+    Otherwise the target must look like a file, path or identifier.
+    """
+    token = _clean_target_token(raw)
+    if not token or _NAMED_FILE_RE.search(raw.strip().rstrip(".,;:!?")):
+        return token
+    if not clause["verb"] or not re.fullmatch(r"[\w-]+", token):
+        return ""
+    if clause["folder"]:
+        return f"{token}/"
+    return "" if clause["determiner"] else token
+
+
 def _extract_negated_targets(prompt: str) -> tuple[list[str], str]:
     targets: list[str] = []
     seen: set[str] = set()
     spans: list[tuple[int, int]] = []
     for match in _NEGATED_CLAUSE_RE.finditer(prompt):
-        raw_chunk = match.group(1) or ""
-        parts = re.split(r"\s+(?:and|or)\s+", raw_chunk, flags=re.IGNORECASE)
+        parts = re.split(r"\s+(?:and|or)\s+", match["targets"], flags=re.IGNORECASE)
         matched_any = False
         for part in parts:
-            tok = _clean_target_token(part)
+            tok = _negated_target(part, match)
             if not tok:
                 continue
             matched_any = True

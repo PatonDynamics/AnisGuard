@@ -34,7 +34,6 @@ extend-exclude = [
     "drafts",
     "test-results",
     ".handoffs",
-    ".plebalt",
     "anisguard_contract.py",
 ]
 
@@ -46,7 +45,7 @@ ignore = ["E501"]
 addopts = "--import-mode=importlib"
 pythonpath = ["."]
 testpaths = ["tests"]
-norecursedirs = [".git", ".agents", ".codex", ".venv", "venv", "node_modules", "logs", "drafts", "release-bundle", "build", "dist", "test-results", ".handoffs", ".plebalt"]
+norecursedirs = [".git", ".agents", ".codex", ".venv", "venv", "node_modules", "logs", "drafts", "release-bundle", "build", "dist", "test-results", ".handoffs"]
 
 [tool.mypy]
 python_version = "3.11"

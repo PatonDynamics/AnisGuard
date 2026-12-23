@@ -38,6 +38,33 @@ HARNESS_ALIASES: dict[str, str] = {
 }
 _CAPTURE_ONLY_FALLBACK_HOSTS: tuple[str, ...] = ("generic", "vscode")
 
+CLAUDE_INDEX = "anisguard-claude-index.bin"
+# A capture script that handles Claude Code's checkpoint requests and compaction
+# notes contains this name. Older scripts accept the host but do neither.
+CLAUDE_CAPTURE = "claude-checkpoints-v1"
+_CLAUDE_SUFFIX = " || exit 1"
+# The arguments AnisGuard writes after the Python program, and whether options may
+# follow: activity capture, a sealed startup hook, and a source-tree startup hook.
+_CLAUDE_COMMANDS: tuple[tuple[str, tuple[str, ...], bool], ...] = (
+    (
+        "hook_capture.py",
+        ("<script>", "--event", "<event>", "--host", "claude_code", "--repo", "<repo>"),
+        False,
+    ),
+    (
+        "ordinary_chat_context.py",
+        ("-I", "-S", "-B", "-c", "<launcher>", "<script>", "<script hash>")
+        + ("<verifier>", "<verifier hash>", "claude_code", "<repo>", "<runtime>"),
+        True,
+    ),
+    (
+        "ordinary_chat_context.py",
+        ("-B", "<script>", "claude_code", "--repo", "<repo>", "--runtime", "<runtime>"),
+        True,
+    ),
+)
+_ENGINE_FILES = ("gem-core", "gem-core.exe", "gem-core.cpp")
+
 
 @dataclass(frozen=True)
 class HarnessSpec:
@@ -98,18 +125,19 @@ HOOK_HARNESSES: dict[str, HarnessSpec] = {
     "claude_code": HarnessSpec(
         harness_id="claude_code",
         display_name="Claude Code",
-        workspace_config_relpath=".claude/settings.json",
+        # Commands hold this computer's paths, so they belong in the local file.
+        workspace_config_relpath=".claude/settings.local.json",
         user_config_relpath=".claude/settings.json",
         config_format="json",
         hook_schema_style="nested_hooks_object",
-        startup_events=("UserPromptSubmit",),
+        startup_events=("UserPromptSubmit", "SessionStart"),
         capture_events=("PostToolUse", "PreCompact", "Stop"),
         output_channel="hookSpecificOutput",
         supports_pre_invocation_dedup=False,
         supports_post_compaction_reset=True,
-        supports_reviewed_launcher=False,
+        supports_reviewed_launcher=True,
         maturity="experimental",
-        tool_matcher="Read|Edit|Write|MultiEdit|Bash",
+        tool_matcher="Read|Edit|Write|MultiEdit|NotebookEdit|Bash",
     ),
     "cursor": HarnessSpec(
         harness_id="cursor",
@@ -437,6 +465,150 @@ def _render_antigravity_grouped(
     }
 
 
+def _claude_command(command: str) -> str:
+    """Keep a missing script from blocking the owner.
+
+    Claude Code treats exit code 2 as "block this prompt", and Python exits with
+    2 when a script file is gone. Exit code 1 is reported without blocking.
+    """
+    return f"{command}{_CLAUDE_SUFFIX}"
+
+
+def _split_claude_command(hook: Any) -> tuple[dict[str, str], list[str]]:
+    """Split one hook into its leading environment and its arguments."""
+    command = hook.get("command") if isinstance(hook, dict) else None
+    if not isinstance(command, str) or not command.endswith(_CLAUDE_SUFFIX):
+        return {}, []
+    try:
+        words = shlex.split(command.removesuffix(_CLAUDE_SUFFIX))
+    except ValueError:
+        # silent-fallback-allow: an owner's hook may use shell syntax that has
+        # no plain word list; it is then simply not one of ours.
+        return {}, []
+    environment: dict[str, str] = {}
+    if words[:1] == ["env"]:
+        words = words[1:]
+        while words and re.match(r"[A-Z][A-Z0-9_]*=", words[0]):
+            name, _, value = words.pop(0).partition("=")
+            environment[name] = value
+    return environment, words
+
+
+def _claude_hook_target(words: list[str]) -> tuple[str, str]:
+    """Return the script and repository named by a command AnisGuard wrote."""
+    program = re.split(r"[/\\]", words[0])[-1] if words else ""
+    if not re.fullmatch(r"python[\d.]*(?:\.exe)?", program):
+        return "", ""
+    arguments = words[1:]
+    for name, shape, options_follow in _CLAUDE_COMMANDS:
+        found = dict(zip(shape, arguments, strict=False))
+        fits = len(arguments) == len(shape) or (
+            options_follow and len(arguments) > len(shape)
+        )
+        if (
+            fits
+            and all(
+                k == v for k, v in zip(shape, arguments, strict=False) if k[0] != "<"
+            )
+            and Path(found["<script>"]).name == name
+        ):
+            return found["<script>"], found["<repo>"]
+    return "", ""
+
+
+def is_managed_claude_hook(hook: Any, repo: str | Path) -> bool:
+    """Recognise only a command AnisGuard wrote for this repository.
+
+    The whole command must have a shape AnisGuard writes, name this repository
+    and use a script inside an AnisGuard installation. A release that has since
+    been deleted still counts, because its hooks can no longer do anything.
+    """
+    script, bound = _claude_hook_target(_split_claude_command(hook)[1])
+    if not script or Path(bound) != Path(repo):
+        return False
+    folder = Path(script).parent
+    installation = folder.parent
+    return folder.name == "scripts" and (
+        not installation.exists()
+        or any((installation / name).is_file() for name in _ENGINE_FILES)
+    )
+
+
+def _managed_claude_hooks(settings: dict[str, Any], repo: str | Path) -> list[Any]:
+    """Return AnisGuard's own hooks from a settings file of any shape."""
+    hooks = settings.get("hooks")
+    found = []
+    for groups in hooks.values() if isinstance(hooks, dict) else ():
+        for group in groups if isinstance(groups, list) else ():
+            entries = group.get("hooks") if isinstance(group, dict) else None
+            for hook in entries if isinstance(entries, list) else ():
+                if is_managed_claude_hook(hook, repo):
+                    found.append(hook)
+    return found
+
+
+def has_managed_claude_hooks(settings: dict[str, Any], repo: str | Path) -> bool:
+    """Report whether AnisGuard has any hook in this settings file."""
+    return bool(_managed_claude_hooks(settings, repo))
+
+
+def claude_hook_environment(
+    settings: dict[str, Any], repo: str | Path
+) -> dict[str, str]:
+    """Return the environment set by AnisGuard's own startup hook, if any."""
+    environments = (
+        _split_claude_command(hook)[0] for hook in _managed_claude_hooks(settings, repo)
+    )
+    return next((values for values in environments if values), {})
+
+
+def is_managed_claude_server(entry: Any, repo: str | Path) -> bool:
+    """Recognise only a server entry AnisGuard wrote for this repository."""
+    env = entry.get("env") if isinstance(entry, dict) else None
+    if not isinstance(env, dict) or entry.get("args") != ["mcp"]:
+        return False
+    command = Path(str(entry.get("command", "")))
+    index = re.split(r"[/\\]", str(env.get("GEM_CORE_INDEX_PATH", "")))[-1]
+    return (
+        command.name in ("gem-core", "gem-core.exe")
+        and env.get("ANISGUARD_RUNTIME_ROOT") == str(command.parent)
+        and env.get("ANISGUARD_REPO_ROOT") == str(repo)
+        and index == CLAUDE_INDEX
+    )
+
+
+def merge_claude_hooks(
+    settings: dict[str, Any], rendered: dict[str, Any], repo: str | Path
+) -> dict[str, Any]:
+    """Replace AnisGuard's Claude Code hooks and keep every other setting."""
+    existing = settings.get("hooks", {})
+    if not isinstance(existing, dict) or not all(
+        isinstance(groups, list) for groups in existing.values()
+    ):
+        raise ValueError("Claude Code hooks must be an object of lists")
+    hooks: dict[str, Any] = {}
+    for event, groups in existing.items():
+        kept = []
+        for group in groups:
+            entries = group.get("hooks") if isinstance(group, dict) else None
+            if not isinstance(entries, list) or not any(
+                is_managed_claude_hook(entry, repo) for entry in entries
+            ):
+                kept.append(copy.deepcopy(group))
+                continue
+            others = [e for e in entries if not is_managed_claude_hook(e, repo)]
+            if others:
+                kept.append({**group, "hooks": copy.deepcopy(others)})
+        if kept:
+            hooks[event] = kept
+    for event, groups in rendered.get("hooks", {}).items():
+        hooks[event] = [*hooks.get(event, []), *copy.deepcopy(groups)]
+    merged = {**settings, "hooks": hooks}
+    if not hooks:
+        del merged["hooks"]
+    return merged
+
+
 def _render_nested_hooks(
     spec: HarnessSpec,
     repo_path: Path,
@@ -453,6 +625,8 @@ def _render_nested_hooks(
         }
         if spec.harness_id == "codex":
             hook_item["additionalContextLimit"] = 0
+        if spec.harness_id == "claude_code":
+            hook_item["command"] = _claude_command(startup_command)
         hooks[ev] = [{"hooks": [hook_item]}]
     for ev in spec.capture_events:
         cap_ev = _canonical_capture_event(ev)
@@ -473,6 +647,9 @@ def _render_nested_hooks(
         }
         if cap_ev == "PostToolUse":
             entry["matcher"] = spec.tool_matcher
+        if spec.harness_id == "claude_code":
+            capture = entry["hooks"][0]
+            capture["command"] = _claude_command(capture["command"])
         hooks[ev] = [entry]
     return {"hooks": hooks}
 

@@ -1047,7 +1047,9 @@ def test_archive_hot_window_authenticates_before_replaying_and_never_writes_read
     for value in (
         b"Please preserve continuity",
         b"hunter2",
-        "π".encode(),
+        # With its spaces, as in the source. The symbol's two bytes alone appear by
+        # chance in about one encrypted file in 23.
+        " π ".encode(),
         query.encode(),
     ):
         assert value not in encrypted

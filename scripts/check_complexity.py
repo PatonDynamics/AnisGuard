@@ -34,7 +34,6 @@ EXCLUDED_PARTS = {
     "drafts",
     "test-results",
     ".handoffs",
-    ".plebalt",
 }
 
 

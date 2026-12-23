@@ -29,6 +29,16 @@ if not exist "%~dp0ui\index.html" (
     exit /b 1
 )
 
+:: The installer also creates shortcuts. Portable launches leave them alone by default.
+if /I "%~1"=="--create-shortcuts" (
+    powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0Create-Desktop-Shortcuts.ps1"
+    if errorlevel 1 (
+        echo [ERROR] Could not create AnisGuard shortcuts. See the error above.
+        pause
+        exit /b 1
+    )
+)
+
 :: --- PYTHON PATH (best experience, optional) ---------------------------------
 :: Skip the 0-byte Windows 11 Microsoft Store python.exe alias under WindowsApps.
 set "PYTHON_EXE="
@@ -65,9 +75,6 @@ echo.
 
 :: server.ps1 reuses only a verified backend from this runtime root. Do not kill
 :: every PowerShell process: it can terminate unrelated user work.
-
-:: --- AUTOMATIC DESKTOP & START MENU SHORTCUT CREATION --------------------
-powershell -ExecutionPolicy Bypass -NoProfile -File "%~dp0Create-Desktop-Shortcuts.ps1" >nul 2>&1
 
 :: Open the server in its OWN named window.
 :: Using a separate window means:

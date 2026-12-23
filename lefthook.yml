@@ -13,14 +13,14 @@ pre-commit:
         fi
     gitleaks-staged:
       run: |
-        GITLEAKS_BIN="$(command -v gitleaks || echo "$HOME/dev-harness/bin/gitleaks")"
+        GITLEAKS_BIN="$(command -v gitleaks || echo "$HOME/.local/bin/gitleaks")"
         if [ -x "$GITLEAKS_BIN" ]; then
           "$GITLEAKS_BIN" protect --staged --no-banner
         fi
     ast-grep-guards:
       glob: "*.py"
       run: |
-        SG_BIN="$(command -v ast-grep || echo "$HOME/dev-harness/bin/ast-grep")"
+        SG_BIN="$(command -v ast-grep || echo "$HOME/.local/bin/ast-grep")"
         if [ -x "$SG_BIN" ]; then
           "$SG_BIN" scan --rule rules/anti-amputation.yml {staged_files}
         fi

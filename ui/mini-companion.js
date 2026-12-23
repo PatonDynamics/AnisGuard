@@ -5,7 +5,7 @@ const STATUS = {
   context_ready: "Context ready",
   context_unavailable: "Context unavailable",
 };
-const CLIENTS = ["codex", "antigravity"];
+const CLIENTS = ["codex", "antigravity", "claude_code"];
 const ORIGIN = window.location.origin;
 const MESSAGE = "anisguard:mini-companion";
 
@@ -44,6 +44,12 @@ function createCompanion(root, options) {
           <div class="mini-companion-reading"><strong>Antigravity</strong><span class="mini-companion-state"></span></div>
           <div class="mini-companion-measurement" hidden>
             <span></span><meter min="0" aria-label="Antigravity conversation evidence bytes"></meter>
+          </div>
+        </div>
+        <div class="mini-companion-row" data-client="claude_code">
+          <div class="mini-companion-reading"><strong>Claude Code</strong><span class="mini-companion-state"></span></div>
+          <div class="mini-companion-measurement" hidden>
+            <span></span><meter min="0" aria-label="Claude Code conversation evidence bytes"></meter>
           </div>
         </div>
       </div>

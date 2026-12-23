@@ -88,6 +88,22 @@ test("client review refuses drift and restores exact prior files", async ({
     const original = '# owner settings\r\n[profile]\r\nname="keep"\r\n';
     fs.mkdirSync(path.dirname(config), { recursive: true });
     fs.writeFileSync(config, original);
+    // Claude Code is opt-in because it adds a file at the repository root.
+    const claude = path.join(project, ".mcp.json");
+    await expect(page.locator("#runtime-claude")).not.toBeChecked();
+    // Client choices must stay easy to hit for people with limited dexterity.
+    for (const label of await page
+      .locator(".runtime-client-options label")
+      .all())
+      expect((await label.boundingBox()).height).toBeGreaterThanOrEqual(36);
+    await page.locator("#runtime-claude").check();
+    await page.locator("#btn-runtime-preview").click();
+    await expect(page.locator("#deployment-review-content")).toContainText(
+      claude,
+    );
+    await page.locator("#deployment-review-cancel").click();
+    expect(fs.existsSync(claude)).toBe(false);
+    await page.locator("#runtime-claude").uncheck();
     await page.locator("#btn-runtime-preview").click();
     await expect(page.locator("#deployment-review-title")).toHaveText(
       "Review client connections",

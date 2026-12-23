@@ -274,7 +274,7 @@ inline bool matchHistoryCue(std::string_view lower) {
 inline bool matchGlobalCue(std::string_view lower) {
     static constexpr const char* kWords[] = {
         "global", "workstation", "machine", "fleet", "cross-repo", "super-pleb", "superpleb",
-        "plebalt", "windows", "win11", "vm", "mingw", "powershell", "plugin", "mcp_config",
+        "windows", "win11", "vm", "mingw", "powershell", "plugin", "mcp_config",
         "antigravity", "codex", "claude", "installer", "daemon"
     };
     for (const char* w : kWords) {

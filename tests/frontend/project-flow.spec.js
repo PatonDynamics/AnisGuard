@@ -628,6 +628,77 @@ test("large search is bounded, responsive list remains usable on a narrow screen
   await page.screenshot({ path: "/tmp/anisguard-flow-map-mobile.png" });
 });
 
+test("analysing a file from Spatial Clusters groups the new source scope", async ({
+  page,
+}) => {
+  const initial = { ...graph, graph_id: "b".repeat(64) };
+  const focused = {
+    ...initial,
+    graph_id: "c".repeat(64),
+    nodes: initial.nodes.filter((node) =>
+      ["front", "file-ui", "load", "render"].includes(node.id),
+    ),
+    edges: initial.edges.filter((edge) => edge.id === "call"),
+  };
+  await install(page, { graph: initial, scopes: { "ui/app.js": focused } });
+  const groupedScopes = [];
+  await page.route("http://flow.test/api/project-flow/spatial", (route) => {
+    const { dir, selection, graph_id, node_ids } = route
+      .request()
+      .postDataJSON();
+    groupedScopes.push({ selection, graph_id, node_ids });
+    return route.fulfill({
+      json: {
+        repo_scope: dir,
+        selection,
+        graph_id,
+        dimensions: 64,
+        status: "available",
+        grouped_nodes: 1,
+        clusters: [
+          {
+            id: 1,
+            label: "UI source",
+            members: [
+              {
+                node_id: node_ids[0],
+                similarity: 1,
+                sample_count: 1,
+                x: 0,
+                y: 0,
+              },
+            ],
+          },
+        ],
+        edges: [],
+      },
+    });
+  });
+  await open(page);
+  await page
+    .getByRole("button", { name: "Open Frontend", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Spatial Clusters (64-D)" }).click();
+  await page
+    .locator(".ag-source-spatial-member")
+    .filter({ hasText: "app.js" })
+    .click();
+  await page
+    .getByRole("button", { name: "Analyse this file", exact: true })
+    .click();
+
+  await expect(page.locator(".pf-build")).toContainText(
+    "Source: ui/app.js · Built",
+  );
+  await expect(page.locator(".ag-source-spatial-member")).toContainText(
+    "Frontend",
+  );
+  expect(groupedScopes).toEqual([
+    { selection: ".", graph_id: initial.graph_id, node_ids: ["file-ui"] },
+    { selection: "ui/app.js", graph_id: focused.graph_id, node_ids: ["front"] },
+  ]);
+});
+
 test("focused file analysis carries exact selection through graph and source reads, then returns to all source", async ({
   page,
 }) => {

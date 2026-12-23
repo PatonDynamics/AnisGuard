@@ -345,8 +345,8 @@
       {
         "id": "claude",
         "label": "Claude Code",
-        "advertised": false,
-        "adapter_state": "client_support_verified_anisguard_adapter_not_implemented",
+        "advertised": true,
+        "adapter_state": "managed_project_adapter",
         "configuration_paths": [
           {
             "scope": "project",
@@ -379,17 +379,18 @@
         ],
         "discovery_surfaces": [
           "claude mcp list",
-          "claude mcp get anisguard",
+          "claude mcp get anisguard-memory",
           "in-client /mcp panel"
         ],
         "process_names": [
           "claude"
         ],
-        "protocol_probe": "After a reviewed adapter exists, use claude mcp get and exact-scope native calls; do not infer protocol support from .mcp.json alone.",
-        "client_loaded_probe": "Unavailable until an AnisGuard Claude adapter is implemented and approved in a fresh trusted workspace.",
-        "behavior_acceptance_probe": "Unavailable until the adapter exists; later require one visible task, foreign-scope refusal, and restart persistence.",
+        "protocol_probe": "Run claude mcp get anisguard-memory in the repository, then make one exact-scope native call; .mcp.json alone does not prove protocol support.",
+        "client_loaded_probe": "Open a fresh Claude Code session in the repository, approve the project server, and confirm it is connected in the /mcp panel.",
+        "behavior_acceptance_probe": "Run one visible task, then verify foreign-scope refusal, the startup packet after a compaction, and restart persistence.",
         "official_sources": [
-          "https://code.claude.com/docs/en/mcp"
+          "https://code.claude.com/docs/en/mcp",
+          "https://code.claude.com/docs/en/hooks"
         ]
       },
       {
@@ -2427,12 +2428,13 @@
       "scope": "selected repository and client profile",
       "clients": [
         "Antigravity",
-        "Codex"
+        "Codex",
+        "Claude Code"
       ],
       "gaps": [
         "GUI uses project adapter rather than host binding",
         "dynamic repository switching",
-        "managed Claude and Cursor adapters; VS Code remains project-binding only"
+        "managed Cursor adapter; VS Code remains project-binding only; Claude Code hooks need Linux"
       ],
       "task_ids": [
         "T501",
@@ -4715,6 +4717,6 @@
     "kind": "developer_source",
     "owner_programme": "omitted_private",
     "acceptance_evidence": "not_distributed",
-    "source_commit": "9fdaaea8ac2c56fdc285070dfdc14371909683b0"
+    "source_commit": "da5ce215896e023b0fd63bdd9212134a09d5bf8c"
   }
 }

@@ -39,7 +39,6 @@ def test_source_scan_prunes_history_and_excludes_fixture_strings(tmp_path):
         "logs",
         "drafts",
         ".handoffs",
-        ".plebalt",
         "release-bundle",
         "test-results",
     ):

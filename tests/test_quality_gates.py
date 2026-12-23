@@ -34,7 +34,6 @@ EXCLUDED_DIRS = {
     "release-bundle",
     "test-results",
     ".handoffs",
-    ".plebalt",
 }
 
 # Only scan file types that are actually shipped/executed source.

@@ -1406,6 +1406,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const clients = [
       document.getElementById("runtime-antigravity")?.checked && "antigravity",
       document.getElementById("runtime-codex")?.checked && "codex",
+      document.getElementById("runtime-claude")?.checked && "claude",
     ].filter(Boolean);
     const repos = selectedRuntimeRepos();
     if (!clients.length || !repos.length) {
@@ -7225,7 +7226,7 @@ const infoDescriptions = {
   "Restore deployment files":
     "Undoes a previous Deploy Shield run using its saved recovery receipt. Choose a receipt from the dropdown (or paste its path), then click Review restoration to restore managed files or Review schedule restoration to revert the hourly auto-shield timer. Never deletes your own code.",
   "MCP Client Adapter":
-    "Connects AnisGuard directly to your AI apps (like Antigravity and Codex). This lets your AI use AnisGuard's memory and search tools safely without manual setup.",
+    "Connects AnisGuard directly to your AI apps (like Antigravity, Codex and Claude Code). This lets your AI use AnisGuard's memory and search tools safely without manual setup. For Claude Code it adds .mcp.json and, on Linux, hooks in .claude/settings.local.json. Both hold paths from this computer, so keep them out of Git.",
   "Antigravity CLI":
     "Optional read-only Linux helper (sandboxed with bwrap) that checks your installed agy CLI version, advertised models, and quota metadata without starting an AI chat or spending tokens.",
   "Antigravity Hook Guard":

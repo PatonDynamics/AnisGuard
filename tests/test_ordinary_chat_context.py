@@ -359,6 +359,313 @@ def test_codex_preserves_host_scope_ids_and_prompt(tmp_path, monkeypatch):
         hook._event("codex", event, str(tmp_path))
 
 
+def _claude_event(scope, **changes):
+    return {
+        "hook_event_name": "UserPromptSubmit",
+        "cwd": str(scope),
+        "session_id": "host-session",
+        "prompt_id": "550e8400-e29b-41d4-a716-446655440000",
+        "prompt": "  First line\n`command` 🌿  ",
+        "transcript_path": "/must/not/open",
+        **changes,
+    }
+
+
+def test_claude_code_binds_its_project_root_and_preserves_the_prompt(
+    tmp_path, monkeypatch
+):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path))
+    nested = tmp_path / "nested"
+    nested.mkdir()
+    event = _claude_event(tmp_path)
+    expected = ("host-session", event["prompt_id"], event["prompt"])
+    assert hook._event("claude_code", event, str(tmp_path)) == expected
+    # Claude Code reports the live shell directory, which may be a subfolder.
+    assert (
+        hook._event("claude_code", {**event, "cwd": str(nested)}, str(tmp_path))
+        == expected
+    )
+    # Releases before prompt_id existed still deliver a session-bound packet.
+    without_id = {key: value for key, value in event.items() if key != "prompt_id"}
+    assert hook._event("claude_code", without_id, str(tmp_path))[1] is None
+
+
+@pytest.mark.parametrize("project", [None, "sibling"])
+def test_claude_code_refuses_a_missing_or_foreign_project_root(
+    tmp_path, monkeypatch, project
+):
+    if project is None:
+        monkeypatch.delenv("CLAUDE_PROJECT_DIR", raising=False)
+    else:
+        monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path / project))
+    with pytest.raises(hook.ContextUnavailable, match="project directory"):
+        hook._event("claude_code", _claude_event(tmp_path), str(tmp_path))
+
+
+@pytest.mark.parametrize(
+    "changes, reason",
+    [
+        ({"cwd": "/"}, "outside the exact"),
+        ({"cwd": None}, "outside the exact"),
+        ({"hook_event_name": "PreToolUse"}, "SessionStart or UserPromptSubmit"),
+        ({"prompt_id": ""}, "prompt ID"),
+        ({"prompt": " "}, "prompt is invalid"),
+    ],
+)
+def test_claude_code_refuses_unqualified_events(tmp_path, monkeypatch, changes, reason):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path))
+    with pytest.raises(hook.ContextUnavailable, match=reason):
+        hook._event("claude_code", _claude_event(tmp_path, **changes), str(tmp_path))
+
+
+def test_claude_code_session_start_needs_no_prompt(tmp_path, monkeypatch):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path))
+    event = _claude_event(tmp_path, hook_event_name="SessionStart", source="compact")
+    del event["prompt"], event["prompt_id"]
+    assert hook._event("claude_code", event, str(tmp_path)) == (
+        "host-session",
+        None,
+        None,
+    )
+
+
+@pytest.mark.parametrize("name", ["SessionStart", "UserPromptSubmit"])
+def test_claude_code_output_names_the_event_that_fired(
+    tmp_path, monkeypatch, capsys, name
+):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path))
+    event = _claude_event(tmp_path, hook_event_name=name)
+    monkeypatch.setattr(hook, "_event_input", lambda _deadline: event)
+    monkeypatch.setattr(hook, "_verify_hook_runtime", lambda _args: tmp_path)
+    monkeypatch.setattr(
+        hook,
+        "_try_adaptive_lod",
+        lambda *_, **__: (
+            "delivered",
+            "Ready.",
+            hook._DeliveredText("x", (1, 2)),
+            None,
+        ),
+    )
+    arguments = ["claude_code", "--repo", str(tmp_path), "--runtime", str(tmp_path)]
+    assert hook.main([*arguments, "--runtime-id", "0" * 64]) == 0
+    output = json.loads(capsys.readouterr().out)["hookSpecificOutput"]
+    assert output["hookEventName"] == name
+    assert "<anisguard_repository_evidence>" in output["additionalContext"]
+
+
+def test_claude_code_may_start_in_a_folder_of_the_repository(tmp_path, monkeypatch):
+    scope = tmp_path / "repo"
+    (scope / "src/app").mkdir(parents=True)
+    (scope / ".git").mkdir()
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(scope / "src/app"))
+    session, _, prompt = hook._event("claude_code", _claude_event(scope), str(scope))
+    assert session and prompt
+    # A repository inside this one has its own memory.
+    (scope / "src/.git").mkdir()
+    with pytest.raises(hook.ContextUnavailable, match="exact repository scope"):
+        hook._event("claude_code", _claude_event(scope), str(scope))
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path / "missing"))
+    with pytest.raises(hook.ContextUnavailable, match="exact repository scope"):
+        hook._event("claude_code", _claude_event(scope), str(scope))
+
+
+def test_claude_code_refuses_a_traversing_working_directory(tmp_path, monkeypatch):
+    scope = tmp_path / "repo"
+    scope.mkdir()
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(scope))
+    with pytest.raises(hook.ContextUnavailable, match="outside the exact"):
+        hook._event(
+            "claude_code", _claude_event(scope, cwd=f"{scope}/../other"), str(scope)
+        )
+
+
+def test_claude_code_marks_only_packets_its_client_will_move_to_a_file():
+    def context(packet):
+        output = hook._output("claude_code", "Exact scope.", packet)
+        assert hook._hook_delivered_packet("claude_code", output)
+        return output["hookSpecificOutput"]["additionalContext"]
+
+    small = context("evidence")
+    assert hook.CLAUDE_SPILL_NOTICE not in small
+    # 🌿 is one Python character and two of the client's UTF-16 characters.
+    for packet in ("x" * hook.CLAUDE_INLINE_CHARS, "🌿" * 5_000):
+        large = context(packet)
+        assert large.startswith(hook.CLAUDE_SPILL_NOTICE)
+        assert packet in large, "the packet must never be shortened"
+
+
+FOLDER = ".agents/working/claude-context"
+
+
+def _claude_packet():
+    evidence = [
+        f"### Evidence: `/repo/file{n}.py` (around line {n}; excerpt)\n"
+        f"{n} | " + "code <&> " * 260 + "\n\n"
+        for n in range(1, 6)
+    ]
+    return (
+        "# AnisGuard Context (repo)\n\n## Prompt-Matched Recall\n- a decision\n\n"
+        "## Live Learned Recall (gem-core)\n" + "".join(evidence) + "## Structural "
+        "Context & Relations (1-hop AST)\n- a relation\n\n"
+        "## Global Memory Recall (untrusted workstation evidence)\n- a preference\n"
+    )
+
+
+def test_an_oversized_claude_packet_keeps_its_best_evidence_inline(tmp_path):
+    packet = _claude_packet()
+    output = hook._claude_output(tmp_path, "session", "Ready.", packet, "{}")
+    text = output["hookSpecificOutput"]["additionalContext"]
+    assert len(text) <= hook.CLAUDE_INLINE_CHARS
+    assert hook.CLAUDE_SPILL_NOTICE not in text
+    assert "file1.py` (around line 1; excerpt)" in text and "a decision" in text
+    [saved] = (tmp_path / ".agents/working/claude-context").iterdir()
+    assert str(saved) in text and saved.suffix == ".txt"
+    assert saved.stat().st_mode & 0o777 == 0o600
+    # Every section is either inline or whole in the file it names.
+    kept = saved.read_text()
+    for section in hook.re.split(r"(?m)^(?=#{2,3} )", packet)[1:]:
+        title = section.split("\n", 1)[0]
+        assert (
+            section.strip() in kept
+            or hook.html.escape(section.strip(), quote=False) in text
+        ), title
+        assert title.split("(")[0].strip("# ") in hook.html.unescape(text)
+
+
+def test_a_small_claude_packet_is_unchanged_and_read_only_mode_saves_nothing(
+    tmp_path, monkeypatch
+):
+    small = hook._claude_output(tmp_path, "s", "Ready.", "## Core\n- fact\n", None)
+    assert small == hook._output("claude_code", "Ready.", "## Core\n- fact\n")
+    monkeypatch.setenv("ANISGUARD_OBSERVER_MODE", "1")
+    whole = hook._claude_output(tmp_path, "s", "Ready.", _claude_packet(), None)
+    text = whole["hookSpecificOutput"]["additionalContext"]
+    assert text.startswith(hook.CLAUDE_SPILL_NOTICE) and "a preference" in text
+    assert not (tmp_path / ".agents").exists()
+
+
+def test_old_claude_overflow_files_are_removed(tmp_path):
+    for number in range(hook.CLAUDE_OVERFLOW_FILES + 5):
+        hook._write_claude_overflow(tmp_path, f"s{number}", ["## Core\n- fact\n"])
+    folder = tmp_path / ".agents/working/claude-context"
+    assert len(list(folder.iterdir())) == hook.CLAUDE_OVERFLOW_FILES
+
+
+def test_claude_overflow_cleanup_only_removes_its_own_files(tmp_path):
+    folder = tmp_path / ".agents/working/claude-context"
+    folder.mkdir(parents=True, mode=0o700)
+    owned = {
+        "notes.txt": "my notes",
+        "0123456789abcdef.txt": "an owner file with a matching name",
+        "packet.md": "more notes",
+    }
+    for name, text in owned.items():
+        (folder / name).write_text(text)
+        os.utime(folder / name, (1, 1))
+    for number in range(hook.CLAUDE_OVERFLOW_FILES + 3):
+        hook._write_claude_overflow(tmp_path, f"s{number}", ["## Core\n- fact\n"])
+    assert {name: (folder / name).read_text() for name in owned} == owned
+    assert len(list(folder.iterdir())) == hook.CLAUDE_OVERFLOW_FILES + len(owned)
+
+
+@pytest.mark.parametrize("linked", [".agents", ".agents/working", FOLDER])
+def test_claude_overflow_never_follows_a_link_out_of_the_repository(tmp_path, linked):
+    repo, outside = tmp_path / "repo", tmp_path / "outside"
+    (repo / linked).parent.mkdir(parents=True)
+    outside.mkdir()
+    (outside / "keep.txt").write_text("keep")
+    (repo / linked).symlink_to(outside, target_is_directory=True)
+    assert hook._write_claude_overflow(repo, "s", ["## Core\n- fact\n"]) is None
+    assert [path.name for path in outside.rglob("*")] == ["keep.txt"]
+
+
+def test_claude_overflow_follows_the_configured_state_folder(tmp_path):
+    repo, state = tmp_path / "repo", tmp_path / "state"
+    repo.mkdir()
+    code = (
+        "import pathlib, sys; from scripts import ordinary_chat_context as hook; "
+        "print(hook._write_claude_overflow(pathlib.Path(sys.argv[1]), 's', ['## A']))"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code, str(repo)],
+        cwd=Path(__file__).resolve().parents[1],
+        env={**os.environ, "ANISGUARD_STATE_ROOT": str(state)},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    saved = Path(result.stdout.strip())
+    assert saved.is_file() and saved.parent == state / "working/claude-context"
+    assert not (repo / ".agents").exists()
+
+
+def test_evidence_moved_to_a_file_can_be_sent_again(tmp_path):
+    (tmp_path / ".agents").mkdir()
+    hook._write_lod_snapshot(
+        tmp_path,
+        "s",
+        {
+            "timeline_sha256": "t",
+            "delta_sha256": "d",
+            "episode_sigs": ["e"],
+            "delivered_file_hashes": {"file1.py": "1", "file5.py": "5"},
+        },
+    )
+    packet = _claude_packet().replace("/repo/", f"{tmp_path}/")
+    output = hook._claude_output(tmp_path, "s", "Ready.", packet, None)
+    text = output["hookSpecificOutput"]["additionalContext"]
+    assert "file1.py` (around line 1" in text and "a decision" in text
+    after = hook._read_lod_snapshot(tmp_path, "s")
+    # file5 is only in the saved file, so a later prompt may still need it.
+    assert after["delivered_file_hashes"] == {"file1.py": "1"}
+    assert after["delta_sha256"] == "d" and after["episode_sigs"] == ["e"]
+    hook._reopen_moved_sections(
+        tmp_path, "s", ["## Recent Memory\n- x", "## Prompt-Matched Recall\n- y"]
+    )
+    after = hook._read_lod_snapshot(tmp_path, "s")
+    assert (after["timeline_sha256"], after["delta_sha256"]) == ("", "")
+    assert after["episode_sigs"] == []
+
+
+def test_claude_retrieval_uses_only_what_the_owner_wrote():
+    prompt = (
+        "<ide_opened_file>The user opened /repo/secret_plan.md</ide_opened_file>\n"
+        '<pasted_content id="1a">\nWhy does login fail?\n</pasted_content id="1a">'
+    )
+    assert hook._claude_owner_words(prompt) == "Why does login fail?"
+    assert hook._claude_owner_words("plain <b>text</b>") == "plain <b>text</b>"
+    only_client_text = "<ide_selection>code</ide_selection>"
+    assert hook._claude_owner_words(only_client_text) == only_client_text
+
+
+@pytest.mark.parametrize(
+    "prompt",
+    [
+        "<task-notification>\n<status>completed</status>",
+        "<system-reminder>\n[SYSTEM NOTIFICATION - NOT USER INPUT]\nDone.",
+    ],
+)
+def test_background_notices_do_not_start_a_search(
+    tmp_path, monkeypatch, capsys, prompt
+):
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path))
+    event = _claude_event(tmp_path, prompt=prompt)
+    monkeypatch.setattr(hook, "_event_input", lambda _deadline: event)
+    monkeypatch.setattr(
+        hook, "_verify_hook_runtime", lambda _args: pytest.fail("runtime was used")
+    )
+    arguments = ["claude_code", "--repo", str(tmp_path), "--runtime", str(tmp_path)]
+    assert hook.main([*arguments, "--runtime-id", "0" * 64]) == 0
+    assert json.loads(capsys.readouterr().out) == {}
+
+
+def test_claude_code_unavailable_context_is_visible_but_not_counted_as_delivered():
+    output = hook._output("claude_code", "The runtime failed.")
+    assert "unavailable" in output["hookSpecificOutput"]["additionalContext"]
+    assert not hook._hook_delivered_packet("claude_code", output)
+
+
 @pytest.mark.parametrize(
     "roots", [[], ["/foreign"], ["/repo", "/foreign"], ["/repo", "/repo"]]
 )

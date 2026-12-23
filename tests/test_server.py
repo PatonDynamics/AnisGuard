@@ -5,7 +5,6 @@ import sqlite3
 import subprocess
 import sys
 import threading
-import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -51,11 +50,14 @@ def test_strip_comments_no_comments():
 
 def test_update_check_honors_isolated_anisguard_user_home(monkeypatch, tmp_path):
     isolated_home = tmp_path / "isolated-home"
+    isolated_state = tmp_path / "isolated-state"
     monkeypatch.setenv("ANISGUARD_USER_HOME", str(isolated_home))
+    monkeypatch.setenv("ANISGUARD_STATE_DIR", str(isolated_state))
 
     srv._run_update_check_in_background()
 
-    status_path = isolated_home / ".gemini" / "config" / "update_status.json"
+    assert not (isolated_home / ".gemini").exists()
+    status_path = isolated_state / "update_status.json"
     assert json.loads(status_path.read_text(encoding="utf-8")) == {
         "status": "up_to_date",
         "warnings": [],
@@ -3693,8 +3695,7 @@ class TestDeployShieldEndToEnd:
         (project / ".agents").mkdir()
         gitignore = project / ".gitignore"
         original_gitignore = (
-            b"# Owner ignore rules\n" + b"x" * (4 * 1024 * 1024) + b"\n"
-            b"# AI Cognitive Memory Engine\n.agents/\n"
+            b"# Owner ignore rules\n\n# AI Cognitive Memory Engine\n.agents/\n"
         )
         gitignore.write_bytes(original_gitignore)
         agents = project / ".agents" / "AGENTS.md"
@@ -3705,43 +3706,12 @@ class TestDeployShieldEndToEnd:
         agents.write_bytes(original_agents)
 
         receipt_root = tmp_path / "partial-repair-receipts"
-        lock_start = tmp_path / "repair-target-lock-start"
-        lock_ready = tmp_path / "repair-target-locked"
-        holder_env = os.environ.copy()
-        holder_env["ANISGUARD_D6_LOCK_TARGET"] = str(agents)
-        holder_env["ANISGUARD_D6_LOCK_START"] = str(lock_start)
-        holder_env["ANISGUARD_D6_LOCK_READY"] = str(lock_ready)
-        holder_script = (
-            "while (-not [IO.File]::Exists($env:ANISGUARD_D6_LOCK_START)) { "
-            "Start-Sleep -Milliseconds 1 }; "
-            "$stream = [IO.File]::Open($env:ANISGUARD_D6_LOCK_TARGET, "
-            "[IO.FileMode]::Open, [IO.FileAccess]::ReadWrite, "
-            "[IO.FileShare]::None); "
-            "[IO.File]::WriteAllText($env:ANISGUARD_D6_LOCK_READY, 'locked'); "
-            "while ([Console]::ReadLine() -ne 'release') { }; $stream.Dispose()"
-        )
-        holder = subprocess.Popen(
-            ["pwsh", "-NoProfile", "-Command", holder_script],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
-            env=holder_env,
-        )
-
-        def lock_target_after_receipt():
-            deadline = time.monotonic() + 30
-            while time.monotonic() < deadline:
-                if list(receipt_root.glob("repair-*/receipt.json")):
-                    lock_start.write_text("start", encoding="utf-8")
-                    return
-                time.sleep(0.001)
-
-        receipt_watcher = threading.Thread(
-            target=lock_target_after_receipt, daemon=True
-        )
-        receipt_watcher.start()
+        # The repair can read both files and replace the first. The second one's
+        # folder refuses new files, so the repair always stops after one change.
+        agents.parent.chmod(0o555)
         try:
+            if os.access(agents.parent, os.W_OK):
+                pytest.skip("this user can still write to a read-only folder")
             result = subprocess.run(
                 [
                     "pwsh",
@@ -3761,21 +3731,8 @@ class TestDeployShieldEndToEnd:
                 timeout=60,
             )
         finally:
-            if holder.poll() is None:
-                if lock_ready.exists():
-                    try:
-                        holder.stdin.write("release\n")
-                        holder.stdin.flush()
-                        holder.wait(timeout=10)
-                    except (BrokenPipeError, subprocess.TimeoutExpired):
-                        holder.terminate()
-                        holder.wait(timeout=10)
-                else:
-                    holder.terminate()
-                    holder.wait(timeout=10)
-            receipt_watcher.join(timeout=1)
+            agents.parent.chmod(0o755)
 
-        assert lock_ready.exists(), holder.stderr.read() if holder.stderr else ""
         assert result.returncode == 2, result.stdout + result.stderr
         payload = json.loads(result.stdout)
         assert payload["success"] is False

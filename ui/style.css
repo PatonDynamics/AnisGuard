@@ -1678,8 +1678,13 @@ input[type="text"]:focus {
 .runtime-client-options label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  min-height: 36px;
   cursor: pointer;
+}
+.runtime-client-options input {
+  width: 20px;
+  height: 20px;
 }
 #runtime-repos {
   min-width: 0;

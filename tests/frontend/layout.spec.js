@@ -3216,7 +3216,12 @@ test("radar suspends offscreen, hidden, reduced-motion and cached-page lifecycle
   await page.locator("#guided-radar-canvas").scrollIntoViewIfNeeded();
   await page.waitForTimeout(1200);
   const expectIdle = async () => {
-    await page.waitForTimeout(100);
+    // The browser reports these changes with its next redraw, which a busy machine
+    // can delay past any fixed wait. Stopping clears the timer and draws the final
+    // still frame in one step, so nothing may be drawn once the timer is gone.
+    await expect
+      .poll(() => page.evaluate(() => window.__radarSnapshot().pendingTimers))
+      .toBe(0);
     const before = await page.evaluate(() => window.__radarSnapshot());
     await page.waitForTimeout(400);
     const after = await page.evaluate(() => window.__radarSnapshot());

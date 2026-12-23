@@ -144,11 +144,10 @@ All consequential mutations follow a preservation-first contract:
   optimization, Oosterhuis & de Rijke PDGD, DeCoR, GDP-RAG, LongMemEval, and
   Sufficient Context inspire the local math and evaluation design; academic
   paper results do not guarantee task outcomes on arbitrary repositories.
-  - On the reproducible offline 66-query / 4-domain Retrieval & Learning Lab
-    ([`BENCHMARKS.md`](../BENCHMARKS.md),
-    `python3 scripts/eval_retrieval_learning_lab.py`), A3 Full Hybrid measured
-    `Recall@5 1.0000`, `MRR 0.9195`, `nDCG@5 0.9181`, `p50 4.97 ms` /
-    `p95 11.19 ms` on compact standalone corpora.
+  - The 66-query, 4-domain Retrieval & Learning Lab
+    (`python3 scripts/eval_retrieval_learning_lab.py`) is a regression test. The
+    project wrote its documents, questions and expected answers, so its scores
+    are not published as benchmark results. See [`BENCHMARKS.md`](../BENCHMARKS.md).
   - On the 50-query real-repo scoreboard
     ([`scripts/eval_retrieval_scoreboard.py`](../scripts/eval_retrieval_scoreboard.py)),
     `v3.2.0` measured `MRR 0.8057`, `nDCG@5 0.6935`, `Recall@10 87.0%`,

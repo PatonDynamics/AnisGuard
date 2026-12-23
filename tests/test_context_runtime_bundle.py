@@ -10,6 +10,7 @@ import pytest
 from scripts.prepare_context_runtime import (
     ENTRIES,
     HOOK_ADAPTER,
+    HOOK_LAUNCHER,
     HOOK_VERIFIER,
     hook_argv,
     prepare,
@@ -102,6 +103,33 @@ def test_trusted_hook_refuses_modified_code_before_execution(tmp_path, relative_
             "The trusted hook files changed."
         )
         assert not marker.exists()
+    finally:
+        unseal(target)
+
+
+@pytest.mark.skipif(not sys.platform.startswith("linux"), reason="Linux hook launcher")
+def test_trusted_hook_supports_claude_code_without_changing_other_launchers(tmp_path):
+    repo, native, target = source_tree(tmp_path)
+    (repo / HOOK_ADAPTER).write_text('import helper\nHOSTS = ("claude_code",)\n')
+    prepare(repo, native, target)
+    try:
+        command = hook_argv(target, repo, "claude_code")
+        assert command[command.index("-c") + 1] != HOOK_LAUNCHER
+        for host in ("codex", "antigravity"):
+            assert HOOK_LAUNCHER in hook_argv(target, repo, host)
+        adapter = target / HOOK_ADAPTER
+        adapter.chmod(0o644)
+        adapter.write_text("raise SystemExit('tampered')\n")
+        result = subprocess.run(
+            command, cwd=repo, check=True, capture_output=True, text=True, timeout=5
+        )
+        assert json.loads(result.stdout) == {
+            "systemMessage": (
+                "AnisGuard startup context unavailable. The trusted hook files changed."
+            )
+        }
+        with pytest.raises(ValueError, match="requires the Antigravity host"):
+            hook_argv(target, repo, "claude_code", allow_pre_invocation=True)
     finally:
         unseal(target)
 

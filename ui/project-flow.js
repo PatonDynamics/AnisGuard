@@ -321,6 +321,7 @@
         onSelect: (id, placement) => selectNode(state, id, placement),
         onClear: () =>
           state.inspector.querySelector("[data-spatial-selection]")?.remove(),
+        onAnalyze: () => selectSourceScope(state, state.selection, true),
         onBack: () => {
           hideSourceMapViewer(state, false);
           state.spatialToggle.focus({ preventScroll: true });
@@ -880,12 +881,14 @@
     showOverview(state);
   }
 
-  async function fetchGraph(state, analyze) {
+  async function fetchGraph(state, analyze, regroup = false) {
     if (!active(state)) return;
     state.request?.abort();
     state.sourceRequest?.abort();
     if (state.spatialNodes || state.spatialOpening)
       hideSourceMapViewer(state, false);
+    const viewSequence = state.diagramLoadSequence;
+    let analysisApplied = false;
     state.sourceSequence += 1;
     const request = new window.AbortController();
     state.request = request;
@@ -893,9 +896,11 @@
     state.spatialToggle.disabled = true;
     message(
       state,
-      analyze
-        ? "Analysing source files. This does not run your program…"
-        : "Loading the saved source map…",
+      regroup
+        ? "Analysing source files. 64-D grouping will start when analysis finishes…"
+        : analyze
+          ? "Analysing source files. This does not run your program…"
+          : "Loading the saved source map…",
     );
     try {
       const response = await fetch(
@@ -989,6 +994,7 @@
       );
       renderView(state);
       showOverview(state);
+      analysisApplied = analyze;
       if (state.cytoscape) return;
       try {
         const cytoscape = await loadLibrary();
@@ -1018,11 +1024,19 @@
       if (active(state) && state.request === request) {
         state.refresh.disabled = false;
         state.spatialToggle.disabled = !state.graph;
+        if (
+          regroup &&
+          analysisApplied &&
+          state.diagramLoadSequence === viewSequence
+        )
+          await showSpatialClusters(state);
       }
     }
   }
 
   function selectSourceScope(state, value, analyze) {
+    const regroup =
+      analyze && Boolean(state.spatialNodes || state.spatialOpening);
     const raw = String(value || ".").trim();
     // Keep invalid absolute/parent paths intact so the server can reject them.
     const selection =
@@ -1058,7 +1072,7 @@
       state.refresh.textContent = "Analyse source";
       showOverview(state);
     }
-    return fetchGraph(state, analyze);
+    return fetchGraph(state, analyze, regroup);
   }
 
   function pushNav(state) {

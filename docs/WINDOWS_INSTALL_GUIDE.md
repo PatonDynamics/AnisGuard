@@ -42,6 +42,23 @@ previous `%USERPROFILE%\AnisGuard` folder to a timestamped directory below
 creates one Desktop plus one Start Menu shortcut. If copying fails, setup
 attempts to restore the previous complete install.
 
+For a portable launch, run `START_HERE_WINDOWS.bat` from the extracted folder.
+To create Desktop and Start Menu shortcuts for that copy, run
+`.\START_HERE_WINDOWS.bat --create-shortcuts` from PowerShell.
+
+## Testing from a source checkout
+
+The Windows test harness requires the compiled engine for the dashboard and
+native MCP checks. Download and extract the Windows candidate from the
+[Windows CI run for your source commit](https://github.com/PatonDynamics/AnisGuard/actions/workflows/ci.yml).
+From the source checkout, pass both the extracted executable and its ZIP.
+
+```powershell
+.\tests\windows\Test-AnisGuardWindows.ps1 -RequireNativeMcp `
+    -NativeBinaryPath 'C:\test\AnisGuard-Release\gem-core.exe' `
+    -PackagePath 'C:\test\AnisGuard-Windows-candidate.zip'
+```
+
 ## Local package probe
 
 When Python is already installed, this optional probe uses only temporary

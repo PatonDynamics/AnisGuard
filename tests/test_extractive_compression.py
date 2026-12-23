@@ -35,7 +35,7 @@ SAMPLE_OUTPUT = """\
 ## Local Context Pyramid (Dynamic RAG)
 
 > [!NOTE]
-> **Topographical Sibling Workspaces:** `plebalt` `demo-workspace`
+> **Topographical Sibling Workspaces:** `siblingapp` `demo-workspace`
 
 ### [Tier 1: Focus] architecture_notes.md (Lines 18-68)
 - **Path:** `/home/example/workspace-shield/architecture_notes.md`
@@ -64,13 +64,13 @@ SAMPLE_OUTPUT = """\
 - **Irrelevant note about JavaScript bundle sizes.**
 ```
 
-### [Tier 1: Focus] plebalt_notes.md (Lines 1-20)
+### [Tier 1: Focus] siblingapp_notes.md (Lines 1-20)
 - **Path:** `/home/example/other-project/.agents/memory/notes.md`
 - **Relevance Score:** 4.1000
 
 ```
-- **Plebalt-specific API config**: endpoint at plebalt.local:9000.
-- **Unrelated plebalt fact**: some other project detail.
+- **Siblingapp-specific API config**: endpoint at siblingapp.local:9000.
+- **Unrelated siblingapp fact**: some other project detail.
 ```
 
 ### [Tier 2: Outlines & Surrounding Logic]
@@ -302,7 +302,7 @@ class TestCompressToSentences:
         """Keep parser fixtures independent of repositories on the test host."""
         roots = {
             "workspace-shield": "/home/example/workspace-shield",
-            "plebalt": "/home/example/other-project",
+            "siblingapp": "/home/example/other-project",
         }
         monkeypatch.setattr(
             mcp,
@@ -328,19 +328,19 @@ class TestCompressToSentences:
         compressed = mcp._compress_to_sentences(SAMPLE_OUTPUT, SAMPLE_QUERY)
         assert "8488" in compressed, "Critical fact '8488' was lost in compression"
 
-    def test_plebalt_chunk_neutral_without_scope_hint(self):
-        """Without repo_hint, scope weighting is neutral — plebalt chunks are NOT
+    def test_siblingapp_chunk_neutral_without_scope_hint(self):
+        """Without repo_hint, scope weighting is neutral — siblingapp chunks are NOT
         dropped even if their BM25 score is low. Previously the hard <5.0 drop
         caused token bleeding by discarding relevant content in non-shield repos."""
         compressed = mcp._compress_to_sentences(
             SAMPLE_OUTPUT, SAMPLE_QUERY, repo_hint=None
         )
-        # With neutral scope, plebalt content may appear (low score but not dropped)
+        # With neutral scope, siblingapp content may appear (low score but not dropped)
         # The key invariant: no cross-repo content is silently discarded
         assert isinstance(compressed, str)
         assert len(compressed) < len(SAMPLE_OUTPUT), "Still should compress"
 
-    def test_plebalt_chunk_limited_with_scope_hint(self):
+    def test_siblingapp_chunk_limited_with_scope_hint(self):
         """With repo_hint='workspace-shield', foreign chunks are excluded."""
         compressed = mcp._compress_to_sentences(
             SAMPLE_OUTPUT, SAMPLE_QUERY, repo_hint="workspace-shield"
@@ -348,7 +348,7 @@ class TestCompressToSentences:
         assert "8488" in compressed, (
             "workspace-shield content (port 8488) must be present"
         )
-        assert "plebalt.local" not in compressed, (
+        assert "siblingapp.local" not in compressed, (
             "foreign repo content leaked into scoped output"
         )
 
@@ -403,7 +403,7 @@ The backend uses a bounded context contract.
     * `export const foreign = true`
 """
         result = mcp._compress_to_sentences(
-            raw, "desktop context tokens", repo_hint="plebalt"
+            raw, "desktop context tokens", repo_hint="siblingapp"
         )
         assert "/home/example/other-project/src/client.ts" in result
         assert "/home/example/foreign-project/foreign.ts" not in result

@@ -148,7 +148,8 @@ Example manual MCP entry (bind one canonical repository per server; omit `ANISGU
 | :--- | :--- |
 | **Google Antigravity, Codex** | Managed project and user-level adapters (preview, hash-bound apply, reverse) plus Antigravity side-pane plugin. Restart client and verify target scope. |
 | **VS Code / GitHub Copilot** | Project-level `.vscode/mcp.json` binding supported; user-level profile optimization is separate and explicitly reviewed. |
-| **Claude Code, Cursor** | Configuration formats are documented in the capability matrix; dedicated managed adapters are not yet built. |
+| **Claude Code** | Managed project adapter (preview, hash-bound apply, reverse) for `.mcp.json`. On Linux it also adds activity capture, compaction snapshots and save prompts; a sealed Linux runtime adds startup context. Restart Claude Code and approve the project server. |
+| **Cursor** | Configuration format is documented in the capability matrix; a dedicated managed adapter is not yet built. |
 | **Claude Desktop, Windsurf, Cline** | Manual stdio MCP configuration via `gem-core mcp` above; verify returned `repo_scope` before relying on it. |
 
 ---

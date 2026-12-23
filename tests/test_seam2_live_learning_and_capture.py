@@ -175,3 +175,33 @@ def test_hela_prune_ghosts_and_reinforce_coedits(tmp_path: Path) -> None:
     raw = state_file.read_text(encoding="utf-8")
     assert "edges 1" in raw
     assert "deleted_ghost" not in raw
+
+
+def test_claude_code_precompact_prints_plain_summary_instructions(tmp_path: Path):
+    """Claude Code treats PreCompact stdout as summary instructions, not JSON."""
+    memory = tmp_path / ".agents" / "memory"
+    memory.mkdir(parents=True)
+    (memory / "episodic_memory.md").write_text(
+        "### Episode 2026-12-23T00:00:00Z\n- Open-micro-threads: seal the runtime\n",
+        encoding="utf-8",
+    )
+    script = Path(__file__).resolve().parents[1] / "scripts" / "hook_capture.py"
+
+    def run(host: str, event: str) -> str:
+        return subprocess.run(
+            [sys.executable, str(script), "--event", event]
+            + ["--host", host, "--repo", str(tmp_path)],
+            input=json.dumps({"session_id": "s1", "hook_event_name": event}),
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        ).stdout
+
+    text = run("claude_code", "PreCompact")
+    assert not text.lstrip().startswith("{")
+    assert "snapshot saved" in text
+    assert "Open threads: seal the runtime" in text
+    assert len(text) < 10_000
+    assert json.loads(run("claude_code", "Stop"))["continue"] is True
+    assert "systemMessage" in json.loads(run("codex", "PreCompact"))

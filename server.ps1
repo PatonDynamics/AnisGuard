@@ -1996,6 +1996,7 @@ function Get-AnisGuardCanonicalRepo([string]$repo) {
 function Get-AnisGuardRuntimeTarget([string]$repo, [string]$client) {
     if ($client -eq "antigravity") { return Join-Path $repo ".agents\mcp_config.json" }
     if ($client -eq "codex") { return Join-Path $repo ".codex\config.toml" }
+    if ($client -eq "claude") { return Join-Path $repo ".mcp.json" }
     return $null
 }
 
@@ -2178,16 +2179,74 @@ function Get-AnisGuardHeLaSnapshot([string]$repo) {
     }
 }
 
+function Get-AnisGuardClientStatePath([string]$repo, [string]$name) {
+    # ANISGUARD_STATE_ROOT replaces the repository's .agents folder for a whole
+    # process, so a client must read and write the same place as this server.
+    if (-not $env:ANISGUARD_STATE_ROOT) { return Join-Path $repo ".agents\$name" }
+    if (-not [IO.Path]::IsPathRooted($env:ANISGUARD_STATE_ROOT)) { throw "ANISGUARD_STATE_ROOT must be an absolute path." }
+    return Join-Path $env:ANISGUARD_STATE_ROOT $name
+}
+
 function Get-AnisGuardAntigravityPayload([string]$repo, [string]$command, [string]$globalMemoryRoot, [string]$helaProcessMode) {
     $environment = [ordered]@{
         ANISGUARD_REPO_ROOT = $repo
-        GEM_CORE_INDEX_PATH = (Join-Path $repo ".agents\anisguard-antigravity-index.bin")
-        ANISGUARD_HELA_STATE_PATH = (Join-Path $repo ".agents\anisguard-hela-state-v2.txt")
+        GEM_CORE_INDEX_PATH = (Get-AnisGuardClientStatePath $repo "anisguard-antigravity-index.bin")
+        ANISGUARD_HELA_STATE_PATH = (Get-AnisGuardClientStatePath $repo "anisguard-hela-state-v2.txt")
         ANISGUARD_HELA_MODE = $helaProcessMode
         ANISGUARD_HELA_RETENTION_PROFILE = "long_rotation"
     }
+    if ($env:ANISGUARD_STATE_ROOT) { $environment["ANISGUARD_STATE_ROOT"] = $env:ANISGUARD_STATE_ROOT }
     if ($globalMemoryRoot) { $environment["ANISGUARD_GLOBAL_MEMORY_ROOT"] = $globalMemoryRoot }
     return [ordered]@{ command = $command; args = @("mcp"); cwd = $repo; env = $environment }
+}
+
+function Get-AnisGuardClaudePayload([string]$repo, [string]$command, [string]$globalMemoryRoot, [string]$helaProcessMode) {
+    # Claude Code has no working-directory field; the environment binds the repository.
+    $environment = [ordered]@{
+        ANISGUARD_REPO_ROOT = $repo
+        ANISGUARD_RUNTIME_ROOT = (Split-Path -Parent $command)
+        GEM_CORE_INDEX_PATH = (Get-AnisGuardClientStatePath $repo "anisguard-claude-index.bin")
+        ANISGUARD_HELA_STATE_PATH = (Get-AnisGuardClientStatePath $repo "anisguard-hela-state-v2.txt")
+        ANISGUARD_HELA_MODE = $helaProcessMode
+        ANISGUARD_HELA_RETENTION_PROFILE = "long_rotation"
+    }
+    if ($env:ANISGUARD_STATE_ROOT) { $environment["ANISGUARD_STATE_ROOT"] = $env:ANISGUARD_STATE_ROOT }
+    if ($globalMemoryRoot) { $environment["ANISGUARD_GLOBAL_MEMORY_ROOT"] = $globalMemoryRoot }
+    return [ordered]@{ type = "stdio"; command = $command; args = @("mcp"); env = $environment }
+}
+
+function Merge-AnisGuardClaudeServer($existing, $payload) {
+    # Update the values AnisGuard writes and keep any the owner added.
+    $managed = @("ANISGUARD_REPO_ROOT", "ANISGUARD_RUNTIME_ROOT", "GEM_CORE_INDEX_PATH", "ANISGUARD_HELA_STATE_PATH", "ANISGUARD_HELA_MODE", "ANISGUARD_HELA_RETENTION_PROFILE", "ANISGUARD_STATE_ROOT", "ANISGUARD_GLOBAL_MEMORY_ROOT")
+    $environment = [ordered]@{}
+    foreach ($property in $existing.env.PSObject.Properties) {
+        if ($managed -cnotcontains $property.Name) { $environment[$property.Name] = $property.Value }
+    }
+    foreach ($name in $payload.env.Keys) { $environment[$name] = $payload.env[$name] }
+    $merged = [ordered]@{}
+    foreach ($property in $existing.PSObject.Properties) { $merged[$property.Name] = $property.Value }
+    foreach ($name in $payload.Keys) { $merged[$name] = $payload[$name] }
+    $merged["env"] = $environment
+    return $merged
+}
+
+function Test-AnisGuardClaudeServer($entry, [string]$repo) {
+    if (-not (Test-AnisGuardJsonObject $entry)) { return $false }
+    $command = $entry.PSObject.Properties["command"]
+    $arguments = $entry.PSObject.Properties["args"]
+    $environment = $entry.PSObject.Properties["env"]
+    if (-not $command -or -not $arguments -or -not $environment -or -not (Test-AnisGuardJsonObject $environment.Value)) { return $false }
+    $name = ([string]$command.Value -split '[\\/]')[-1]
+    $values = @{}
+    foreach ($key in @("ANISGUARD_REPO_ROOT", "ANISGUARD_RUNTIME_ROOT", "GEM_CORE_INDEX_PATH")) {
+        $property = $environment.Value.PSObject.Properties[$key]
+        $values[$key] = if ($property) { [string]$property.Value } else { "" }
+    }
+    # A server written by hand lacks the runtime and index that AnisGuard records.
+    return @("gem-core", "gem-core.exe") -contains $name -and (@($arguments.Value) -join "`n") -ceq "mcp" -and
+        $values["ANISGUARD_REPO_ROOT"] -eq $repo -and
+        $values["ANISGUARD_RUNTIME_ROOT"] -eq (Split-Path -Parent ([string]$command.Value)) -and
+        ($values["GEM_CORE_INDEX_PATH"] -split '[\\/]')[-1] -eq "anisguard-claude-index.bin"
 }
 
 function ConvertTo-AnisGuardTomlString([string]$value) {
@@ -2197,11 +2256,12 @@ function ConvertTo-AnisGuardTomlString([string]$value) {
 function Get-AnisGuardCodexBlock([string]$repo, [string]$command, [string]$globalMemoryRoot, [string]$helaProcessMode) {
     $environment = [ordered]@{
         ANISGUARD_REPO_ROOT = $repo
-        GEM_CORE_INDEX_PATH = (Join-Path $repo ".agents\anisguard-codex-index.bin")
-        ANISGUARD_HELA_STATE_PATH = (Join-Path $repo ".agents\anisguard-hela-state-v2.txt")
+        GEM_CORE_INDEX_PATH = (Get-AnisGuardClientStatePath $repo "anisguard-codex-index.bin")
+        ANISGUARD_HELA_STATE_PATH = (Get-AnisGuardClientStatePath $repo "anisguard-hela-state-v2.txt")
         ANISGUARD_HELA_MODE = $helaProcessMode
         ANISGUARD_HELA_RETENTION_PROFILE = "long_rotation"
     }
+    if ($env:ANISGUARD_STATE_ROOT) { $environment["ANISGUARD_STATE_ROOT"] = $env:ANISGUARD_STATE_ROOT }
     if ($globalMemoryRoot) { $environment["ANISGUARD_GLOBAL_MEMORY_ROOT"] = $globalMemoryRoot }
     $entries = @()
     foreach ($key in $environment.Keys) {
@@ -2228,7 +2288,7 @@ function Invoke-AnisGuardRuntimeAdapter($params, [string]$operation) {
         $repos += [IO.Path]::GetFullPath($value)
     }
     foreach ($client in $clients) {
-        if ($client -isnot [string] -or @("antigravity", "codex") -notcontains $client) {
+        if ($client -isnot [string] -or @("antigravity", "codex", "claude") -notcontains $client) {
             return @{ success = $false; error = "Select at least one repository and supported client."; status = 400 }
         }
     }

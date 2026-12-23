@@ -55,8 +55,6 @@ test-results/
 playwright-report/
 blob-report/
 
-# Plebalt AI memory (auto-generated)
-.plebalt/
 
 # Compiled test binaries
 tests/run_tests

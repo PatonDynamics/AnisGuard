@@ -248,7 +248,14 @@ for (const exitCode of [0, 7]) {
         child.kill("SIGTERM");
         await exited;
       }
-      fs.rmSync(root, { recursive: true, force: true });
+      // The deployed child may still be flushing files into its temp project
+      // when it exits; retry instead of failing the test on ENOTEMPTY.
+      fs.rmSync(root, {
+        recursive: true,
+        force: true,
+        maxRetries: 10,
+        retryDelay: 200,
+      });
     }
   });
 }

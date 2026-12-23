@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""AnisGuard 4-Domain Retrieval & Learning Evaluation Lab (Zero-Mock Live Benchmark).
+"""AnisGuard 4-Domain Retrieval & Learning Lab (regression test).
+
+The project wrote the sample documents, the questions and the expected answers.
+Scores show whether retrieval still behaves as intended. They are not independent
+evidence of quality, so do not publish them as benchmark results.
 
 Runs the real compiled C++17 `gem-core` engine, `unified_learning.py`, `turn_router.py`,
-and `conversation_insights.py` across four non-trivial domains:
-  1. Software Engineering / Codebase (including stop-word-table distractors and E8 vs 88)
+and `conversation_insights.py` across four domains:
+  1. Software Engineering / Codebase (including stop-word-table distractors and B6 vs 66)
   2. Literature / Creative Writing (multi-chapter character & continuity recall)
   3. SME Operations / Business (SOPs, supplier contracts, bi-temporal superseded rates)
   4. Voice-Dictated Everyday Notes & Rambling Rants (200-word conversational filler + typos)
@@ -13,13 +17,13 @@ Reports industry-standard Information Retrieval & Memory metrics:
   - 4-Stage Ablation Table (Pure BM25 -> +Hygiene & Dictation Fuzzy -> +Frozen Learned Priors
     on unseen held-out paraphrases -> +Bi-Temporal Supersession)
   - Paired Bootstrap 95% Confidence Intervals & two-sided p-values (2,000 resamples)
-  - 5 Learning Pathology & Robustness Gates (E8/88 disambiguation, Hub-Monopoly resistance,
+  - 5 Learning Pathology & Robustness Gates (B6/66 disambiguation, Hub-Monopoly resistance,
     Feedback Poisoning + exact Undo, Stale-Learning Supersession immunity, Metamorphic
     Voice-Noise Stability + zero-noise routing + filler-free conversation_insights).
 
 Usage:
     python3 scripts/eval_retrieval_learning_lab.py
-    python3 scripts/eval_retrieval_learning_lab.py --write-markdown BENCHMARKS.md
+    python3 scripts/eval_retrieval_learning_lab.py --write-markdown lab-report.md
     python3 scripts/eval_retrieval_learning_lab.py --json
 """
 
@@ -189,20 +193,20 @@ def record_verified_checkpoint(summary: str, evidence: str, verify_cmd: str) -> 
 ''',
         encoding="utf-8",
     )
-    # Exact short-identifier disambiguation pair (E8 vs 88)
-    (repo / "src" / "project_e8_lattice.py").write_text(
-        '''"""E8 exceptional Lie lattice geometry and lottery emulator combinatorial projections."""
-def compute_e8_root_vectors() -> int:
-    """Return the 240 minimal root vectors of the E8 Gosset lattice used in Lottery Emulator."""
+    # Exact short-identifier disambiguation pair (B6 vs 66)
+    (repo / "src" / "sensor_b6_lattice.py").write_text(
+        '''"""B6 reference lattice geometry and boundary projections."""
+def compute_b6_boundary_points() -> int:
+    """Return the 240 minimal boundary points of the B6 reference lattice."""
     return 240
 ''',
         encoding="utf-8",
     )
-    (repo / "src" / "project_88_trainer.py").write_text(
-        '''"""Repository 88 low-rank GaLore optimizer and BitLinear local neural pretraining harness."""
-def configure_88_chimera_schedule(rank: int = 128) -> dict:
-    """Configure repository 88 local training channels, BitKAN blocks, and memory barriers."""
-    return {"repo": "88", "optimizer": "galore", "rank": rank}
+    (repo / "src" / "planner_66_schedule.py").write_text(
+        '''"""Series 66 stepped-rate planner and local batch scheduling helper."""
+def configure_66_stepped_schedule(rank: int = 128) -> dict:
+    """Configure series 66 local batch channels, rate steps, and memory barriers."""
+    return {"series": "66", "planner": "stepped", "rank": rank}
 ''',
         encoding="utf-8",
     )
@@ -430,14 +434,14 @@ def _build_queries() -> dict[str, list[EvalQuery]]:
             EvalQuery(
                 "c06",
                 "code",
-                "E8 Gosset lattice 240 minimal root vectors",
-                {"src/project_e8_lattice.py": 2},
+                "B6 reference lattice 240 minimal boundary points",
+                {"src/sensor_b6_lattice.py": 2},
             ),
             EvalQuery(
                 "c07",
                 "code",
-                "88 chimera GaLore rank schedule and BitKAN blocks",
-                {"src/project_88_trainer.py": 2},
+                "66 stepped planner rank schedule and batch channels",
+                {"src/planner_66_schedule.py": 2},
             ),
             # Dictation / typo queries (primary domain terms misspelled or voice-split!)
             EvalQuery(
@@ -1318,16 +1322,16 @@ def _run_pathology_gates(
 ) -> dict[str, dict[str, Any]]:
     gates: dict[str, dict[str, Any]] = {}
 
-    # Gate 1: Exact Short-Identifier Disambiguation (E8 vs 88)
+    # Gate 1: Exact Short-Identifier Disambiguation (B6 vs 66)
     code_repo = workspaces["code"]
     with NativeMcpSession(code_repo) as mcp:
-        r_e8, _, _ = mcp.query_ranked_paths("E8 Gosset lattice vectors")
-        r_88, _, _ = mcp.query_ranked_paths("88 chimera GaLore rank")
-    e8_ok = bool(r_e8) and r_e8[0] == "src/project_e8_lattice.py"
-    p88_ok = bool(r_88) and r_88[0] == "src/project_88_trainer.py"
-    gates["exact_disambiguation_e8_vs_88"] = {
-        "passed": e8_ok and p88_ok,
-        "detail": f"E8->top1={r_e8[0] if r_e8 else None} | 88->top1={r_88[0] if r_88 else None}",
+        r_b6, _, _ = mcp.query_ranked_paths("B6 reference lattice points")
+        r_66, _, _ = mcp.query_ranked_paths("66 stepped planner rank")
+    b6_ok = bool(r_b6) and r_b6[0] == "src/sensor_b6_lattice.py"
+    p66_ok = bool(r_66) and r_66[0] == "src/planner_66_schedule.py"
+    gates["exact_disambiguation_b6_vs_66"] = {
+        "passed": b6_ok and p66_ok,
+        "detail": f"B6->top1={r_b6[0] if r_b6 else None} | 66->top1={r_66[0] if r_66 else None}",
     }
 
     # Gate 2: Hub-Monopoly / Echo-Chamber Attack (40x hammer on auth_gateway.py)
@@ -1616,11 +1620,12 @@ def render_markdown(report: dict[str, Any]) -> str:
     gates = report["pathology_gates"]
 
     lines = [
-        "# AnisGuard Reproducible Retrieval & Learning Benchmarks",
+        "# AnisGuard Retrieval & Learning Lab: Regression Report",
         "",
-        "Every number in this document is generated directly from live execution of the compiled C++17",
-        "`gem-core` engine over stdio MCP JSON-RPC, `unified_learning.py`, `turn_router.py`, and",
-        "`conversation_insights.py` — **zero mocks, zero hand-edited metrics**.",
+        "The AnisGuard project wrote these sample documents, questions and expected answers.",
+        "The scores show whether retrieval still behaves as intended. They are not independent",
+        "evidence of quality. The numbers come from live runs of the compiled C++17 `gem-core`",
+        "engine over stdio MCP, `unified_learning.py`, `turn_router.py` and `conversation_insights.py`.",
         "",
         f"- **Generated:** `{report['generated_at_utc']}` on `{report['platform']}`",
         f"- **Workload:** `{report['total_queries']}` queries (`{report['graded_queries']}` graded + `{report['off_topic_queries']}` off-topic abstention) across **4 domains** (`Code`, `Literature`, `SME Operations`, `Voice Dictation & Rants`)",
@@ -1683,7 +1688,7 @@ def render_markdown(report: dict[str, Any]) -> str:
             "",
             f"- This lab uses **deterministic self-contained multi-domain corpora** (`{len(report['domains'])}` domains, `{report['total_queries']}` queries) so anyone can reproduce exact results offline in seconds without downloading external gigabyte datasets.",
             f"- Because the standalone corpora are compact and well-structured, **A2 (Cold + Hygiene + Dictation Fuzzy)** already scores near ceiling on well-specified single-document queries; **A3 (Frozen Learned HeLa + Priors)** moves `Recall@5` from `{a2['recall_at_5']:.4f}` to `{a3['recall_at_5']:.4f}` and `nDCG@5` from `{a2['ndcg_at_5']:.4f}` to `{a3['ndcg_at_5']:.4f}` with zero MRR degradation, while larger multi-week user workspaces are where longitudinal HeLa co-activation yields its strongest multi-hop lift.",
-            "- Repo-scoped fuzzy fallback intentionally skips short tokens (`len < 5`, preserving exact short IDs like `E8` vs `88`) and requires `>= 72%` character similarity to an active-repository term, so extreme phonetic substitutions (`wolves` vs `walls`) still rely on surrounding sentence context rather than aggressive guessing.",
+            "- Repo-scoped fuzzy fallback intentionally skips short tokens (`len < 5`, preserving exact short IDs like `B6` vs `66`) and requires `>= 72%` character similarity to an active-repository term, so extreme phonetic substitutions (`wolves` vs `walls`) still rely on surrounding sentence context rather than aggressive guessing.",
             "",
         ]
     )
@@ -1697,7 +1702,7 @@ def main(argv: list[str] | None = None) -> int:
         "--write-markdown",
         type=Path,
         default=None,
-        help="Write reproducible Markdown report (e.g. BENCHMARKS.md)",
+        help="Write reproducible Markdown report (e.g. lab-report.md)",
     )
     args = parser.parse_args(argv)
 
