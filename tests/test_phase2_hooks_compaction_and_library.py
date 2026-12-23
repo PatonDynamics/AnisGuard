@@ -186,7 +186,7 @@ def test_suite_d_non_ws_repo_hooks_circuit_and_kv_stability(tmp_path: Path) -> N
             {
                 "session_id": "s1",
                 "model": "deepseek-v4",
-                "usage": {"total_tokens": 105000},
+                "usage": {"total_tokens": 820_000},
             }
         ),
         capture_output=True,

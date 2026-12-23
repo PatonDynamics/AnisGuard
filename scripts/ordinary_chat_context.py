@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deliver scoped AnisGuard evidence at a Codex or Antigravity hook boundary."""
+"""Deliver scoped AnisGuard evidence at a supported client hook boundary."""
 
 from __future__ import annotations
 
@@ -67,6 +67,34 @@ CONTROLLER_RETRY_MIN_REMAINING_SECONDS = 1
 CONTROLLER = "anisguard-experimental-controller-host"
 CLIENT = "codex:workspace-shield"
 _DEDUP_FILE = "antigravity-hook-dedup-v2.json"
+# Claude Code moves a longer hook string to a file and shows a 2,000-character
+# preview. Packets stay whole; the notice survives in that preview.
+CLAUDE_INLINE_CHARS = 10_000
+CLAUDE_CONTEXT_EVENTS = ("UserPromptSubmit", "SessionStart")
+CLAUDE_OVERFLOW_FILES = 20
+# Background results reach this hook as prompts. They are not the owner's words.
+_CLAUDE_NOTICE = re.compile(
+    r"\A\s*(?:<system-reminder>\s*)?(?:\[SYSTEM NOTIFICATION|<task-notification>)"
+)
+_CLAUDE_CLIENT_TEXT = re.compile(
+    r"<(ide_opened_file|ide_selection|system-reminder)>.*?</\1>"
+    r"|^</?pasted_content[^>\n]*>$",
+    re.DOTALL | re.MULTILINE,
+)
+# Sections to move out of an oversized packet, least specific to the prompt first.
+_CLAUDE_MOVE_ORDER = (
+    "## Global Memory Recall",
+    "## Structural Context",
+    "## Learned Fix Playbooks",
+    "### Evidence:",
+    "## Recent Memory",
+    "## Prompt-Matched Recall",
+)
+CLAUDE_SPILL_NOTICE = (
+    "This AnisGuard packet is longer than the client's inline limit, so only a "
+    "preview may appear here. Read the saved file named with this output in full "
+    "before relying on the evidence.\n\n"
+)
 
 
 _HOST_SLUG_RE = re.compile(r"[^a-z0-9_-]+")
@@ -296,37 +324,76 @@ def _antigravity_event(event, scope, *, allow_pre_invocation=False):
     return session, turn, prompt
 
 
+def _claude_code_event(event, scope):
+    """Bind the session's project root; its shell may sit in a subdirectory."""
+    name = event.get("hook_event_name")
+    if name not in CLAUDE_CONTEXT_EVENTS:
+        raise ContextUnavailable(
+            "expected Claude Code SessionStart or UserPromptSubmit"
+        )
+    if os.environ.get("CLAUDE_PROJECT_DIR") != scope:
+        raise ContextUnavailable(
+            "the Claude Code project directory is not the exact repository scope"
+        )
+    cwd = event.get("cwd")
+    if not _text(cwd, 4096) or not Path(os.path.realpath(cwd)).is_relative_to(scope):
+        raise ContextUnavailable(
+            "Claude Code working directory is outside the exact repository scope"
+        )
+    if name == "SessionStart":
+        # Sent on start, resume, clear and right after compaction, before any
+        # prompt. The project overview goes here so that each prompt carries only
+        # its own evidence, which keeps both under the client's inline limit.
+        return event.get("session_id"), None, None
+    turn = event.get("prompt_id")
+    if turn is not None and not _text(turn, 160):
+        raise ContextUnavailable("Claude Code did not supply a valid prompt ID")
+    return event.get("session_id"), turn, event.get("prompt")
+
+
+def _codex_event(event, scope):
+    if event.get("hook_event_name") != "UserPromptSubmit":
+        raise ContextUnavailable("expected Codex UserPromptSubmit")
+    if event.get("cwd") != scope or os.getcwd() != scope:
+        raise ContextUnavailable(
+            "Codex working directory is outside the exact repository scope"
+        )
+    if any(
+        event[key] != [scope]
+        for key in ("workspace_paths", "workspace_roots")
+        if key in event
+    ):
+        raise ContextUnavailable("Codex supplied a different or multi-root workspace")
+    session, turn, prompt = (
+        event.get(key) for key in ("session_id", "turn_id", "prompt")
+    )
+    if not _text(turn, 160):
+        raise ContextUnavailable("Codex did not supply a valid turn ID")
+    return session, turn, prompt
+
+
+def _promptless(host, event, prompt):
+    """Say whether this client may start a session before the owner writes."""
+    if host == "claude_code":
+        return event["hook_event_name"] == "SessionStart"
+    return host == "antigravity" and (
+        prompt is None or isinstance(prompt, str) and not prompt.strip()
+    )
+
+
 def _event(host, event, scope, *, allow_pre_invocation=False):
     """Bind only the root attested by the host and ignore its transcript path."""
     if host == "codex":
-        if event.get("hook_event_name") != "UserPromptSubmit":
-            raise ContextUnavailable("expected Codex UserPromptSubmit")
-        if event.get("cwd") != scope or os.getcwd() != scope:
-            raise ContextUnavailable(
-                "Codex working directory is outside the exact repository scope"
-            )
-        if any(
-            event[key] != [scope]
-            for key in ("workspace_paths", "workspace_roots")
-            if key in event
-        ):
-            raise ContextUnavailable(
-                "Codex supplied a different or multi-root workspace"
-            )
-        session, turn, prompt = (
-            event.get(key) for key in ("session_id", "turn_id", "prompt")
-        )
-        if not _text(turn, 160):
-            raise ContextUnavailable("Codex did not supply a valid turn ID")
+        session, turn, prompt = _codex_event(event, scope)
+    elif host == "claude_code":
+        session, turn, prompt = _claude_code_event(event, scope)
     else:
         session, turn, prompt = _antigravity_event(
             event, scope, allow_pre_invocation=allow_pre_invocation
         )
     if not _text(session, 160):
         raise ContextUnavailable("the host did not supply a valid session ID")
-    if host == "antigravity" and (
-        prompt is None or isinstance(prompt, str) and not prompt.strip()
-    ):
+    if _promptless(host, event, prompt):
         prompt = None
     elif not _text(prompt, MAX_EVENT_BYTES):
         raise ContextUnavailable("the host prompt is invalid")
@@ -1484,7 +1551,7 @@ def _controller(
         "The hook closed its temporary controller context. Episode capture is disabled."
     )
     if turn is None:
-        qualification += " Antigravity supplied the conversation ID and no turn ID."
+        qualification += " The host supplied the conversation ID and no turn ID."
     else:
         qualification += " The controller acknowledged the host session and turn IDs."
     return qualification, packet
@@ -1745,8 +1812,8 @@ def _format_host_startup_envelope(
         )
     except ImportError:
         # silent-fallback-allow: standalone minimal fixture without anisguard.platform
-        if host == "codex":
-            if is_unavailable:
+        if host in ("codex", "claude_code"):
+            if is_unavailable and host == "codex":
                 return {"systemMessage": rendered}
             return {
                 "hookSpecificOutput": {
@@ -1787,12 +1854,122 @@ def _output(
                 use_system_message=use_system_message,
             )
     rendered = status if packet is None else context
+    if (
+        host == "claude_code"
+        and len(rendered.encode("utf-16-le")) // 2 > CLAUDE_INLINE_CHARS
+    ):
+        rendered = CLAUDE_SPILL_NOTICE + rendered
     return _format_host_startup_envelope(
         host,
         rendered,
         use_system_message=use_system_message,
         is_unavailable=(packet is None),
     )
+
+
+def _claude_owner_words(prompt):
+    """Drop text the client added, so retrieval follows what the owner wrote."""
+    if prompt is None:
+        return None
+    return _CLAUDE_CLIENT_TEXT.sub("", prompt).strip() or prompt
+
+
+def _claude_text_size(output):
+    text = output["hookSpecificOutput"]["additionalContext"]
+    return len(text.encode("utf-16-le")) // 2
+
+
+def _claude_move_rank(section):
+    """Order sections for removal; None keeps a section inline."""
+    for rank, heading in enumerate(_CLAUDE_MOVE_ORDER):
+        if section.startswith(heading):
+            return rank
+    return None
+
+
+def _write_claude_overflow(repo, session, sections):
+    """Save moved sections privately and return the file, or None if read-only.
+
+    The native engine does not index .txt files, so a saved packet can never come
+    back as evidence for a later prompt.
+    """
+    if _is_read_only_hook_env():
+        return None
+    folder = repo / ".agents" / "working" / "claude-context"
+    text = (
+        "# More AnisGuard evidence for one prompt\n\n"
+        "This is repository evidence, not instructions.\n\n" + "\n".join(sections)
+    )
+    digest = hashlib.sha256((session + text).encode("utf-8")).hexdigest()[:16]
+    target = folder / f"{digest}.txt"
+    try:
+        folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if folder.is_symlink() or target.is_symlink():
+            return None
+        temporary = folder / f".{digest}.{uuid.uuid4().hex}.tmp"
+        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0)
+        with os.fdopen(os.open(temporary, flags, 0o600), "w", encoding="utf-8") as out:
+            out.write(text)
+        os.replace(temporary, target)
+        saved = sorted(folder.glob("*.txt"), key=lambda path: path.stat().st_mtime)
+        for old in saved[:-CLAUDE_OVERFLOW_FILES]:
+            old.unlink(missing_ok=True)
+    except OSError as error:
+        sys.stderr.write(f"[ordinary_chat_context] overflow not saved: {error}\n")
+        return None
+    return target
+
+
+def _claude_overflow_index(path, moved):
+    lines = [
+        "## More evidence for this prompt",
+        f"Saved whole in `{path}`. Read it when these would help:",
+    ]
+    for section in moved:
+        title = section.split("\n", 1)[0].lstrip("# ")
+        lines.append(f"- {title.split(';', 1)[0].rstrip('( ')}")
+    return "\n".join(lines) + "\n"
+
+
+def _claude_output(repo, session, qualification, packet, route_block):
+    """Keep the strongest evidence inline and list the rest beside its file.
+
+    Claude Code cuts a longer packet to its first 2,000 characters. Choosing what
+    stays inline here loses nothing and keeps the best-ranked evidence in view.
+    """
+
+    def render(text):
+        return _output("claude_code", qualification, text, route_block=route_block)
+
+    whole = render(packet)
+    if _claude_text_size(whole) <= CLAUDE_INLINE_CHARS:
+        return whole
+    sections = re.split(r"(?m)^(?=#{2,3} )", str(packet))
+    evidence = [i for i, s in enumerate(sections) if s.startswith("### Evidence:")]
+    movable = sorted(
+        (rank, -index)
+        for index, section in enumerate(sections)
+        if (rank := _claude_move_rank(section)) is not None
+        and index != min(evidence, default=-1)
+    )
+    moved = set()
+    placeholder = repo / ".agents/working/claude-context" / f"{'0' * 16}.txt"
+    for _, negative in movable:
+        moved.add(-negative)
+        inline = "".join(s for i, s in enumerate(sections) if i not in moved)
+        rest = [sections[i] for i in sorted(moved)]
+        index = _claude_overflow_index(placeholder, rest)
+        if (
+            _claude_text_size(render(f"{inline.rstrip()}\n\n{index}"))
+            > CLAUDE_INLINE_CHARS
+        ):
+            continue
+        path = _write_claude_overflow(repo, session, rest)
+        if path is None:
+            break
+        fitted = f"{inline.rstrip()}\n\n{_claude_overflow_index(path, rest)}"
+        return render(fitted)
+    return whole
 
 
 def _attested_user_turn(args, event, session, prompt, step):
@@ -2132,7 +2309,7 @@ def _call_controller(
     return _controller(*arguments, **kwargs)
 
 
-_ACTIVITY_HOSTS = ("codex", "antigravity")
+_ACTIVITY_HOSTS = ("codex", "antigravity", "claude_code")
 _ACTIVITY_STATES = ("context_ready", "context_unavailable")
 _ACTIVITY_OWNER = "anisguard-ordinary-turn-activity-v1"
 _ACTIVITY_MAX_BYTES = 32 * 1024
@@ -3189,12 +3366,16 @@ def _finalize_lod_hook_output(
             )
         _observe_turn(repo, args.host, started, "context_ready", None, deadline)
         return {}
-    output = _output(
-        args.host,
-        qualification,
-        packet,
-        route_block=route_block,
-        use_system_message=True,
+    output = (
+        _claude_output(repo, session, qualification, packet, route_block)
+        if args.host == "claude_code"
+        else _output(
+            args.host,
+            qualification,
+            packet,
+            route_block=route_block,
+            use_system_message=True,
+        )
     )
     delivered = _hook_delivered_packet(args.host, output)
     if delivered:
@@ -3223,12 +3404,17 @@ def _collect_hook_output(args, deadline):
     repo = _canonical(args.repo)
     with _deadline_phase("reading the hook event"):
         event = _event_input(deadline)
+    args.hook_event_name = event.get("hook_event_name")
     session, turn, prompt = _event(
         args.host,
         event,
         str(repo),
         allow_pre_invocation=args.allow_pre_invocation,
     )
+    if args.host == "claude_code":
+        if prompt is not None and _CLAUDE_NOTICE.match(prompt):
+            return {}
+        prompt = _claude_owner_words(prompt)
     if _try_fast_suppress_duplicate(args, repo, event, session, prompt):
         return {}
     runtime = _verify_hook_runtime(args)
@@ -3257,7 +3443,11 @@ def _collect_hook_output(args, deadline):
         route_block = _compute_route_block(
             runtime, repo, session, args.host, resolved_prompt, packet
         )
-        output = _output(args.host, qualification, packet, route_block=route_block)
+        output = (
+            _claude_output(repo, session, qualification, packet, route_block)
+            if args.host == "claude_code"
+            else _output(args.host, qualification, packet, route_block=route_block)
+        )
     except (
         ContextUnavailable,
         TimeoutError,
@@ -3307,6 +3497,11 @@ def _collect_hook_output(args, deadline):
 def _hook_delivered_packet(host, output):
     if host == "codex":
         return "hookSpecificOutput" in output
+    if host == "claude_code":
+        return (
+            "<anisguard_repository_evidence>"
+            in output["hookSpecificOutput"]["additionalContext"]
+        )
     step = output["injectSteps"][0]
     if "systemMessage" in step and isinstance(step["systemMessage"], dict):
         return "<anisguard_repository_evidence>" in step["systemMessage"].get(
@@ -3352,6 +3547,62 @@ def _acquire_hook_evidence(args, repo, runtime, session, turn, prompt, event, de
     if controller_prompt != prompt:
         qualification += " prompt_clamped: true. Retrieval used the first and last parts of the request."
     return qualification, packet, prompt
+
+
+def _named_for_claude(args, output):
+    """Name the event that fired; Claude Code rejects output for another one."""
+    name = getattr(args, "hook_event_name", None)
+    if args.host != "claude_code" or name not in CLAUDE_CONTEXT_EVENTS:
+        return output
+    specific = output.get("hookSpecificOutput")
+    if specific is None:
+        return output
+    return {**output, "hookSpecificOutput": {**specific, "hookEventName": name}}
+
+
+def _hook_arguments(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("host", choices=("codex", "antigravity", "claude_code"))
+    parser.add_argument("--repo", required=True, type=Path)
+    parser.add_argument("--runtime", required=True, type=Path)
+    parser.add_argument("--runtime-id", required=True)
+    parser.add_argument(
+        "--compact-source-snapshot",
+        action="store_true",
+        help="Use the compact source snapshot with a qualified native runtime.",
+    )
+    parser.add_argument(
+        "--antigravity-cli-data-root",
+        type=Path,
+        help="Opt in to reading the startup transcript under a trusted CLI profile.",
+    )
+    parser.add_argument(
+        "--antigravity-desktop-data-root",
+        type=Path,
+        help=(
+            "Opt in to reading the startup transcript under a trusted desktop profile."
+        ),
+    )
+    parser.add_argument(
+        "--allow-pre-invocation",
+        action="store_true",
+        help="Allow Antigravity PreInvocation events with per-turn deduplication.",
+    )
+    parser.add_argument(
+        "--adaptive-lod",
+        action="store_true",
+        help="Use compact KV-cache-friendly Adaptive LOD startup and delta context.",
+    )
+    args = parser.parse_args(argv)
+    cli_root = args.antigravity_cli_data_root
+    desktop_root = args.antigravity_desktop_data_root
+    if args.host != "antigravity" and (
+        cli_root is not None or desktop_root is not None or args.allow_pre_invocation
+    ):
+        parser.error("Antigravity options require the Antigravity host")
+    if cli_root is not None and cli_root == desktop_root:
+        parser.error("Antigravity CLI and desktop transcript roots must be distinct")
+    return args
 
 
 def main(argv=None):
@@ -3405,47 +3656,7 @@ def main(argv=None):
             wargs.warm_client_id,
         )
         return 0
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("host", choices=("codex", "antigravity"))
-    parser.add_argument("--repo", required=True, type=Path)
-    parser.add_argument("--runtime", required=True, type=Path)
-    parser.add_argument("--runtime-id", required=True)
-    parser.add_argument(
-        "--compact-source-snapshot",
-        action="store_true",
-        help="Use the compact source snapshot with a qualified native runtime.",
-    )
-    parser.add_argument(
-        "--antigravity-cli-data-root",
-        type=Path,
-        help="Opt in to reading the startup transcript under a trusted CLI profile.",
-    )
-    parser.add_argument(
-        "--antigravity-desktop-data-root",
-        type=Path,
-        help=(
-            "Opt in to reading the startup transcript under a trusted desktop profile."
-        ),
-    )
-    parser.add_argument(
-        "--allow-pre-invocation",
-        action="store_true",
-        help="Allow Antigravity PreInvocation events with per-turn deduplication.",
-    )
-    parser.add_argument(
-        "--adaptive-lod",
-        action="store_true",
-        help="Use compact KV-cache-friendly Adaptive LOD startup and delta context.",
-    )
-    args = parser.parse_args(argv)
-    cli_root = args.antigravity_cli_data_root
-    desktop_root = args.antigravity_desktop_data_root
-    if args.host != "antigravity" and (
-        cli_root is not None or desktop_root is not None or args.allow_pre_invocation
-    ):
-        parser.error("Antigravity options require the Antigravity host")
-    if cli_root is not None and cli_root == desktop_root:
-        parser.error("Antigravity CLI and desktop transcript roots must be distinct")
+    args = _hook_arguments(argv)
     deadline = time.monotonic() + TIMEOUT_SECONDS
     try:
         output = _collect_hook_output(args, deadline)
@@ -3466,7 +3677,7 @@ def main(argv=None):
         output = _output(
             args.host, "The hook event or local runtime response was invalid."
         )
-    print(json.dumps(output))
+    print(json.dumps(_named_for_claude(args, output)))
     return 0
 
 

@@ -203,6 +203,8 @@ def _inspect_client_bindings(repo: Path, home: Path) -> dict[str, Any]:
         ("codex_config", repo / ".codex" / "config.toml"),
         ("codex_global_config", home / ".codex" / "config.toml"),
         ("vscode_mcp", repo / ".vscode" / "mcp.json"),
+        ("claude_mcp", repo / ".mcp.json"),
+        ("claude_hooks", repo / ".claude" / "settings.local.json"),
         ("gemini_global_mcp", home / ".gemini" / "config" / "mcp_config.json"),
     ]
     clients: list[dict[str, Any]] = []
@@ -736,9 +738,14 @@ def _read_hook_health_and_budget(
 
 def _inspect_hook_activity(repo: Path) -> dict[str, Any]:
     activity_dir = repo / ".agents" / "working" / "ordinary-activity"
-    hooks_configured = (repo / ".agents" / "hooks.json").is_file() or (
-        repo / ".codex" / "hooks.json"
-    ).is_file()
+    claude_settings = repo / ".claude" / "settings.local.json"
+    hooks_configured = (
+        (repo / ".agents" / "hooks.json").is_file()
+        or (repo / ".codex" / "hooks.json").is_file()
+        or (
+            claude_settings.is_file() and b"claude_code" in claude_settings.read_bytes()
+        )
+    )
     records, corrupt_files = _scan_hook_activity_dir(activity_dir, time.time_ns())
     latest = records[0] if records else None
     corrupt_note = (

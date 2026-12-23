@@ -9,18 +9,22 @@ from __future__ import annotations
 import json
 import os
 import re
+import shlex
+import sys
 from pathlib import Path
+from typing import Any
 
 import tomllib
 
 from anisguard.core import workflow_profiles
 from anisguard.core.storage_layout import state_path, storage_layout
 from anisguard.platform import deployment_transaction as transaction
+from anisguard.platform import hook_harnesses
 from anisguard_contract import PRODUCT_VERSION
 
 MANAGED_BEGIN = "# BEGIN ANISGUARD MANAGED MCP"
 MANAGED_END = "# END ANISGUARD MANAGED MCP"
-SUPPORTED_CLIENTS = ("antigravity", "codex")
+SUPPORTED_CLIENTS = ("antigravity", "codex", "claude")
 
 
 def resolve_runtime(runtime_root: str | Path) -> dict:
@@ -41,6 +45,7 @@ def _index_path(repo: Path, client: str) -> str:
     names = {
         "antigravity": "anisguard-antigravity-index.bin",
         "codex": "anisguard-codex-index.bin",
+        "claude": "anisguard-claude-index.bin",
     }
     return str(state_path(repo, Path(".agents") / names[client]))
 
@@ -106,15 +111,111 @@ def _codex_block(
     )
 
 
+def claude_environment(
+    repo: Path, global_memory_root: str | None, hela_process_mode: str
+) -> dict[str, str]:
+    """Return the memory settings shared by Claude Code's server and startup hook."""
+    env = {
+        "GEM_CORE_INDEX_PATH": _index_path(repo, "claude"),
+        "ANISGUARD_HELA_STATE_PATH": _hela_state_path(repo),
+        "ANISGUARD_HELA_MODE": hela_process_mode,
+        "ANISGUARD_HELA_RETENTION_PROFILE": "long_rotation",
+    }
+    if storage_layout(repo).explicit:
+        env["ANISGUARD_STATE_ROOT"] = str(storage_layout(repo).state_root)
+    if global_memory_root:
+        env["ANISGUARD_GLOBAL_MEMORY_ROOT"] = global_memory_root
+    return env
+
+
+def _claude_payload(repo: Path, runtime: dict, env: dict[str, str]) -> dict:
+    return {
+        "type": "stdio",
+        "command": runtime["command"],
+        "args": ["mcp"],
+        "env": {
+            "ANISGUARD_REPO_ROOT": str(repo),
+            "ANISGUARD_RUNTIME_ROOT": runtime["runtime_root"],
+            **env,
+        },
+    }
+
+
+def is_managed_claude_server(entry: Any, repo: Path) -> bool:
+    """Recognise only this repository's native AnisGuard server."""
+    env = entry.get("env") if isinstance(entry, dict) else None
+    return (
+        isinstance(env, dict)
+        and Path(str(entry.get("command", ""))).name in ("gem-core", "gem-core.exe")
+        and entry.get("args") == ["mcp"]
+        and env.get("ANISGUARD_REPO_ROOT") == str(repo)
+    )
+
+
+def _claude_startup_command(
+    repo: Path, runtime_root: Path, env: dict[str, str]
+) -> str | None:
+    """Return the sealed startup command, or None when this runtime has none."""
+    from scripts.prepare_context_runtime import hook_argv
+
+    try:
+        argv = hook_argv(runtime_root, repo, "claude_code")
+    except (ValueError, OSError, KeyError):
+        # silent-fallback-allow: portable, older and non-Linux runtimes have no
+        # sealed Claude hook; claude_hook_support reports that in the preview.
+        return None
+    return shlex.join(["env", *(f"{k}={v}" for k, v in env.items()), *argv])
+
+
+def claude_hook_support(runtime: dict) -> str:
+    """Name the Claude Code hooks this runtime can install."""
+    root = Path(runtime["runtime_root"])
+    if (
+        not sys.platform.startswith("linux")
+        or not (root / "scripts/hook_capture.py").is_file()
+    ):
+        return "memory_server_only"
+    if _claude_startup_command(root, root, {}) is None:
+        return "capture_and_compaction"
+    return "startup_context_capture_and_compaction"
+
+
+def render_claude_settings(
+    repo: Path, runtime: dict, env: dict[str, str], settings: dict
+) -> dict | None:
+    """Merge the hooks this runtime supports, or return None when it has none."""
+    if claude_hook_support(runtime) == "memory_server_only":
+        return None
+    root = Path(runtime["runtime_root"])
+    startup = _claude_startup_command(repo, root, env)
+    rendered = hook_harnesses.render_harness_hooks(
+        "claude_code", repo, root, startup_command=startup or ""
+    )
+    if startup is None:
+        for event in hook_harnesses.HOOK_HARNESSES["claude_code"].startup_events:
+            rendered["hooks"].pop(event)
+    return hook_harnesses.merge_claude_hooks(settings, rendered)
+
+
 RECOVERY = ".anisguard-runtime-recovery"
 OPERATION = "runtime_client_files"
-TARGETS = {"antigravity": ".agents/mcp_config.json", "codex": ".codex/config.toml"}
+CLAUDE_SETTINGS = ".claude/settings.local.json"
+TARGETS = {
+    "antigravity": ".agents/mcp_config.json",
+    "codex": ".codex/config.toml",
+    "claude": ".mcp.json",
+}
+CLIENT_FILES = {
+    client: (target, CLAUDE_SETTINGS) if client == "claude" else (target,)
+    for client, target in TARGETS.items()
+}
 
 
 def source_identity(runtime):
     names = [
         "anisguard/platform/runtime_resolver.py",
         "anisguard/platform/deployment_transaction.py",
+        "anisguard/platform/hook_harnesses.py",
         "anisguard/core/workflow_profiles.py",
         "server.py",
         "workflow_contract.json",
@@ -157,8 +258,40 @@ def _render_codex(text, block):
     return updated
 
 
-def _render_client(repo, client, runtime, global_root, before):
+def _json_object(text, before):
+    data = (
+        json.loads(text, object_pairs_hook=transaction.unique_object)
+        if before is not None
+        else {}
+    )
+    if not isinstance(data, dict):
+        raise ValueError("Client configuration must contain an object")
+    return data
+
+
+def _render_claude(repo, runtime, env, before, name):
+    data = _json_object((before or b"").decode("utf-8-sig"), before)
+    if name == CLAUDE_SETTINGS:
+        data = render_claude_settings(repo, runtime, env, data)
+        if data is None:
+            return None
+    else:
+        servers = data.setdefault("mcpServers", {})
+        if not isinstance(servers, dict):
+            raise ValueError("MCP configuration and mcpServers must contain objects")
+        existing = servers.get("anisguard-memory")
+        if existing is not None and not is_managed_claude_server(existing, repo):
+            raise ValueError("Unmanaged anisguard-memory entry requires manual review")
+        servers["anisguard-memory"] = _claude_payload(repo, runtime, env)
+    # Claude Code users edit these files, so their key order is kept.
+    return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+
+
+def _render_client(repo, client, runtime, global_root, before, name):
     mode = workflow_profiles.repository_hela_process_mode(str(repo))
+    if client == "claude":
+        env = claude_environment(repo, global_root, mode)
+        return _render_claude(repo, runtime, env, before, name)
     text = (before or b"").decode("utf-8-sig")
     if client == "codex":
         tomllib.loads(text)
@@ -176,6 +309,10 @@ def _render_client(repo, client, runtime, global_root, before):
         repo, runtime["command"], global_root, mode
     )
     return (json.dumps(data, indent=2, sort_keys=True) + "\n").encode()
+
+
+def _client_files(clients):
+    return [(c, name) for c in sorted(set(clients)) for name in CLIENT_FILES[c]]
 
 
 def prepare(root, repos, clients, runtime, global_memory_root=None):
@@ -207,10 +344,14 @@ def prepare(root, repos, clients, runtime, global_memory_root=None):
                 after_bytes=content,
             )
         )
-        for client in sorted(set(clients)):
-            target = repo / TARGETS[client]
+        for client, name in _client_files(clients):
+            target = repo / name
             state, before = transaction.snapshot(target)
-            after = _render_client(repo, client, runtime, global_memory_root, before)
+            after = _render_client(
+                repo, client, runtime, global_memory_root, before, name
+            )
+            if after is None:
+                continue
             if len(after) > transaction.MAX_FILE_BYTES:
                 raise ValueError("Proposed client file exceeds the 8 MiB limit")
             entries.append(
@@ -262,6 +403,10 @@ def public_preview(plan):
         followups={"running_client_verified": False},
         clients=plan["clients"],
     )
+    if "claude" in plan["clients"]:
+        result["followups"]["claude_code_hooks"] = claude_hook_support(
+            {"runtime_root": plan["runtime"]}
+        )
     return result
 
 
@@ -289,7 +434,7 @@ def reverse_plan(root, directory, expected_id=None):
         expected_id,
         operation=OPERATION,
         recovery=RECOVERY,
-        project_files=tuple(TARGETS.values()),
+        project_files=tuple(name for names in CLIENT_FILES.values() for name in names),
         global_files=(),
     )
     result.update(
@@ -337,8 +482,6 @@ def antigravity_workspace_plugin_payload(
     python_executable: str | None = None,
 ) -> dict[str, dict]:
     """Build deterministic Antigravity workspace-plugin files for one repo."""
-    import sys
-
     root = Path(repo).resolve()
     mode = hela_process_mode or workflow_profiles.repository_hela_process_mode(
         str(root)

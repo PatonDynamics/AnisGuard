@@ -50,6 +50,14 @@ async function fixture(
                 context_bytes: null,
                 context_limit_bytes: null,
               },
+              {
+                client: "claude_code",
+                status: "context_ready",
+                observed_at,
+                latency_ms: 61,
+                context_bytes: null,
+                context_limit_bytes: null,
+              },
             ]
           : [
               {
@@ -204,6 +212,9 @@ test("docks, detaches and follows the exact active project", async ({
     "Active · Context ready (just now)",
   );
   await expect(dock.locator('[data-client="codex"]')).toContainText("42 ms");
+  await expect(dock.locator('[data-client="claude_code"]')).toContainText(
+    "61 ms",
+  );
   await expect(dock.locator('[data-client="antigravity"]')).toContainText(
     "Context unavailable",
   );

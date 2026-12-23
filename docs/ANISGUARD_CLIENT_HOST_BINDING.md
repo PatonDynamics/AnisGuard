@@ -110,10 +110,97 @@ their stronger proof actually ran.
 
 Antigravity and Codex have managed project/user-host adapters. VS Code/Copilot
 has an existing project binding path but not the same managed user-host
-transaction. Claude and Cursor MCP formats are documented in the matrix, but
-AnisGuard adapters for them are not implemented or advertised. T503 does not
-write those configurations. Fresh client and restart-persistence acceptance is
-T702.
+transaction. Claude Code has a managed project adapter, described below. The
+Cursor MCP format is documented in the matrix, but an AnisGuard adapter for it is
+not implemented or advertised. T503 does not write those configurations. Fresh
+client and restart-persistence acceptance is T702.
+
+## Claude Code project adapter
+
+Select **Claude Code** under **MCP Client Adapter** in the app, then review and
+apply. AnisGuard manages two files in the repository and can restore both:
+
+| File | What AnisGuard adds |
+| --- | --- |
+| `.mcp.json` | The `anisguard-memory` server, bound to this repository |
+| `.claude/settings.local.json` | Hooks, on Linux only |
+
+Other servers, permissions and hooks are kept. A server named `anisguard-memory`
+that AnisGuard did not create is refused for manual review. Both files contain
+paths from this computer, so keep them out of Git. Claude Code asks for approval
+the first time it sees a project server.
+
+The preview field `claude_code_hooks` reports what the installed runtime supports:
+
+| Value | Result |
+| --- | --- |
+| `memory_server_only` | Memory and search tools. This is the Windows result. |
+| `capture_and_compaction` | Also records activity, saves a snapshot before compaction and asks for a checkpoint when one is due |
+| `startup_context_capture_and_compaction` | Also adds the Adaptive LOD packet. This needs a sealed Linux runtime with Claude Code support. |
+
+Claude Code is asked to save a checkpoint once for each commit that has none, and
+once when a conversation is 65% of the way to compaction. Claude decides whether
+there is anything worth saving. Set `ANISGUARD_CHECKPOINT_PROMPT=off` in the
+environment that starts Claude Code to turn these requests off.
+
+Claude Code compacts by itself at its auto-compact window, which is set with
+`/autocompact`. A hook cannot start compaction. AnisGuard saves a snapshot
+beforehand and sends the full packet with the next prompt.
+
+`scripts/manage_context_registration.py --unified` moves both files to a newly
+sealed runtime when AnisGuard already has entries in them.
+
+### Working within Claude Code's limits
+
+Claude Code cuts hook text over 10,000 characters to a short preview. AnisGuard
+does not shorten its packets to fit. It divides them:
+
+- The project overview is sent when a session starts, resumes or has just been
+  compacted.
+- Each prompt gets only evidence that is relevant to it.
+- If that is still too long, the highest-ranked evidence stays inline. The other
+  sections are saved whole in `.agents/working/claude-context/` and listed by
+  name, so Claude can read them when they would help. The newest 20 files are
+  kept, and they are never indexed as repository evidence.
+
+Notices from background tasks do not start a search. Text that the editor adds to
+a prompt, such as the name of the open file, is left out of the search.
+
+## Context limits for any client or model
+
+AnisGuard adapts to how full a conversation is. It uses the first source that is
+available:
+
+| | Tokens in use | The model's limit |
+| --- | --- | --- |
+| 1 | Reported by the client to the hook | Reported by the client |
+| 2 | The newest reply in the client's own log | Set by the owner |
+| 3 | Estimated from the size of the log | Reported earlier by a client for the same model |
+| 4 | | Published limit for the model family |
+
+Exact counts are read from Codex, Claude Code, Antigravity, and logs that use
+OpenAI, Anthropic, Gemini or Ollama usage fields. When a client reports a limit,
+AnisGuard remembers it in `~/.anisguard/learning/model-windows-v1.json`, so new
+models are learned from use. Only model names, limits and dates are stored.
+
+To set a limit yourself, add it under `owner`. The longest matching name wins:
+
+```json
+{ "owner": { "my-local-model": 32768 } }
+```
+
+A homemade client needs no adapter for this. It can include these fields in the
+hook input:
+
+```json
+{ "model": "my-model", "context_tokens": 20000, "model_context_window": 32768 }
+```
+
+If the limit is unknown, or the count is only an estimate, AnisGuard marks the
+result as not measured and does not ask for a checkpoint because of it.
+
+Published limits are listed in `anisguard/core/model_context.py`. Add one only from
+the provider's own documentation.
 
 ## Acceptance evidence
 

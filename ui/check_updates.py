@@ -119,8 +119,9 @@ def check_updates():
             status["warnings"].append(f"Could not parse mcp_config.json: {exc}")
             status["status"] = "warning"
 
-    # Write the status to update_status.json
-    status_dir = os.path.join(home, ".gemini", "config")
+    status_dir = os.path.abspath(
+        os.environ.get("ANISGUARD_STATE_DIR", os.path.join(home, ".anisguard"))
+    )
     os.makedirs(status_dir, exist_ok=True)
     status_path = os.path.join(status_dir, "update_status.json")
 

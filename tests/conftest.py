@@ -22,6 +22,8 @@ def _isolate_global_learning_env(
     utility_path = isolated_dir / "global_tier_utility.json"
     monkeypatch.setenv("ANISGUARD_GLOBAL_PDGD_PATH", str(prior_path))
     monkeypatch.setenv("ANISGUARD_GLOBAL_TIER_UTILITY_PATH", str(utility_path))
+    windows_path = isolated_dir / "model-windows-v1.json"
+    monkeypatch.setenv("ANISGUARD_MODEL_WINDOWS_PATH", str(windows_path))
     return prior_path
 
 

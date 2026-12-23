@@ -21,9 +21,12 @@ import os
 import re
 import uuid
 from collections.abc import Iterator
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+from anisguard.core import model_context
 
 TOKEN_BUDGET_STATE_REL = ".agents/working/token-budget-state-v1.json"
 CACHE_EPOCH_STATE_REL = ".agents/working/cache-epoch-v1.json"
@@ -32,38 +35,6 @@ AUTO_COMPACT_RATIO = 0.80
 DEFAULT_MODEL_WINDOW = 128_000
 MAX_TRANSCRIPT_TAIL_BYTES = 64 * 1024
 
-# Exact model-family context window defaults (tokens).
-# Host-reported `model_context_window` always takes precedence when present.
-# Longer/more-specific families precede short prefixes (`o3`, `o4-mini`).
-MODEL_CONTEXT_WINDOWS: dict[str, int] = {
-    "gemini-2.5-pro": 1_000_000,
-    "gemini-2.5-flash": 1_000_000,
-    "gemini-3": 1_000_000,
-    "gemini-4": 1_000_000,
-    "carbon": 1_000_000,
-    "hydrogen": 1_000_000,
-    "neon": 1_000_000,
-    "claude-sonnet-4": 200_000,
-    "claude-opus-4": 200_000,
-    "claude-3-7": 200_000,
-    "claude-3-5": 200_000,
-    "gpt-5-codex": 256_000,
-    "gpt-5": 400_000,
-    "gpt-4.1": 1_000_000,
-    "gpt-4o": 128_000,
-    "deepseek-v4": 128_000,
-    "deepseek-r1": 128_000,
-    "deepseek-chat": 128_000,
-    "deepseek-reasoner": 128_000,
-    "glm-4.5": 128_000,
-    "qwen": 128_000,
-    "llama": 128_000,
-    "codex": 256_000,
-    "o4-mini": 200_000,
-    "o3": 200_000,
-}
-
-_SHORT_BOUNDARY_PREFIXES = frozenset({"o3", "o4-mini"})
 _TOKEN_COUNT_RE = re.compile(r'"total_tokens"\s*:\s*(\d+)')
 _WINDOW_RE = re.compile(r'"model_context_window"\s*:\s*(\d+)')
 
@@ -144,13 +115,6 @@ def atomic_write_json_secure(
             pass
 
 
-def _prefix_matches_model(prefix: str, norm: str, norm_hyphen: str) -> bool:
-    if prefix in _SHORT_BOUNDARY_PREFIXES:
-        pat = rf"(?:^|[^a-z0-9]){re.escape(prefix)}(?:$|[^a-z0-9])"
-        return bool(re.search(pat, norm) or re.search(pat, norm_hyphen))
-    return prefix in norm or prefix in norm_hyphen
-
-
 def _utc_now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -160,8 +124,12 @@ def resolve_model_context_window(
     reported_window: int | None = None,
     *,
     effective_cap: int | None = None,
+    client: str = "",
 ) -> tuple[int, str]:
-    """Return `(window_tokens, source_label)` for the active model."""
+    """Return `(window_tokens, source_label)` for the active model.
+
+    `default_fallback` means the limit is unknown; do not act on its percentage.
+    """
     if (
         isinstance(reported_window, int)
         and not isinstance(reported_window, bool)
@@ -170,25 +138,16 @@ def resolve_model_context_window(
         win = reported_window
         source = "host_reported"
     else:
-        norm = str(model_name or "").strip().lower()
-        norm_hyphen = norm.replace(".", "-")
-        win = DEFAULT_MODEL_WINDOW
-        source = "default_fallback"
-        if norm:
-            for prefix, candidate in MODEL_CONTEXT_WINDOWS.items():
-                if _prefix_matches_model(prefix, norm, norm_hyphen):
-                    win = candidate
-                    source = f"model_table:{prefix}"
-                    break
+        win, source = model_context.known_window(model_name, client) or (
+            DEFAULT_MODEL_WINDOW,
+            "default_fallback",
+        )
     if isinstance(effective_cap, int) and effective_cap >= 4_096:
         win = min(win, effective_cap)
     return win, source
 
 
-def _pos_int(val: Any) -> int | None:
-    if isinstance(val, int) and not isinstance(val, bool) and val > 0:
-        return val
-    return None
+_pos_int = model_context.positive_int
 
 
 def _extract_nested_usage(
@@ -199,11 +158,7 @@ def _extract_nested_usage(
     )
     if isinstance(usage, dict):
         if used is None:
-            used = _pos_int(
-                usage.get("total_tokens")
-                or usage.get("input_tokens")
-                or usage.get("prompt_tokens")
-            )
+            used = model_context.request_tokens(usage)
         if window is None:
             window = _pos_int(
                 usage.get("model_context_window") or usage.get("context_window")
@@ -215,7 +170,7 @@ def _extract_nested_usage(
             window = _pos_int(info.get("model_context_window"))
         last_u = info.get("last_token_usage") or info.get("total_token_usage")
         if used is None and isinstance(last_u, dict):
-            used = _pos_int(last_u.get("total_tokens") or last_u.get("input_tokens"))
+            used = model_context.request_tokens(last_u)
     return used, window
 
 
@@ -239,9 +194,10 @@ def extract_usage_from_payload(
         if v is not None:
             used = v
             break
-    window = _pos_int(
-        payload.get("model_context_window") or payload.get("context_window")
-    )
+    context_window = payload.get("context_window")
+    if isinstance(context_window, dict):
+        context_window = context_window.get("context_window_size")
+    window = _pos_int(payload.get("model_context_window") or context_window)
     used, window = _extract_nested_usage(payload, used, window)
     return used, window, model_name
 
@@ -397,6 +353,89 @@ def _resolve_transcript_baseline(prev: dict[str, Any], raw_tpath: str) -> int:
     return max(0, int(prev.get("transcript_bytes_at_compaction") or 0))
 
 
+@dataclass(frozen=True)
+class _SessionContext:
+    """What is known about one conversation's size, and how reliably."""
+
+    used: int | None
+    estimated: int | None
+    window: int
+    window_source: str
+    reported_window: int | None
+    model: str
+    client: str
+    transcript_path: str
+    baseline_bytes: int
+    transcript_bytes: int
+    source: str
+
+
+def _read_session_context(
+    prev: dict[str, Any],
+    payload: dict[str, Any] | None,
+    model_name: str | None,
+    reported_window: int | None,
+) -> _SessionContext:
+    """Prefer exact counts from the client, then from its log, then an estimate."""
+    used, window, model = extract_usage_from_payload(payload)
+    source = "payload_exact"
+    path = str(
+        (payload or {}).get("transcript_path")
+        or (payload or {}).get("transcriptPath")
+        or prev.get("transcript_path")
+        or ""
+    ).strip()[:512]
+    baseline = _resolve_transcript_baseline(prev, path)
+    reading = (
+        model_context.read_transcript(path, baseline_bytes=baseline) if path else None
+    )
+    client = reading.client if reading else str(prev.get("client") or "")
+    estimated, tail_window, size = _inspect_transcript_tail_details(
+        path or None, baseline_bytes=baseline
+    )
+    if reading:
+        tail_window = reading.window
+        if used is None:
+            used, source = reading.used, "transcript_exact"
+    if not client and (
+        ".claude" in Path(path).parts or str(model).startswith("claude-")
+    ):
+        client = "claude"
+        # Claude Code logs quote other files, so text found there is not a limit.
+        tail_window = None
+    model = str(
+        model_name or model or (reading.model if reading else "") or prev.get("model")
+    )
+    model = "" if model in ("None", "unknown") else model.strip()[:120]
+    reported = reported_window or window or tail_window or prev.get("reported_window")
+    limit, limit_source = resolve_model_context_window(
+        model,
+        reported,
+        client=client,
+        effective_cap=(
+            model_context.claude_compact_window(
+                model,
+                reported or (model_context.known_window(model, client) or (0, ""))[0],
+            )
+            if client == "claude"
+            else None
+        ),
+    )
+    return _SessionContext(
+        used=used,
+        estimated=estimated,
+        window=limit,
+        window_source=limit_source,
+        reported_window=reported,
+        model=model,
+        client=client,
+        transcript_path=path,
+        baseline_bytes=baseline,
+        transcript_bytes=size,
+        source=source,
+    )
+
+
 def _evaluate_token_budget_entry(
     prev: dict[str, Any],
     *,
@@ -409,23 +448,9 @@ def _evaluate_token_budget_entry(
     soft_threshold: float,
     compact_threshold: float,
 ) -> tuple[dict[str, Any], bool, bool]:
-    p_used, p_win, p_model = extract_usage_from_payload(payload)
-    raw_tpath = str(
-        (payload or {}).get("transcript_path")
-        or (payload or {}).get("transcriptPath")
-        or prev.get("transcript_path")
-        or ""
-    ).strip()[:512]
-    baseline_bytes = _resolve_transcript_baseline(prev, raw_tpath)
-    t_used, t_win, t_size = _inspect_transcript_tail_details(
-        raw_tpath or None, baseline_bytes=baseline_bytes
-    )
-    eff_model = str(model_name or p_model or prev.get("model") or "").strip()[:120]
-    eff_reported_win = reported_window or p_win or t_win or prev.get("reported_window")
-    window_tokens, window_source = resolve_model_context_window(
-        eff_model, eff_reported_win
-    )
-
+    context = _read_session_context(prev, payload, model_name, reported_window)
+    window_tokens = context.window
+    baseline_bytes, t_size = context.baseline_bytes, context.transcript_bytes
     prev_est = int(prev.get("used_tokens") or 0)
     turns = int(prev.get("turns") or 0) + (
         1 if event_name in ("UserPromptSubmit", "SessionStart", "PreInvocation") else 0
@@ -435,13 +460,15 @@ def _evaluate_token_budget_entry(
     )
     used_tokens, estimation_source = _estimate_used_tokens(
         event_name=event_name,
-        p_used=p_used,
-        t_used=t_used,
+        p_used=context.used,
+        t_used=context.estimated,
         prev_est=prev_est,
         window_tokens=window_tokens,
         compact_threshold=compact_threshold,
         delta_bytes=delta_bytes,
     )
+    if estimation_source == "payload_exact":
+        estimation_source = context.source
     ratio = round(max(0.0, min(1.0, used_tokens / max(1, window_tokens))), 4)
     zone, recommended_action = _classify_budget_zone(
         ratio, soft_threshold, compact_threshold
@@ -470,10 +497,14 @@ def _evaluate_token_budget_entry(
 
     entry = {
         "session_id": sid,
-        "model": eff_model or "unknown",
+        "model": context.model or "unknown",
+        "client": context.client,
         "window_tokens": window_tokens,
-        "window_source": window_source,
-        "reported_window": eff_reported_win,
+        "window_source": context.window_source,
+        "reported_window": context.reported_window,
+        # Only an exact count against a known limit may drive automatic actions.
+        "measured": estimation_source in ("payload_exact", "transcript_exact")
+        and context.window_source != "default_fallback",
         "used_tokens": used_tokens,
         "ratio": ratio,
         "percent": round(ratio * 100.0, 1),
@@ -486,7 +517,7 @@ def _evaluate_token_budget_entry(
         "compact_flushed": compact_flushed,
         "compaction_phase": compaction_phase,
         "compacted_epoch": int(prev.get("compacted_epoch") or 0),
-        "transcript_path": raw_tpath,
+        "transcript_path": context.transcript_path,
         "transcript_bytes_at_compaction": int(next_baseline),
         "last_transcript_bytes": int(t_size),
         "turns": turns,
@@ -537,6 +568,10 @@ def evaluate_and_record_token_budget(
             )
             if should_persist:
                 _persist_token_budget_state(repo, state, sid, entry)
+                if entry["window_source"] == "host_reported":
+                    model_context.learn_window(
+                        entry["model"], entry["client"], entry["reported_window"]
+                    )
     except OSError:
         # silent-fallback-allow: non-blocking hook telemetry on read-only workspaces
         state = load_token_budget_state(repo)

@@ -93,7 +93,9 @@ Indexed strictly at the pre-window commit `2725ed813d61` (`lookahead_free = True
 
 ---
 
-## 2. Internal Real-Repo & Standalone Offline Benchmarks (Post-Overfitting Scrub)
+## 2. Internal Real-Repo Benchmarks (Post-Overfitting Scrub)
+
+These results use real source code from two of the project's own repositories. The project also wrote the questions and expected answers, and `super-pleb` is not public, so treat them as internal measurements. Section 1 uses public datasets.
 
 ### 2.1 50-Query Two-Repo Real Scoreboard (`scripts/eval_retrieval_scoreboard.py`)
 
@@ -112,16 +114,9 @@ Graded strictly on substantive `### Evidence:` blocks delivered inside the `12,2
 | **Baseline: Repo-Map** | `0.4740` | `0.4323` | `0.0807` | `1.77 ms` |
 | **AnisGuard V3 (`incumbent_v3`)** | **`0.8906`** | **`0.8906`** | **`0.5153`** | `75.91 ms` |
 
-### 2.3 4-Domain Offline Retrieval & Learning Lab (`66` queries, `scripts/eval_retrieval_learning_lab.py`)
+### 2.3 Regression Test Without a Published Score
 
-| Configuration | Recall@5 | MRR | nDCG@5 | Dictation/Typo MRR | Held-Out MRR | Distractor Rejection | Abstention | Latency p50 / p95 |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A1: Pure Lexical BM25 (Cold)** | `0.7845` | `0.7974` | `0.7807` | `0.3472` | `1.0000` | `100.0%` | `100.0%` | `2.75 / 33.60 ms` |
-| **A2: + Hygiene & Dictation Fuzzy (Cold)** | `0.9741` | `0.9914` | `0.9738` | `0.9722` | `1.0000` | `100.0%` | `100.0%` | `3.76 / 32.38 ms` |
-| **A3: + Frozen Learned HeLa & Priors** | **`1.0000`** | **`0.9914`** | **`0.9824`** | **`0.9722`** | **`1.0000`** | `100.0%` | `100.0%` | **`2.72 / 32.92 ms`** |
-
-- **Paired Bootstrap (`2,000` resamples):** `A2 vs A1 Overall MRR +0.1940` (`p = 0.0005`), `Dictation/Typo MRR +0.6250` (`p = 0.0005`).
-- **All 6 Pathology & Robustness Gates:** `exact_disambiguation_e8_vs_88`, `hub_monopoly_resistance`, `poisoning_and_exact_undo`, `bitemporal_supersession_immunity`, `metamorphic_voice_stability`, and `long_1800_char_voice_rant_hook` — **6/6 PASS**.
+`scripts/eval_retrieval_learning_lab.py` runs the live engine against small sample documents to catch retrieval and learning faults before a release. The project wrote those documents, the questions and the expected answers, so its scores are not evidence of real-world quality and are not reported here.
 
 ---
 

@@ -14,8 +14,9 @@ Runs only on Windows. Every server test receives a newly created temporary
 profile, state directory, workspace, port, and MCP index. It does not install
 AnisGuard, create shortcuts, start a browser, write the real profile, or claim
 that an IDE loaded AnisGuard. Pass -PackagePath to exercise an extracted ZIP as
-well as the source tree. Pass -RequireNativeMcp in CI/release acceptance to
-make a missing or failing gem-core.exe probe fatal.
+well as the source tree. The HTTP and MCP checks both require the engine.
+Pass -NativeBinaryPath to use gem-core.exe from an extracted Windows candidate.
+Pass -RequireNativeMcp in CI/release acceptance to make a missing MCP probe fatal.
 #>
 
 $ErrorActionPreference = "Stop"
@@ -237,20 +238,23 @@ function Test-AnisGuardPowerShellServer([string]$root, [string]$testRoot, [strin
         $runtimeRepo = New-AnisGuardRuntimeFixture $workspace
         Test-AnisGuardSpatialAndSkills $port $runtimeRepo $token
         $originalCodex = Get-Content -LiteralPath (Join-Path $runtimeRepo ".codex\config.toml") -Raw
-        $request = @{ dir = $workspace; repos = @($runtimeRepo); clients = @("antigravity", "codex") }
+        $request = @{ dir = $workspace; repos = @($runtimeRepo); clients = @("antigravity", "codex", "claude") }
         $preview = Invoke-AnisGuardTestApi $port "/api/runtime/preview" "POST" $request $token
         Assert-AnisGuardTest ($preview.status -eq 200 -and $preview.body.success -eq $true) "${label}: runtime preview failed"
         Assert-AnisGuardTest ((Get-Content -LiteralPath (Join-Path $runtimeRepo ".codex\config.toml") -Raw) -eq $originalCodex) "${label}: runtime preview changed the repository"
         $unconfirmed = Invoke-AnisGuardTestApi $port "/api/runtime/apply" "POST" $request $token
         Assert-AnisGuardTest ($unconfirmed.status -eq 400 -and $unconfirmed.body.error -match "confirm: APPLY") "${label}: runtime apply lacked confirmation protection"
 
-        $applyRequest = @{ dir = $workspace; repos = @($runtimeRepo); clients = @("antigravity", "codex"); confirm = "APPLY"; preview_id = $preview.body.preview_id }
+        $applyRequest = @{ dir = $workspace; repos = @($runtimeRepo); clients = @("antigravity", "codex", "claude"); confirm = "APPLY"; preview_id = $preview.body.preview_id }
         $applied = Invoke-AnisGuardTestApi $port "/api/runtime/apply" "POST" $applyRequest $token
         Assert-AnisGuardTest ($applied.status -eq 200 -and $applied.body.success -eq $true) "${label}: runtime apply failed"
         $managedCodex = Get-Content -LiteralPath (Join-Path $runtimeRepo ".codex\config.toml") -Raw
         Assert-AnisGuardTest ($managedCodex -match "BEGIN ANISGUARD MANAGED MCP" -and $managedCodex -match "keep-me") "${label}: runtime apply did not preserve user Codex content"
         $mcpConfig = Get-Content -LiteralPath (Join-Path $runtimeRepo ".agents\mcp_config.json") -Raw | ConvertFrom-Json
         Assert-AnisGuardTest ($mcpConfig.mcpServers.other.command -eq "keep" -and $mcpConfig.mcpServers."anisguard-memory".args[0] -eq "mcp") "${label}: runtime apply did not preserve Antigravity content"
+        $claudeTarget = Join-Path $runtimeRepo ".mcp.json"
+        $claudeConfig = Get-Content -LiteralPath $claudeTarget -Raw | ConvertFrom-Json
+        Assert-AnisGuardTest ($claudeConfig.mcpServers."anisguard-memory".env.ANISGUARD_REPO_ROOT -eq $runtimeRepo) "${label}: runtime apply did not bind Claude Code to the repository"
         $request.receipt_dir = $applied.body.receipt_dir
         $undoPreview = Invoke-AnisGuardTestApi $port "/api/runtime/reverse-preview" "POST" $request $token
         Assert-AnisGuardTest ($undoPreview.status -eq 200 -and $undoPreview.body.preview_id) "${label}: runtime restoration preview failed"
@@ -258,6 +262,7 @@ function Test-AnisGuardPowerShellServer([string]$root, [string]$testRoot, [strin
         $reversed = Invoke-AnisGuardTestApi $port "/api/runtime/reverse" "POST" $request $token
         Assert-AnisGuardTest ($reversed.status -eq 200 -and $reversed.body.success -eq $true) "${label}: runtime reverse failed"
         Assert-AnisGuardTest ((Get-Content -LiteralPath (Join-Path $runtimeRepo ".codex\config.toml") -Raw) -eq $originalCodex) "${label}: runtime reverse did not restore the original Codex file"
+        Assert-AnisGuardTest (-not (Test-Path -LiteralPath $claudeTarget)) "${label}: runtime reverse left the Claude Code file behind"
         $afterMcp = Get-Content -LiteralPath (Join-Path $runtimeRepo ".agents\mcp_config.json") -Raw | ConvertFrom-Json
         Assert-AnisGuardTest ($null -eq $afterMcp.mcpServers."anisguard-memory" -and $afterMcp.mcpServers.other.command -eq "keep") "${label}: runtime reverse did not preserve Antigravity content"
 
@@ -509,24 +514,34 @@ public static class AnisGuardTestLongPath {
 }
 
 $sourceRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
+$sourceNativeTarget = Join-Path $sourceRoot "gem-core.exe"
+$resolvedNative = if ([string]::IsNullOrWhiteSpace($NativeBinaryPath)) {
+    $sourceNativeTarget
+} else {
+    [IO.Path]::GetFullPath($NativeBinaryPath)
+}
+if (-not (Test-Path -LiteralPath $resolvedNative -PathType Leaf)) {
+    throw "The Windows contract requires gem-core.exe for its dashboard and MCP checks. Missing file: $resolvedNative. Extract the Windows candidate ZIP and pass -NativeBinaryPath with the full path to its gem-core.exe."
+}
+if ((Test-Path -LiteralPath $sourceNativeTarget -PathType Leaf) -and
+    (Get-AnisGuardTestHash $sourceNativeTarget) -cne (Get-AnisGuardTestHash $resolvedNative)) {
+    throw "The source checkout already has a different gem-core.exe at $sourceNativeTarget. Use a clean checkout to qualify the candidate with -NativeBinaryPath."
+}
+
 $testRoot = Join-Path (Resolve-AnisGuardLongTempPath) ("anisguard-windows-contract-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Force -Path $testRoot | Out-Null
 
 $stagedSourceNative = $null
 try {
-    $sourceNativeTarget = Join-Path $sourceRoot "gem-core.exe"
-    if (-not [string]::IsNullOrWhiteSpace($NativeBinaryPath) -and -not (Test-Path -LiteralPath $sourceNativeTarget)) {
-        $resolvedNative = [IO.Path]::GetFullPath($NativeBinaryPath)
-        if (Test-Path -LiteralPath $resolvedNative -PathType Leaf) {
-            Copy-Item -LiteralPath $resolvedNative -Destination $sourceNativeTarget -Force
-            $stagedSourceNative = $sourceNativeTarget
-        }
+    if (-not (Test-Path -LiteralPath $sourceNativeTarget -PathType Leaf)) {
+        [IO.File]::Copy($resolvedNative, $sourceNativeTarget, $false)
+        $stagedSourceNative = $sourceNativeTarget
     }
     $results = [ordered]@{
         schema = 1
         platform = "windows_native"
         source_server = Test-AnisGuardPowerShellServer $sourceRoot $testRoot "source"
-        source_native_mcp = Test-AnisGuardNativeMcp $sourceRoot $testRoot "source" $NativeBinaryPath
+        source_native_mcp = Test-AnisGuardNativeMcp $sourceRoot $testRoot "source" $resolvedNative
         client_loaded = "not_tested_requires_fresh_client"
         behavior_accepted = "not_tested_requires_user_visible_task"
     }

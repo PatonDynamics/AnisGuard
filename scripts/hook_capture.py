@@ -106,6 +106,149 @@ def _format_host_capture_output(
     return {"continue": True, "suppressOutput": True} if host == "codex" else {}
 
 
+def _is_claude_code(host: str) -> bool:
+    return host in {"claude", "claude-code", "claude_code"}
+
+
+def _capture_stdout(host: str, event_name: str, out: dict[str, Any]) -> str:
+    """Claude Code uses PreCompact stdout as plain-text summary instructions."""
+    if _is_claude_code(host) and event_name == "PreCompact":
+        return str(out.get("hookSpecificOutput", {}).get("additionalContext") or "")
+    return json.dumps(out, separators=(",", ":"))
+
+
+def _compaction_instructions(note: str, snapshot: dict[str, Any]) -> str:
+    """Name the state a compaction summary must carry forward."""
+    lines = [
+        note,
+        "Keep in the summary: the owner's latest request, each unanswered question, "
+        "decisions with their reasons, and which results were verified.",
+    ]
+    for label, key in (
+        ("Changed files", "changed_files"),
+        ("Owner intent", "owner_intent"),
+        ("Rejected paths", "rejected_paths"),
+        ("Open threads", "open_micro_threads"),
+    ):
+        value = snapshot.get(key)
+        text = ", ".join(value) if isinstance(value, list) else str(value or "")
+        if text:
+            lines.append(f"{label}: {text}")
+    lines.append("State whether the latest milestone has an AnisGuard checkpoint.")
+    return "\n".join(lines)
+
+
+def _latest_checkpoint_time(repo: Path) -> float:
+    """Return when the newest episodic checkpoint was recorded, or zero."""
+    path = repo / ".agents" / "memory" / "episodic_memory.md"
+    try:
+        if path.is_symlink():
+            return 0.0
+        with open(path, "rb") as stream:
+            stream.seek(0, os.SEEK_END)
+            stream.seek(max(0, stream.tell() - 256 * 1024))
+            text = stream.read().decode("utf-8", errors="replace")
+    except OSError:
+        # silent-fallback-allow: a new repository has no episodic memory yet
+        return 0.0
+    stamps = re.findall(r"(?m)^### Episode (\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)", text)
+    return max(
+        (datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp() for s in stamps),
+        default=0.0,
+    )
+
+
+def _session_first_seen(repo: Path, session_id: str) -> float | None:
+    path = repo / ".agents" / "working" / "hook-observations-v1.jsonl"
+    marker = json.dumps({"session_id": session_id}, separators=(",", ":"))[1:-1]
+    try:
+        if path.is_symlink():
+            return None
+        with open(path, encoding="utf-8", errors="replace") as stream:
+            for line in stream:
+                if marker in line:
+                    return float(json.loads(line).get("ts_epoch") or 0)
+    except (OSError, ValueError):
+        # silent-fallback-allow: observations are optional and may be mid-rotation
+        return None
+    return None
+
+
+def _head_commit(repo: Path) -> tuple[str, float]:
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo), "log", "-1", "--format=%h %ct"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        # silent-fallback-allow: Git is optional for memory-only repositories
+        return "", 0.0
+    match = re.fullmatch(r"([0-9a-f]+) (\d+)\s*", result.stdout)
+    return (match.group(1), float(match.group(2))) if match else ("", 0.0)
+
+
+def _claim_checkpoint_prompt(repo: Path, session_id: str, reason: str) -> bool:
+    """Record a prompt so the same commit or context level asks only once."""
+    path = repo / ".agents" / "working" / "checkpoint-prompt-v1.json"
+    with _lock_context(repo, path.with_name(".checkpoint-prompt.lock")):
+        try:
+            state = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            # silent-fallback-allow: first use, or a damaged file that is replaced
+            state = {}
+        state = state if isinstance(state, dict) else {}
+        asked = state.pop(session_id, [])
+        asked = asked if isinstance(asked, list) else []
+        fresh = reason not in asked
+        state[session_id] = [*asked, reason][-32:] if fresh else asked
+        if fresh:
+            _atomic_write_text(path, json.dumps(dict(list(state.items())[-24:])))
+        return fresh
+
+
+def _checkpoint_reason(
+    repo: Path, session_id: str, budget: dict[str, Any]
+) -> tuple[str, str] | None:
+    """Return a stable identity and plain explanation when a save is due."""
+    saved = _latest_checkpoint_time(repo)
+    head, committed = _head_commit(repo)
+    started = _session_first_seen(repo, session_id)
+    if head and started is not None and committed >= int(started) and committed > saved:
+        return f"commit:{head}", f"commit {head} has no memory checkpoint yet"
+    if budget.get("measured") and budget["ratio"] >= budget["soft_threshold"]:
+        epoch = int(budget.get("compacted_epoch") or 0)
+        return (
+            f"context:{epoch}",
+            f"this conversation is {budget.get('percent')}% of the way to compaction",
+        )
+    return None
+
+
+def _checkpoint_prompt(
+    repo: Path, payload: dict[str, Any], session_id: str, budget: dict[str, Any]
+) -> str:
+    """Ask Claude Code to save memory at a milestone; a hook cannot write it itself."""
+    if (
+        os.environ.get("ANISGUARD_CHECKPOINT_PROMPT", "").strip().lower() == "off"
+        or payload.get("stop_hook_active")
+        or payload.get("background_tasks")
+    ):
+        return ""
+    due = _checkpoint_reason(repo, session_id, budget)
+    if due is None or not _claim_checkpoint_prompt(repo, session_id, due[0]):
+        return ""
+    return (
+        f"AnisGuard: {due[1]}. If this session reached a verified milestone, save it "
+        f"now with record_memory_checkpoint (repo_scope {repo}), then confirm it with "
+        "a lexical query_memory on the episodic tier. If there is nothing worth "
+        "keeping, or that tool is unavailable, finish without saving. Then tell the "
+        "owner in one short line what you did, without repeating your last answer."
+    )
+
+
 def _supported_capture_hosts() -> tuple[str, ...]:
     hh = _load_hook_harnesses()
     if hh is not None:
@@ -1402,7 +1545,13 @@ def handle_precompact_or_stop(
                 f"AnisGuard PreCompact snapshot write failed ({snapshot['snapshot_id']}, "
                 f"files={len(all_changed)}, HEAD={safe_head})."
             )
+        if _is_claude_code(host):
+            note = _compaction_instructions(note, snapshot)
         return _format_host_capture_output(host, event_name, note=note)
+    if event_name == "Stop" and _is_claude_code(host):
+        prompt = _checkpoint_prompt(repo, payload, session_id, budget_info)
+        if prompt:
+            return _format_host_capture_output(host, event_name, note=prompt)
     return _format_host_capture_output(host, event_name)
 
 
@@ -1455,7 +1604,7 @@ def main(argv: list[str] | None = None) -> int:
             f"[hook_capture] non-blocking degrade on {args.event}: {exc}\n"
         )
         out = _format_host_capture_output(args.host, args.event)
-    sys.stdout.write(json.dumps(out, separators=(",", ":")) + "\n")
+    sys.stdout.write(_capture_stdout(args.host, args.event, out) + "\n")
     return 0
 
 

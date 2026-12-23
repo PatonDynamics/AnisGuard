@@ -98,18 +98,19 @@ HOOK_HARNESSES: dict[str, HarnessSpec] = {
     "claude_code": HarnessSpec(
         harness_id="claude_code",
         display_name="Claude Code",
-        workspace_config_relpath=".claude/settings.json",
+        # Commands hold this computer's paths, so they belong in the local file.
+        workspace_config_relpath=".claude/settings.local.json",
         user_config_relpath=".claude/settings.json",
         config_format="json",
         hook_schema_style="nested_hooks_object",
-        startup_events=("UserPromptSubmit",),
+        startup_events=("UserPromptSubmit", "SessionStart"),
         capture_events=("PostToolUse", "PreCompact", "Stop"),
         output_channel="hookSpecificOutput",
         supports_pre_invocation_dedup=False,
         supports_post_compaction_reset=True,
-        supports_reviewed_launcher=False,
+        supports_reviewed_launcher=True,
         maturity="experimental",
-        tool_matcher="Read|Edit|Write|MultiEdit|Bash",
+        tool_matcher="Read|Edit|Write|MultiEdit|NotebookEdit|Bash",
     ),
     "cursor": HarnessSpec(
         harness_id="cursor",
@@ -437,6 +438,55 @@ def _render_antigravity_grouped(
     }
 
 
+def _claude_command(command: str) -> str:
+    """Keep a missing script from blocking the owner.
+
+    Claude Code treats exit code 2 as "block this prompt", and Python exits with
+    2 when a script file is gone. Exit code 1 is reported without blocking.
+    """
+    return f"{command} || exit 1"
+
+
+def is_managed_claude_hook(hook: Any) -> bool:
+    """Recognise only the AnisGuard commands written for Claude Code."""
+    command = hook.get("command") if isinstance(hook, dict) else None
+    return (
+        isinstance(command, str)
+        and "claude_code" in command
+        and re.search(r"[/\\](?:hook_capture|ordinary_chat_context)\.py", command)
+        is not None
+    )
+
+
+def merge_claude_hooks(
+    settings: dict[str, Any], rendered: dict[str, Any]
+) -> dict[str, Any]:
+    """Replace AnisGuard's Claude Code hooks and keep every other setting."""
+    existing = settings.get("hooks", {})
+    if not isinstance(existing, dict) or not all(
+        isinstance(groups, list) for groups in existing.values()
+    ):
+        raise ValueError("Claude Code hooks must be an object of lists")
+    hooks: dict[str, Any] = {}
+    for event, groups in existing.items():
+        kept = []
+        for group in groups:
+            entries = group.get("hooks") if isinstance(group, dict) else None
+            if not isinstance(entries, list) or not any(
+                is_managed_claude_hook(entry) for entry in entries
+            ):
+                kept.append(copy.deepcopy(group))
+                continue
+            others = [e for e in entries if not is_managed_claude_hook(e)]
+            if others:
+                kept.append({**group, "hooks": copy.deepcopy(others)})
+        if kept:
+            hooks[event] = kept
+    for event, groups in rendered.get("hooks", {}).items():
+        hooks[event] = [*hooks.get(event, []), *copy.deepcopy(groups)]
+    return {**settings, "hooks": hooks}
+
+
 def _render_nested_hooks(
     spec: HarnessSpec,
     repo_path: Path,
@@ -453,6 +503,8 @@ def _render_nested_hooks(
         }
         if spec.harness_id == "codex":
             hook_item["additionalContextLimit"] = 0
+        if spec.harness_id == "claude_code":
+            hook_item["command"] = _claude_command(startup_command)
         hooks[ev] = [{"hooks": [hook_item]}]
     for ev in spec.capture_events:
         cap_ev = _canonical_capture_event(ev)
@@ -473,6 +525,9 @@ def _render_nested_hooks(
         }
         if cap_ev == "PostToolUse":
             entry["matcher"] = spec.tool_matcher
+        if spec.harness_id == "claude_code":
+            capture = entry["hooks"][0]
+            capture["command"] = _claude_command(capture["command"])
         hooks[ev] = [entry]
     return {"hooks": hooks}
 

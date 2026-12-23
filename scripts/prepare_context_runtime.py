@@ -101,6 +101,11 @@ sys.argv = [
 ]
 exec(adapter_code, {"__name__": "__main__", "__file__": adapter_path})
 """
+# Registered Codex and Antigravity hooks are compared with HOOK_LAUNCHER byte for
+# byte, so Claude Code gets a variant instead of a change to the shared text.
+CLAUDE_HOOK_LAUNCHER = HOOK_LAUNCHER.replace(
+    'if host == "codex" else', 'if host == "claude_code" else'
+)
 
 
 def sha(data):
@@ -331,7 +336,7 @@ def hook_argv(
         raise ValueError("The startup hook launcher requires Linux")
     runtime = Path(runtime).resolve(strict=True)
     repo = Path(repo).resolve(strict=True)
-    if host not in {"codex", "antigravity"}:
+    if host not in {"codex", "antigravity", "claude_code"}:
         raise ValueError("Unsupported startup hook host")
     if (
         compact_source_snapshot is not None
@@ -347,6 +352,13 @@ def hook_argv(
         antigravity_desktop_data_root,
     )
     verified, files = _verify_runtime(runtime, None)
+    if (
+        host == "claude_code"
+        and b'"claude_code"' not in (runtime / HOOK_ADAPTER).read_bytes()
+    ):
+        # An older adapter rejects this host with exit code 2, which Claude Code
+        # would treat as an instruction to block every prompt.
+        raise ValueError("This sealed runtime predates Claude Code startup context")
     policy = files.get(SNAPSHOT_POLICY)
     if policy is not None and policy != {
         "sha256": sha(COMPACT_POLICY),
@@ -375,7 +387,7 @@ def hook_argv(
         "-S",
         "-B",
         "-c",
-        HOOK_LAUNCHER,
+        CLAUDE_HOOK_LAUNCHER if host == "claude_code" else HOOK_LAUNCHER,
         str(runtime / HOOK_ADAPTER),
         files[HOOK_ADAPTER]["sha256"],
         str(runtime / HOOK_VERIFIER),

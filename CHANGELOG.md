@@ -14,6 +14,21 @@ protocol/engine compatibility versions remain independent (`gem-core` native MCP
 ## [3.5.0] - 2026-12-02
 
 ### Added
+- **Claude Code client:**
+  - Added a managed project adapter with preview, apply and restore for
+    `.mcp.json` and, on Linux, `.claude/settings.local.json`. Runtime
+    promotion, Live Pulse and the Mini Companion include it.
+  - Added Adaptive LOD startup context, activity capture, compaction snapshots
+    and one-time checkpoint requests after a commit or before compaction.
+  - Oversized context keeps its best evidence inline and lists the rest beside a
+    saved file, instead of being cut to a preview.
+- **Context limits for any client or model:**
+  - Added [`model_context.py`](anisguard/core/model_context.py), which reads exact
+    token counts from Codex, Claude Code, Antigravity and common provider formats.
+    Antigravity and Claude Code were previously estimated from log size.
+  - Model limits reported by a client are remembered for new models, and the owner
+    can set limits. Corrected DeepSeek V4 to 1,000,000 tokens.
+  - Unknown limits and estimated counts no longer drive automatic requests.
 - **Zero-copy `mmap` binary index (`AGMMAP01`) & native compiled tier circuit:**
   - Added [`src/core/mmap_index.hpp`](src/core/mmap_index.hpp) (`POSIX mmap` +
     Windows `MapViewOfFile` read-only binary `.agbin` sidecar) and
@@ -48,6 +63,10 @@ protocol/engine compatibility versions remain independent (`gem-core` native MCP
     live Windows 11 Pro VM end-to-end verification.
 
 ### Changed
+- Removed the Retrieval & Learning Lab score from [`BENCHMARKS.md`](BENCHMARKS.md).
+  The project wrote that test's documents and questions, so it remains as a
+  regression test only. The other internal scores now state who wrote them.
+- Enlarged the client choices in the runtime panel.
 - **Sub-400 ms cold retrieval & byte-identical Turn-1 KV-cache prefix:**
   - Removed volatile `latency_ms` from `<anisguard_algorithmic_route>` prompt
     headers (still logged to disk in `last-turn-route-v1.json`), replaced hot-path

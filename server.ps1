@@ -1996,6 +1996,7 @@ function Get-AnisGuardCanonicalRepo([string]$repo) {
 function Get-AnisGuardRuntimeTarget([string]$repo, [string]$client) {
     if ($client -eq "antigravity") { return Join-Path $repo ".agents\mcp_config.json" }
     if ($client -eq "codex") { return Join-Path $repo ".codex\config.toml" }
+    if ($client -eq "claude") { return Join-Path $repo ".mcp.json" }
     return $null
 }
 
@@ -2190,6 +2191,31 @@ function Get-AnisGuardAntigravityPayload([string]$repo, [string]$command, [strin
     return [ordered]@{ command = $command; args = @("mcp"); cwd = $repo; env = $environment }
 }
 
+function Get-AnisGuardClaudePayload([string]$repo, [string]$command, [string]$globalMemoryRoot, [string]$helaProcessMode) {
+    # Claude Code has no working-directory field; the environment binds the repository.
+    $environment = [ordered]@{
+        ANISGUARD_REPO_ROOT = $repo
+        ANISGUARD_RUNTIME_ROOT = (Split-Path -Parent $command)
+        GEM_CORE_INDEX_PATH = (Join-Path $repo ".agents\anisguard-claude-index.bin")
+        ANISGUARD_HELA_STATE_PATH = (Join-Path $repo ".agents\anisguard-hela-state-v2.txt")
+        ANISGUARD_HELA_MODE = $helaProcessMode
+        ANISGUARD_HELA_RETENTION_PROFILE = "long_rotation"
+    }
+    if ($globalMemoryRoot) { $environment["ANISGUARD_GLOBAL_MEMORY_ROOT"] = $globalMemoryRoot }
+    return [ordered]@{ type = "stdio"; command = $command; args = @("mcp"); env = $environment }
+}
+
+function Test-AnisGuardClaudeServer($entry, [string]$repo) {
+    if (-not (Test-AnisGuardJsonObject $entry)) { return $false }
+    $command = $entry.PSObject.Properties["command"]
+    $arguments = $entry.PSObject.Properties["args"]
+    $environment = $entry.PSObject.Properties["env"]
+    if (-not $command -or -not $arguments -or -not $environment -or -not (Test-AnisGuardJsonObject $environment.Value)) { return $false }
+    $name = ([string]$command.Value -split '[\\/]')[-1]
+    $bound = $environment.Value.PSObject.Properties["ANISGUARD_REPO_ROOT"]
+    return @("gem-core", "gem-core.exe") -contains $name -and (@($arguments.Value) -join "`n") -ceq "mcp" -and $bound -and [string]$bound.Value -eq $repo
+}
+
 function ConvertTo-AnisGuardTomlString([string]$value) {
     return $value.Replace("\", "\\").Replace('"', '\"')
 }
@@ -2228,7 +2254,7 @@ function Invoke-AnisGuardRuntimeAdapter($params, [string]$operation) {
         $repos += [IO.Path]::GetFullPath($value)
     }
     foreach ($client in $clients) {
-        if ($client -isnot [string] -or @("antigravity", "codex") -notcontains $client) {
+        if ($client -isnot [string] -or @("antigravity", "codex", "claude") -notcontains $client) {
             return @{ success = $false; error = "Select at least one repository and supported client."; status = 400 }
         }
     }

@@ -34,12 +34,12 @@ def runtime_backend(backend, monkeypatch):
 
 def request(backend, operation, **values):
     _, url, token, _, project, _ = backend
-    payload = dict(
-        dir=str(project.parent),
-        repos=[str(project)],
-        clients=["antigravity", "codex"],
+    payload = {
+        "dir": str(project.parent),
+        "repos": [str(project)],
+        "clients": ["antigravity", "codex"],
         **values,
-    )
+    }
     req = urllib.request.Request(
         url + "/api/runtime/" + operation,
         data=json.dumps(payload).encode(),
@@ -232,3 +232,42 @@ def test_stale_source_and_cross_operation_receipt_refused(runtime_backend):
         receipt_dir=str(project.parent / ".anisguard-deployment-recovery/foreign"),
     )
     assert status == 409, result
+
+
+def test_claude_code_connects_and_restores_through_both_servers(runtime_backend):
+    _, _, _, runtime, project, _ = runtime_backend
+    target = project / ".mcp.json"
+    target.write_text('{"mcpServers":{"other":{"command":"keep"}}}')
+    before = target.read_bytes()
+    clients = ["claude"]
+    status, preview = request(runtime_backend, "preview", clients=clients)
+    assert status == 200, preview
+    status, applied = request(
+        runtime_backend,
+        "apply",
+        clients=clients,
+        confirm="APPLY",
+        preview_id=preview["preview_id"],
+    )
+    assert status == 200, applied
+    servers = json.loads(target.read_text(encoding="utf-8-sig"))["mcpServers"]
+    assert servers["other"] == {"command": "keep"}
+    entry = servers["anisguard-memory"]
+    assert (entry["type"], entry["args"]) == ("stdio", ["mcp"])
+    assert Path(entry["command"]).parent == runtime
+    assert entry["env"]["ANISGUARD_REPO_ROOT"] == str(project)
+    assert entry["env"]["ANISGUARD_RUNTIME_ROOT"] == str(runtime)
+    assert "claude" in entry["env"]["GEM_CORE_INDEX_PATH"]
+
+    receipt = {"clients": clients, "receipt_dir": applied["receipt_dir"]}
+    status, undo = request(runtime_backend, "reverse-preview", **receipt)
+    assert status == 200, undo
+    status, result = request(
+        runtime_backend, "reverse", **receipt, preview_id=undo["preview_id"]
+    )
+    assert status == 200, result
+    assert target.read_bytes() == before
+
+    target.write_text('{"mcpServers":{"anisguard-memory":{"command":"mine"}}}')
+    status, refused = request(runtime_backend, "preview", clients=clients)
+    assert status == 409 and "manual review" in refused["error"]

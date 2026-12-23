@@ -20,6 +20,7 @@ from pathlib import Path
 
 import tomllib
 
+from anisguard.core import workflow_profiles
 from anisguard.platform import deployment_transaction as tx
 from anisguard.platform import hook_harnesses, runtime_resolver
 from anisguard.platform.preference_transaction import _locked
@@ -39,6 +40,8 @@ WORKSPACE_PLUGIN_MANIFEST_ID = "antigravity_workspace_plugin_manifest"
 WORKSPACE_PLUGIN_MCP_ID = "antigravity_workspace_plugin_mcp"
 WORKSPACE_ANTIGRAVITY_HOOKS_ID = "workspace_antigravity_hooks"
 WORKSPACE_CODEX_HOOKS_ID = "workspace_codex_hooks"
+WORKSPACE_CLAUDE_MCP_ID = "workspace_claude_mcp"
+WORKSPACE_CLAUDE_HOOKS_ID = "workspace_claude_hooks"
 UNIFIED_OPTIONAL_IDS = (
     ANTIGRAVITY_GLOBAL_ID,
     WORKSPACE_ANTIGRAVITY_ID,
@@ -46,6 +49,8 @@ UNIFIED_OPTIONAL_IDS = (
     WORKSPACE_PLUGIN_MCP_ID,
     WORKSPACE_ANTIGRAVITY_HOOKS_ID,
     WORKSPACE_CODEX_HOOKS_ID,
+    WORKSPACE_CLAUDE_MCP_ID,
+    WORKSPACE_CLAUDE_HOOKS_ID,
 )
 
 
@@ -288,6 +293,20 @@ def _extended_route_candidates(root: Path, home: Path, runtime: Path) -> list[di
             "new_root": str(runtime),
             "optional_existing": True,
         },
+        {
+            "id": WORKSPACE_CLAUDE_MCP_ID,
+            "path": root / runtime_resolver.TARGETS["claude"],
+            "format": "claude_mcp",
+            "new_root": str(runtime),
+            "optional_existing": True,
+        },
+        {
+            "id": WORKSPACE_CLAUDE_HOOKS_ID,
+            "path": root / runtime_resolver.CLAUDE_SETTINGS,
+            "format": "claude_hooks",
+            "new_root": str(runtime),
+            "optional_existing": True,
+        },
     ]
 
 
@@ -339,7 +358,9 @@ def _route_paths(
         return [by_id[target_id] for target_id in selected_ids]
     if unified:
         for item in extended:
-            if item.get("allow_missing") or item["path"].is_file():
+            if item.get("allow_missing") or (
+                item["path"].is_file() and _has_managed_claude_route(item, root)
+            ):
                 routes.append(item)
     return routes
 
@@ -535,6 +556,54 @@ def _extract_antigravity_roots(
     return cli, desktop
 
 
+def _has_managed_claude_route(item: dict, root: Path) -> bool:
+    """Leave Claude Code files alone unless AnisGuard already has an entry there."""
+    if item["format"] not in ("claude_mcp", "claude_hooks"):
+        return True
+    doc = _json(_bounded_read(item["path"], MAX_CONFIG_BYTES)[1])
+    if not isinstance(doc, dict):
+        return False
+    if item["format"] == "claude_mcp":
+        servers = doc.get("mcpServers")
+        return isinstance(servers, dict) and runtime_resolver.is_managed_claude_server(
+            servers.get("anisguard-memory"), root
+        )
+    hooks = doc.get("hooks")
+    return isinstance(hooks, dict) and any(
+        hook_harnesses.is_managed_claude_hook(entry)
+        for groups in hooks.values()
+        if isinstance(groups, list)
+        for group in groups
+        if isinstance(group, dict)
+        for entry in group.get("hooks") or []
+    )
+
+
+def _transform_claude(item: dict, before: bytes, root: Path, home: Path) -> bytes:
+    """Point one repository's Claude Code server or hooks at the new runtime."""
+    doc = _json(before)
+    if item["format"] == "claude_mcp":
+        route = doc.get("mcpServers", {}).get("anisguard-memory")
+        if not runtime_resolver.is_managed_claude_server(route, root):
+            raise ValueError("Claude Code route is bound to a different repository")
+        _native_binding_roots(route, repo_root=root)
+        newdoc = copy.deepcopy(doc)
+        newroute = newdoc["mcpServers"]["anisguard-memory"]
+        newroute["command"] = str(Path(item["new_root"]) / "gem-core")
+        newroute["env"]["ANISGUARD_RUNTIME_ROOT"] = item["new_root"]
+        return _json_encode(newdoc)
+    env = runtime_resolver.claude_environment(
+        root,
+        str(home / ".anisguard/memory/global"),
+        workflow_profiles.repository_hela_process_mode(str(root)),
+    )
+    runtime = runtime_resolver.resolve_runtime(item["new_root"])
+    updated = runtime_resolver.render_claude_settings(root, runtime, env, doc)
+    if updated is None:
+        raise ValueError("The new runtime has no Claude Code hooks to register")
+    return _json_encode(updated)
+
+
 def _transform_hooks_json(item: dict, before: bytes, root: Path, home: Path) -> bytes:
     doc = _json(before)
     newdoc = copy.deepcopy(doc)
@@ -727,6 +796,9 @@ def _transform(
             global_config=(fmt == "antigravity_global"),
             include_siblings=include_siblings,
         )
+    if fmt in ("claude_mcp", "claude_hooks"):
+        assert home is not None
+        return _transform_claude(item, before, root, home)
     if fmt in ("antigravity_hooks", "codex_hooks"):
         assert home is not None
         return _transform_hooks_json(item, before, root, home)

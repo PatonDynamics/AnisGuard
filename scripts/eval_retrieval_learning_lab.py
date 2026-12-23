@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""AnisGuard 4-Domain Retrieval & Learning Evaluation Lab (Zero-Mock Live Benchmark).
+"""AnisGuard 4-Domain Retrieval & Learning Lab (regression test).
+
+The project wrote the sample documents, the questions and the expected answers.
+Scores show whether retrieval still behaves as intended. They are not independent
+evidence of quality, so do not publish them as benchmark results.
 
 Runs the real compiled C++17 `gem-core` engine, `unified_learning.py`, `turn_router.py`,
-and `conversation_insights.py` across four non-trivial domains:
+and `conversation_insights.py` across four domains:
   1. Software Engineering / Codebase (including stop-word-table distractors and E8 vs 88)
   2. Literature / Creative Writing (multi-chapter character & continuity recall)
   3. SME Operations / Business (SOPs, supplier contracts, bi-temporal superseded rates)
@@ -19,7 +23,7 @@ Reports industry-standard Information Retrieval & Memory metrics:
 
 Usage:
     python3 scripts/eval_retrieval_learning_lab.py
-    python3 scripts/eval_retrieval_learning_lab.py --write-markdown BENCHMARKS.md
+    python3 scripts/eval_retrieval_learning_lab.py --write-markdown lab-report.md
     python3 scripts/eval_retrieval_learning_lab.py --json
 """
 
@@ -191,9 +195,9 @@ def record_verified_checkpoint(summary: str, evidence: str, verify_cmd: str) -> 
     )
     # Exact short-identifier disambiguation pair (E8 vs 88)
     (repo / "src" / "project_e8_lattice.py").write_text(
-        '''"""E8 exceptional Lie lattice geometry and lottery emulator combinatorial projections."""
+        '''"""E8 exceptional Lie lattice geometry and combinatorial projections."""
 def compute_e8_root_vectors() -> int:
-    """Return the 240 minimal root vectors of the E8 Gosset lattice used in Lottery Emulator."""
+    """Return the 240 minimal root vectors of the E8 Gosset lattice."""
     return 240
 ''',
         encoding="utf-8",
@@ -1616,11 +1620,12 @@ def render_markdown(report: dict[str, Any]) -> str:
     gates = report["pathology_gates"]
 
     lines = [
-        "# AnisGuard Reproducible Retrieval & Learning Benchmarks",
+        "# AnisGuard Retrieval & Learning Lab: Regression Report",
         "",
-        "Every number in this document is generated directly from live execution of the compiled C++17",
-        "`gem-core` engine over stdio MCP JSON-RPC, `unified_learning.py`, `turn_router.py`, and",
-        "`conversation_insights.py` — **zero mocks, zero hand-edited metrics**.",
+        "The AnisGuard project wrote these sample documents, questions and expected answers.",
+        "The scores show whether retrieval still behaves as intended. They are not independent",
+        "evidence of quality. The numbers come from live runs of the compiled C++17 `gem-core`",
+        "engine over stdio MCP, `unified_learning.py`, `turn_router.py` and `conversation_insights.py`.",
         "",
         f"- **Generated:** `{report['generated_at_utc']}` on `{report['platform']}`",
         f"- **Workload:** `{report['total_queries']}` queries (`{report['graded_queries']}` graded + `{report['off_topic_queries']}` off-topic abstention) across **4 domains** (`Code`, `Literature`, `SME Operations`, `Voice Dictation & Rants`)",
@@ -1697,7 +1702,7 @@ def main(argv: list[str] | None = None) -> int:
         "--write-markdown",
         type=Path,
         default=None,
-        help="Write reproducible Markdown report (e.g. BENCHMARKS.md)",
+        help="Write reproducible Markdown report (e.g. lab-report.md)",
     )
     args = parser.parse_args(argv)
 
