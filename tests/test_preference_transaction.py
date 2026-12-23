@@ -253,8 +253,13 @@ def test_deploy_materialization_cannot_erase_overlapping_save(backend, monkeypat
     )
 
 
+# Stops a hung program only. PowerShell can take many seconds to start on a busy
+# machine, and the first process must keep its lock until the second has started.
+HANG_LIMIT = 120
+
+
 def _wait(path):
-    deadline = time.monotonic() + 10
+    deadline = time.monotonic() + HANG_LIMIT
     while not path.exists():
         assert time.monotonic() < deadline, str(path)
         time.sleep(0.02)
@@ -273,7 +278,7 @@ root=pathlib.Path(sys.argv[1]);hold=sys.argv[2]=='True';value=sys.argv[3]
 def merge(data):
     if hold:
         (root/'entered').write_text('entered')
-        end=time.monotonic()+10
+        end=time.monotonic()+int(sys.argv[4])
         while not (root/'release').exists():
             if time.monotonic()>end: raise TimeoutError('test timeout')
             time.sleep(.02)
@@ -285,11 +290,12 @@ server.update_config(merge)
 (root/('done-'+value)).write_text('done')
 """
         args = [sys.executable, "-c", script, str(tmp_path), str(hold), value]
+        args.append(str(HANG_LIMIT))
     else:
         if not shutil.which("pwsh"):
             pytest.skip("PowerShell unavailable")
         script = tmp_path / (value + ".ps1")
-        script.write_text("""param([string]$Repo,[string]$State,[string]$Hold,[string]$Value,[string]$Fail)
+        script.write_text("""param([string]$Repo,[string]$State,[string]$Hold,[string]$Value,[string]$Fail,[int]$HangLimit)
 $ErrorActionPreference='Stop'
 . (Join-Path $Repo 'scripts/scheduler_transaction.ps1') -LibraryOnly
 $configPath=Join-Path $State 'config.json'
@@ -311,7 +317,7 @@ $null=Update-AnisGuardConfig {
     param($data)
     if ($Hold -eq 'True') {
         [IO.File]::WriteAllText((Join-Path $State 'entered'),'entered')
-        $end=[DateTime]::UtcNow.AddSeconds(10)
+        $end=[DateTime]::UtcNow.AddSeconds($HangLimit)
         while(-not [IO.File]::Exists((Join-Path $State 'release'))) {
             if([DateTime]::UtcNow -gt $end) {throw 'test_timeout'}
             Start-Sleep -Milliseconds 20
@@ -333,6 +339,7 @@ $null=Update-AnisGuardConfig {
             str(hold),
             value,
             str(fail),
+            str(HANG_LIMIT),
         ]
     return subprocess.Popen(
         args,
@@ -366,7 +373,7 @@ def test_process_and_cross_backend_lock_contention(tmp_path, first, second):
         assert not (tmp_path / "done-second").exists(), "second process bypassed lock"
         (tmp_path / "release").write_text("release")
         for process in (a, b):
-            out, err = process.communicate(timeout=15)
+            out, err = process.communicate(timeout=HANG_LIMIT)
             assert process.returncode == 0, (out, err)
         result = transactions.read(path)
         assert result["unknown"] == {"2026-10-12": [True, None]}
@@ -384,11 +391,11 @@ def test_powershell_failed_commit_preserves_and_unlocks(tmp_path):
     path.write_text('{"unknown":"keep"}')
     before = path.read_bytes()
     process = _process(tmp_path, "powershell", value="failed", fail=True)
-    out, err = process.communicate(timeout=15)
+    out, err = process.communicate(timeout=HANG_LIMIT)
     assert process.returncode != 0 and "injected_disk_failure" in err, (out, err)
     assert path.read_bytes() == before
     process = _process(tmp_path, "python", value="recovered")
-    out, err = process.communicate(timeout=15)
+    out, err = process.communicate(timeout=HANG_LIMIT)
     assert process.returncode == 0, (out, err)
     assert transactions.read(path) == {
         "unknown": "keep",

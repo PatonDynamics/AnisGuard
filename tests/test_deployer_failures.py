@@ -134,7 +134,8 @@ exit $LASTEXITCODE
             command,
             capture_output=True,
             text=True,
-            timeout=20,
+            # Stops a hung program only. PowerShell can be slow on a busy machine.
+            timeout=120,
             env=dict(
                 os.environ, HOME=str(home), USERPROFILE=str(home), OS="Windows_NT"
             ),

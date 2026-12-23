@@ -3,7 +3,7 @@
 
 This developer-source candidate does not include the private owner programme, closure receipts, progress diary, or owner acceptance evidence.
 No completion count, active owner action, or acceptance projection is available in this export.
-Source commit: `da7d0d7b7472b5ebfe4cdb63d3aed9d689f29242`.
+Source commit: `da5ce215896e023b0fd63bdd9212134a09d5bf8c`.
 
 ## Task register
 

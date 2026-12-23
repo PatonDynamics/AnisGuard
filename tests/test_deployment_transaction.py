@@ -387,7 +387,7 @@ def test_native_powershell_transaction_preview_apply_reverse(workspace, tmp_path
             ],
             capture_output=True,
             text=True,
-            timeout=30,
+            timeout=120,
             env=dict(os.environ, XDG_CACHE_HOME=str(tmp_path / "host-cache")),
         )
         assert result.returncode == 0, result.stdout + result.stderr

@@ -171,9 +171,13 @@ def compute_clustering_in_cpp():
         == "repository_reference_not_instruction_authority"
     )
     assert res["genesis_reference"]["status"] == "available"
-    # First use imports the Core policy. The ceiling covers repeat scans.
-    warmed = check_negative_invariants(code, "clean.py", repo_scope=tmp_path)
-    assert warmed["latency_ms"] < 10.0
+    # First use imports the Core policy. The ceiling covers repeat scans. The fastest
+    # of five shows the cost of the code; a busy machine can delay any single one.
+    warmed = [
+        check_negative_invariants(code, "clean.py", repo_scope=tmp_path)["latency_ms"]
+        for _ in range(5)
+    ]
+    assert min(warmed) < 10.0
 
 
 def test_shield_negative_invariants_catches_fts5_clustering():
