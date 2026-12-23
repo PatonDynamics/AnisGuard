@@ -1011,13 +1011,13 @@ def test_unified_registration_standardizes_codex_global_sibling_bridges(
     codex_before = (
         codex_cfg.read_text(encoding="utf-8")
         + f"""
-[mcp_servers.anisguard_e8_recovery]
+[mcp_servers.anisguard_sibling_recovery]
 command = "{root / "gem-core"}"
 args = ["mcp"]
-cwd = "/tmp/e8-repo"
+cwd = "/tmp/sibling-repo"
 
-[mcp_servers.anisguard_e8_recovery.env]
-ANISGUARD_REPO_ROOT = "/tmp/e8-repo"
+[mcp_servers.anisguard_sibling_recovery.env]
+ANISGUARD_REPO_ROOT = "/tmp/sibling-repo"
 ANISGUARD_RUNTIME_ROOT = "{root}"
 ANISGUARD_HELA_MODE = "read_only"
 
@@ -1113,19 +1113,19 @@ args = []
     assert parsed["anisguard"]["command"] == str(runtime / "gem-core")
     assert parsed["anisguard"]["env"]["ANISGUARD_RUNTIME_ROOT"] == str(runtime)
     sibling_runtime = runtime if include_siblings else root
-    e8 = parsed["anisguard_e8_recovery"]
-    assert e8["command"] == str(sibling_runtime / "gem-core")
-    e8_env = e8["env"]
-    assert e8_env["ANISGUARD_RUNTIME_ROOT"] == str(sibling_runtime)
+    recovery = parsed["anisguard_sibling_recovery"]
+    assert recovery["command"] == str(sibling_runtime / "gem-core")
+    recovery_env = recovery["env"]
+    assert recovery_env["ANISGUARD_RUNTIME_ROOT"] == str(sibling_runtime)
     if not include_siblings:
         assert (
-            e8
+            recovery
             == tomllib.loads(codex_before.decode())["mcp_servers"][
-                "anisguard_e8_recovery"
+                "anisguard_sibling_recovery"
             ]
         )
-    assert e8_env["ANISGUARD_REPO_ROOT"] == "/tmp/e8-repo"
-    assert e8_env["ANISGUARD_HELA_MODE"] == "read_only"
+    assert recovery_env["ANISGUARD_REPO_ROOT"] == "/tmp/sibling-repo"
+    assert recovery_env["ANISGUARD_HELA_MODE"] == "read_only"
     assert parsed["node_repl"]["command"] == "/usr/bin/node_repl"
 
     reversed_state = registration.reverse(root, result["preview_id"], home=home)

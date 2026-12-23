@@ -522,10 +522,10 @@ def test_connected_scopes_enable_live_read_only_cross_repo_retrieval_without_res
     live_native, tmp_path
 ):
     process, repo, _config = live_native
-    connected = tmp_path / "connected-e8"
+    connected = tmp_path / "connected-sibling"
     (connected / ".agents/memory").mkdir(parents=True)
-    (connected / "e8_buffer.py").write_text(
-        "def e8_lattice_bridge():\n    return 'lattice bridge active'\n"
+    (connected / "grid_buffer.py").write_text(
+        "def grid_lattice_bridge():\n    return 'lattice bridge active'\n"
     )
     (connected / ".agents/memory/episodic_memory.md").write_text(
         "# Episodic Memory\n\n"
@@ -535,8 +535,8 @@ def test_connected_scopes_enable_live_read_only_cross_repo_retrieval_without_res
         "- Observed-at: 2026-11-09T00:00:00Z\n"
         "- Origin: test\n"
         "- Confidence: verified\n"
-        "- Summary: E8 lattice recovery checkpoint verified.\n"
-        "- Evidence: e8_buffer.py:1\n"
+        "- Summary: Grid lattice recovery checkpoint verified.\n"
+        "- Evidence: grid_buffer.py:1\n"
     )
     unlisted = tmp_path / "unlisted-repo"
     unlisted.mkdir()
@@ -574,12 +574,12 @@ def test_connected_scopes_enable_live_read_only_cross_repo_retrieval_without_res
         process,
         connected,
         "query_memory",
-        query="e8_lattice_bridge",
+        query="grid_lattice_bridge",
         tier="source",
         response_mode="full",
     )
     assert source_res["isError"] is False
-    assert "e8_lattice_bridge" in source_res["content"][0]["text"]
+    assert "grid_lattice_bridge" in source_res["content"][0]["text"]
     ack = source_res["_meta"]["live_settings"]
     assert ack["pid"] == process.pid
     assert ack["effective"]["connected_scopes"] == [str(connected)]
@@ -588,17 +588,17 @@ def test_connected_scopes_enable_live_read_only_cross_repo_retrieval_without_res
         process,
         connected,
         "query_memory",
-        query="E8 lattice recovery checkpoint",
+        query="Grid lattice recovery checkpoint",
         tier="episodic",
     )
     assert episodic_res["isError"] is False
-    assert "E8 lattice recovery checkpoint" in episodic_res["content"][0]["text"]
+    assert "Grid lattice recovery checkpoint" in episodic_res["content"][0]["text"]
 
     chunk_res = call(
         process,
         connected,
         "read_file_chunk",
-        filepath="e8_buffer.py",
+        filepath="grid_buffer.py",
         start_line=1,
         end_line=2,
     )
@@ -611,7 +611,7 @@ def test_connected_scopes_enable_live_read_only_cross_repo_retrieval_without_res
         "record_memory_checkpoint",
         kind="discovery",
         summary="Attempted write to connected scope",
-        evidence="e8_buffer.py:1",
+        evidence="grid_buffer.py:1",
         confidence="verified",
     )
     assert mutation_refused["isError"] is True

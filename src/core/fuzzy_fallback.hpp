@@ -1,7 +1,7 @@
 #pragma once
 // AnisGuard C++17 Core Module: Repo-Scoped Dictation & Typo Fuzzy Fallback
 // Exact matches ALWAYS win at 1.0x weight. Only out-of-vocabulary (OOV) tokens
-// of length >= 5 (never short IDs like E8/88) or adjacent split voice-dictation
+// of length >= 5 (never short IDs like B6/66) or adjacent split voice-dictation
 // compounds (e.g. "anis guard" -> "anisguard", "check point" -> "checkpoint")
 // that exist verbatim in the ACTIVE repository's inverted index receive a
 // bounded secondary weight. Controlled cleanly via ANISGUARD_DISABLE_FUZZY=1
@@ -172,7 +172,7 @@ inline std::vector<std::pair<std::string, double>> collectFuzzyFallbackTokens(
     }
 
     // 2. Repo-scoped Damerau-Levenshtein typo/dictation fallback for OOV tokens >= 5 chars.
-    // Never touches short identifiers (e.g. E8, 88) or tokens already matched verbatim.
+    // Never touches short identifiers (e.g. B6, 66) or tokens already matched verbatim.
     std::unordered_set<std::string> seenOov;
     size_t oovChecked = 0;
     for (const auto& tok : queryTokens) {
