@@ -33,7 +33,6 @@ ANALYSIS_EXCLUDED_PARTS = {
     "test-results",
     ".handoffs",
     ".licenses",
-    ".plebalt",
     "runtime",
     "venv",
 }

@@ -936,9 +936,7 @@ foreach ($repo in $projectFolders) {
     # Legacy instruction files may contain user-authored or evolved rules.
     # Ordinary deployment reports and preserves them.
     $legacyCopilotRules = Join-Path $repoPath ".copilot_rules.md"
-    $legacyPlebaltRules = Join-Path $repoPath ".plebaltrules"
     if (Test-Path $legacyCopilotRules) { Write-Host "  -> Preserved legacy instruction file: $legacyCopilotRules" -ForegroundColor DarkYellow }
-    if (Test-Path $legacyPlebaltRules) { Write-Host "  -> Preserved legacy instruction file: $legacyPlebaltRules" -ForegroundColor DarkYellow }
 
     # Editor-profile settings have a wider scope and are changed only by the
     # explicit Optimize VS Code action. Repository deployment must not create

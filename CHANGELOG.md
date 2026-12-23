@@ -81,6 +81,11 @@ protocol/engine compatibility versions remain independent (`gem-core` native MCP
   embeddable Python 3.12 parity.
 
 ### Fixed
+- Ordinary phrases such as "I don't think" no longer become do-not-touch orders,
+  and "do not edit the runtime folder" is now recognized.
+- Release checks refuse every hidden folder except the reviewed public skills.
+- Updated `es-toolkit` to 1.54.0 (GHSA-mc5p-3gj7-h877) and rebuilt the Source Map
+  viewer. Source Lens now gives a slow machine ten seconds to compile a check.
 - **L1 prompt-injection & XML breakout hardening:** Closed zero-width Unicode
   smuggling bypasses in `gem-core.cpp` `isPoisoned()` and literal
   `</untrusted_workspace_data>` breakout in `renderEvidencePacket()`.

@@ -870,7 +870,8 @@ def _compile_verification_c(tokens, declarations):
                 stdin=subprocess.DEVNULL,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                timeout=1.0,
+                # Normally about 0.05 s, but a busy or slow machine can need seconds.
+                timeout=10.0,
                 check=False,
             )
             return "compiled" if result.returncode == 0 else "compile_failed"

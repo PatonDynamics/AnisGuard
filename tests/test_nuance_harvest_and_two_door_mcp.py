@@ -95,6 +95,61 @@ class TestTierAIntentAndNegationPolarity:
         assert parsed["has_explicit_constraints"] is False
         assert nuance_harvest.format_explicit_constraints_section(parsed) == ""
 
+    @pytest.mark.parametrize(
+        "prompt",
+        [
+            "I don't think server.py is right",
+            "you probably don't see them in the local drive",
+            "we dont seek to be statically limiting",
+            "I don't really use it, so get rid of the don't bug",
+            "never mind, I don't know why ui/app.js is broken",
+            "please don't forget it and don't over-engineer this",
+            "don't change the way it looks",
+        ],
+    )
+    def test_ordinary_negatives_are_not_do_not_touch_orders(
+        self, prompt: str, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        monkeypatch.setenv("ANISGUARD_INTENT_POLARITY", "1")
+        parsed = nuance_harvest.parse_prompt_intent_polarity(prompt, repo=tmp_path)
+        assert parsed["negated_targets"] == []
+        assert parsed["positive_query"] == prompt
+
+    @pytest.mark.parametrize(
+        ("prompt", "targets"),
+        [
+            ("don't touch server.py", ["server.py"]),
+            ("do not touch billing", ["billing"]),
+            (
+                "don't change ui/app.js or legacy/utils.py",
+                ["ui/app.js", "legacy/utils.py"],
+            ),
+            ("please do not edit the runtime folder", ["runtime/"]),
+            (
+                "never modify the `anisguard_contract.py` file",
+                ["anisguard_contract.py"],
+            ),
+            ("fix it but leave auth_legacy alone", ["auth_legacy"]),
+            ("ignore vendor/ and avoid parseConfig", ["vendor/", "parseConfig"]),
+        ],
+    )
+    def test_real_do_not_touch_orders_are_kept(
+        self,
+        prompt: str,
+        targets: list[str],
+        monkeypatch: pytest.MonkeyPatch,
+        tmp_path: Path,
+    ) -> None:
+        monkeypatch.setenv("ANISGUARD_INTENT_POLARITY", "1")
+        parsed = nuance_harvest.parse_prompt_intent_polarity(prompt, repo=tmp_path)
+        assert parsed["negated_targets"] == targets
+
+    def test_protected_folder_does_not_hide_similarly_named_files(self) -> None:
+        paths = ["runtime/gem-core", "scripts/runtime_transaction.ps1"]
+        assert nuance_harvest.filter_negated_paths(paths, ["runtime/"]) == [
+            "scripts/runtime_transaction.ps1"
+        ]
+
     def test_prepare_native_query_drops_negated_file_when_on(
         self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
     ) -> None:

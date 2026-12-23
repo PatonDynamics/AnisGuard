@@ -1624,7 +1624,7 @@ def _compress_to_sentences(
         raw_output:    Raw stdout from `gem-core format-context`.
         query:         The original search query (for TF-IDF scoring).
         max_per_block: Max sentences to keep per Tier-1 block (default 2).
-        repo_hint:     Caller-supplied repo name (e.g. 'plebalt'). When None,
+        repo_hint:     Caller-supplied repo name (e.g. 'my-app'). When None,
                        scope weighting is disabled — all chunks treated equally.
         extractive:   Apply sentence selection and exact-block deduplication.
 

@@ -68,7 +68,7 @@ test("rejects root escapes and direct hidden/dependency/build selections", async
     "C:secret",
     "\\\\host\\share",
     "bad\0.ts",
-    ".plebalt/memory",
+    ".private/memory",
     "node_modules/a",
     "src/../ok.ts",
     "dist",
@@ -93,7 +93,7 @@ test("rejects root escapes and direct hidden/dependency/build selections", async
 test("excludes internal/external/dangling symlinks, state and binary files", async (t) => {
   const { root, write } = fixture(t);
   write("src/ok.ts", "export const okay=1");
-  write(".plebalt/secret.ts", "SENSITIVE_STATE");
+  write(".private/secret.ts", "SENSITIVE_STATE");
   write("node_modules/a.ts", "DEPENDENCY_BODY");
   write("bad.ts", Buffer.from([0, 65]));
   fs.symlinkSync(path.join(root, "src"), path.join(root, "linked-dir"));

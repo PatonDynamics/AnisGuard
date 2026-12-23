@@ -258,6 +258,21 @@ inline ParsedQueryNegation parseQueryNegation(const std::string& queryText) {
         "commit", "committing", "push", "pushing", "deploy", "deploying",
         "run", "running", "rewrite", "rewriting"
     };
+    // "Don't", "never" and "can't" usually negate a thought or describe a symptom
+    // ("I don't think server.py is right", "it can't load config.json"). They exclude
+    // a file only when followed by an exclusion verb or by the file itself.
+    static const std::unordered_set<std::string> kNegatedAuxiliaries = {
+        "don't", "dont", "never", "cannot", "can't", "cant",
+        "won't", "wont", "shouldn't", "shouldnt"
+    };
+    static const std::unordered_set<std::string> kInabilityAuxiliaries = {
+        "cannot", "can't", "cant", "won't", "wont"
+    };
+    static const std::unordered_set<std::string> kExclusionVerbs = {
+        "look", "search", "open", "read", "inspect", "check", "return", "show",
+        "list", "mention", "consider", "delete", "remove", "rename", "overwrite",
+        "break", "refactor", "mix"
+    };
     static const std::unordered_set<std::string> kClauseStop = {
         "but", "instead", "only", "focus", "focusing", "while", "however"
     };
@@ -274,6 +289,13 @@ inline ParsedQueryNegation parseQueryNegation(const std::string& queryText) {
             if (!std::isdigit(static_cast<unsigned char>(rawTok[k]))) return false;
         }
         return true;
+    };
+
+    auto excludesFile = [&](size_t next, bool inability) -> bool {
+        if (next >= lowWords.size()) return false;
+        const std::string& word = lowWords[next];
+        return kNotSecond.count(word) || isNegatedFileOrIdentTarget(word) ||
+               (!inability && kExclusionVerbs.count(word));
     };
 
     std::vector<uint8_t> masked(rawWords.size(), 0);
@@ -294,14 +316,15 @@ inline ParsedQueryNegation parseQueryNegation(const std::string& queryText) {
             } else if (i + 1 < lowWords.size() && kAuthorityOnlyVerbs.count(lowWords[i + 1])) {
                 triggered = false;
             } else {
-                triggered = true;
+                triggered = !kNegatedAuxiliaries.count(lowWords[i]) ||
+                            excludesFile(i + 1, kInabilityAuxiliaries.count(lowWords[i]) > 0);
             }
         } else if ((lowWords[i] == "do" || lowWords[i] == "must" || lowWords[i] == "should") &&
                    i + 1 < lowWords.size() && lowWords[i + 1] == "not") {
             if (i + 2 < lowWords.size() && kAuthorityOnlyVerbs.count(lowWords[i + 2])) {
                 triggered = false;
             } else {
-                triggered = true;
+                triggered = excludesFile(i + 2, false);
                 scan = i + 2;
             }
         } else if (lowWords[i] == "not" && i + 1 < lowWords.size() &&

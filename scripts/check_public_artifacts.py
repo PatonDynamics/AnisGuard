@@ -24,7 +24,6 @@ FORBIDDEN_PATH_PARTS = {
     ".git",
     ".github",
     ".gitlab-ci.yml",
-    ".plebalt",
     ".vscode",
     "community",
     "lite",
@@ -253,7 +252,10 @@ def check_member(
     if _is_unsafe_member_path(normalized_name, parts):
         problems.append(f"{name}: unsafe archive member path")
 
-    forbidden = parts & FORBIDDEN_PATH_PARTS
+    # Hidden folders hold local tool state, so none may ship unless reviewed.
+    folders = normalized_name.split("/")[:-1]
+    hidden = {part for part in folders if part.startswith(".") and part.strip(".")}
+    forbidden = (parts & FORBIDDEN_PATH_PARTS) | hidden
     if name in PUBLIC_AGENT_FILES:
         forbidden.discard(".agents")
     if forbidden:

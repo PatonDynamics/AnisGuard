@@ -1200,7 +1200,6 @@ def audit(root):
                 ".aiexclude",
                 "CLAUDE.md",
                 ".copilot_rules.md",
-                ".plebaltrules",
                 "shield_config.json",
                 "skills.json",
                 "Sync-GlobalMemory.sh",

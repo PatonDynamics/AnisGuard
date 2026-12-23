@@ -703,7 +703,7 @@ _HISTORY_CUE_RE = re.compile(
 )
 _GLOBAL_CUE_RE = re.compile(
     r"\b(?:global|workstation|machine|fleet|cross-repo|cross\s+repo|super-?pleb|"
-    r"plebalt|windows|win11|vm|mingw|powershell|plugin|mcp_config|antigravity|"
+    r"windows|win11|vm|mingw|powershell|plugin|mcp_config|antigravity|"
     r"codex|claude|neutral\s+bench|public\s+release|installer|daemon)\b",
     re.IGNORECASE | re.ASCII,
 )

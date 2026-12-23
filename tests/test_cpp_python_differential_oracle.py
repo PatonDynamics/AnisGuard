@@ -44,7 +44,7 @@ DIVERSE_PROMPTS = [
     "earlier previously before history historical archive archived cold store",
     "last week rollback revert what prompted original design previous version",
     "global workstation machine fleet cross-repo cross repo super-pleb superpleb",
-    "plebalt antigravity codex claude neutral bench public release installer daemon",
+    "antigravity codex claude neutral bench public release installer daemon",
     "root cause why decision tradeoff guardrail tier budget learning algorithm compiler",
     "foo.cpp bar.hpp baz.ts qux.tsx app.js mod.mjs run.ps1 ci.sh cfg.json db.sql doc.md",
     "snake_case_identifier and camelCaseIdentifier",

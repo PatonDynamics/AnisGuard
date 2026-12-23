@@ -4800,6 +4800,36 @@ TEST(Stage1DirMtimeFastPathBiTemporalTzAndSurrogatePairs)
     fs::remove_all(tmpRoot, ec);
 END_TEST
 
+void test_QueryNegationSeparatesOrdinarySpeechFromExclusions() {
+    std::cout << "Running test_QueryNegationSeparatesOrdinarySpeechFromExclusions..." << std::endl;
+    const char* ordinary[] = {
+        "I don't think server.py is right",
+        "I don't know why ui/app.js is broken",
+        "it can't load config.json and won't read settings.toml",
+        "I never said legacy/utils.py was fine",
+        "it should not be this slow in gem-core.cpp",
+    };
+    for (const char* text : ordinary) {
+        const ParsedQueryNegation parsed = parseQueryNegation(text);
+        ASSERT_TRUE(parsed.negatedTargets.empty());
+        ASSERT_TRUE(parsed.positiveText == text);
+    }
+    const std::pair<const char*, const char*> exclusions[] = {
+        {"fix auth.py but do not touch billing.py", "billing.py"},
+        {"don't change ui/app.js", "ui/app.js"},
+        {"don't look in legacy/utils.py", "legacy/utils.py"},
+        {"never legacy/utils.py", "legacy/utils.py"},
+        {"inspect auth.py without modifying billing.py", "billing.py"},
+        {"skip old/thing.py", "old/thing.py"},
+    };
+    for (const auto& [text, target] : exclusions) {
+        const ParsedQueryNegation parsed = parseQueryNegation(text);
+        ASSERT_TRUE(parsed.negatedTargets.size() == 1);
+        ASSERT_TRUE(parsed.negatedTargets.front() == target);
+    }
+    std::cout << "Passed" << std::endl;
+}
+
 int main() {
     std::cout << "========================================" << std::endl;
     std::cout << " Workspace Shield (gem-core) Test Suite" << std::endl;
@@ -4881,6 +4911,7 @@ int main() {
     test_DenseSemanticClustering();
     test_CompactSnapshotFuzzyFallbackDoesNotThrow();
     test_CompactSnapshotQueryFocusAndFuzzySourceVocabulary();
+    test_QueryNegationSeparatesOrdinarySpeechFromExclusions();
     test_HighScoringImplementationSourceOutranksWeakMemoryRecords();
     test_MmapSidecarAndNativeCompiledTierCircuitParity();
     test_MmapIncrementalHotOverlayModAddDelete();

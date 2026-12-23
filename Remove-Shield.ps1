@@ -251,7 +251,7 @@ function Get-DeactivationAudit([string]$Root,[bool]$Requested) {
         foreach($item in @(Get-ChildItem -LiteralPath $queue.Dequeue() -Force -ErrorAction Stop)){
             if($item.Attributes -band [IO.FileAttributes]::ReparsePoint){continue}
             if($item.PSIsContainer){if($skipNames -notcontains $item.Name -and $item.Name -ne $recoveryName){$queue.Enqueue($item.FullName)}}
-            elseif(@('.copilotignore','.aiexclude','CLAUDE.md','.copilot_rules.md','.plebaltrules','shield_config.json','skills.json','Sync-GlobalMemory.sh','Sync-GlobalMemory.ps1') -contains $item.Name){
+            elseif(@('.copilotignore','.aiexclude','CLAUDE.md','.copilot_rules.md','shield_config.json','skills.json','Sync-GlobalMemory.sh','Sync-GlobalMemory.ps1') -contains $item.Name){
                 $total+=$utf8.GetByteCount($item.FullName)
                 if($result.artifacts.Count -ge 512 -or $total -gt 65536){$result.truncated=$true;break}
                 $result.artifacts+=,$item.FullName

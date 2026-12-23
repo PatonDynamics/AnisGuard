@@ -468,6 +468,8 @@ def test_reviewed_public_skill_members_are_accepted(name):
         r"C:\AnisGuard-Release\.agents\episodic_memory.md",
         r"\\server\share\AnisGuard-Release\.agents\episodic_memory.md",
         "AnisGuard-Release/.codex/.agents/skills/clear-context/SKILL.md",
+        "AnisGuard-Release/.some-local-tool/memory/facts.json",
+        r"AnisGuard-Release\.some-local-tool\memory\facts.json",
     ],
 )
 def test_public_agent_exception_does_not_allow_private_or_aliased_members(name):
