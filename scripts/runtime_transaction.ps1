@@ -51,6 +51,7 @@ function New-RuntimeEntry([string]$Repo, [string]$Client, $Resolved, [string]$Gl
             $existing = $servers.PSObject.Properties['anisguard-memory']
             if ($existing -and -not (Test-AnisGuardClaudeServer $existing.Value $Repo)) { throw 'Unmanaged anisguard-memory entry requires manual review.' }
             $payload = Get-AnisGuardClaudePayload $Repo $Resolved.command $GlobalRoot $mode
+            if ($existing) { $payload = Merge-AnisGuardClaudeServer $existing.Value $payload }
         } else { $payload = Get-AnisGuardAntigravityPayload $Repo $Resolved.command $GlobalRoot $mode }
         $servers | Add-Member NoteProperty 'anisguard-memory' $payload -Force
         $updated = (ConvertTo-Json $data -Depth 100 -WarningAction Stop) + "`n"
@@ -93,6 +94,8 @@ function Invoke-ReviewedRuntime($Params, [string]$Operation, $Repos, $Clients, $
             $result = Get-PublicPreview $plan
             $result.recovery_scope = 'Selected client configuration files only. No global client settings or running processes are changed.'
             $result.followups = @{running_client_verified=$false}
+            # The Claude Code hooks need Linux; this server connects memory only.
+            if (@($plan.clients) -contains 'claude') { $result.followups.claude_code_hooks = 'memory_server_only' }
             $result.clients = $plan.clients
         } else {
             $result = [ordered]@{success=$true;receipt_dir=(Apply-DeploymentPlan $plan $Params.preview_id);files_applied=$true;restart_required=$true}

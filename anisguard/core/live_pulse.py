@@ -195,6 +195,32 @@ def _summarize_client_binding_health(
     return status, summary, fix, canonical_roots
 
 
+CLAUDE_SETTINGS = ".claude/settings.local.json"
+
+
+def _claude_connection(repo: Path, relative: str) -> tuple[bool, str]:
+    """Return whether this Claude Code file connects AnisGuard, and any problem.
+
+    Projects often have these files for other servers and settings.
+    """
+    from anisguard.platform import hook_harnesses
+
+    path = repo / relative
+    if not path.is_file():
+        return False, ""
+    try:
+        config = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as error:
+        sys.stderr.write(f"[live_pulse] {relative} could not be read: {error}\n")
+        return False, f"Claude Code's {relative} could not be read"
+    config = config if isinstance(config, dict) else {}
+    if relative == CLAUDE_SETTINGS:
+        return hook_harnesses.has_managed_claude_hooks(config, repo), ""
+    servers = config.get("mcpServers")
+    entry = servers.get("anisguard-memory") if isinstance(servers, dict) else None
+    return hook_harnesses.is_managed_claude_server(entry, repo), ""
+
+
 def _inspect_client_bindings(repo: Path, home: Path) -> dict[str, Any]:
     candidates = [
         ("antigravity_hooks", repo / ".agents" / "hooks.json"),
@@ -204,7 +230,7 @@ def _inspect_client_bindings(repo: Path, home: Path) -> dict[str, Any]:
         ("codex_global_config", home / ".codex" / "config.toml"),
         ("vscode_mcp", repo / ".vscode" / "mcp.json"),
         ("claude_mcp", repo / ".mcp.json"),
-        ("claude_hooks", repo / ".claude" / "settings.local.json"),
+        ("claude_hooks", repo / CLAUDE_SETTINGS),
         ("gemini_global_mcp", home / ".gemini" / "config" / "mcp_config.json"),
     ]
     clients: list[dict[str, Any]] = []
@@ -212,14 +238,17 @@ def _inspect_client_bindings(repo: Path, home: Path) -> dict[str, Any]:
     recovery_clients: list[str] = []
 
     for name, cfg_path in candidates:
+        present = cfg_path.is_file()
+        if name.startswith("claude_"):
+            present, _ = _claude_connection(repo, cfg_path.relative_to(repo).as_posix())
         entry: dict[str, Any] = {
             "client": name,
             "path": str(cfg_path),
-            "present": cfg_path.is_file(),
+            "present": present,
             "runtime_root": None,
             "uses_recovery_path": False,
         }
-        if cfg_path.is_file():
+        if present:
             roots = _extract_runtime_paths(
                 _relevant_client_config_text(name, cfg_path, repo)
             )
@@ -738,13 +767,11 @@ def _read_hook_health_and_budget(
 
 def _inspect_hook_activity(repo: Path) -> dict[str, Any]:
     activity_dir = repo / ".agents" / "working" / "ordinary-activity"
-    claude_settings = repo / ".claude" / "settings.local.json"
+    claude_hooks, claude_problem = _claude_connection(repo, CLAUDE_SETTINGS)
     hooks_configured = (
         (repo / ".agents" / "hooks.json").is_file()
         or (repo / ".codex" / "hooks.json").is_file()
-        or (
-            claude_settings.is_file() and b"claude_code" in claude_settings.read_bytes()
-        )
+        or claude_hooks
     )
     records, corrupt_files = _scan_hook_activity_dir(activity_dir, time.time_ns())
     latest = records[0] if records else None
@@ -793,6 +820,11 @@ def _inspect_hook_activity(repo: Path) -> dict[str, Any]:
             else f"{base_summary}."
         )
         fix = corrupt_fix if corrupt_files else None
+
+    if claude_problem:
+        status = "degraded" if status == "ok" else status
+        summary = f"{summary} {claude_problem}, so its hooks could not be checked."
+        fix = fix or f"Correct {CLAUDE_SETTINGS}, then check again."
 
     hook_health, schema_mismatch_count, token_budget_info = (
         _read_hook_health_and_budget(repo)

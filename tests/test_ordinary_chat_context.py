@@ -454,6 +454,22 @@ def test_claude_code_output_names_the_event_that_fired(
     assert "<anisguard_repository_evidence>" in output["additionalContext"]
 
 
+def test_claude_code_may_start_in_a_folder_of_the_repository(tmp_path, monkeypatch):
+    scope = tmp_path / "repo"
+    (scope / "src/app").mkdir(parents=True)
+    (scope / ".git").mkdir()
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(scope / "src/app"))
+    session, _, prompt = hook._event("claude_code", _claude_event(scope), str(scope))
+    assert session and prompt
+    # A repository inside this one has its own memory.
+    (scope / "src/.git").mkdir()
+    with pytest.raises(hook.ContextUnavailable, match="exact repository scope"):
+        hook._event("claude_code", _claude_event(scope), str(scope))
+    monkeypatch.setenv("CLAUDE_PROJECT_DIR", str(tmp_path / "missing"))
+    with pytest.raises(hook.ContextUnavailable, match="exact repository scope"):
+        hook._event("claude_code", _claude_event(scope), str(scope))
+
+
 def test_claude_code_refuses_a_traversing_working_directory(tmp_path, monkeypatch):
     scope = tmp_path / "repo"
     scope.mkdir()
@@ -477,6 +493,9 @@ def test_claude_code_marks_only_packets_its_client_will_move_to_a_file():
         large = context(packet)
         assert large.startswith(hook.CLAUDE_SPILL_NOTICE)
         assert packet in large, "the packet must never be shortened"
+
+
+FOLDER = ".agents/working/claude-context"
 
 
 def _claude_packet():
@@ -531,6 +550,82 @@ def test_old_claude_overflow_files_are_removed(tmp_path):
         hook._write_claude_overflow(tmp_path, f"s{number}", ["## Core\n- fact\n"])
     folder = tmp_path / ".agents/working/claude-context"
     assert len(list(folder.iterdir())) == hook.CLAUDE_OVERFLOW_FILES
+
+
+def test_claude_overflow_cleanup_only_removes_its_own_files(tmp_path):
+    folder = tmp_path / ".agents/working/claude-context"
+    folder.mkdir(parents=True, mode=0o700)
+    owned = {
+        "notes.txt": "my notes",
+        "0123456789abcdef.txt": "an owner file with a matching name",
+        "packet.md": "more notes",
+    }
+    for name, text in owned.items():
+        (folder / name).write_text(text)
+        os.utime(folder / name, (1, 1))
+    for number in range(hook.CLAUDE_OVERFLOW_FILES + 3):
+        hook._write_claude_overflow(tmp_path, f"s{number}", ["## Core\n- fact\n"])
+    assert {name: (folder / name).read_text() for name in owned} == owned
+    assert len(list(folder.iterdir())) == hook.CLAUDE_OVERFLOW_FILES + len(owned)
+
+
+@pytest.mark.parametrize("linked", [".agents", ".agents/working", FOLDER])
+def test_claude_overflow_never_follows_a_link_out_of_the_repository(tmp_path, linked):
+    repo, outside = tmp_path / "repo", tmp_path / "outside"
+    (repo / linked).parent.mkdir(parents=True)
+    outside.mkdir()
+    (outside / "keep.txt").write_text("keep")
+    (repo / linked).symlink_to(outside, target_is_directory=True)
+    assert hook._write_claude_overflow(repo, "s", ["## Core\n- fact\n"]) is None
+    assert [path.name for path in outside.rglob("*")] == ["keep.txt"]
+
+
+def test_claude_overflow_follows_the_configured_state_folder(tmp_path):
+    repo, state = tmp_path / "repo", tmp_path / "state"
+    repo.mkdir()
+    code = (
+        "import pathlib, sys; from scripts import ordinary_chat_context as hook; "
+        "print(hook._write_claude_overflow(pathlib.Path(sys.argv[1]), 's', ['## A']))"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code, str(repo)],
+        cwd=Path(__file__).resolve().parents[1],
+        env={**os.environ, "ANISGUARD_STATE_ROOT": str(state)},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    saved = Path(result.stdout.strip())
+    assert saved.is_file() and saved.parent == state / "working/claude-context"
+    assert not (repo / ".agents").exists()
+
+
+def test_evidence_moved_to_a_file_can_be_sent_again(tmp_path):
+    (tmp_path / ".agents").mkdir()
+    hook._write_lod_snapshot(
+        tmp_path,
+        "s",
+        {
+            "timeline_sha256": "t",
+            "delta_sha256": "d",
+            "episode_sigs": ["e"],
+            "delivered_file_hashes": {"file1.py": "1", "file5.py": "5"},
+        },
+    )
+    packet = _claude_packet().replace("/repo/", f"{tmp_path}/")
+    output = hook._claude_output(tmp_path, "s", "Ready.", packet, None)
+    text = output["hookSpecificOutput"]["additionalContext"]
+    assert "file1.py` (around line 1" in text and "a decision" in text
+    after = hook._read_lod_snapshot(tmp_path, "s")
+    # file5 is only in the saved file, so a later prompt may still need it.
+    assert after["delivered_file_hashes"] == {"file1.py": "1"}
+    assert after["delta_sha256"] == "d" and after["episode_sigs"] == ["e"]
+    hook._reopen_moved_sections(
+        tmp_path, "s", ["## Recent Memory\n- x", "## Prompt-Matched Recall\n- y"]
+    )
+    after = hook._read_lod_snapshot(tmp_path, "s")
+    assert (after["timeline_sha256"], after["delta_sha256"]) == ("", "")
+    assert after["episode_sigs"] == []
 
 
 def test_claude_retrieval_uses_only_what_the_owner_wrote():

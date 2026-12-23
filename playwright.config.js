@@ -9,6 +9,8 @@ const executablePath =
 export default defineConfig({
   testDir: "./tests/frontend",
   fullyParallel: true,
+  // Hosted machines differ in size. One worker keeps test timing the same on all.
+  workers: process.env.CI ? 1 : undefined,
   reporter: "line",
   use: {
     viewport: { width: 1024, height: 728 },

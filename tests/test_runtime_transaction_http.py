@@ -271,3 +271,46 @@ def test_claude_code_connects_and_restores_through_both_servers(runtime_backend)
     target.write_text('{"mcpServers":{"anisguard-memory":{"command":"mine"}}}')
     status, refused = request(runtime_backend, "preview", clients=clients)
     assert status == 409 and "manual review" in refused["error"]
+
+
+def claude(backend, operation, **values):
+    return request(backend, operation, clients=["claude"], **values)
+
+
+def test_claude_connection_is_reported_and_keeps_owner_additions(runtime_backend):
+    project = runtime_backend[4]
+    target = project / ".mcp.json"
+    status, preview = claude(runtime_backend, "preview")
+    assert status == 200, preview
+    # Neither backend's inert runtime can install hooks, and both must say so.
+    assert preview["followups"]["claude_code_hooks"] == "memory_server_only"
+    apply = {"confirm": "APPLY"}
+    status, result = claude(
+        runtime_backend, "apply", preview_id=preview["preview_id"], **apply
+    )
+    assert status == 200, result
+    config = json.loads(target.read_text())
+    entry = config["mcpServers"]["anisguard-memory"]
+    entry["env"]["MY_SETTING"] = "keep"
+    entry["timeout"] = 90000
+    target.write_text(json.dumps(config))
+    _, preview = claude(runtime_backend, "preview")
+    status, result = claude(
+        runtime_backend, "apply", preview_id=preview["preview_id"], **apply
+    )
+    assert status == 200, result
+    entry = json.loads(target.read_text())["mcpServers"]["anisguard-memory"]
+    assert entry["env"]["MY_SETTING"] == "keep" and entry["timeout"] == 90000
+    assert entry["args"] == ["mcp"]
+
+
+def test_a_hand_written_claude_server_is_left_for_review(runtime_backend):
+    project = runtime_backend[4]
+    target = project / ".mcp.json"
+    env = {"ANISGUARD_REPO_ROOT": str(project), "MY_SETTING": "keep"}
+    entry = {"command": "/x/gem-core", "args": ["mcp"], "env": env}
+    target.write_text(json.dumps({"mcpServers": {"anisguard-memory": entry}}))
+    before = target.read_bytes()
+    status, result = claude(runtime_backend, "preview")
+    assert status != 200 and "manual review" in result["error"]
+    assert target.read_bytes() == before

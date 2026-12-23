@@ -38,8 +38,10 @@ $blocks = @(
     @("CLAUDE.md", "<!-- ANISGUARD:CLAUDE:BEGIN -->", "<!-- ANISGUARD:CLAUDE:END -->"),
     @(".copilotignore", "# ANISGUARD:COPILOTIGNORE:BEGIN", "# ANISGUARD:COPILOTIGNORE:END"),
     @(".aiexclude", "# ANISGUARD:AIEXCLUDE:BEGIN", "# ANISGUARD:AIEXCLUDE:END"),
-    @(".agents/mcp_config.json", "", "")
+    @(".agents/mcp_config.json", "", ""),
+    @(".mcp.json", "", "")
 )
+$maxFiles = 32 * $blocks.Count
 
 function Write-Result($Value) {
     Write-Output ("[DEACTIVATION_RESULT] " + (ConvertTo-Json -InputObject $Value -Depth 100 -Compress))
@@ -163,6 +165,26 @@ function Remove-AnisGuardMcpEntry([byte[]]$Bytes, [string]$Project, [string]$Pat
     return ,(ConvertTo-SchedulerBytes $config)
 }
 
+function Remove-AnisGuardClaudeServer([byte[]]$Bytes, [string]$Project, [string]$Path) {
+    # Windows connects Claude Code through this file only; its hooks need Linux.
+    $text=$utf8.GetString($Bytes).TrimStart([char]0xfeff)
+    # Projects keep this file for their own servers. A broken one must not stop an
+    # emergency deactivation unless AnisGuard may be inside it.
+    if($text.IndexOf('anisguard',[StringComparison]::OrdinalIgnoreCase) -lt 0){return ,$Bytes}
+    $config=Read-UniqueJson $text
+    if(-not (Test-SchedulerObject $config)){Stop-Scheduler 'invalid_mcp_object'}
+    $servers=Get-SchedulerProperty $config 'mcpServers'
+    if($null -eq $servers){return ,$Bytes}
+    if(-not (Test-SchedulerObject $servers)){Stop-Scheduler 'invalid_mcp_servers'}
+    $entry=Get-SchedulerProperty $servers 'anisguard-memory'
+    if($null -eq $entry){return ,$Bytes}
+    $command=if(Test-SchedulerObject $entry){[string]$entry.command}else{''}
+    $name=($command -split '[\\/]')[-1]
+    if(@('gem-core','gem-core.exe') -cnotcontains $name -or $entry.args -isnot [Array] -or $entry.args.Count -ne 1 -or $entry.args[0] -cne 'mcp' -or -not (Test-SchedulerObject $entry.env) -or $entry.env.ANISGUARD_REPO_ROOT -cne $Project -or $entry.env.ANISGUARD_RUNTIME_ROOT -cne [IO.Path]::GetDirectoryName($command) -or (([string]$entry.env.GEM_CORE_INDEX_PATH) -split '[\\/]')[-1] -cne 'anisguard-claude-index.bin'){Stop-Scheduler 'unowned_mcp_binding'}
+    Remove-SchedulerProperty $servers 'anisguard-memory'
+    return ,(ConvertTo-SchedulerBytes $config)
+}
+
 function Get-DeactivationMode([string]$Path) {
     if(-not [IO.File]::Exists($Path)){return $null}
     if($env:OS -eq 'Windows_NT'){return [int][IO.File]::GetAttributes($Path)}
@@ -189,9 +211,15 @@ function Get-DeactivationRepos([string]$Root,$Repos=$null) {
 function Get-DeactivationFiles([string]$Root,[string[]]$Repos) {
     $files=New-Object 'Collections.Generic.List[object]';$changes=New-Object 'Collections.Generic.List[object]'
     foreach($project in $Repos){foreach($block in $blocks){
+        if($block[0] -eq '.mcp.json'){
+            # A shared Claude Code file. AnisGuard never writes through a link, so it
+            # cannot hold its entries and must not stop deactivation.
+            $claude=Get-Item -LiteralPath (Join-Path $project $block[0]) -Force -ErrorAction SilentlyContinue
+            if($null -ne $claude -and ($claude.Attributes -band [IO.FileAttributes]::ReparsePoint)){continue}
+        }
         $path=Assert-SchedulerPath (Join-Path $project $block[0]) $Root
         $before=Read-SafeBytes $path $Root;$mode=Get-DeactivationMode $path;$after=$null
-        if($null -ne $before){$after=if($block[1]){Remove-ManagedTextBlock $before $block[1] $block[2] $path}else{Remove-AnisGuardMcpEntry $before $project $path}}
+        if($null -ne $before){$after=if($block[1]){Remove-ManagedTextBlock $before $block[1] $block[2] $path}elseif($block[0] -eq '.mcp.json'){Remove-AnisGuardClaudeServer $before $project $path}else{Remove-AnisGuardMcpEntry $before $project $path}}
         $item=[ordered]@{path=$path;pre_hash=(Get-Hash $before);post_hash=(Get-Hash $after);mode=$mode;changed=((Get-Hash $before) -ne (Get-Hash $after))}
         $files.Add($item)
         if($item.changed){
@@ -280,7 +308,7 @@ function Assert-CliReviewRecord($Plan,[string]$Expected,[string]$Root,[string]$R
     if((Get-SchedulerJsonHash $Plan.user_identity) -ne (Get-SchedulerJsonHash (Invoke-SchedulerTransport $Transport 'identity'))){Stop-Scheduler 'user_identity_drift'}
     if((Get-SchedulerJsonHash $Plan.sources) -ne (Get-SchedulerJsonHash (Get-DeactivationSources))){Stop-Scheduler 'source_drift'}
     $selected=Get-DeactivationRepos $Root $Plan.repos
-    if($Plan.files -isnot [Array] -or $Plan.files.Count -gt 192){Stop-Scheduler 'invalid_review_files'}
+    if($Plan.files -isnot [Array] -or $Plan.files.Count -gt $maxFiles){Stop-Scheduler 'invalid_review_files'}
     $seen=New-Object 'Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
     foreach($item in $Plan.files){
         Assert-CliRequestFields $item @('path','pre_hash','post_hash','mode','changed')
@@ -329,7 +357,7 @@ function Read-DeactivationReceipt([string]$Root,[string]$Directory) {
     if($null -eq $bytes){Stop-Scheduler 'file_receipt_unavailable'}
     $value=Read-SchedulerJson ($utf8.GetString($bytes))
     Assert-CliRequestFields $value @('generated_by','schema','operation','state','target','preview_id','files','scheduler_followup','scheduler_scope') @('error','scheduler_failure')
-    if($value.generated_by -ne 'anisguard-deactivation-receipt-v1' -or $value.schema -ne 1 -or $value.operation -ne 'deactivate' -or $value.target -cne $Root -or $value.state -notin @('pending','applied','failed','reversed') -or $value.preview_id -cnotmatch '^[a-f0-9]{64}$' -or $value.files -isnot [Array] -or $value.files.Count -gt 192){Stop-Scheduler 'unknown_file_receipt'}
+    if($value.generated_by -ne 'anisguard-deactivation-receipt-v1' -or $value.schema -ne 1 -or $value.operation -ne 'deactivate' -or $value.target -cne $Root -or $value.state -notin @('pending','applied','failed','reversed') -or $value.preview_id -cnotmatch '^[a-f0-9]{64}$' -or $value.files -isnot [Array] -or $value.files.Count -gt $maxFiles){Stop-Scheduler 'unknown_file_receipt'}
     $seen=New-Object 'Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal);$i=0
     foreach($item in $value.files){
         Assert-CliRequestFields $item @('path','pre_hash','post_hash','mode','before_payload','after_payload')

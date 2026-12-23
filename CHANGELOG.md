@@ -22,12 +22,14 @@ protocol/engine compatibility versions remain independent (`gem-core` native MCP
     and one-time checkpoint requests after a commit or before compaction.
   - Oversized context keeps its best evidence inline and lists the rest beside a
     saved file, instead of being cut to a preview.
+  - Panic Deactivate detaches AnisGuard's Claude Code server and hooks, keeps every
+    other entry, and can restore them.
 - **Context limits for any client or model:**
   - Added [`model_context.py`](anisguard/core/model_context.py), which reads exact
     token counts from Codex, Claude Code, Antigravity and common provider formats.
     Antigravity and Claude Code were previously estimated from log size.
-  - Model limits reported by a client are remembered for new models, and the owner
-    can set limits. Corrected DeepSeek V4 to 1,000,000 tokens.
+  - Model limits reported by a client are remembered for new models. A limit set by
+    the owner always wins. Corrected DeepSeek V4 to 1,000,000 tokens.
   - Unknown limits and estimated counts no longer drive automatic requests.
 - **Zero-copy `mmap` binary index (`AGMMAP01`) & native compiled tier circuit:**
   - Added [`src/core/mmap_index.hpp`](src/core/mmap_index.hpp) (`POSIX mmap` +

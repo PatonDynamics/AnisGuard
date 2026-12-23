@@ -12,7 +12,6 @@ import re
 import shlex
 import sys
 from pathlib import Path
-from typing import Any
 
 import tomllib
 
@@ -45,7 +44,7 @@ def _index_path(repo: Path, client: str) -> str:
     names = {
         "antigravity": "anisguard-antigravity-index.bin",
         "codex": "anisguard-codex-index.bin",
-        "claude": "anisguard-claude-index.bin",
+        "claude": hook_harnesses.CLAUDE_INDEX,
     }
     return str(state_path(repo, Path(".agents") / names[client]))
 
@@ -141,15 +140,26 @@ def _claude_payload(repo: Path, runtime: dict, env: dict[str, str]) -> dict:
     }
 
 
-def is_managed_claude_server(entry: Any, repo: Path) -> bool:
-    """Recognise only this repository's native AnisGuard server."""
-    env = entry.get("env") if isinstance(entry, dict) else None
-    return (
-        isinstance(env, dict)
-        and Path(str(entry.get("command", ""))).name in ("gem-core", "gem-core.exe")
-        and entry.get("args") == ["mcp"]
-        and env.get("ANISGUARD_REPO_ROOT") == str(repo)
-    )
+CLAUDE_ENVIRONMENT = (
+    "ANISGUARD_REPO_ROOT",
+    "ANISGUARD_RUNTIME_ROOT",
+    "GEM_CORE_INDEX_PATH",
+    "ANISGUARD_HELA_STATE_PATH",
+    "ANISGUARD_HELA_MODE",
+    "ANISGUARD_HELA_RETENTION_PROFILE",
+    "ANISGUARD_STATE_ROOT",
+    "ANISGUARD_GLOBAL_MEMORY_ROOT",
+)
+
+
+def _keep_owner_additions(existing: dict, payload: dict) -> dict:
+    """Update the values AnisGuard writes and keep any the owner added."""
+    added = {
+        name: value
+        for name, value in existing.get("env", {}).items()
+        if name not in CLAUDE_ENVIRONMENT
+    }
+    return {**existing, **payload, "env": {**added, **payload["env"]}}
 
 
 def _claude_startup_command(
@@ -170,9 +180,11 @@ def _claude_startup_command(
 def claude_hook_support(runtime: dict) -> str:
     """Name the Claude Code hooks this runtime can install."""
     root = Path(runtime["runtime_root"])
+    capture = root / "scripts/hook_capture.py"
     if (
         not sys.platform.startswith("linux")
-        or not (root / "scripts/hook_capture.py").is_file()
+        or not capture.is_file()
+        or hook_harnesses.CLAUDE_CAPTURE.encode() not in capture.read_bytes()
     ):
         return "memory_server_only"
     if _claude_startup_command(root, root, {}) is None:
@@ -183,9 +195,11 @@ def claude_hook_support(runtime: dict) -> str:
 def render_claude_settings(
     repo: Path, runtime: dict, env: dict[str, str], settings: dict
 ) -> dict | None:
-    """Merge the hooks this runtime supports, or return None when it has none."""
+    """Merge the hooks this runtime supports, or return None for no change."""
     if claude_hook_support(runtime) == "memory_server_only":
-        return None
+        # Hooks left by a fuller runtime would keep running that runtime.
+        remaining = hook_harnesses.merge_claude_hooks(settings, {}, repo)
+        return None if remaining == settings else remaining
     root = Path(runtime["runtime_root"])
     startup = _claude_startup_command(repo, root, env)
     rendered = hook_harnesses.render_harness_hooks(
@@ -194,7 +208,7 @@ def render_claude_settings(
     if startup is None:
         for event in hook_harnesses.HOOK_HARNESSES["claude_code"].startup_events:
             rendered["hooks"].pop(event)
-    return hook_harnesses.merge_claude_hooks(settings, rendered)
+    return hook_harnesses.merge_claude_hooks(settings, rendered, repo)
 
 
 RECOVERY = ".anisguard-runtime-recovery"
@@ -280,9 +294,13 @@ def _render_claude(repo, runtime, env, before, name):
         if not isinstance(servers, dict):
             raise ValueError("MCP configuration and mcpServers must contain objects")
         existing = servers.get("anisguard-memory")
-        if existing is not None and not is_managed_claude_server(existing, repo):
+        if existing is not None and not hook_harnesses.is_managed_claude_server(
+            existing, repo
+        ):
             raise ValueError("Unmanaged anisguard-memory entry requires manual review")
-        servers["anisguard-memory"] = _claude_payload(repo, runtime, env)
+        servers["anisguard-memory"] = _keep_owner_additions(
+            existing or {}, _claude_payload(repo, runtime, env)
+        )
     # Claude Code users edit these files, so their key order is kept.
     return (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
 

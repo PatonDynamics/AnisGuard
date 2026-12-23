@@ -62,6 +62,15 @@ CLAUDE = [
     },
     {"type": "user", "toolUseResult": {"usage": {"input_tokens": 5}}},
 ]
+OLLAMA = [
+    {
+        "model": "llama3.3:70b",
+        "message": {"role": "assistant", "content": "hello"},
+        "done": True,
+        "prompt_eval_count": 31_000,
+        "eval_count": 500,
+    }
+]
 HOMEMADE = [
     {
         "model": "deepseek-ai/deepseek-flash",
@@ -88,8 +97,9 @@ def log(path: Path, records: list[dict]) -> Path:
         (ANTIGRAVITY, 45_429, None, "gemini-4-neon-xhigh", "antigravity"),
         (CLAUDE, 454_494, None, "claude-opus-5-6", "claude"),
         (HOMEMADE, 51_000, None, "deepseek-ai/deepseek-flash", "generic"),
+        (OLLAMA, 31_500, None, "llama3.3:70b", "ollama"),
     ],
-    ids=["codex", "antigravity", "claude", "homemade"],
+    ids=["codex", "antigravity", "claude", "homemade", "ollama"],
 )
 def test_each_client_log_gives_an_exact_reading(
     tmp_path, records, used, window, model, client
@@ -194,6 +204,63 @@ def test_a_session_adapts_when_the_model_changes(tmp_path):
     second = budget(tmp_path, transcript_path=str(path))
     assert (second["model"], second["used_tokens"]) == ("llama-local", 90_000)
     assert second["window_tokens"] == 128_000 and second["zone"] == "soft_flush"
+
+
+def test_a_limit_reported_for_one_model_is_not_given_to_the_next(tmp_path):
+    first = budget(
+        tmp_path, model="big", context_tokens=9, model_context_window=475_000
+    )
+    assert first["window_tokens"] == 475_000
+    # The same model keeps the limit it reported, even when an event omits it.
+    assert budget(tmp_path, context_tokens=9)["window_tokens"] == 475_000
+    second = budget(tmp_path, model="llama-local", context_tokens=90_000)
+    assert second["window_tokens"] == 128_000
+    assert mc.known_window("llama-local") == (128_000, "model_table:llama")
+
+
+def test_the_owner_limit_beats_the_one_a_client_reports(tmp_path):
+    path = mc.registry_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"owner": {"my-model": 128_000}}))
+    entry = budget(
+        tmp_path, model="my-model", context_tokens=90_000, model_context_window=10**6
+    )
+    assert entry["window_tokens"] == 128_000 and entry["zone"] == "soft_flush"
+    assert entry["window_source"] == "owner:my-model" and entry["measured"]
+
+
+def test_only_a_measured_reading_uses_up_the_automatic_save(tmp_path):
+    guess = budget(tmp_path, model="mystery", context_tokens=120_000)
+    assert guess["zone"] == "auto_compact_ready" and not guess["measured"]
+    assert not guess["trigger_soft_flush"] and not guess["trigger_auto_compact"]
+    exact = budget(
+        tmp_path, model="mystery", context_tokens=120_000, model_context_window=128_000
+    )
+    assert exact["trigger_auto_compact"] and exact["compact_flushed"]
+    # A compaction that really happens counts, whatever the reading was.
+    real = token_budget.evaluate_and_record_token_budget(
+        tmp_path / "b", session_id="s", event_name="PreCompact", payload={}
+    )
+    assert real["compact_flushed"] and real["compaction_phase"] == "host_precompact"
+
+
+def test_an_unwritable_limit_file_does_not_count_an_event_twice(tmp_path, monkeypatch):
+    def refuse(*_):
+        raise PermissionError("read-only home")
+
+    monkeypatch.setattr(mc, "learn_window", refuse)
+    reading = {"model": "m", "context_tokens": 28_000, "model_context_window": 32_768}
+    first = budget(tmp_path, **reading)
+    assert first["trigger_auto_compact"] and first["tool_calls"] == 1
+    assert budget(tmp_path, **reading)["tool_calls"] == 2
+
+
+def test_limits_belong_to_the_selected_anisguard_home(tmp_path, monkeypatch):
+    monkeypatch.delenv("ANISGUARD_MODEL_WINDOWS_PATH", raising=False)
+    monkeypatch.setenv("ANISGUARD_USER_HOME", str(tmp_path))
+    assert mc.registry_path() == (
+        tmp_path / ".anisguard/learning/model-windows-v1.json"
+    )
 
 
 def test_a_homemade_client_can_simply_report_its_state(tmp_path):

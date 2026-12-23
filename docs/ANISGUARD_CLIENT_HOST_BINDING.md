@@ -125,8 +125,11 @@ apply. AnisGuard manages two files in the repository and can restore both:
 | `.mcp.json` | The `anisguard-memory` server, bound to this repository |
 | `.claude/settings.local.json` | Hooks, on Linux only |
 
-Other servers, permissions and hooks are kept. A server named `anisguard-memory`
-that AnisGuard did not create is refused for manual review. Both files contain
+Other servers, permissions and hooks are kept, along with any environment values
+you add to the server entry. AnisGuard replaces only a server or hook that has the
+exact form it writes, names this repository and uses an AnisGuard installation. A
+different server named `anisguard-memory` is refused for manual review. **Panic
+Deactivate** removes only AnisGuard's entries and can restore them. Both files contain
 paths from this computer, so keep them out of Git. Claude Code asks for approval
 the first time it sees a project server.
 
@@ -160,8 +163,10 @@ does not shorten its packets to fit. It divides them:
 - Each prompt gets only evidence that is relevant to it.
 - If that is still too long, the highest-ranked evidence stays inline. The other
   sections are saved whole in `.agents/working/claude-context/` and listed by
-  name, so Claude can read them when they would help. The newest 20 files are
-  kept, and they are never indexed as repository evidence.
+  name, so Claude can read them when they would help. They can be sent again,
+  because nothing shows whether the file was read. The newest 20 of these files are
+  kept; any other file in that folder is left alone, and none are indexed as
+  repository evidence. The folder moves with `ANISGUARD_STATE_ROOT` when it is set.
 
 Notices from background tasks do not start a search. Text that the editor adds to
 a prompt, such as the name of the open file, is left out of the search.
@@ -173,14 +178,15 @@ available:
 
 | | Tokens in use | The model's limit |
 | --- | --- | --- |
-| 1 | Reported by the client to the hook | Reported by the client |
-| 2 | The newest reply in the client's own log | Set by the owner |
+| 1 | Reported by the client to the hook | Set by the owner |
+| 2 | The newest reply in the client's own log | Reported by the client |
 | 3 | Estimated from the size of the log | Reported earlier by a client for the same model |
 | 4 | | Published limit for the model family |
 
 Exact counts are read from Codex, Claude Code, Antigravity, and logs that use
 OpenAI, Anthropic, Gemini or Ollama usage fields. When a client reports a limit,
-AnisGuard remembers it in `~/.anisguard/learning/model-windows-v1.json`, so new
+AnisGuard remembers it in `~/.anisguard/learning/model-windows-v1.json` (or under
+`ANISGUARD_USER_HOME` when that is set), so new
 models are learned from use. Only model names, limits and dates are stored.
 
 To set a limit yourself, add it under `owner`. The longest matching name wins:
@@ -197,7 +203,8 @@ hook input:
 ```
 
 If the limit is unknown, or the count is only an estimate, AnisGuard marks the
-result as not measured and does not ask for a checkpoint because of it.
+result as not measured. It then saves no automatic snapshot and asks for no
+checkpoint because of it.
 
 Published limits are listed in `anisguard/core/model_context.py`. Add one only from
 the provider's own documentation.

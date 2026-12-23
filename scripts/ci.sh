@@ -257,7 +257,8 @@ run_analysis() (
         scripts/verify.py
 
     mkdir -p test-results
-    "$PYTHON" -m pytest -q \
+    # Shared between workers as in run_python; one worker needs over 90 minutes.
+    "$PYTHON" -m pytest -q -n auto --dist loadfile \
         --cov=agent_launch \
         --cov=anisguard.core.global_context \
         --cov=anisguard.core.workflow_profiles \

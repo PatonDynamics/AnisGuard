@@ -560,23 +560,20 @@ def _has_managed_claude_route(item: dict, root: Path) -> bool:
     """Leave Claude Code files alone unless AnisGuard already has an entry there."""
     if item["format"] not in ("claude_mcp", "claude_hooks"):
         return True
-    doc = _json(_bounded_read(item["path"], MAX_CONFIG_BYTES)[1])
+    try:
+        doc = _json(_bounded_read(item["path"], MAX_CONFIG_BYTES)[1])
+    except (ValueError, OSError):
+        # silent-fallback-allow: a broken, linked or oversized file shows no
+        # AnisGuard entry, so it must not stop the other clients' promotion.
+        return False
     if not isinstance(doc, dict):
         return False
     if item["format"] == "claude_mcp":
         servers = doc.get("mcpServers")
-        return isinstance(servers, dict) and runtime_resolver.is_managed_claude_server(
+        return isinstance(servers, dict) and hook_harnesses.is_managed_claude_server(
             servers.get("anisguard-memory"), root
         )
-    hooks = doc.get("hooks")
-    return isinstance(hooks, dict) and any(
-        hook_harnesses.is_managed_claude_hook(entry)
-        for groups in hooks.values()
-        if isinstance(groups, list)
-        for group in groups
-        if isinstance(group, dict)
-        for entry in group.get("hooks") or []
-    )
+    return hook_harnesses.has_managed_claude_hooks(doc, root)
 
 
 def _transform_claude(item: dict, before: bytes, root: Path, home: Path) -> bytes:
@@ -584,7 +581,7 @@ def _transform_claude(item: dict, before: bytes, root: Path, home: Path) -> byte
     doc = _json(before)
     if item["format"] == "claude_mcp":
         route = doc.get("mcpServers", {}).get("anisguard-memory")
-        if not runtime_resolver.is_managed_claude_server(route, root):
+        if not hook_harnesses.is_managed_claude_server(route, root):
             raise ValueError("Claude Code route is bound to a different repository")
         _native_binding_roots(route, repo_root=root)
         newdoc = copy.deepcopy(doc)
@@ -592,16 +589,29 @@ def _transform_claude(item: dict, before: bytes, root: Path, home: Path) -> byte
         newroute["command"] = str(Path(item["new_root"]) / "gem-core")
         newroute["env"]["ANISGUARD_RUNTIME_ROOT"] = item["new_root"]
         return _json_encode(newdoc)
-    env = runtime_resolver.claude_environment(
+    # Only the runtime changes: a custom memory folder stays as it was.
+    env = hook_harnesses.claude_hook_environment(
+        doc, root
+    ) or runtime_resolver.claude_environment(
         root,
-        str(home / ".anisguard/memory/global"),
+        _claude_global_memory(root, home),
         workflow_profiles.repository_hela_process_mode(str(root)),
     )
     runtime = runtime_resolver.resolve_runtime(item["new_root"])
-    updated = runtime_resolver.render_claude_settings(root, runtime, env, doc)
-    if updated is None:
+    if runtime_resolver.claude_hook_support(runtime) == "memory_server_only":
         raise ValueError("The new runtime has no Claude Code hooks to register")
-    return _json_encode(updated)
+    return _json_encode(
+        runtime_resolver.render_claude_settings(root, runtime, env, doc)
+    )
+
+
+def _claude_global_memory(root: Path, home: Path) -> str | None:
+    """Give a first startup hook the same global memory as the server beside it."""
+    item = {"format": "claude_mcp", "path": root / ".mcp.json"}
+    if item["path"].is_file() and _has_managed_claude_route(item, root):
+        servers = _json(_bounded_read(item["path"], MAX_CONFIG_BYTES)[1])["mcpServers"]
+        return servers["anisguard-memory"]["env"].get("ANISGUARD_GLOBAL_MEMORY_ROOT")
+    return str(home / ".anisguard/memory/global")
 
 
 def _transform_hooks_json(item: dict, before: bytes, root: Path, home: Path) -> bytes:

@@ -17,6 +17,7 @@ from pathlib import Path
 
 RUNTIME = Path(sys.argv.pop(1)).resolve(strict=True)
 sys.path.insert(0, str(RUNTIME))
+from anisguard.platform import hook_harnesses  # noqa: E402 -- fixed runtime import
 from anisguard.platform import scheduler_transaction as scheduler  # noqa: E402 -- fixed runtime import
 
 RECOVERY = ".anisguard-deactivation-recovery"
@@ -93,6 +94,9 @@ BLOCKS = (
     ),
     (".aiexclude", "# ANISGUARD:AIEXCLUDE:BEGIN", "# ANISGUARD:AIEXCLUDE:END"),
 )
+CLIENT_FILES = (".agents/mcp_config.json", ".mcp.json", ".claude/settings.local.json")
+MANAGED_FILES = (*(block[0] for block in BLOCKS), *CLIENT_FILES)
+MAX_FILES = 32 * len(MANAGED_FILES)
 
 
 def sha(data):
@@ -234,6 +238,7 @@ def sources():
             "Remove-Shield.sh",
             "anisguard/platform/scheduler_transaction.py",
             "anisguard/platform/deployment_transaction.py",
+            "anisguard/platform/hook_harnesses.py",
             "working_set.py",
         )
     }
@@ -372,9 +377,9 @@ def validate_record(value, expected, root, home):
     allowed = {
         str(p / name)
         for p in selected
-        for name in [*(b[0] for b in BLOCKS), ".agents/mcp_config.json"]
+        for name in MANAGED_FILES
     }
-    if not isinstance(value["files"], list) or len(value["files"]) > 192:
+    if not isinstance(value["files"], list) or len(value["files"]) > MAX_FILES:
         raise ValueError("Invalid reviewed file list")
     seen = set()
     for item in value["files"]:
@@ -531,6 +536,19 @@ def strip_block(payload, begin, end, path):
     ) + updated.encode("utf-8")
 
 
+def is_own_engine(entry):
+    """Accept this installation's engine or a sealed release that it made."""
+    command, env = Path(str(entry.get("command"))), entry.get("env")
+    if command == RUNTIME / "gem-core":
+        return True
+    return (
+        command.name == "gem-core"
+        and command.parent.parent == RUNTIME / "runtime/releases"
+        and isinstance(env, dict)
+        and env.get("ANISGUARD_RUNTIME_ROOT") == str(command.parent)
+    )
+
+
 def detach_mcp(payload, project, path):
     config = parse_json(payload.removeprefix(b"\xef\xbb\xbf"))
     if not isinstance(config, dict) or not isinstance(
@@ -541,10 +559,9 @@ def detach_mcp(payload, project, path):
     if "anisguard-memory" not in servers:
         return payload
     entry = servers["anisguard-memory"]
-    expected = str(RUNTIME / "gem-core")
     if (
         not isinstance(entry, dict)
-        or entry.get("command") != expected
+        or not is_own_engine(entry)
         or entry.get("args") != ["mcp"]
         or entry.get("cwd") != str(project)
         or not isinstance(entry.get("env"), dict)
@@ -558,6 +575,63 @@ def detach_mcp(payload, project, path):
         )
     del servers["anisguard-memory"]
     return (json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def claude_config(payload, path):
+    """Parse one Claude Code file, or return None for one that never named us.
+
+    Projects keep these files for their own servers and settings. A broken one must
+    not stop an emergency deactivation unless AnisGuard may be inside it.
+    """
+    raw = payload.removeprefix(b"\xef\xbb\xbf")
+    names = (b"anisguard", b"hook_capture.py", b"ordinary_chat_context.py")
+    if not any(name in raw.lower() for name in names):
+        return None
+    config = parse_json(raw)
+    if not isinstance(config, dict):
+        raise ValueError(f"Invalid Claude Code file requires manual review: {path}")
+    return config
+
+
+def detach_claude_server(payload, project, path):
+    config = claude_config(payload, path)
+    servers = (config or {}).get("mcpServers", {})
+    if not isinstance(servers, dict):
+        raise ValueError(f"Invalid MCP object requires manual review: {path}")
+    if "anisguard-memory" not in servers:
+        return payload
+    if not hook_harnesses.is_managed_claude_server(
+        servers["anisguard-memory"], project
+    ):
+        raise ValueError(
+            "Unowned anisguard-memory binding preserved; review its command "
+            f"and repository scope: {path}"
+        )
+    del servers["anisguard-memory"]
+    return (json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def detach_claude_hooks(payload, project, path):
+    config = claude_config(payload, path)
+    if not config or not hook_harnesses.has_managed_claude_hooks(config, project):
+        return payload
+    kept = hook_harnesses.merge_claude_hooks(config, {}, project)
+    return (json.dumps(kept, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def detach(relative, payload, project, path):
+    """Return a managed file's bytes without anything AnisGuard added."""
+    for name, begin, end in BLOCKS:
+        if name == relative:
+            return strip_block(payload, begin, end, path)
+    remove = dict(
+        zip(
+            CLIENT_FILES,
+            (detach_mcp, detach_claude_server, detach_claude_hooks),
+            strict=True,
+        )
+    )
+    return remove[relative](payload, project, path)
 
 
 def selected_projects(root, repos=None, repo_list=None, force=False):
@@ -589,21 +663,19 @@ def file_plan(root, selected):
     snapshots, changes = [], []
     total = 0
     for project in selected:
-        for relative, begin, end in (*BLOCKS, (".agents/mcp_config.json", None, None)):
+        for relative in MANAGED_FILES:
             path = project / relative
+            if relative in CLIENT_FILES[1:] and (
+                path.is_symlink() or path.parent.is_symlink()
+            ):
+                # Shared Claude Code settings. AnisGuard never writes through a link,
+                # so they cannot hold its entries and must not stop deactivation.
+                continue
             before = read(path, root)
             total += len(before or b"")
             if total > 64 * 1024 * 1024:
                 raise ValueError("Selected source bytes exceed the bounded plan")
-            after = (
-                None
-                if before is None
-                else (
-                    strip_block(before, begin, end, path)
-                    if begin
-                    else detach_mcp(before, project, path)
-                )
-            )
+            after = None if before is None else detach(relative, before, project, path)
             mode = None if before is None else stat.S_IMODE(path.stat().st_mode)
             item = {
                 "path": str(path),
@@ -786,7 +858,7 @@ def load_receipt(directory, root):
         raise ValueError("Unknown deactivation receipt preserved")
     if (
         not isinstance(value["files"], list)
-        or len(value["files"]) > 192
+        or len(value["files"]) > MAX_FILES
         or not isinstance(value["preview_id"], str)
         or not re.fullmatch(r"[a-f0-9]{64}", value["preview_id"])
     ):
@@ -814,7 +886,7 @@ def load_receipt(directory, root):
         path = safe(item["path"], root)
         if not any(
             str(path).endswith("/" + name)
-            for name in [*(b[0] for b in BLOCKS), ".agents/mcp_config.json"]
+            for name in MANAGED_FILES
         ):
             raise ValueError(
                 "Recovery target is not a managed instruction or binding file"
@@ -845,7 +917,8 @@ def reverse_files(root, directory):
     restore, selected = [], set()
     for item in receipt["files"]:
         path = safe(item["path"], root)
-        project = path.parent.parent if path.parent.name == ".agents" else path.parent
+        nested = path.parent.name in (".agents", ".claude")
+        project = path.parent.parent if nested else path.parent
         selected.add(project)
         current = read(path, root)
         current_hash = sha(current)

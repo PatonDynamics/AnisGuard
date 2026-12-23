@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pytest
 
+from anisguard.platform import hook_harnesses
+
 ROOT = Path(__file__).resolve().parents[1]
 MARKED = (
     b"# User before\n<!-- ANISGUARD:BEGIN -->\nmanaged\n"
@@ -379,6 +381,136 @@ def test_root_targets_preview_apply_reverse_and_preserve_unrelated_data(
     assert invoke.__self__.mutations() == []
     result, repeated = invoke(reverse=receipt, token=reverse_preview["preview_id"])
     assert result.returncode != 0 and not repeated["success"]
+
+
+def add_claude(project, runtime, platform):
+    """Connect Claude Code beside an owner's own server, permission and hooks."""
+    command = runtime / ("gem-core.exe" if platform == "powershell" else "gem-core")
+    entry = {
+        "type": "stdio",
+        "command": str(command),
+        "args": ["mcp"],
+        "env": {
+            "ANISGUARD_REPO_ROOT": str(project),
+            "ANISGUARD_RUNTIME_ROOT": str(runtime),
+            "GEM_CORE_INDEX_PATH": str(project / ".agents/anisguard-claude-index.bin"),
+        },
+    }
+    servers = {"mine": {"command": "keep"}, "anisguard-memory": entry}
+    server_file = project / ".mcp.json"
+    server_file.write_text(json.dumps({"mcpServers": servers, "note": "keep"}))
+    capture = hook_harnesses.build_capture_command(
+        "/deleted/anisguard-v1.0.0-1", project, "claude_code", "Stop"
+    )
+    own = {"type": "command", "command": "python3 /my/hook_capture.py claude_code"}
+    ours = {"type": "command", "command": f"{capture} || exit 1"}
+    settings = project / ".claude/settings.local.json"
+    settings.parent.mkdir()
+    settings.write_text(
+        json.dumps(
+            {
+                "permissions": {"allow": ["Bash(npm test)"]},
+                "hooks": {
+                    "Stop": [{"hooks": [own, ours]}],
+                    "PreCompact": [{"hooks": [ours]}],
+                },
+            }
+        )
+    )
+    return server_file, settings, own
+
+
+def test_claude_code_is_detached_and_restored_with_everything_else(tmp_path, remover):
+    runtime, platform, invoke = remover
+    project = create_project(tmp_path / "project")
+    server_file, settings, own = add_claude(project, runtime, platform)
+    before = {p: p.read_bytes() for p in (server_file, settings)}
+    _, preview = invoke(project, preview=True)
+    # The hooks need Linux, so only the Linux remover handles their file.
+    hooks_managed = platform == "bash"
+    assert preview["changed_files"] == (3 if hooks_managed else 2), preview
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert json.loads(server_file.read_text()) == {
+        "mcpServers": {"mine": {"command": "keep"}},
+        "note": "keep",
+    }
+    if hooks_managed:
+        assert json.loads(settings.read_text()) == {
+            "permissions": {"allow": ["Bash(npm test)"]},
+            "hooks": {"Stop": [{"hooks": [own]}]},
+        }
+    receipt = applied["receipt_dir"]
+    _, reviewed = invoke(reverse=receipt, preview=True)
+    result, restored = invoke(reverse=receipt, token=reviewed["preview_id"])
+    assert result.returncode == 0 and restored["success"], restored
+    assert {p: p.read_bytes() for p in before} == before
+
+
+def test_linked_claude_files_are_left_alone(tmp_path, remover):
+    """AnisGuard never writes through a link, so a linked file cannot hold it."""
+    _, _, invoke = remover
+    project, shared = create_project(tmp_path / "project"), tmp_path / "shared"
+    shared.mkdir()
+    (shared / "settings.local.json").write_text('{"note":"anisguard"}')
+    (shared / "servers.json").write_text('{"mcpServers":{"mine":{}}}')
+    (project / ".claude").symlink_to(shared, target_is_directory=True)
+    (project / ".mcp.json").symlink_to(shared / "servers.json")
+    before = {path: path.read_bytes() for path in shared.iterdir()}
+    _, preview = invoke(project, preview=True)
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert {path: path.read_bytes() for path in before} == before
+    assert (project / ".mcp.json").is_symlink()
+
+
+def test_a_project_using_a_sealed_release_can_be_deactivated(tmp_path, remover):
+    runtime, platform, invoke = remover
+    if platform == "powershell":
+        pytest.skip("Sealed releases need Linux")
+    project = create_project(tmp_path / "project")
+    binding = add_binding(project, runtime, platform)
+
+    def use(release):
+        config = json.loads(binding.read_text())
+        entry = config["mcpServers"]["anisguard-memory"]
+        entry["command"] = str(release / "gem-core")
+        entry["env"]["ANISGUARD_RUNTIME_ROOT"] = str(release)
+        binding.write_text(json.dumps(config))
+
+    use(tmp_path / "elsewhere/runtime/releases/anisguard-v1.0.0-1")
+    result, _ = invoke(project, preview=True)
+    assert result.returncode != 0, "another installation's release needs review"
+    use(runtime / "runtime/releases/anisguard-v1.0.0-1")
+    _, preview = invoke(project, preview=True)
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert list(json.loads(binding.read_text())["mcpServers"]) == ["user-server"]
+
+
+def test_a_claude_server_we_did_not_write_needs_review(tmp_path, remover):
+    _, _, invoke = remover
+    project = create_project(tmp_path / "project")
+    path = project / ".mcp.json"
+    path.write_text('{"mcpServers":{"anisguard-memory":{"command":"/my/server"}}}')
+    before = user_snapshot(tmp_path)
+    result, refused = invoke(project, preview=True)
+    assert result.returncode != 0 and not refused["success"]
+    assert user_snapshot(tmp_path) == before
+
+
+@pytest.mark.parametrize("content", ["{broken", '{"mcpServers": {"mine": {}}}', "[]"])
+def test_an_unrelated_claude_file_never_blocks_deactivation(tmp_path, remover, content):
+    _, _, invoke = remover
+    project = create_project(tmp_path / "project")
+    (project / ".claude").mkdir()
+    files = [project / ".mcp.json", project / ".claude/settings.local.json"]
+    for path in files:
+        path.write_text(content)
+    _, preview = invoke(project, preview=True)
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert [path.read_text() for path in files] == [content, content]
 
 
 @pytest.mark.parametrize(

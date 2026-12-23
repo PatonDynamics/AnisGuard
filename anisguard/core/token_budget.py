@@ -2,8 +2,9 @@
 """Per-model token-window budget tracker and deterministic auto-save/compaction controller.
 
 Tracks active session token consumption against exact per-model context windows
-(honoring host-reported `model_context_window` when supplied, with calibrated
-model-family defaults otherwise) and drives two deterministic thresholds:
+(the owner's limit first, then the host-reported `model_context_window`, then
+calibrated model-family defaults) and drives two deterministic thresholds, but only
+from an exact count against a known limit:
 - >= 65% (`soft_flush`): flush episodic/work-journal + HeLa + compiled tier circuit.
 - >= 80% (`auto_compact_ready`): write lossless structured causal PreCompact snapshot
   (preserving `why_root_cause`, `rejected_paths`, `owner_intent`, `open_micro_threads`,
@@ -19,6 +20,7 @@ import contextlib
 import json
 import os
 import re
+import sys
 import uuid
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -130,7 +132,9 @@ def resolve_model_context_window(
 
     `default_fallback` means the limit is unknown; do not act on its percentage.
     """
-    if (
+    if chosen := model_context.owner_window(model_name):
+        win, source = chosen
+    elif (
         isinstance(reported_window, int)
         and not isinstance(reported_window, bool)
         and reported_window >= 4_096
@@ -370,7 +374,19 @@ class _SessionContext:
     source: str
 
 
+def _carried_window(prev: dict[str, Any], model: str, client: str) -> int | None:
+    """Reuse an earlier reported limit only for the same model in the same client."""
+    before = str(prev.get("model") or "")
+    same_model = model_context.normalize_model(
+        "" if before == "unknown" else before
+    ) == model_context.normalize_model(model)
+    if same_model and str(prev.get("client") or "") == client:
+        return prev.get("reported_window")
+    return None
+
+
 def _read_session_context(
+    repo: Path,
     prev: dict[str, Any],
     payload: dict[str, Any] | None,
     model_name: str | None,
@@ -407,7 +423,9 @@ def _read_session_context(
         model_name or model or (reading.model if reading else "") or prev.get("model")
     )
     model = "" if model in ("None", "unknown") else model.strip()[:120]
-    reported = reported_window or window or tail_window or prev.get("reported_window")
+    reported = (
+        reported_window or window or tail_window or _carried_window(prev, model, client)
+    )
     limit, limit_source = resolve_model_context_window(
         model,
         reported,
@@ -416,6 +434,7 @@ def _read_session_context(
             model_context.claude_compact_window(
                 model,
                 reported or (model_context.known_window(model, client) or (0, ""))[0],
+                repo,
             )
             if client == "claude"
             else None
@@ -437,6 +456,7 @@ def _read_session_context(
 
 
 def _evaluate_token_budget_entry(
+    repo: Path,
     prev: dict[str, Any],
     *,
     sid: str,
@@ -448,7 +468,7 @@ def _evaluate_token_budget_entry(
     soft_threshold: float,
     compact_threshold: float,
 ) -> tuple[dict[str, Any], bool, bool]:
-    context = _read_session_context(prev, payload, model_name, reported_window)
+    context = _read_session_context(repo, prev, payload, model_name, reported_window)
     window_tokens = context.window
     baseline_bytes, t_size = context.baseline_bytes, context.transcript_bytes
     prev_est = int(prev.get("used_tokens") or 0)
@@ -474,12 +494,20 @@ def _evaluate_token_budget_entry(
         ratio, soft_threshold, compact_threshold
     )
 
+    # Only an exact count against a known limit may drive automatic actions. A
+    # guess must not use up the one automatic save that a later exact count needs.
+    measured = (
+        estimation_source in ("payload_exact", "transcript_exact")
+        and context.window_source != "default_fallback"
+    )
     soft_flushed = bool(prev.get("soft_flushed", False))
     compact_flushed = bool(prev.get("compact_flushed", False))
     trigger_soft_flush = (
-        zone in ("soft_flush", "auto_compact_ready")
-    ) and not soft_flushed
-    trigger_auto_compact = (zone == "auto_compact_ready") and not compact_flushed
+        measured and zone in ("soft_flush", "auto_compact_ready") and not soft_flushed
+    )
+    trigger_auto_compact = (
+        measured and zone == "auto_compact_ready" and not compact_flushed
+    )
     if trigger_soft_flush:
         soft_flushed = True
     if trigger_auto_compact or event_name == "PreCompact":
@@ -502,9 +530,7 @@ def _evaluate_token_budget_entry(
         "window_tokens": window_tokens,
         "window_source": context.window_source,
         "reported_window": context.reported_window,
-        # Only an exact count against a known limit may drive automatic actions.
-        "measured": estimation_source in ("payload_exact", "transcript_exact")
-        and context.window_source != "default_fallback",
+        "measured": measured,
         "used_tokens": used_tokens,
         "ratio": ratio,
         "percent": round(ratio * 100.0, 1),
@@ -526,6 +552,16 @@ def _evaluate_token_budget_entry(
         "updated_at": _utc_now(),
     }
     return entry, trigger_soft_flush, trigger_auto_compact
+
+
+def _remember_reported_window(entry: dict[str, Any]) -> None:
+    """Share a reported limit; failing to must not change the recorded budget."""
+    try:
+        model_context.learn_window(
+            entry["model"], entry["client"], entry["reported_window"]
+        )
+    except OSError as error:
+        sys.stderr.write(f"[token_budget] model limit not remembered: {error}\n")
 
 
 def evaluate_and_record_token_budget(
@@ -555,6 +591,7 @@ def evaluate_and_record_token_budget(
             prev = dict(state.setdefault("sessions", {}).get(sid) or {})
             entry, trigger_soft_flush, trigger_auto_compact = (
                 _evaluate_token_budget_entry(
+                    repo,
                     prev,
                     sid=sid,
                     event_name=event_name,
@@ -569,14 +606,13 @@ def evaluate_and_record_token_budget(
             if should_persist:
                 _persist_token_budget_state(repo, state, sid, entry)
                 if entry["window_source"] == "host_reported":
-                    model_context.learn_window(
-                        entry["model"], entry["client"], entry["reported_window"]
-                    )
+                    _remember_reported_window(entry)
     except OSError:
         # silent-fallback-allow: non-blocking hook telemetry on read-only workspaces
         state = load_token_budget_state(repo)
         prev = dict(state.setdefault("sessions", {}).get(sid) or {})
         entry, trigger_soft_flush, trigger_auto_compact = _evaluate_token_budget_entry(
+            repo,
             prev,
             sid=sid,
             event_name=event_name,

@@ -9,9 +9,9 @@ limit. This module keeps those differences in one place:
 - `known_window` finds a model's limit from the owner's settings, then from what a
   client reported earlier, then from the published limits listed here.
 
-A limit reported by the client always wins. Reported limits are remembered, so
-new models are learned from use. Nothing here contacts a network service, and only
-model names and limits are stored.
+A limit set by the owner always wins, then the one the client reports now. Reported
+limits are remembered, so new models are learned from use. Nothing here contacts a
+network service, and only model names and limits are stored.
 """
 
 from __future__ import annotations
@@ -75,7 +75,8 @@ MODEL_CONTEXT_WINDOWS: dict[str, int] = {
 _SHORT_FAMILIES = frozenset({"o3", "o4-mini"})
 
 # Where each client keeps the usage record of one reply. The empty path is a
-# client that writes the counts directly on the record, as Antigravity does.
+# client that writes the counts directly on the record; `_ROOT_COUNTS` names the
+# field that identifies it.
 _USAGE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("codex", ("payload", "info", "last_token_usage")),
     ("codex", ("info", "last_token_usage")),
@@ -84,7 +85,9 @@ _USAGE_PATHS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("generic", ("usage",)),
     ("gemini", ("usageMetadata",)),
     ("antigravity", ()),
+    ("ollama", ()),
 )
+_ROOT_COUNTS = {"antigravity": "output_tokens", "ollama": "prompt_eval_count"}
 _MODEL_PATHS = (("message", "model"), ("payload", "model"), ("response", "model"))
 _WINDOW_PATHS = (("payload", "info"), ("info",), ())
 
@@ -165,7 +168,7 @@ def _record_usage(record: dict[str, Any]) -> tuple[int, str] | None:
         return None
     for client, path in _USAGE_PATHS:
         usage = _at(record, path)
-        if not path and "output_tokens" not in record:
+        if not path and _ROOT_COUNTS[client] not in record:
             continue
         used = usage_tokens(usage)
         if used:
@@ -261,7 +264,8 @@ def registry_path() -> Path:
     override = os.environ.get("ANISGUARD_MODEL_WINDOWS_PATH", "").strip()
     if override:
         return Path(override).expanduser()
-    return Path.home() / ".anisguard" / "learning" / "model-windows-v1.json"
+    home = Path(os.environ.get("ANISGUARD_USER_HOME") or Path.home())
+    return home / ".anisguard" / "learning" / "model-windows-v1.json"
 
 
 def _load_registry() -> dict[str, dict[str, Any]]:
@@ -282,20 +286,26 @@ def _load_registry() -> dict[str, dict[str, Any]]:
     }
 
 
+def owner_window(model: str | None) -> tuple[int, str] | None:
+    """Return the limit the owner set for this model, if there is one."""
+    name = normalize_model(model)
+    owner = {
+        str(family).lower(): window
+        for family, value in _load_registry()["owner"].items()
+        if (window := valid_window(value))
+    }
+    family = _longest_match(owner, name) if name else None
+    return (owner[family], f"owner:{family}") if family else None
+
+
 def known_window(model: str | None, client: str = "") -> tuple[int, str] | None:
     """Return `(limit, source)` for a model whose client did not report one."""
     name = normalize_model(model)
     if not name:
         return None
+    if chosen := owner_window(model):
+        return chosen
     registry = _load_registry()
-    owner = {
-        str(family).lower(): window
-        for family, value in registry["owner"].items()
-        if (window := valid_window(value))
-    }
-    family = _longest_match(owner, name)
-    if family:
-        return owner[family], f"owner:{family}"
     learned = {
         key: window
         for key, value in registry["learned"].items()
@@ -354,26 +364,45 @@ def _token_setting(value: Any) -> int | None:
     return positive_int(value)
 
 
-def claude_compact_window(model: str, window: int | None) -> int | None:
-    """Return the size at which Claude Code will compact, when it can be known."""
+def _claude_compact_setting(path: Path, model: str) -> Any:
+    """Return one settings file's compaction size for this model, or None."""
+    try:
+        with open(path, "rb") as stream:
+            settings = json.loads(stream.read(MAX_SETTINGS_BYTES))
+    except (OSError, ValueError):
+        # silent-fallback-allow: every settings file is optional
+        return None
+    if not isinstance(settings, dict):
+        return None
+    models = settings.get("modelSettings")
+    entry = models.get(model.split("[", 1)[0]) if isinstance(models, dict) else None
+    for source in (entry, settings):
+        if isinstance(source, dict) and source.get("autoCompactWindow") is not None:
+            return source["autoCompactWindow"]
+    return None
+
+
+def claude_compact_window(
+    model: str, window: int | None, repo: Path | None = None
+) -> int | None:
+    """Return the size at which Claude Code will compact, when it can be known.
+
+    Claude Code uses the first of: its environment variable, the repository's local
+    settings, the repository's shared settings, then the user's settings.
+    """
     chosen = _token_setting(os.environ.get("CLAUDE_CODE_AUTO_COMPACT_WINDOW"))
     if chosen is not None:
         return chosen
-    root = os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude"
-    settings: Any = {}
-    try:
-        with open(Path(root) / "settings.json", "rb") as stream:
-            settings = json.loads(stream.read(MAX_SETTINGS_BYTES))
-    except (OSError, ValueError):
-        # silent-fallback-allow: user settings are optional; the default applies
-        settings = {}
-    if isinstance(settings, dict):
-        models = settings.get("modelSettings")
-        entry = models.get(model.split("[", 1)[0]) if isinstance(models, dict) else None
-        for source in (entry, settings):
-            if isinstance(source, dict) and "autoCompactWindow" in source:
-                chosen = _token_setting(source["autoCompactWindow"])
-                break
+    user = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    files = [user / "settings.json"]
+    if repo is not None:
+        project = Path(repo) / ".claude"
+        files = [project / "settings.local.json", project / "settings.json", *files]
+    for path in files:
+        setting = _claude_compact_setting(path, model)
+        if setting is not None:
+            chosen = _token_setting(setting)
+            break
     if chosen is None and (window or 0) >= 1_000_000:
         return CLAUDE_DEFAULT_COMPACT_WINDOW
     return chosen
