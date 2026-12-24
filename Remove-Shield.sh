@@ -11,6 +11,7 @@ import re
 import stat
 import sys
 import tempfile
+import tomllib
 import uuid
 from datetime import timedelta
 from pathlib import Path
@@ -94,7 +95,15 @@ BLOCKS = (
     ),
     (".aiexclude", "# ANISGUARD:AIEXCLUDE:BEGIN", "# ANISGUARD:AIEXCLUDE:END"),
 )
-CLIENT_FILES = (".agents/mcp_config.json", ".mcp.json", ".claude/settings.local.json")
+CLIENT_FILES = (
+    ".agents/mcp_config.json",
+    ".mcp.json",
+    ".claude/settings.local.json",
+    ".codex/config.toml",
+    ".codex/hooks.json",
+    ".agents/hooks.json",
+)
+CODEX_BLOCK = ("# BEGIN ANISGUARD MANAGED MCP", "# END ANISGUARD MANAGED MCP")
 MANAGED_FILES = (*(block[0] for block in BLOCKS), *CLIENT_FILES)
 MAX_FILES = 32 * len(MANAGED_FILES)
 
@@ -374,11 +383,7 @@ def validate_record(value, expected, root, home):
     selected = [safe(p, root) for p in value["repos"]]
     if any(not p.is_dir() for p in selected):
         raise ValueError("Reviewed repository unavailable")
-    allowed = {
-        str(p / name)
-        for p in selected
-        for name in MANAGED_FILES
-    }
+    allowed = {str(p / name) for p in selected for name in MANAGED_FILES}
     if not isinstance(value["files"], list) or len(value["files"]) > MAX_FILES:
         raise ValueError("Invalid reviewed file list")
     seen = set()
@@ -549,6 +554,46 @@ def is_own_engine(entry):
     )
 
 
+def json_bytes(config):
+    return (json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def runs_own_engine(server):
+    """Report whether a server entry starts any part of this installation."""
+    arguments = server.get("args")
+    words = [server.get("command"), *(arguments if isinstance(arguments, list) else ())]
+    for word in words:
+        path = Path(word) if isinstance(word, str) else Path()
+        named = path.name in ("gem-core", "context_controller_host.py")
+        root = path.parent if named else path
+        if root.parent == RUNTIME / "runtime/releases" or (named and root == RUNTIME):
+            return True
+    return False
+
+
+def own_servers(servers):
+    """Name the servers that start this installation.
+
+    A server we cannot prove is ours is kept. It must not stop an emergency
+    deactivation of everything else.
+    """
+    return {
+        name
+        for name, server in servers.items()
+        if name.startswith("anisguard")
+        and isinstance(server, dict)
+        and runs_own_engine(server)
+    }
+
+
+def drop_extra_servers(servers):
+    """Remove AnisGuard servers under any name but the standard one."""
+    owned = own_servers(servers) - {"anisguard-memory"}
+    for name in owned:
+        del servers[name]
+    return owned
+
+
 def detach_mcp(payload, project, path):
     config = parse_json(payload.removeprefix(b"\xef\xbb\xbf"))
     if not isinstance(config, dict) or not isinstance(
@@ -556,8 +601,9 @@ def detach_mcp(payload, project, path):
     ):
         raise ValueError(f"Invalid MCP object requires manual review: {path}")
     servers = config.get("mcpServers", {})
+    extra = drop_extra_servers(servers)
     if "anisguard-memory" not in servers:
-        return payload
+        return json_bytes(config) if extra else payload
     entry = servers["anisguard-memory"]
     if (
         not isinstance(entry, dict)
@@ -574,11 +620,11 @@ def detach_mcp(payload, project, path):
             )
         )
     del servers["anisguard-memory"]
-    return (json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    return json_bytes(config)
 
 
-def claude_config(payload, path):
-    """Parse one Claude Code file, or return None for one that never named us.
+def client_config(payload, path):
+    """Parse one client's JSON file, or return None for one that never named us.
 
     Projects keep these files for their own servers and settings. A broken one must
     not stop an emergency deactivation unless AnisGuard may be inside it.
@@ -589,17 +635,18 @@ def claude_config(payload, path):
         return None
     config = parse_json(raw)
     if not isinstance(config, dict):
-        raise ValueError(f"Invalid Claude Code file requires manual review: {path}")
+        raise ValueError(f"Invalid client file requires manual review: {path}")
     return config
 
 
 def detach_claude_server(payload, project, path):
-    config = claude_config(payload, path)
+    config = client_config(payload, path)
     servers = (config or {}).get("mcpServers", {})
     if not isinstance(servers, dict):
         raise ValueError(f"Invalid MCP object requires manual review: {path}")
+    extra = drop_extra_servers(servers)
     if "anisguard-memory" not in servers:
-        return payload
+        return json_bytes(config) if extra else payload
     if not hook_harnesses.is_managed_claude_server(
         servers["anisguard-memory"], project
     ):
@@ -608,15 +655,94 @@ def detach_claude_server(payload, project, path):
             f"and repository scope: {path}"
         )
     del servers["anisguard-memory"]
-    return (json.dumps(config, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    return json_bytes(config)
 
 
 def detach_claude_hooks(payload, project, path):
-    config = claude_config(payload, path)
+    config = client_config(payload, path)
     if not config or not hook_harnesses.has_managed_claude_hooks(config, project):
         return payload
     kept = hook_harnesses.merge_claude_hooks(config, {}, project)
-    return (json.dumps(kept, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
+    return json_bytes(kept)
+
+
+def detach_hooks(payload, project, path, remove):
+    config = client_config(payload, path)
+    kept = remove(config, project) if config else config
+    if kept == config:
+        return payload
+    return json_bytes(kept)
+
+
+def detach_codex_hooks(payload, project, path):
+    return detach_hooks(payload, project, path, hook_harnesses.detach_codex_hooks)
+
+
+def detach_antigravity_hooks(payload, project, path):
+    return detach_hooks(payload, project, path, hook_harnesses.detach_antigravity_hooks)
+
+
+def codex_header(line):
+    """Return the table named by one line, or None for any other line."""
+    if not line.lstrip().startswith("["):
+        return None
+    try:
+        table = tomllib.loads(line)
+    except tomllib.TOMLDecodeError:
+        return None  # silent-fallback-allow: part of a value, not a header
+    names = []
+    while table:
+        name, table = next(iter(table.items()))
+        names.append(name)
+        table = table[0] if isinstance(table, list) else table
+    return (*names, None)
+
+
+def without_codex_tables(text, owned):
+    """Drop whole server tables, keeping comments that introduce the next one."""
+    kept, held, dropping = [], [], False
+    for line in text.splitlines(keepends=True):
+        header = codex_header(line)
+        if header is not None:
+            kept += held
+            held = []
+            dropping = header[:1] == ("mcp_servers",) and header[1] in owned
+        if not dropping:
+            kept.append(line)
+        elif not line.strip() or line.lstrip().startswith("#"):
+            held.append(line)
+        else:
+            held = []
+    return "".join([*kept, *held])
+
+
+def detach_codex_servers(payload, project, path):
+    if b"anisguard" not in payload.lower():
+        return payload
+    text = payload.decode("utf-8-sig")
+    before = tomllib.loads(text)
+    servers = before.get("mcp_servers", {})
+    if not isinstance(servers, dict):
+        raise ValueError(f"Invalid Codex servers require manual review: {path}")
+    # AnisGuard's markers show ownership, even if its folder has since moved.
+    unmarked = strip_block(payload, *CODEX_BLOCK, path).decode("utf-8-sig")
+    others = tomllib.loads(unmarked).get("mcp_servers", {})
+    owned = own_servers(others) | {
+        name for name in servers if name.startswith("anisguard") and name not in others
+    }
+    after = without_codex_tables(unmarked, owned)
+    expected = {n: s for n, s in servers.items() if n not in owned}
+    # The text edit must have removed those servers and changed nothing else.
+    result = tomllib.loads(after)
+    if {**result, "mcp_servers": result.get("mcp_servers", {})} != {
+        **before,
+        "mcp_servers": expected,
+    }:
+        raise ValueError(f"Codex servers require manual review: {path}")
+    if after == text:
+        return payload
+    bom = b"\xef\xbb\xbf" if payload.startswith(b"\xef\xbb\xbf") else b""
+    return bom + after.encode("utf-8")
 
 
 def detach(relative, payload, project, path):
@@ -627,7 +753,14 @@ def detach(relative, payload, project, path):
     remove = dict(
         zip(
             CLIENT_FILES,
-            (detach_mcp, detach_claude_server, detach_claude_hooks),
+            (
+                detach_mcp,
+                detach_claude_server,
+                detach_claude_hooks,
+                detach_codex_servers,
+                detach_codex_hooks,
+                detach_antigravity_hooks,
+            ),
             strict=True,
         )
     )
@@ -668,8 +801,8 @@ def file_plan(root, selected):
             if relative in CLIENT_FILES[1:] and (
                 path.is_symlink() or path.parent.is_symlink()
             ):
-                # Shared Claude Code settings. AnisGuard never writes through a link,
-                # so they cannot hold its entries and must not stop deactivation.
+                # Shared client settings. AnisGuard never writes through a link, so
+                # they cannot hold its entries and must not stop deactivation.
                 continue
             before = read(path, root)
             total += len(before or b"")
@@ -884,10 +1017,7 @@ def load_receipt(directory, root):
         ):
             raise ValueError("Invalid deactivation recovery file record")
         path = safe(item["path"], root)
-        if not any(
-            str(path).endswith("/" + name)
-            for name in MANAGED_FILES
-        ):
+        if not any(str(path).endswith("/" + name) for name in MANAGED_FILES):
             raise ValueError(
                 "Recovery target is not a managed instruction or binding file"
             )
@@ -917,7 +1047,7 @@ def reverse_files(root, directory):
     restore, selected = [], set()
     for item in receipt["files"]:
         path = safe(item["path"], root)
-        nested = path.parent.name in (".agents", ".claude")
+        nested = path.parent.name in (".agents", ".claude", ".codex")
         project = path.parent.parent if nested else path.parent
         selected.add(project)
         current = read(path, root)

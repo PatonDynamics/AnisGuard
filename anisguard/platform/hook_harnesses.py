@@ -43,23 +43,31 @@ CLAUDE_INDEX = "anisguard-claude-index.bin"
 # notes contains this name. Older scripts accept the host but do neither.
 CLAUDE_CAPTURE = "claude-checkpoints-v1"
 _CLAUDE_SUFFIX = " || exit 1"
+# The hook group that `antigravity_hooks` manages by name.
+OWNER_CONTROL_HOOK = "anisguard-owner-control-v1"
 # The arguments AnisGuard writes after the Python program, and whether options may
-# follow: activity capture, a sealed startup hook, and a source-tree startup hook.
-_CLAUDE_COMMANDS: tuple[tuple[str, tuple[str, ...], bool], ...] = (
+# follow: activity capture, a sealed startup hook, a source-tree startup hook, and
+# the Antigravity checkpoint guard.
+_HOOK_COMMANDS: tuple[tuple[str, tuple[str, ...], bool], ...] = (
     (
         "hook_capture.py",
-        ("<script>", "--event", "<event>", "--host", "claude_code", "--repo", "<repo>"),
+        ("<script>", "--event", "<event>", "--host", "<host>", "--repo", "<repo>"),
         False,
     ),
     (
         "ordinary_chat_context.py",
         ("-I", "-S", "-B", "-c", "<launcher>", "<script>", "<script hash>")
-        + ("<verifier>", "<verifier hash>", "claude_code", "<repo>", "<runtime>"),
+        + ("<verifier>", "<verifier hash>", "<host>", "<repo>", "<runtime>"),
         True,
     ),
     (
         "ordinary_chat_context.py",
-        ("-B", "<script>", "claude_code", "--repo", "<repo>", "--runtime", "<runtime>"),
+        ("-B", "<script>", "<host>", "--repo", "<repo>", "--runtime", "<runtime>"),
+        True,
+    ),
+    (
+        "antigravity_workflow_guard_v2.py",
+        ("<script>", "-Event", "<event>", "-Repo", "<repo>"),
         True,
     ),
 )
@@ -474,13 +482,14 @@ def _claude_command(command: str) -> str:
     return f"{command}{_CLAUDE_SUFFIX}"
 
 
-def _split_claude_command(hook: Any) -> tuple[dict[str, str], list[str]]:
+def _split_hook_command(hook: Any, host: str) -> tuple[dict[str, str], list[str]]:
     """Split one hook into its leading environment and its arguments."""
     command = hook.get("command") if isinstance(hook, dict) else None
-    if not isinstance(command, str) or not command.endswith(_CLAUDE_SUFFIX):
+    suffix = _CLAUDE_SUFFIX if host == "claude_code" else ""
+    if not isinstance(command, str) or not command.endswith(suffix):
         return {}, []
     try:
-        words = shlex.split(command.removesuffix(_CLAUDE_SUFFIX))
+        words = shlex.split(command.removesuffix(suffix))
     except ValueError:
         # silent-fallback-allow: an owner's hook may use shell syntax that has
         # no plain word list; it is then simply not one of ours.
@@ -494,13 +503,13 @@ def _split_claude_command(hook: Any) -> tuple[dict[str, str], list[str]]:
     return environment, words
 
 
-def _claude_hook_target(words: list[str]) -> tuple[str, str]:
+def _hook_target(words: list[str], host: str) -> tuple[str, str]:
     """Return the script and repository named by a command AnisGuard wrote."""
     program = re.split(r"[/\\]", words[0])[-1] if words else ""
     if not re.fullmatch(r"python[\d.]*(?:\.exe)?", program):
         return "", ""
     arguments = words[1:]
-    for name, shape, options_follow in _CLAUDE_COMMANDS:
+    for name, shape, options_follow in _HOOK_COMMANDS:
         found = dict(zip(shape, arguments, strict=False))
         fits = len(arguments) == len(shape) or (
             options_follow and len(arguments) > len(shape)
@@ -511,19 +520,20 @@ def _claude_hook_target(words: list[str]) -> tuple[str, str]:
                 k == v for k, v in zip(shape, arguments, strict=False) if k[0] != "<"
             )
             and Path(found["<script>"]).name == name
+            and found.get("<host>", host) == host
         ):
             return found["<script>"], found["<repo>"]
     return "", ""
 
 
-def is_managed_claude_hook(hook: Any, repo: str | Path) -> bool:
+def is_managed_hook(hook: Any, repo: str | Path, host: str) -> bool:
     """Recognise only a command AnisGuard wrote for this repository.
 
     The whole command must have a shape AnisGuard writes, name this repository
     and use a script inside an AnisGuard installation. A release that has since
     been deleted still counts, because its hooks can no longer do anything.
     """
-    script, bound = _claude_hook_target(_split_claude_command(hook)[1])
+    script, bound = _hook_target(_split_hook_command(hook, host)[1], host)
     if not script or Path(bound) != Path(repo):
         return False
     folder = Path(script).parent
@@ -532,6 +542,68 @@ def is_managed_claude_hook(hook: Any, repo: str | Path) -> bool:
         not installation.exists()
         or any((installation / name).is_file() for name in _ENGINE_FILES)
     )
+
+
+def is_managed_claude_hook(hook: Any, repo: str | Path) -> bool:
+    """Recognise only a Claude Code command AnisGuard wrote for this repository."""
+    return is_managed_hook(hook, repo, "claude_code")
+
+
+def without_managed_hooks(
+    events: dict[str, list[Any]], repo: str | Path, host: str
+) -> dict[str, list[Any]]:
+    """Copy one event table without AnisGuard's hooks or the gaps they leave.
+
+    An event holds hooks directly, or groups that each hold a list of hooks.
+    """
+    remaining: dict[str, list[Any]] = {}
+    for event, groups in events.items():
+        kept = []
+        for group in groups:
+            entries = group.get("hooks") if isinstance(group, dict) else None
+            if not isinstance(entries, list):
+                entries = []
+            others = [e for e in entries if not is_managed_hook(e, repo, host)]
+            if is_managed_hook(group, repo, host) or (entries and not others):
+                continue
+            changed = len(others) != len(entries)
+            kept.append(copy.deepcopy({**group, "hooks": others} if changed else group))
+        if kept or not groups:
+            remaining[event] = kept
+    return remaining
+
+
+def detach_codex_hooks(settings: dict[str, Any], repo: str | Path) -> dict[str, Any]:
+    """Return Codex's hook file without AnisGuard's hooks."""
+    events = settings.get("hooks")
+    if not isinstance(events, dict) or not all(
+        isinstance(groups, list) for groups in events.values()
+    ):
+        return settings
+    return {**settings, "hooks": without_managed_hooks(events, repo, "codex")}
+
+
+def detach_antigravity_hooks(
+    settings: dict[str, Any], repo: str | Path
+) -> dict[str, Any]:
+    """Return Antigravity's hook file without AnisGuard's hooks."""
+    remaining: dict[str, Any] = {}
+    for name, group in settings.items():
+        if name == OWNER_CONTROL_HOOK:
+            continue
+        if not isinstance(group, dict):
+            remaining[name] = group
+            continue
+        events = {k: v for k, v in group.items() if isinstance(v, list)}
+        others = without_managed_hooks(events, repo, "antigravity")
+        if events and not others and name.startswith("anisguard-"):
+            continue
+        remaining[name] = {
+            key: others.get(key, value)
+            for key, value in group.items()
+            if key not in events or key in others
+        }
+    return remaining
 
 
 def _managed_claude_hooks(settings: dict[str, Any], repo: str | Path) -> list[Any]:
@@ -557,7 +629,8 @@ def claude_hook_environment(
 ) -> dict[str, str]:
     """Return the environment set by AnisGuard's own startup hook, if any."""
     environments = (
-        _split_claude_command(hook)[0] for hook in _managed_claude_hooks(settings, repo)
+        _split_hook_command(hook, "claude_code")[0]
+        for hook in _managed_claude_hooks(settings, repo)
     )
     return next((values for values in environments if values), {})
 
@@ -586,21 +659,7 @@ def merge_claude_hooks(
         isinstance(groups, list) for groups in existing.values()
     ):
         raise ValueError("Claude Code hooks must be an object of lists")
-    hooks: dict[str, Any] = {}
-    for event, groups in existing.items():
-        kept = []
-        for group in groups:
-            entries = group.get("hooks") if isinstance(group, dict) else None
-            if not isinstance(entries, list) or not any(
-                is_managed_claude_hook(entry, repo) for entry in entries
-            ):
-                kept.append(copy.deepcopy(group))
-                continue
-            others = [e for e in entries if not is_managed_claude_hook(e, repo)]
-            if others:
-                kept.append({**group, "hooks": copy.deepcopy(others)})
-        if kept:
-            hooks[event] = kept
+    hooks = without_managed_hooks(existing, repo, "claude_code")
     for event, groups in rendered.get("hooks", {}).items():
         hooks[event] = [*hooks.get(event, []), *copy.deepcopy(groups)]
     merged = {**settings, "hooks": hooks}

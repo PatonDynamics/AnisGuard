@@ -39,7 +39,9 @@ $blocks = @(
     @(".copilotignore", "# ANISGUARD:COPILOTIGNORE:BEGIN", "# ANISGUARD:COPILOTIGNORE:END"),
     @(".aiexclude", "# ANISGUARD:AIEXCLUDE:BEGIN", "# ANISGUARD:AIEXCLUDE:END"),
     @(".agents/mcp_config.json", "", ""),
-    @(".mcp.json", "", "")
+    @(".mcp.json", "", ""),
+    @(".codex/config.toml", "# BEGIN ANISGUARD MANAGED MCP", "# END ANISGUARD MANAGED MCP"),
+    @(".agents/hooks.json", "", "")
 )
 $maxFiles = 32 * $blocks.Count
 
@@ -185,6 +187,17 @@ function Remove-AnisGuardClaudeServer([byte[]]$Bytes, [string]$Project, [string]
     return ,(ConvertTo-SchedulerBytes $config)
 }
 
+function Remove-AnisGuardAntigravityHook([byte[]]$Bytes) {
+    # Windows writes this one named group; the other hooks need Linux.
+    $text=$utf8.GetString($Bytes).TrimStart([char]0xfeff);$name='anisguard-owner-control-v1'
+    if($text.IndexOf($name,[StringComparison]::Ordinal) -lt 0){return ,$Bytes}
+    $config=Read-UniqueJson $text
+    if(-not (Test-SchedulerObject $config)){Stop-Scheduler 'invalid_hooks_object'}
+    if($null -eq (Get-SchedulerProperty $config $name)){return ,$Bytes}
+    Remove-SchedulerProperty $config $name
+    return ,(ConvertTo-SchedulerBytes $config)
+}
+
 function Get-DeactivationMode([string]$Path) {
     if(-not [IO.File]::Exists($Path)){return $null}
     if($env:OS -eq 'Windows_NT'){return [int][IO.File]::GetAttributes($Path)}
@@ -211,15 +224,16 @@ function Get-DeactivationRepos([string]$Root,$Repos=$null) {
 function Get-DeactivationFiles([string]$Root,[string[]]$Repos) {
     $files=New-Object 'Collections.Generic.List[object]';$changes=New-Object 'Collections.Generic.List[object]'
     foreach($project in $Repos){foreach($block in $blocks){
-        if($block[0] -eq '.mcp.json'){
-            # A shared Claude Code file. AnisGuard never writes through a link, so it
+        if(@('.mcp.json','.codex/config.toml','.agents/hooks.json') -ccontains $block[0]){
+            # A shared client file. AnisGuard never writes through a link, so it
             # cannot hold its entries and must not stop deactivation.
-            $claude=Get-Item -LiteralPath (Join-Path $project $block[0]) -Force -ErrorAction SilentlyContinue
-            if($null -ne $claude -and ($claude.Attributes -band [IO.FileAttributes]::ReparsePoint)){continue}
+            $shared=Join-Path $project $block[0]
+            $linked=@($shared,[IO.Path]::GetDirectoryName($shared)) | ForEach-Object {Get-Item -LiteralPath $_ -Force -ErrorAction SilentlyContinue} | Where-Object {$_.Attributes -band [IO.FileAttributes]::ReparsePoint}
+            if($linked){continue}
         }
         $path=Assert-SchedulerPath (Join-Path $project $block[0]) $Root
         $before=Read-SafeBytes $path $Root;$mode=Get-DeactivationMode $path;$after=$null
-        if($null -ne $before){$after=if($block[1]){Remove-ManagedTextBlock $before $block[1] $block[2] $path}elseif($block[0] -eq '.mcp.json'){Remove-AnisGuardClaudeServer $before $project $path}else{Remove-AnisGuardMcpEntry $before $project $path}}
+        if($null -ne $before){$after=if($block[1]){Remove-ManagedTextBlock $before $block[1] $block[2] $path}elseif($block[0] -eq '.mcp.json'){Remove-AnisGuardClaudeServer $before $project $path}elseif($block[0] -eq '.agents/hooks.json'){Remove-AnisGuardAntigravityHook $before}else{Remove-AnisGuardMcpEntry $before $project $path}}
         $item=[ordered]@{path=$path;pre_hash=(Get-Hash $before);post_hash=(Get-Hash $after);mode=$mode;changed=((Get-Hash $before) -ne (Get-Hash $after))}
         $files.Add($item)
         if($item.changed){
@@ -378,7 +392,7 @@ function Get-DeactivationReverseFiles([string]$Root,$Receipt,[string]$Directory)
         if($hash -ne $item.pre_hash -and $hash -ne $item.post_hash){Stop-Scheduler 'file_reverse_drift'}
         if((Get-DeactivationMode $item.path) -ne $item.mode){Stop-Scheduler 'file_mode_drift'}
         $file=[ordered]@{path=$item.path;pre_hash=$hash;post_hash=$item.pre_hash;mode=$item.mode;changed=($hash -ne $item.pre_hash)};$files+=,$file
-        $parent=[IO.Path]::GetDirectoryName($item.path);if([IO.Path]::GetFileName($parent) -eq '.agents'){$parent=[IO.Path]::GetDirectoryName($parent)};$repos+=,$parent
+        $parent=[IO.Path]::GetDirectoryName($item.path);if(@('.agents','.codex') -contains [IO.Path]::GetFileName($parent)){$parent=[IO.Path]::GetDirectoryName($parent)};$repos+=,$parent
         if($file.changed){$change=Copy-SchedulerValue $file;$change.before=$current;$change.after=Read-SafeBytes (Join-Path $Directory $item.before_payload) $Directory;$changes+=,$change}
     }
     if($repos.Count -eq 0){$repos=@($Root)}

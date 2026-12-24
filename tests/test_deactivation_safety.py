@@ -4,14 +4,16 @@ import importlib.util
 import json
 import os
 import queue
+import shlex
 import shutil
 import subprocess
 import threading
 from pathlib import Path
 
 import pytest
+import tomllib
 
-from anisguard.platform import hook_harnesses
+from anisguard.platform import antigravity_hooks, hook_harnesses
 
 ROOT = Path(__file__).resolve().parents[1]
 MARKED = (
@@ -445,6 +447,213 @@ def test_claude_code_is_detached_and_restored_with_everything_else(tmp_path, rem
     result, restored = invoke(reverse=receipt, token=reviewed["preview_id"])
     assert result.returncode == 0 and restored["success"], restored
     assert {p: p.read_bytes() for p in before} == before
+
+
+CODEX_OWNER = """# My settings
+model = "mine"
+
+"""
+CODEX_TAIL = """# My own server
+[mcp_servers.mine]
+command = "keep"
+
+[mcp_servers.mine.env]
+NOTE = "anisguard is mentioned here"
+"""
+
+
+def codex_block(project, runtime, command):
+    env = {
+        "ANISGUARD_REPO_ROOT": str(project),
+        "ANISGUARD_RUNTIME_ROOT": str(runtime),
+    }
+    entries = ", ".join(f"{k} = {json.dumps(v)}" for k, v in env.items())
+    return (
+        "# BEGIN ANISGUARD MANAGED MCP\n[mcp_servers.anisguard]\n"
+        f'command = {json.dumps(str(command))}\nargs = ["mcp"]\n'
+        f"cwd = {json.dumps(str(project))}\nenv = {{ {entries} }}\n"
+        "# END ANISGUARD MANAGED MCP\n\n"
+    )
+
+
+def codex_tables(project, runtime):
+    """Entries for this installation that setup wrote without markers."""
+    release = runtime / "runtime/releases/anisguard-v1.0.0-1"
+    engine, host = release / "gem-core", release / "context_controller_host.py"
+    return (
+        "# A second project, read from this one.\n[mcp_servers.anisguard_other]\n"
+        f'command = {json.dumps(str(engine))}\nargs = ["mcp"]\n'
+        'cwd = "/another/project"\n\n'
+        "[mcp_servers.anisguard-experimental-controller-host]\n"
+        'command = "python3"\nargs = [\n'
+        f'  "-B", {json.dumps(str(host))},\n  "--repo", {json.dumps(str(project))},\n]\n'
+        '\n[mcp_servers.anisguard-experimental-controller-host.env]\nA = "1"\n\n'
+        "[mcp_servers.anisguard-experimental-controller-host.tools.run]\n"
+        'approval_mode = "approve"\n\n'
+    )
+
+
+def add_codex_and_antigravity(project, runtime, platform):
+    """Connect both clients beside the owner's own server and hooks."""
+    linux = platform == "bash"
+    config = project / ".codex/config.toml"
+    config.parent.mkdir()
+    engine = runtime / ("gem-core" if linux else "gem-core.exe")
+    config.write_text(
+        CODEX_OWNER
+        + codex_block(project, runtime, engine)
+        + (codex_tables(project, runtime) if linux else "")
+        + CODEX_TAIL
+    )
+    own = {"type": "command", "command": "python3 /mine/hook_capture.py --host codex"}
+    startup = f"python3 -B {runtime}/scripts/ordinary_chat_context.py"
+    release = "/deleted/runtime/releases/anisguard-v1.0.0-1"
+
+    def rendered(harness, **extra):
+        return hook_harnesses.render_harness_hooks(
+            harness,
+            project,
+            release,
+            startup_command=f"python3 -B {release}/scripts/ordinary_chat_context.py "
+            f"{harness} --repo {shlex.quote(str(project))} --runtime {release}",
+            **extra,
+        )
+
+    codex = rendered("codex")
+    codex["hooks"]["Stop"][0]["hooks"].insert(0, own)
+    codex_hooks = project / ".codex/hooks.json"
+    codex_hooks.write_text(json.dumps({"description": "mine", **codex}))
+    groups = {"my-hooks": {"enabled": True, "Stop": [own]}}
+    groups["anisguard-owner-control-v1"] = {"enabled": True, "Stop": [{**own}]}
+    if linux:
+        guard = f"{release}/scripts/antigravity_workflow_guard_v2.py"
+        groups |= rendered(
+            "antigravity",
+            pre_invocation_command=startup.replace(str(runtime), release)
+            + f" antigravity --repo {shlex.quote(str(project))} --runtime {release}"
+            " --allow-pre-invocation",
+            workflow_guard_path=guard,
+        )
+    antigravity = project / ".agents/hooks.json"
+    antigravity.write_text(json.dumps(groups))
+    return config, codex_hooks, antigravity, own
+
+
+def test_codex_and_antigravity_are_detached_and_restored(tmp_path, remover):
+    runtime, platform, invoke = remover
+    project = create_project(tmp_path / "my project")
+    *paths, own = add_codex_and_antigravity(project, runtime, platform)
+    config, codex_hooks, antigravity = paths
+    before = {path: path.read_bytes() for path in paths}
+    _, preview = invoke(project, preview=True)
+    # Codex hooks and the startup hooks need Linux, as with Claude Code.
+    linux = platform == "bash"
+    assert preview["changed_files"] == (4 if linux else 3), preview
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    left = config.read_text()
+    assert left.startswith(CODEX_OWNER) and left.endswith(CODEX_TAIL)
+    assert tomllib.loads(left) == tomllib.loads(CODEX_OWNER + CODEX_TAIL)
+    assert "MANAGED MCP" not in left
+    if linux:
+        assert json.loads(codex_hooks.read_text()) == {
+            "description": "mine",
+            "hooks": {"Stop": [{"hooks": [own]}]},
+        }
+    assert json.loads(antigravity.read_text()) == {
+        "my-hooks": {"enabled": True, "Stop": [own]}
+    }
+    receipt = applied["receipt_dir"]
+    _, reviewed = invoke(reverse=receipt, preview=True)
+    result, restored = invoke(reverse=receipt, token=reviewed["preview_id"])
+    assert result.returncode == 0 and restored["success"], restored
+    assert {path: path.read_bytes() for path in paths} == before
+
+
+@pytest.mark.parametrize(
+    "name,content",
+    [
+        (".codex/config.toml", "broken = ["),
+        (".codex/config.toml", "[mcp_servers.anisguard]\nenabled = false\n"),
+        # Another installation, or a server the owner wrote with the same name.
+        (".codex/config.toml", '[mcp_servers.anisguard]\ncommand = "/x/gem-core"\n'),
+        (".mcp.json", '{"mcpServers": {"anisguard-x": {"command": "/x/gem-core"}}}'),
+        (".codex/hooks.json", "{broken"),
+        (".codex/hooks.json", '{"hooks": {"Stop": "mine"}}'),
+        (".agents/hooks.json", "{broken"),
+        (".agents/hooks.json", '{"mine": {"enabled": true, "Stop": []}}'),
+    ],
+)
+def test_unrelated_client_files_never_block_deactivation(
+    tmp_path, remover, name, content
+):
+    _, _, invoke = remover
+    project = create_project(tmp_path / "project")
+    path = project / name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(content)
+    _, preview = invoke(project, preview=True)
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert path.read_text() == content
+
+
+def test_a_marked_codex_block_from_a_moved_installation_is_removed(tmp_path, remover):
+    _, platform, invoke = remover
+    project = create_project(tmp_path / "project")
+    path = project / ".codex/config.toml"
+    path.parent.mkdir()
+    old = "/old/place/" + ("gem-core" if platform == "bash" else "gem-core.exe")
+    path.write_text(CODEX_OWNER + codex_block(project, "/old/place", old) + CODEX_TAIL)
+    _, preview = invoke(project, preview=True)
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert (
+        "MANAGED MCP" not in path.read_text() and "/old/place" not in path.read_text()
+    )
+
+
+@pytest.mark.parametrize("name", [".agents/mcp_config.json", ".mcp.json"])
+def test_servers_with_another_anisguard_name_are_detached(tmp_path, remover, name):
+    runtime, platform, invoke = remover
+    if platform == "powershell":
+        pytest.skip("Windows setup writes only the standard server name")
+    project = create_project(tmp_path / "project")
+    path = project / name
+    ours = {"command": str(runtime / "gem-core"), "args": ["mcp"]}
+    servers = {"anisguard-other": ours, "mine": {"command": "keep"}}
+    path.write_text(json.dumps({"mcpServers": servers}))
+    _, preview = invoke(project, preview=True)
+    result, applied = invoke(project, token=preview["preview_id"])
+    assert result.returncode == 0 and applied["deactivated"], applied
+    assert json.loads(path.read_text()) == {"mcpServers": {"mine": servers["mine"]}}
+
+
+def test_the_antigravity_group_name_matches_its_manager():
+    assert hook_harnesses.OWNER_CONTROL_HOOK == antigravity_hooks.MANAGED_HOOK
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        # Ours, but written in a way that cannot be cut out line by line.
+        'mcp_servers = { anisguard = { command = "ENGINE", args = ["mcp"] } }\n',
+        # Markers inside a text value are data.
+        'note = """\n# BEGIN ANISGUARD MANAGED MCP\n# END ANISGUARD MANAGED MCP\n"""\n',
+    ],
+)
+def test_uncertain_codex_entries_need_review(tmp_path, remover, content):
+    runtime, platform, invoke = remover
+    if platform == "powershell":
+        pytest.skip("Windows setup writes only the marked Codex block")
+    project = create_project(tmp_path / "project")
+    path = project / ".codex/config.toml"
+    path.parent.mkdir()
+    path.write_text(content.replace("ENGINE", str(runtime / "gem-core")))
+    before = user_snapshot(tmp_path)
+    result, refused = invoke(project, preview=True)
+    assert result.returncode != 0 and not refused["success"], refused
+    assert user_snapshot(tmp_path) == before
 
 
 def test_linked_claude_files_are_left_alone(tmp_path, remover):

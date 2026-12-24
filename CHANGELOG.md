@@ -22,8 +22,10 @@ protocol/engine compatibility versions remain independent (`gem-core` native MCP
     and one-time checkpoint requests after a commit or before compaction.
   - Oversized context keeps its best evidence inline and lists the rest beside a
     saved file, instead of being cut to a preview.
-  - Panic Deactivate detaches AnisGuard's Claude Code server and hooks, keeps every
-    other entry, and can restore them.
+- **Panic Deactivate covers every managed client:** it detaches AnisGuard's servers and
+  hooks for Antigravity, Codex and Claude Code in the selected projects, keeps every
+  other entry, and can restore the exact files. Codex and extra Antigravity entries
+  were previously left connected.
 - **Context limits for any client or model:**
   - Added [`model_context.py`](anisguard/core/model_context.py), which reads exact
     token counts from Codex, Claude Code, Antigravity and common provider formats.
