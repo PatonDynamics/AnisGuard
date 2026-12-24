@@ -24,6 +24,8 @@ def _isolate_global_learning_env(
     monkeypatch.setenv("ANISGUARD_GLOBAL_TIER_UTILITY_PATH", str(utility_path))
     windows_path = isolated_dir / "model-windows-v1.json"
     monkeypatch.setenv("ANISGUARD_MODEL_WINDOWS_PATH", str(windows_path))
+    # A server started by a test must not open a page on the user's desktop.
+    monkeypatch.setenv("ANISGUARD_NO_BROWSER", "1")
     return prior_path
 
 

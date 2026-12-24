@@ -147,6 +147,7 @@ def _start_ps_server(port: int, repo_root: Path) -> subprocess.Popen[str]:
     env = dict(os.environ)
     env["SHIELD_PORT"] = str(port)
     env["ANISGUARD_OBSERVER_MODE"] = "0"
+    env["ANISGUARD_NO_BROWSER"] = "1"
     proc = subprocess.Popen(
         ["pwsh", "-NoProfile", "-File", str(ROOT / "server.ps1")],
         cwd=str(ROOT),

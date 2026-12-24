@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -121,25 +122,37 @@ def test_drift_during_run_invalidates_green_process_exit(repo):
 
 
 @pytest.mark.parametrize("stop_kind", ["timeout", "cancel"])
-def test_stop_cleans_only_owned_process_and_caps_non_ascii_output(repo, stop_kind):
+def test_stop_cleans_only_owned_process_and_caps_non_ascii_output(
+    repo, tmp_path, stop_kind
+):
+    printed = tmp_path / "printed"
     command = [
         sys.executable,
         "-c",
-        "import os,time; os.write(1, b'\\xff' + b'x'*200000); time.sleep(10)",
+        "import os,sys,time; os.write(1, b'\\xff' + b'x'*200000); "
+        "open(sys.argv[1], 'w').close(); time.sleep(60)",
+        str(printed),
     ]
     cancel = threading.Event()
     unrelated = subprocess.Popen(
-        [sys.executable, "-c", "import time; time.sleep(10)"],
+        [sys.executable, "-c", "import time; time.sleep(120)"],
         start_new_session=True,
     )
-    timer = None
+
+    def cancel_after_output():
+        # The program can start slowly, and must print before it is stopped.
+        deadline = time.monotonic() + 30
+        while not printed.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        cancel.set()
+
+    watcher = threading.Thread(target=cancel_after_output, daemon=True)
     try:
         if stop_kind == "cancel":
-            timer = threading.Timer(0.15, cancel.set)
-            timer.start()
+            watcher.start()
         result = runner.run_tests_sync(
             command,
-            timeout=0.25 if stop_kind == "timeout" else 5,
+            timeout=5 if stop_kind == "timeout" else 60,
             repo_path=repo,
             cancel_event=cancel if stop_kind == "cancel" else None,
             output_limit=1024,
@@ -156,8 +169,6 @@ def test_stop_cleans_only_owned_process_and_caps_non_ascii_output(repo, stop_kin
             os.kill(result["process_pid"], 0)
         assert unrelated.poll() is None
     finally:
-        if timer:
-            timer.cancel()
         unrelated.terminate()
         unrelated.wait(timeout=2)
 

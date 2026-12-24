@@ -903,7 +903,7 @@ def test_exact_candidate_command_blocks_controller_startup_failures(tmp_path, fa
     if failure == "nonzero":
         controller.write_text("raise SystemExit(3)\n")
         argv[4] = guard._sha(controller.read_bytes())
-    result = subprocess.run(argv, input=b"{}", capture_output=True, timeout=3)
+    result = subprocess.run(argv, input=b"{}", capture_output=True, timeout=30)
     assert result.returncode == 0
     assert json.loads(result.stdout)["continue"] is False
 

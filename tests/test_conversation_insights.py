@@ -583,7 +583,11 @@ def test_discovery_reads_archived_zstd_and_deduplicates_live_preferred(tmp_path)
     assert str(foreign) not in json.dumps(report)
 
 
-def test_discovery_reads_only_a_small_metadata_prefix_from_many_archives(tmp_path):
+def test_discovery_reads_only_a_small_metadata_prefix_from_many_archives(
+    tmp_path, monkeypatch
+):
+    # This counts bytes read, so a slow machine must not end the scan early.
+    monkeypatch.setattr(insights, "ZSTD_METADATA_TOTAL_SECONDS", 120.0)
     repo = tmp_path / "repo"
     repo.mkdir()
     archive_root = tmp_path / "archived_sessions"

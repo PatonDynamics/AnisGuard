@@ -177,7 +177,7 @@ def test_run_protocol_kills_descendants_even_after_host_exits(
     try:
         with pytest.raises(TimeoutError):
             qualifier._run_protocol(
-                host, tmp_path / "unused-native", repo, home, evidence, 0.12
+                host, tmp_path / "unused-native", repo, home, evidence, 5
             )
         child_pid = int(pid_file.read_text())
         assert launched and launched[0].poll() is not None

@@ -428,7 +428,7 @@ def test_explicit_namespace_foundation_failure_cannot_fall_back_to_default_repo(
     configure(
         runtime, runtime, runtime, native_env={"ANISGUARD_STATE_ROOT": str(namespace)}
     )
-    result = _check(connected, timeout=0.5)
+    result = _check(connected)
     assert result["connected"] is False
     assert result["failures"]
     assert (

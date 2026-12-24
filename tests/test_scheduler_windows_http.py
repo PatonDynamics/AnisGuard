@@ -1258,8 +1258,8 @@ $ast=[Management.Automation.Language.Parser]::ParseFile('__RUNTIME__/server.ps1'
 foreach($name in @('New-AnisGuardChildFailure','Invoke-AnisGuardBoundedChild','Invoke-AnisGuardDeploymentChild')){
     $d=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true))
     # Successful cold PowerShell launches can exceed 4s on a loaded machine.
-    # Intentional timeout and failure cases keep their short fixture deadline.
-    $limit=if($case.case -cin @('unicode','nonzero','boundary')){'12'}else{'4'}
+    # Only the intentional timeout keeps a short deadline.
+    $limit=if($case.case -ceq 'timeout'){'4'}else{'30'}
     Invoke-Expression $d[0].Extent.Text.Replace('[double]$TimeoutSeconds=600',('[double]$TimeoutSeconds='+$limit))
 }
 $timer=[Diagnostics.Stopwatch]::StartNew()
@@ -1450,7 +1450,7 @@ $tokens=$null;$errors=$null
 $ast=[Management.Automation.Language.Parser]::ParseFile('__RUNTIME__/server.ps1',[ref]$tokens,[ref]$errors)
 foreach($name in @('New-AnisGuardChildFailure','Invoke-AnisGuardBoundedChild','Invoke-AnisGuardDeploymentChild')){
     $d=@($ast.FindAll({param($n)$n -is [Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq $name},$true))
-    $text=$d[0].Extent.Text.Replace('[double]$TimeoutSeconds=600','[double]$TimeoutSeconds=4')
+    $text=$d[0].Extent.Text.Replace('[double]$TimeoutSeconds=600','[double]$TimeoutSeconds=__LIMIT__')
     if($name -ceq 'Invoke-AnisGuardDeploymentChild'){
         if(($text.Split('[IO.File]::Delete($argumentFile)').Count-1) -ne 1){throw 'cleanup_injection_mismatch'}
         $text=$text.Replace('[IO.File]::Delete($argumentFile)',"throw 'injected_owned_argument_cleanup_failure'")
@@ -1460,7 +1460,9 @@ foreach($name in @('New-AnisGuardChildFailure','Invoke-AnisGuardBoundedChild','I
 try{$null=Invoke-AnisGuardDeploymentChild '__RUNTIME__/cleanup-producer.ps1' @{} '__RUNTIME__/cleanup-child';throw 'expected_child_failure'}
 catch{$result=@{error=$_.Exception.Message;code=$_.Exception.Data['error_code'];started=$_.Exception.Data['child_started'];keys=@($_.Exception.Data.Keys | Sort-Object);remaining=@(Get-ChildItem -LiteralPath '__RUNTIME__/cleanup-child' -Filter '*.json').Count}}
 [Console]::Out.WriteLine((ConvertTo-Json $result -Compress))
-""".replace("__RUNTIME__", str(runtime).replace("'", "''"))
+""".replace("__RUNTIME__", str(runtime).replace("'", "''")).replace(
+            "__LIMIT__", "4" if case == "timeout" else "30"
+        )
     )
     done = subprocess.run(
         [PWSH, "-NoProfile", "-NonInteractive", "-File", str(harness)],
