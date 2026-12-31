@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "ledger_revision": "2026-12-02.v3.5.0-world-class-verified.1",
+  "generated_from": "capability_ledger.json",
+  "status": "source_contract",
+  "frontend_control": "workflow-depth-slider",
+  "frontend_element_id": "slider-workflow-depth",
+  "depth": {
+    "minimum": 0,
+    "maximum": 100,
+    "default_value": 50,
+    "default_profile": "balanced"
+  },
+  "calibration": {
+    "status": "provisional",
+    "basis": "bounded_codex_minimal_research_pair_plus_synthetic_retrieval_plus_t606_measurement_contract_pilot",
+    "stable_defaults_require": [
+      "versioned multi-task all-profile dogfood in T606",
+      "multi-run retrieval quality and latency benchmarks",
+      "advertised-client and restart-persistence matrix in T702"
+    ],
+    "rule": "Numeric presets are transparent starting values, not claims of provider reasoning control or empirically optimal defaults.",
+    "measurement_contract": {
+      "schema_version": 1,
+      "revision": "2026-09-06.t606.2",
+      "status": "pilot",
+      "owner_requirement": "Determine over time where additional context stops improving real work and begins adding noise, loops, latency, unsupported claims, duplication, or unjustified cost.",
+      "primary_unit": "task_version_x_execution_variant_x_client_model_x_run",
+      "required_variants": [
+        "no_anisguard_baseline",
+        "minimal",
+        "focused",
+        "balanced",
+        "exploratory",
+        "research"
+      ],
+      "required_metrics": [
+        "task_success",
+        "relevant_questions",
+        "evidence_recall",
+        "unsupported_claims",
+        "repeated_loops",
+        "local_context_bytes",
+        "tool_calls",
+        "wall_latency_ms",
+        "developer_preference"
+      ],
+      "strata": [
+        "task_class",
+        "repository_snapshot",
+        "conversation_stage",
+        "client",
+        "model",
+        "build_provenance",
+        "workflow_contract_revision",
+        "evidence_allowance",
+        "observed_at"
+      ],
+      "aggregation_order": [
+        "matched task and variant runs",
+        "task class within one repository",
+        "conversation rolling trend",
+        "repository trend",
+        "reviewed workspace workflow preference"
+      ],
+      "selection": {
+        "method": "hard_quality_gates_then_pareto_frontier",
+        "candidate_definition": "A non-dominated task-class region that preserves success and evidence support while reducing unsupported claims, loops, local context bytes, tool calls, and latency.",
+        "automatic_knee_selection": false,
+        "automatic_default_promotion": false,
+        "universal_token_cap": false,
+        "owner_review_required": true
+      },
+      "evidence_boundaries": {
+        "local_context_bytes": "Measured local packet, instruction, launch-payload, or controlled-run bytes with source labels; unavailable components remain unavailable.",
+        "local_token_estimate": "Optional tokenizer-independent local range or heuristic, never provider billing evidence.",
+        "provider_reported_usage": "Nullable and accepted only with explicit client or provider provenance.",
+        "legacy_rag_telemetry": "Historical local compression aggregate only; excluded from task/profile calibration because it lacks run, scope, client, and native-process provenance."
+      },
+      "privacy": {
+        "review_required": true,
+        "raw_chats_stored": false,
+        "raw_prompts_stored": false,
+        "raw_responses_stored": false,
+        "source_bodies_stored": false,
+        "credentials_stored": false,
+        "free_text_preference_rationale_stored": false,
+        "aggregate_results_only": true,
+        "cross_repository_join_automatic": false
+      }
+    }
+  },
+  "codex_auto_compaction": {
+    "schema_version": 1,
+    "status": "documented_optional_experiment",
+    "supported_client": "codex",
+    "unsupported_clients": [
+      "antigravity",
+      "claude",
+      "cursor",
+      "vscode_copilot"
+    ],
+    "default_mode": "host_default",
+    "modes": [
+      "host_default",
+      "custom_threshold"
+    ],
+    "scopes": [
+      "total",
+      "body_after_prefix"
+    ],
+    "minimum_input_validation_tokens": 1,
+    "maximum_input_validation_tokens": 10000000,
+    "preset_thresholds": [],
+    "settings": [
+      "model_auto_compact_token_limit",
+      "model_auto_compact_token_limit_scope"
+    ],
+    "preference_store": "~/.anisguard/config.json",
+    "application": "preference_only_until_an_explicit_repository_config_transaction",
+    "restart_required_after_application": true,
+    "claim_boundary": "The input bounds prevent invalid values; they are not recommendations. Host default remains selected until the developer supplies a threshold, and no saved preference proves a running client loaded it."
+  },
+  "separate_from": [
+    "local evidence packet budget",
+    "action autonomy and permissions",
+    "repository scope and recovery invariants"
+  ],
+  "advanced_overrides": [
+    "query_branches",
+    "gap_cycles",
+    "hypothesis_frontier",
+    "relationship_depth",
+    "memory_tier_policy",
+    "retrieval_mode",
+    "hela_process_mode",
+    "reflection_policy",
+    "checkpoint_interval",
+    "response_detail"
+  ],
+  "controls": [
+    {
+      "id": "query_branches",
+      "label": "Question branches",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16,
+      "enforcement_class": "native_and_instruction",
+      "enforcement_status": "available",
+      "description": "Native upper bound on the deduplicated structural question set; it remains an instruction-side upper bound for broader hypothesis handling."
+    },
+    {
+      "id": "gap_cycles",
+      "label": "Evidence-gap cycles",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12,
+      "enforcement_class": "native_and_instruction",
+      "enforcement_status": "available",
+      "description": "Native per-call upper bound for caller-attested missing-information follow-up retrieval and an instruction-side maximum across a stateless client session."
+    },
+    {
+      "id": "hypothesis_frontier",
+      "label": "Hypothesis frontier",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 24,
+      "enforcement_class": "instruction_backed",
+      "enforcement_status": "available",
+      "description": "Maximum unresolved alternatives tracked together before consolidation."
+    },
+    {
+      "id": "relationship_depth",
+      "label": "Relationship depth",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8,
+      "enforcement_class": "instruction_backed",
+      "enforcement_status": "available",
+      "description": "Soft depth for following relevant code, evidence, memory, or concept relationships."
+    },
+    {
+      "id": "memory_tier_policy",
+      "label": "Repository memory policy",
+      "type": "enum",
+      "values": [
+        "core_then_source",
+        "core_episodic_then_source",
+        "all_repository",
+        "all_repository_plus_archive",
+        "archive_with_current_validation"
+      ],
+      "enforcement_class": "instruction_backed",
+      "enforcement_status": "available",
+      "description": "Order and breadth for bounded repository memory retrieval; it never grants access outside the bound repository."
+    },
+    {
+      "id": "retrieval_mode",
+      "label": "Retrieval mode",
+      "type": "enum",
+      "values": [
+        "lexical",
+        "adaptive",
+        "associative"
+      ],
+      "enforcement_class": "native_and_instruction",
+      "enforcement_status": "available",
+      "description": "Select lexical retrieval, adaptive expansion, or association-aware exploration when supported."
+    },
+    {
+      "id": "hela_process_mode",
+      "label": "HeLa process mode",
+      "type": "enum",
+      "values": [
+        "off",
+        "read_only",
+        "learn"
+      ],
+      "enforcement_class": "native_process_environment",
+      "enforcement_status": "available",
+      "description": "Set the native process boundary: off disables association use, read-only permits association retrieval without graph updates, and learn permits bounded generated-state co-activation. A changed mode requires the client process to restart."
+    },
+    {
+      "id": "reflection_policy",
+      "label": "Reflection checkpoints",
+      "type": "enum",
+      "values": [
+        "final_only",
+        "milestone",
+        "each_gap_cycle"
+      ],
+      "enforcement_class": "instruction_backed",
+      "enforcement_status": "available",
+      "description": "When to compare results with expectations, surface contradictions, and revise the next action."
+    },
+    {
+      "id": "checkpoint_interval",
+      "label": "Checkpoint interval",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 128,
+      "enforcement_class": "checkpoint_hook",
+      "enforcement_status": "available",
+      "description": "Soft checkpoint cadence measured in Antigravity PostInvocation events; it is not a tool-call or model-call count, hard termination cap, or mutation permission."
+    },
+    {
+      "id": "response_detail",
+      "label": "Response detail",
+      "type": "enum",
+      "values": [
+        "brief",
+        "concise",
+        "standard",
+        "detailed",
+        "expansive"
+      ],
+      "enforcement_class": "instruction_backed",
+      "enforcement_status": "available",
+      "description": "Requested answer detail while preserving evidence honesty and the client's active authority chain."
+    }
+  ],
+  "planned_controls": [
+    {
+      "id": "working_set_capacity_ttl",
+      "label": "Working-set capacity and TTL",
+      "enforcement_class": "unavailable",
+      "reason": "T301/T305 provide explicit core transactions and a Python-backed working-frontier UI; workflow-profile binding and configurable capacity/TTL controls remain unavailable."
+    },
+    {
+      "id": "skill_agent_bundle",
+      "label": "Active skill and agent bundle",
+      "enforcement_class": "unavailable",
+      "reason": "Catalogue provenance and client compatibility controls are scheduled for Day 5."
+    }
+  ],
+  "query_decomposition": {
+    "schema_version": 1,
+    "strategy_version": "structural-v1",
+    "status": "provisional",
+    "mode": "deterministic_non_llm",
+    "scope": "current_request",
+    "source": "caller_query",
+    "complexity_signals": [
+      "multiple_non_empty_lines",
+      "explicit_list_items",
+      "step_markers",
+      "semicolon_clauses",
+      "multiple_question_clauses"
+    ],
+    "stop_condition": "Stop after the preliminary exact-scope retrieval. A later call may add one caller-attested unresolved-gap branch only under the evidence_gap_planning contract.",
+    "boundaries": {
+      "ordinary_conjunction_split": false,
+      "query_text_persisted": false,
+      "automatic_memory_promotion": false,
+      "gap_retrieval_implemented": true,
+      "numerical_limits_calibrated": false
+    }
+  },
+  "evidence_gap_planning": {
+    "schema_version": 1,
+    "strategy_version": "explicit-gap-v1",
+    "status": "provisional",
+    "mode": "caller_attested_stateless",
+    "scope": "current_request",
+    "required_together": [
+      "preliminary_query_id",
+      "gap_source_question_id",
+      "gap_query",
+      "gap_reason",
+      "gap_cycle"
+    ],
+    "stop_condition": "Open at most one extra exact-scope retrieval branch per valid call; stop when no explicit gap is supplied, metadata is incomplete or mismatched, the gap duplicates a preliminary question, gap cycles are disabled, or the supplied cycle exceeds the active profile cap.",
+    "boundaries": {
+      "semantic_sufficiency_inferred": false,
+      "query_text_persisted": false,
+      "source_text_persisted": false,
+      "automatic_memory_promotion": false,
+      "working_frontier_written": false,
+      "cross_call_sequence_enforced": false,
+      "numerical_limits_calibrated": false
+    }
+  },
+  "profiles": [
+    {
+      "id": "minimal",
+      "label": "Minimal",
+      "range_min": 0,
+      "range_max": 19,
+      "preset_value": 10,
+      "intent": "Fast, concise work with the smallest relevant local packet.",
+      "settings": {
+        "query_branches": 1,
+        "gap_cycles": 0,
+        "hypothesis_frontier": 1,
+        "relationship_depth": 0,
+        "memory_tier_policy": "core_then_source",
+        "retrieval_mode": "lexical",
+        "hela_process_mode": "off",
+        "reflection_policy": "final_only",
+        "checkpoint_interval": 6,
+        "response_detail": "brief"
+      },
+      "recommended_evidence_percent": 10,
+      "behavior": [
+        "single retrieval query",
+        "lexical retrieval by default",
+        "HeLa association and learning disabled at the process boundary",
+        "no automatic gap cycle",
+        "compact answer",
+        "manual durable checkpoint"
+      ]
+    },
+    {
+      "id": "focused",
+      "label": "Focused",
+      "range_min": 20,
+      "range_max": 39,
+      "preset_value": 30,
+      "intent": "Contained engineering with one verification or missing-information pass.",
+      "settings": {
+        "query_branches": 1,
+        "gap_cycles": 1,
+        "hypothesis_frontier": 2,
+        "relationship_depth": 1,
+        "memory_tier_policy": "core_episodic_then_source",
+        "retrieval_mode": "adaptive",
+        "hela_process_mode": "read_only",
+        "reflection_policy": "final_only",
+        "checkpoint_interval": 12,
+        "response_detail": "concise"
+      },
+      "recommended_evidence_percent": 25,
+      "behavior": [
+        "bounded repository memory",
+        "association retrieval allowed without generated-state learning",
+        "one gap check",
+        "small working frontier",
+        "focused verification",
+        "manual global retrieval"
+      ]
+    },
+    {
+      "id": "balanced",
+      "label": "Balanced",
+      "range_min": 40,
+      "range_max": 59,
+      "preset_value": 50,
+      "intent": "General development with explicit questions, evidence, and reflection.",
+      "settings": {
+        "query_branches": 3,
+        "gap_cycles": 2,
+        "hypothesis_frontier": 4,
+        "relationship_depth": 2,
+        "memory_tier_policy": "all_repository",
+        "retrieval_mode": "adaptive",
+        "hela_process_mode": "learn",
+        "reflection_policy": "milestone",
+        "checkpoint_interval": 24,
+        "response_detail": "standard"
+      },
+      "recommended_evidence_percent": 50,
+      "behavior": [
+        "query decomposition when useful",
+        "adaptive repository retrieval",
+        "bounded HeLa co-activation learning enabled",
+        "explicit in-session question and evidence accounting",
+        "result-versus-expectation reflection",
+        "reviewed checkpoint proposal"
+      ]
+    },
+    {
+      "id": "exploratory",
+      "label": "Exploratory",
+      "range_min": 60,
+      "range_max": 79,
+      "preset_value": 70,
+      "intent": "Broad investigation across competing hypotheses without premature convergence.",
+      "settings": {
+        "query_branches": 5,
+        "gap_cycles": 4,
+        "hypothesis_frontier": 8,
+        "relationship_depth": 3,
+        "memory_tier_policy": "all_repository_plus_archive",
+        "retrieval_mode": "associative",
+        "hela_process_mode": "learn",
+        "reflection_policy": "each_gap_cycle",
+        "checkpoint_interval": 40,
+        "response_detail": "detailed"
+      },
+      "recommended_evidence_percent": 75,
+      "behavior": [
+        "multi-branch question decomposition",
+        "association-aware expansion when process mode permits",
+        "multiple gap-planning cycles",
+        "contradiction tracking",
+        "less frequent PostInvocation checkpoints"
+      ]
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "range_min": 80,
+      "range_max": 100,
+      "preset_value": 90,
+      "intent": "Long-horizon physics, mathematical, architectural, or forensic inquiry.",
+      "settings": {
+        "query_branches": 8,
+        "gap_cycles": 6,
+        "hypothesis_frontier": 12,
+        "relationship_depth": 4,
+        "memory_tier_policy": "archive_with_current_validation",
+        "retrieval_mode": "associative",
+        "hela_process_mode": "learn",
+        "reflection_policy": "each_gap_cycle",
+        "checkpoint_interval": 64,
+        "response_detail": "expansive"
+      },
+      "recommended_evidence_percent": 100,
+      "behavior": [
+        "larger in-session working frontier",
+        "explicit alternative models and falsifiers",
+        "deep relationship and archive retrieval",
+        "no automatic global-memory bootstrap",
+        "periodic context curation instead of hard loop suppression"
+      ]
+    }
+  ],
+  "evidence_packet": {
+    "independent_from_workflow_depth": true,
+    "frontend_control": "slider-context",
+    "default_percent": 20,
+    "calibration_status": "provisional",
+    "outer_envelope_allowance_bytes": 512,
+    "selection": {
+      "schema_version": 1,
+      "status": "provisional",
+      "strategy_version": "structural-band-v1",
+      "default_mode": "pinned",
+      "modes": [
+        "auto",
+        "pinned"
+      ],
+      "saved_mode_key": "evidence-selection-mode",
+      "applied_mode_key": "evidence_selection_mode",
+      "allowance_role": {
+        "auto": "user_ceiling",
+        "pinned": "exact_packet_band"
+      },
+      "initial_selection": "deterministic_query_structure_under_user_ceiling",
+      "gap_expansion": "initial_band_plus_validated_caller_cycle_ordinal_under_user_ceiling",
+      "boundaries": {
+        "semantic_sufficiency_inferred": false,
+        "cross_call_sequence_enforced": false,
+        "per_query_choices_persisted": false,
+        "workflow_depth_changed": false,
+        "retrieval_mode_changed": false,
+        "provider_reasoning_control": false,
+        "automatic_memory_promotion": false
+      }
+    },
+    "continuity": {
+      "saved_key": "continuity-packet-bytes",
+      "applied_key": "continuity_packet_max_bytes",
+      "minimum_bytes": 1024,
+      "maximum_bytes": 65536,
+      "maximum_source": "memory_policy.working_set.conversation_insight_import.sampling.limits.maximum_packet_bytes",
+      "absent_behavior": "legacy_min_evidence_and_sampler",
+      "independent_when_explicit": true,
+      "save_null_behavior": "remove_explicit_preference",
+      "stored_null_allowed": false
+    },
+    "profiles": [
+      {
+        "id": "saver",
+        "label": "Saver",
+        "range_min": 0,
+        "range_max": 14,
+        "max_bytes": 4096,
+        "max_files": 2,
+        "max_candidates": 8,
+        "max_lines": 28
+      },
+      {
+        "id": "balanced",
+        "label": "Balanced",
+        "range_min": 15,
+        "range_max": 34,
+        "max_bytes": 16384,
+        "max_files": 8,
+        "max_candidates": 32,
+        "max_lines": 64
+      },
+      {
+        "id": "deep",
+        "label": "Deep",
+        "range_min": 35,
+        "range_max": 69,
+        "max_bytes": 49152,
+        "max_files": 20,
+        "max_candidates": 96,
+        "max_lines": 120
+      },
+      {
+        "id": "forensic",
+        "label": "Forensic",
+        "range_min": 70,
+        "range_max": 100,
+        "max_bytes": 131072,
+        "max_files": 48,
+        "max_candidates": 256,
+        "max_lines": 200
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+id: anisguard-no-subprocess-shell-true
+language: python
+severity: error
+message: "Subprocess calls must use argv lists, never shell=True."
+rule:
+  pattern: subprocess.$FN($$$, shell=True, $$$)
+---
+id: anisguard-no-pytest-skip-unconditional
+language: python
+severity: warning
+message: "Do not unconditionally skip incumbent tests with @pytest.mark.skip without owner review."
+rule:
+  pattern: pytest.mark.skip($$$)
+---
+id: anisguard-no-bare-except-pass
+language: python
+severity: warning
+message: "Avoid bare/broad silent 'except Exception: pass' blocks."
+rule:
+  kind: except_clause
+  regex: '^except\s+Exception\s*:\s*pass\s*$'

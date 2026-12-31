@@ -1,0 +1,119 @@
+{
+  "aggregate_only": true,
+  "candidate_regions": [
+    {
+      "eligible_run_count": 0,
+      "pareto_frontier_run_ids": [],
+      "task_id": "current-continuity-state"
+    },
+    {
+      "eligible_run_count": 0,
+      "pareto_frontier_run_ids": [],
+      "task_id": "context-utility-goldilocks-design"
+    }
+  ],
+  "goldilocks_zone": {
+    "automatic_default_promotion": false,
+    "automatic_knee_selection": false,
+    "determined": false,
+    "method": "hard_quality_gates_then_pareto_frontier",
+    "status": "owner_review_required_after_repeated_runs",
+    "universal_token_cap": false
+  },
+  "matched_matrix_complete": true,
+  "metric_availability": {
+    "developer_preference": {
+      "observed": 0,
+      "unavailable": 12
+    },
+    "evidence_recall": {
+      "observed": 12,
+      "unavailable": 0
+    },
+    "local_context_bytes": {
+      "observed": 12,
+      "unavailable": 0
+    },
+    "relevant_questions": {
+      "observed": 0,
+      "unavailable": 12
+    },
+    "repeated_loops": {
+      "observed": 0,
+      "unavailable": 12
+    },
+    "task_success": {
+      "observed": 0,
+      "unavailable": 12
+    },
+    "tool_calls": {
+      "observed": 12,
+      "unavailable": 0
+    },
+    "unsupported_claims": {
+      "observed": 0,
+      "unavailable": 12
+    },
+    "wall_latency_ms": {
+      "observed": 12,
+      "unavailable": 0
+    }
+  },
+  "primary_unit": "task_version_x_execution_variant_x_client_model_x_run",
+  "privacy": {
+    "aggregate_results_only": true,
+    "credentials_stored": false,
+    "cross_repository_join_automatic": false,
+    "free_text_preference_rationale_stored": false,
+    "raw_chats_stored": false,
+    "raw_prompts_stored": false,
+    "raw_responses_stored": false,
+    "review_required": true,
+    "source_bodies_stored": false
+  },
+  "provider_billing_claim": false,
+  "required_variants": [
+    "balanced",
+    "exploratory",
+    "focused",
+    "minimal",
+    "no_anisguard_baseline",
+    "research"
+  ],
+  "run_count": 12,
+  "schema_version": 1,
+  "status": "pilot",
+  "suite_id": "anisguard-real-task-replays-v1",
+  "suite_version": "2026-09-06.t606.2",
+  "task_count": 2,
+  "task_coverage": [
+    {
+      "missing_variants": [],
+      "observed_variants": [
+        "balanced",
+        "exploratory",
+        "focused",
+        "minimal",
+        "no_anisguard_baseline",
+        "research"
+      ],
+      "run_count": 6,
+      "task_id": "current-continuity-state",
+      "task_version": "1"
+    },
+    {
+      "missing_variants": [],
+      "observed_variants": [
+        "balanced",
+        "exploratory",
+        "focused",
+        "minimal",
+        "no_anisguard_baseline",
+        "research"
+      ],
+      "run_count": 6,
+      "task_id": "context-utility-goldilocks-design",
+      "task_version": "1"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "ledger_revision": "2026-12-02.v3.5.0-world-class-verified.1",
+  "generated_from": "capability_ledger.json",
+  "status": "implemented_python_reviewed_transactions",
+  "is_memory_tier": false,
+  "purpose": "Deactivate contradicted, superseded, expired, stale, or explicitly archived records by moving exact evidence into the existing archive surface under a reviewed, reversible transaction.",
+  "scopes": [
+    "repository",
+    "global_system_workflow"
+  ],
+  "transitions": [
+    "contradict",
+    "supersede",
+    "expire",
+    "stale",
+    "archive"
+  ],
+  "replacement_required_for": [
+    "contradict",
+    "supersede"
+  ],
+  "repository_tier_routes": {
+    "core": "archival",
+    "episodic": "archival",
+    "project_pattern": "pattern_archive"
+  },
+  "global_tier_routes": {
+    "global_core": "global_archival",
+    "global_episodic": "global_archival"
+  },
+  "repository_files": {
+    "core": "core_memory.md",
+    "episodic": "episodic_memory.md",
+    "archival": "archival_memory.md",
+    "project_pattern": "project_patterns.md",
+    "pattern_archive": "pattern_archive.md"
+  },
+  "global_files": {
+    "global_core": "global_core.md",
+    "global_episodic": "global_episodic.md",
+    "global_archival": "global_archival.md"
+  },
+  "record_contract": {
+    "stable_id": "explicit memory id when present; otherwise deterministic tier plus heading digest for unique headings, with exact content and occurrence disambiguation for duplicate implicit headings",
+    "source_hash_required": true,
+    "reason_required": true,
+    "reviewer_required": true,
+    "reviewed_at_required": true,
+    "repository_status_field": "Temporal-status",
+    "global_status_field": "Status",
+    "global_scope_value": "system_workflow",
+    "global_scope_attestation": "GLOBAL SYSTEM WORKFLOW ONLY",
+    "archive_preserves_original_body": true,
+    "archive_records_original_heading": true,
+    "automatic_transition": false,
+    "automatic_promotion": false,
+    "evidence_deleted": false
+  },
+  "limits": {
+    "maximum_file_bytes": 262144,
+    "maximum_records_per_file": 512,
+    "maximum_reason_characters": 1000,
+    "maximum_reviewer_characters": 128,
+    "maximum_heading_characters": 512
+  },
+  "transactions": {
+    "operations": [
+      "inspect",
+      "preview_transition",
+      "apply_transition",
+      "reverse"
+    ],
+    "preview_writes_state": false,
+    "apply_requires_exact_preview_ack": true,
+    "pending_receipt_before_mutation": true,
+    "recovery_payloads_before_mutation": true,
+    "archive_written_before_active_source_removal": true,
+    "atomic_per_file_replace": true,
+    "multi_file_recovery": true,
+    "post_hash_verification": true,
+    "source_and_archive_drift_refusal": true,
+    "stale_lock_fails_closed": true,
+    "reverse_preserves_displaced_bytes": true
+  },
+  "librarian": {
+    "mode": "report_only",
+    "automatic_durable_mutation": false,
+    "lossy_compaction": false,
+    "destructive_deduplication": false,
+    "scheduled_apply_task": "T608"
+  },
+  "working_set_expiry": {
+    "inspection_reports_effective_expiry": true,
+    "automatic_mutation": false,
+    "explicit_update_expire_clear_reverse_available": true,
+    "frontend_task": "T305"
+  },
+  "enforcement": {
+    "path_scope_hash_and_receipts": "python_backend_enforced",
+    "semantic_relationship_choice": "owner_reviewed_instruction_guided",
+    "global_scope_attestation": "python_backend_enforced",
+    "native_mcp_transaction_tools": "unavailable",
+    "frontend": "unavailable_no_lifecycle_mutation_consumer",
+    "powershell_fallback": "unavailable_no_consumer",
+    "host_interception": false
+  },
+  "separate_from": [
+    "repository core, episodic, and archival tier count",
+    "shared global core, episodic, and archival tier count",
+    "HeLa generated graph state",
+    "working-set current-task state",
+    "per-agent fork context",
+    "automatic memory promotion"
+  ]
+}

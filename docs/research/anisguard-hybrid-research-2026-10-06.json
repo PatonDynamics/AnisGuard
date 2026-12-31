@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-06",
+  "timezone": "UTC",
+  "scope": "<WORKSPACE_ROOT>",
+  "purpose": "Current research delta and implementation rationale; capability_ledger.json remains task/capability authority.",
+  "research_completeness": "12 primary papers verified or rechecked; targeted deep review, not an exhaustive literature census.",
+  "papers": [
+    {
+      "id": "longmemeval-v2",
+      "title": "LongMemEval-V2",
+      "versioned_url": "https://arxiv.org/abs/2605.12493v1",
+      "version_date": "2026-05-12",
+      "mechanism": "Separate static recall, dynamic state, workflow steps, environment gotchas and premise awareness.",
+      "limit": "Synthetic browser environments and precollected trajectories; evidence gathering is not completed real coding.",
+      "local_falsifier": "Classify corrected-decision pilot failures by missing category without copying its controller.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "sufficient-context",
+      "title": "Sufficient Context",
+      "versioned_url": "https://arxiv.org/abs/2411.06037v3",
+      "version_date": "2025-04-23",
+      "mechanism": "Separate insufficient retrieval from failure to use sufficient evidence.",
+      "limit": "Model-based sufficiency classification and limited gold evaluation do not validate a deterministic score-gap claim.",
+      "local_falsifier": "Compare sufficient, incomplete, conflicting and absent evidence; require abstention where appropriate.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "simplemem",
+      "title": "SimpleMem",
+      "versioned_url": "https://arxiv.org/abs/2601.02553v3",
+      "version_date": "2026-01-29",
+      "mechanism": "Query-dependent retrieval depth with semantic, lexical and symbolic channels.",
+      "limit": "Extraction, planning, embeddings and synthesis add model calls; semantic lossless is not a formal guarantee.",
+      "local_falsifier": "Borrow explicit time/entity metadata and deduplicated channels while preserving exact literals and corrections.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "mem0",
+      "title": "Mem0",
+      "versioned_url": "https://arxiv.org/abs/2504.19413v1",
+      "version_date": "2025-04-28",
+      "mechanism": "Candidate operations ADD, UPDATE, DELETE or NOOP with optional entity graph.",
+      "limit": "Vendor-authored benchmark results do not establish this build acceptance; automatic deletion conflicts with preservation.",
+      "local_falsifier": "Translate to reviewed add/supersede/archive/no-change with reversible provenance.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "a-mem",
+      "title": "A-Mem",
+      "versioned_url": "https://arxiv.org/abs/2502.12110v11",
+      "version_date": "2025-10-08",
+      "mechanism": "Atomic notes and model-generated links/evolution.",
+      "limit": "Generated interpretation and automatic historical attribute revision need separate safety and usefulness validation.",
+      "local_falsifier": "Test reviewed HeLa link proposals against direct BM25 without stale or hub intrusion.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "memoryos",
+      "title": "MemoryOS",
+      "versioned_url": "https://arxiv.org/abs/2506.06326v1",
+      "version_date": "2025-05-30",
+      "mechanism": "Topic-segment/page retrieval and heat-based retention.",
+      "limit": "Its persona tiers differ from core/episodic/archive; heat is not correction importance.",
+      "local_falsifier": "Test bounded topic navigation without tier replacement or eviction of decisive corrections.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "ace",
+      "title": "ACE",
+      "versioned_url": "https://arxiv.org/abs/2510.04618v3",
+      "version_date": "2026-03-29",
+      "mechanism": "Stable itemized entries and small reflector/curator deltas.",
+      "limit": "Unreliable feedback pollutes context; Table15 evaluation input/query is117.4percent higher than GEPA despite adaptation savings.",
+      "local_falsifier": "Use existing reviewed lifecycle deltas; test misleading feedback and repeated correction chains.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "acon",
+      "title": "ACON",
+      "versioned_url": "https://arxiv.org/abs/2510.00615v3",
+      "version_date": "2026-06-01",
+      "mechanism": "Compression counterexamples compare full-context success against compressed-context failure.",
+      "limit": "Extra compressor calls and controlled mainly-GPT benchmarks; no convergence guarantee.",
+      "local_falsifier": "Use paired failure analysis for extractive packing while preserving outcomes and prerequisites.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "mast",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "versioned_url": "https://arxiv.org/abs/2503.13657v3",
+      "version_date": "2025-10-26",
+      "mechanism": "Fourteen failure categories across design, alignment and verification;1642traces/seven frameworks.",
+      "limit": "Taxonomy diagnoses symptoms; it does not prove a repair and similar failures can be conflated.",
+      "local_falsifier": "Track duplicate work, context loss, conflicting claims and unsupported completion through manifests/frontiers.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "agent-scaling",
+      "title": "Scaling Agent Systems",
+      "versioned_url": "https://arxiv.org/abs/2512.08296v3",
+      "version_date": "2026-04-08",
+      "mechanism": "260configurations/six benchmarks show task structure changes coordination usefulness.",
+      "limit": "Current crossvalidated R2 0.373; held-out architecture87percent is not universal prediction; coding/CLIcells small.",
+      "local_falsifier": "Compare independent parallel tasks and sequential dependencies with central verification.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "pairpref",
+      "title": "PairPref",
+      "versioned_url": "https://arxiv.org/abs/2609.34526v1",
+      "version_date": "2026-09-28",
+      "mechanism": "Changed situation can make a still-valid preference inapplicable.",
+      "limit": "English synthetic pairs and exclusion-conditioned rates; benchmark percentages are not product forecasts.",
+      "local_falsifier": "Paired applicability cases keep editable preferences subordinate to current task and evidence.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    },
+    {
+      "id": "retain",
+      "title": "Retain or Consolidate?",
+      "versioned_url": "https://arxiv.org/abs/2607.17545v2",
+      "version_date": "2026-07-21",
+      "mechanism": "Evidence-fit pressure changes retention versus consolidation value.",
+      "limit": "Controlled gold-evidence study; independent transfer router39.3percent macro versus fixedMerge45.7percent, so transferable routing is unestablished.",
+      "local_falsifier": "Retain fitting corrected decisions verbatim; test temporal/update regression before extractive packing.",
+      "verified_by": "hybrid_research primary-page/full-paper review",
+      "status": "method_reference_not_product_acceptance"
+    }
+  ],
+  "official_sources": [
+    {
+      "url": "https://antigravity.google/docs/mcp",
+      "finding": "Owner-started Antigravity supports custom MCP integrations; a local task exchange can be called by the active client."
+    },
+    {
+      "url": "https://antigravity.google/terms",
+      "finding": "Clause4 covers owner-orchestrated agents; clause6 restricts third-party Service access including borrowed OAuth. Use client-invoked local MCP; no blanket unrestricted automation claim.",
+      "revision_date": "not displayed"
+    },
+    {
+      "url": "https://antigravity.google/docs/cli/headless/",
+      "finding": "Documented streamed user/result interaction and resume; approval-soft-denials require checking actual outcomes.",
+      "installed_state": "agy not exposed in inspected PATH/standard executable directories"
+    },
+    {
+      "url": "https://antigravity.google/docs/sdk/overview/",
+      "finding": "SDK uses Gemini API or Enterprise/Cloud credentials; IDE-plan/Claude entitlement transfer is not established."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/app-server",
+      "finding": "Thread/turn/event interfaces documented; experimental transport is not a production guarantee."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/codex-sdk",
+      "finding": "Current local SDK route; older codex mcp-server workflow is removed in current docs."
+    },
+    {
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/basic/utilities/tasks",
+      "finding": "Tasks are experimental and require negotiated capabilities. Native AnisGuard currently2024-11-05; custom domain tools do not imply standards-task support."
+    },
+    {
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "finding": "Agent cards, task/message operations and capability checks are a future interoperability reference; no Antigravity IDE A2A endpoint was demonstrated."
+    }
+  ],
+  "program_identity": {
+    "current": "Local owner-controlled workspace context boundary, retrieval, repository memory, guarded configuration/recovery and client adapters.",
+    "extension": "Bounded auxiliary MCP task/evidence exchange for cooperation between active owner-started clients.",
+    "preserved": [
+      "native BM25",
+      "HeLa associative retrieval and explicit learning controls",
+      "three repository plus three shared system/workflow memory tiers",
+      "canonical frontend and two platform lanes",
+      "source-role/navigation behavior",
+      "exact-workspace conversation catalogue",
+      "receipt-backed recovery"
+    ],
+    "authority": "MCP data, memory and task briefs are untrusted evidence; current owner instructions and repository contract govern actions.",
+    "coordination_boundary": "Caller-attested identities and cooperative claims cannot enforce arbitrary shell writes, grant permission or wake idle hosts."
+  },
+  "hybrid_choices": [
+    {
+      "priority": 1,
+      "method": "Auto/Pinned over existing packet bands, separate explicit continuity cap",
+      "maps_to": [
+        "T708",
+        "S08",
+        "R02",
+        "N02"
+      ],
+      "decision": "Implement conservative disclosed structural selection under owner ceiling, legacyPinned compatibility and explicit caller-attested gap expansion."
+    },
+    {
+      "priority": 2,
+      "method": "Shared local task/evidence exchange and central review",
+      "maps_to": [
+        "N03",
+        "N06"
+      ],
+      "decision": "Implement bounded session-expiring auxiliary state, atomic claims and reported-versus-reviewed completion; no daemon/model-service access."
+    },
+    {
+      "priority": 3,
+      "method": "Separate evidence availability, answer use and task success",
+      "maps_to": [
+        "T708",
+        "S14",
+        "N05"
+      ],
+      "decision": "Use one matched conversation-only corrected-decision pilot with abstention before broad calibration or causal benefit claims."
+    },
+    {
+      "priority": 4,
+      "method": "Reviewed atomic memory deltas",
+      "maps_to": [
+        "S05",
+        "R08",
+        "R01"
+      ],
+      "decision": "Reuse existing reversible lifecycle proposals; defer automatic capture and learned routing until usefulness and correction safety pass."
+    },
+    {
+      "priority": 5,
+      "method": "Exact-first extractive packing",
+      "maps_to": [
+        "S08",
+        "T708"
+      ],
+      "decision": "Preserve fitting evidence; evaluate counterexamples for negation/time/units/corrections before any model compressor."
+    }
+  ],
+  "rejected_or_deferred": [
+    "memory-tier replacement",
+    "automatic historical attribute evolution/deletion",
+    "mandatory dense embeddings or new model/database service",
+    "unconditional multi-agent debate",
+    "private OAuth/endpoints or hidden IDE message injection",
+    "provider-spend claims from local byte counts"
+  ],
+  "finish_path_rationale": [
+    "Preserve already reconciled programme/frontier and sealed source gates; do not re-diagnose historical cleanup as new work.",
+    "Complete core selection and scoped liaison interfaces; verify each lane with focused tests.",
+    "Wire and test existing frontend controls through real backend consumers, including saved/applied/running truth and unavailable boundaries.",
+    "Run conversation-only corrected-decision and cooperative-task acceptance on fresh supported clients.",
+    "Close remaining T707 recovery/editor/control gates without replaying sealed work.",
+    "Stage dated personal-build candidate and complete T709/T710 exact target-Windows/family acceptance."
+  ],
+  "schedule_boundary": {
+    "historical_target": "2026-09-18 UTC",
+    "assessment": "That date has elapsed; no replacement owner deadline has been specified. Research alignment is not delivery acceptance or a timing guarantee."
+  },
+  "benchmark_reproductions_run": false,
+  "model_or_cloud_calls_run": false,
+  "profile_or_host_settings_changed": false
+}

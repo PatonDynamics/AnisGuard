@@ -1,0 +1,35 @@
+{
+  "name": "workspace-shield",
+  "version": "3.5.0",
+  "description": "AnisGuard is a local workspace hardening and repository-scoped memory tool for AI coding agents.",
+  "type": "module",
+  "scripts": {
+    "build:source-map-viewer": "node scripts/build_source_map_viewer.mjs",
+    "check:source-map-viewer": "node scripts/build_source_map_viewer.mjs --check",
+    "test": "python3 -m pytest tests/test_server.py tests/test_reasoning.py tests/test_quality_gates.py",
+    "lint": "eslint ui/app.js ui/desktop-diagnostics.js ui/project-flow.js ui/source-map-viewer.js ui/source-map-public-repository.js ui/source-map-tool.js scripts/build_source_map_viewer.mjs ui/programme.js ui/memory-bubble-map.js ui/repository-library.js ui/repository-onboarding.js ui/repository-records.js ui/learning-lab.js ui/liaison-station.js ui/source-lens-console.js ui/vendor/decomp-anything/highlight.js tests/frontend playwright.config.js",
+    "format": "prettier --write ui/app.js ui/desktop-diagnostics.js ui/project-flow.js ui/project-flow.css ui/source-map-viewer.js ui/source-map-viewer.css ui/source-map-public-repository.js ui/source-map-tool.js ui/programme.js ui/memory-bubble-map.js ui/repository-library.js ui/repository-onboarding.js ui/repository-records.js ui/programme.css ui/repository-library.css ui/learning-lab.js ui/learning-lab.css ui/learning-lab.html ui/liaison-station.js ui/source-lens-console.js ui/vendor/decomp-anything/highlight.js ui/source-lens-console.css ui/source-lens-console.html ui/index.html ui/style.css ui/theme-tokens.css eslint.config.js playwright.config.js scripts/build_source_map_viewer.mjs tests/frontend",
+    "format:check": "prettier --check ui/app.js ui/desktop-diagnostics.js ui/project-flow.js ui/project-flow.css ui/source-map-viewer.js ui/source-map-viewer.css ui/source-map-public-repository.js ui/source-map-tool.js ui/programme.js ui/memory-bubble-map.js ui/repository-library.js ui/repository-onboarding.js ui/repository-records.js ui/programme.css ui/repository-library.css ui/learning-lab.js ui/learning-lab.css ui/learning-lab.html ui/liaison-station.js ui/source-lens-console.js ui/vendor/decomp-anything/highlight.js ui/source-lens-console.css ui/source-lens-console.html ui/index.html ui/style.css ui/theme-tokens.css eslint.config.js playwright.config.js scripts/build_source_map_viewer.mjs tests/frontend",
+    "test:ui": "playwright test"
+  },
+  "keywords": [],
+  "author": "PatonDynamics",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "dompurify": "3.5.1",
+    "mermaid": "12.1.0"
+  },
+  "overrides": {
+    "brace-expansion": "5.0.12",
+    "cross-spawn": "7.1.1",
+    "katex": "0.18.2",
+    "minimatch": "11.0.10"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.62.0",
+    "esbuild": "0.28.2",
+    "eslint": "^10.8.0",
+    "prettier": "^3.9.6"
+  }
+}

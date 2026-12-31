@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "environment": "ANISGUARD_STATE_ROOT",
+  "configuration_authority": "trusted_host_process_only",
+  "default": "repo_scope/.agents",
+  "source_identity": "canonical_actual_repository_unchanged",
+  "paths": {
+    "memory": "memory",
+    "working": "working",
+    "controller": "experimental-controller",
+    "configuration": "shield_config.json",
+    "hela_state": "anisguard-hela-state-v2.txt",
+    "index": "gem_index.bin (explicit state root; legacy HOME index policy otherwise)"
+  },
+  "explicit_root": "canonical_absolute_non_symlink_process_owned_directory_or_parent",
+  "request_override": false,
+  "migration": "none",
+  "legacy_explicit_overrides": ["GEM_CORE_INDEX_PATH", "ANISGUARD_HELA_STATE_PATH"],
+  "global_memory": "ANISGUARD_GLOBAL_MEMORY_ROOT_remains_separately_explicit"
+}

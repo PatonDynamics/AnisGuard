@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Learning Lab · AnisGuard</title>
+    <link rel="stylesheet" href="learning-lab.css" />
+    <script src="learning-lab.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#request">Skip to request</a>
+    <header class="lab-header">
+      <a class="brand" href="index.html" aria-label="AnisGuard application"
+        ><span class="brand-mark" aria-hidden="true">A</span
+        ><span>ANISGUARD <small>PERSONAL CONTROLLER</small></span></a
+      >
+      <span class="route-badge">ADVANCED SANDBOX · ISOLATED</span>
+      <a id="return-anisguard" class="return-link" href="index.html"
+        >← Back to AnisGuard</a
+      >
+      <button id="refresh" class="quiet" type="button">Refresh state</button>
+    </header>
+    <main class="lab-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">ADVANCED SANDBOX · OBSERVE / INSPECT / REFINE</p>
+          <h1 id="page-title">Learning Lab<span class="accent">.</span></h1>
+          <p class="lede">
+            An isolated sandbox for testing how AnisGuard reads your prompts and
+            selects source evidence inside the active repository. Hover or click
+            any <strong>?</strong> badge for plain-English help — your normal
+            AnisGuard production defaults stay separate until you explicitly
+            approve a preview.
+          </p>
+        </div>
+        <div class="connection-card">
+          <span class="eyebrow">ENGINE CONNECTION</span
+          ><strong id="connection">Checking connection…</strong
+          ><span id="scope" class="mono">Exact scope pending</span
+          ><span class="boundary"
+            >Production defaults stay separate. Scoped to this repository
+            only.</span
+          >
+        </div>
+      </section>
+      <nav class="workflow" aria-label="Learning workflow">
+        <div class="workflow-step">
+          <a href="#request"
+            ><b aria-hidden="true">01</b> Observe &amp; predict</a
+          >
+          <span
+            class="lab-info-icon workflow-help-icon"
+            data-lab-help="Step 01 Observe"
+            tabindex="0"
+            role="button"
+            aria-label="Help with Observe and predict"
+            >?</span
+          >
+        </div>
+        <div class="workflow-step">
+          <a href="#inspection"
+            ><b aria-hidden="true">02</b> Inspect the evidence</a
+          >
+          <span
+            class="lab-info-icon workflow-help-icon"
+            data-lab-help="Step 02 Inspect"
+            tabindex="0"
+            role="button"
+            aria-label="Help with Inspect the evidence"
+            >?</span
+          >
+        </div>
+        <div class="workflow-step">
+          <a href="#correction"
+            ><b aria-hidden="true">03</b> Correct &amp; preview</a
+          >
+          <span
+            class="lab-info-icon workflow-help-icon"
+            data-lab-help="Step 03 Correct"
+            tabindex="0"
+            role="button"
+            aria-label="Help with Correct and preview"
+            >?</span
+          >
+        </div>
+        <div class="workflow-step">
+          <a href="#verification"
+            ><b aria-hidden="true">04</b> Replay &amp; transfer</a
+          >
+          <span
+            class="lab-info-icon workflow-help-icon"
+            data-lab-help="Step 04 Replay"
+            tabindex="0"
+            role="button"
+            aria-label="Help with Replay and transfer"
+            >?</span
+          >
+        </div>
+      </nav>
+      <div id="notice" role="status" aria-live="polite" class="notice">
+        Connect to inspect repository-scoped experimental learning.
+      </div>
+      <div class="workbench">
+        <aside class="episode-panel panel" aria-labelledby="episodes-title">
+          <div class="panel-heading">
+            <span class="eyebrow"
+              >WORKING RECORD
+              <span
+                class="lab-info-icon"
+                data-lab-help="Working Record"
+                tabindex="0"
+                role="button"
+                aria-label="Help with Working Record"
+                >?</span
+              ></span
+            >
+            <h2 id="episodes-title">Development episodes</h2>
+          </div>
+          <p class="muted">
+            Runs captured strictly inside the active repository shown above,
+            with source and model versions. Review is explicit.
+          </p>
+          <div id="episodes" class="episode-list">
+            <p class="empty">No episodes loaded.</p>
+          </div>
+          <details>
+            <summary>Capture & quality limits</summary>
+            <pre id="qualification">Not yet inspected.</pre>
+          </details>
+        </aside>
+        <div class="main-column">
+          <section id="request" class="panel" aria-labelledby="request-title">
+            <div class="panel-heading">
+              <span class="eyebrow">01 / OBSERVE & PREDICT</span>
+              <h2 id="request-title">Start with the actual work</h2>
+            </div>
+            <form id="run-form">
+              <label for="request-text"
+                >What do you want to do?
+                <span
+                  class="lab-info-icon"
+                  data-lab-help="Request Text"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Help with What do you want to do"
+                  >?</span
+                ></label
+              ><textarea
+                id="request-text"
+                rows="4"
+                required
+                maxlength="12000"
+                placeholder="Investigate thoroughly why the evidence was missed. Propose a narrow repair."
+              ></textarea
+              ><label for="project-purpose"
+                >Keep the project goal in view
+                <span
+                  class="lab-info-icon"
+                  data-lab-help="Project Goal"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Help with Keep the project goal in view"
+                  >?</span
+                ></label
+              ><textarea
+                id="project-purpose"
+                rows="2"
+                required
+                maxlength="4000"
+              >
+Build a useful personal controller that preserves project goals, conditional preferences and decisive evidence.</textarea>
+              <div
+                class="lab-preset-row"
+                role="group"
+                aria-label="Quick project goal presets"
+              >
+                <button
+                  type="button"
+                  class="lab-preset-btn lab-goal-preset-btn"
+                  data-goal-preset="Keep fixes minimal and surgical: investigate root cause thoroughly, preserve existing user behavior, and verify with focused tests."
+                >
+                  Safe bugfix
+                </button>
+                <button
+                  type="button"
+                  class="lab-preset-btn lab-goal-preset-btn"
+                  data-goal-preset="Trace architecture, data flow, and cross-module boundaries thoroughly before proposing any structural changes."
+                >
+                  Architecture audit
+                </button>
+                <button
+                  type="button"
+                  class="lab-preset-btn lab-goal-preset-btn"
+                  data-goal-preset="Prioritize measurable latency, memory footprint, and hot-path efficiency without introducing silent fallbacks or regressions."
+                >
+                  Performance tuning
+                </button>
+                <button
+                  type="button"
+                  class="lab-preset-btn lab-goal-preset-btn"
+                  data-goal-preset="Enforce strict fail-closed trust boundaries, input validation, secret hygiene, and authorization checks across all entrypoints."
+                >
+                  Security hardening
+                </button>
+                <button
+                  type="button"
+                  class="lab-preset-btn lab-goal-preset-btn"
+                  data-goal-preset="Keep every behavioral change backed by deterministic tests covering edge cases, error paths, and backward compatibility."
+                >
+                  Strict test coverage
+                </button>
+              </div>
+              <div class="field-row">
+                <label
+                  >Configuration
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Configuration"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Configuration"
+                    >?</span
+                  ><select id="profile" aria-describedby="profile-help">
+                    <option value="baseline" selected>baseline</option>
+                    <option value="token_saver">token saver</option>
+                  </select></label
+                ><label
+                  >Task identifier <span class="muted">optional</span>
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Task Identifier"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Task identifier"
+                    >?</span
+                  ><input
+                    id="task-id"
+                    maxlength="160"
+                    placeholder="For corrections limited to one task"
+                /></label>
+              </div>
+              <p id="profile-help" class="muted small">
+                Starts with the repository baseline configuration or token saver
+                so reviewed corrections can be tested on replay. The normal
+                application's defaults stay separate.
+              </p>
+              <details>
+                <summary>Conversation &amp; turn controls</summary>
+                <p class="muted">
+                  Conversation controls persist for this Lab handle. Turn
+                  controls apply to one run only.
+                </p>
+                <div class="field-row">
+                  <label
+                    >Deadline (milliseconds · 100–30,000)
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Deadline"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Deadline"
+                      >?</span
+                    ><input
+                      id="deadline"
+                      type="number"
+                      min="100"
+                      max="30000"
+                      step="100"
+                      value="10000" /></label
+                  ><label
+                    >Evidence cap (bytes · 2–48 KB)
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Cap"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Evidence cap"
+                      >?</span
+                    ><input
+                      id="max-bytes"
+                      type="number"
+                      min="2048"
+                      max="49152"
+                      step="1024"
+                      value="16384"
+                    />
+                    <span
+                      class="lab-preset-row"
+                      role="group"
+                      aria-label="Quick evidence cap presets"
+                    >
+                      <button
+                        type="button"
+                        class="lab-preset-btn"
+                        data-max-bytes="4096"
+                      >
+                        4 KB
+                      </button>
+                      <button
+                        type="button"
+                        class="lab-preset-btn"
+                        data-max-bytes="16384"
+                      >
+                        16 KB
+                      </button>
+                      <button
+                        type="button"
+                        class="lab-preset-btn"
+                        data-max-bytes="32768"
+                      >
+                        32 KB
+                      </button>
+                      <button
+                        type="button"
+                        class="lab-preset-btn"
+                        data-max-bytes="49152"
+                      >
+                        48 KB
+                      </button>
+                    </span></label
+                  >
+                </div>
+                <label for="order"
+                  >Retrieval order
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Retrieval Order"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Retrieval order"
+                    >?</span
+                  ><select id="order" aria-describedby="order-help">
+                    <option value="interpret_first">Interpret first</option>
+                    <option value="recall_first">Recall first</option>
+                  </select></label
+                >
+                <p id="order-help" class="muted small">
+                  Interpret first figures out your goal before searching; Recall
+                  first grabs raw keyword hits immediately before interpreting.
+                </p>
+                <p id="order-effective" class="muted small" aria-live="polite">
+                  Effective order has not yet been acknowledged.
+                </p>
+                <label
+                  >Control scope
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Control Scope"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Control scope"
+                    >?</span
+                  ><select id="control-scope">
+                    <option value="conversation">This conversation</option>
+                    <option value="turn">This turn only</option>
+                  </select></label
+                >
+                <div class="action-row lab-control-actions">
+                  <button id="inspect-controls" type="button" class="quiet">
+                    Read back configuration
+                  </button>
+                  <button id="new-conversation" type="button" class="quiet">
+                    Start a new Lab conversation
+                  </button>
+                </div>
+                <div
+                  id="configuration-summary"
+                  class="config-summary"
+                  aria-live="polite"
+                >
+                  No Lab conversation opened yet. Click Run &amp; inspect or
+                  Read back configuration to inspect active settings.
+                </div>
+                <details class="raw-json-details">
+                  <summary>Technical JSON snapshot</summary>
+                  <pre id="configuration">No conversation opened.</pre>
+                </details>
+                <div id="module-controls" class="module-controls">
+                  <p class="muted">
+                    Read back the configuration to inspect or change active v3
+                    modules (Policy and Source Selection).
+                  </p>
+                </div>
+              </details>
+              <div class="action-row">
+                <button id="run" type="submit" class="primary">
+                  Run & inspect <span aria-hidden="true">↗</span></button
+                ><span id="handle-label" class="muted small"
+                  >A separate Lab conversation opens on first run.</span
+                >
+              </div>
+            </form>
+          </section>
+          <section
+            id="inspection"
+            class="panel"
+            aria-labelledby="inspection-title"
+          >
+            <div class="panel-heading">
+              <span class="eyebrow">02 / INSPECT</span>
+              <h2 id="inspection-title">What happened, and why?</h2>
+            </div>
+            <div id="run-summary" class="metrics">
+              <div><strong>—</strong><span>Complete retrieval</span></div>
+              <div><strong>—</strong><span>Emitted evidence</span></div>
+              <div><strong>—</strong><span>Evidence gaps</span></div>
+            </div>
+            <div id="meaning-summary" class="axis-summary"></div>
+            <p id="original-request" class="original-request" hidden></p>
+            <p id="run-provenance" class="muted small">
+              Choose an episode or run a request to inspect its real engine
+              output.
+            </p>
+            <div class="inspection-sections">
+              <details open>
+                <summary>Interpretations & conditions</summary>
+                <pre id="interpretations">No prediction yet.</pre>
+              </details>
+              <details>
+                <summary>Requirements & obligations</summary>
+                <pre id="requirements">No prediction yet.</pre>
+              </details>
+              <details id="graph-details" hidden>
+                <summary>Graph relationships</summary>
+                <p id="graph-counts" class="muted">No graph inspected.</p>
+                <label
+                  >Inspect relationships for<select id="graph-node">
+                    <option value="">All graph nodes</option>
+                  </select></label
+                >
+                <div id="graph-relationships"></div>
+                <pre id="graph">No prediction yet.</pre>
+              </details>
+              <details>
+                <summary>Retrieved, selected & rejected evidence</summary>
+                <div id="candidates">
+                  <p class="empty">No acquisition yet.</p>
+                </div>
+              </details>
+              <details open>
+                <summary>Emitted evidence · exact source spans</summary>
+                <pre id="packet" class="packet">No evidence delivered yet.</pre>
+              </details>
+              <details>
+                <summary>Module contributions & measured costs</summary>
+                <div id="module-costs"></div>
+                <pre id="modules">No module execution yet.</pre>
+              </details>
+              <details>
+                <summary>Assessment before any correction</summary>
+                <pre id="assessment">No assessment yet.</pre>
+              </details>
+            </div>
+          </section>
+          <section
+            id="correction"
+            class="panel"
+            aria-labelledby="correction-title"
+          >
+            <div class="panel-heading">
+              <span class="eyebrow">03 / CORRECT & PREVIEW</span>
+              <h2 id="correction-title">Teach the distinction that matters</h2>
+            </div>
+            <p class="muted">
+              Investigation, edits, answer length, evidence and permission are
+              separate. A learned preference cannot grant permission.
+            </p>
+            <form id="correction-form">
+              <div id="axes" class="axis-editor"></div>
+              <div class="field-row">
+                <label
+                  >Where does this apply?
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Feedback Scope"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Where does this apply"
+                    >?</span
+                  ><select id="feedback-scope">
+                    <option value="turn">This turn</option>
+                    <option value="conversation">This conversation</option>
+                    <option value="task">This task</option>
+                    <option value="repository">This repository</option>
+                    <option value="personal">
+                      General preference · this repository
+                    </option>
+                  </select></label
+                ><label
+                  >Change to preview
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Change Kind"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Change to preview"
+                    >?</span
+                  ><select id="change-kind">
+                    <option value="learning">Fit the wording model</option>
+                    <option value="preference">Direct preference only</option>
+                    <option value="both">Preference + model fitting</option>
+                  </select></label
+                >
+              </div>
+              <div class="field-row">
+                <label
+                  >Only when
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Condition"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Only when condition"
+                    >?</span
+                  ><select id="condition-key">
+                    <option value="">Any situation</option>
+                    <option value="phase">Project phase equals</option>
+                    <option value="words_any">
+                      Request contains any of these words
+                    </option>
+                    <option value="words_all">
+                      Request contains all these words
+                    </option>
+                  </select></label
+                ><label
+                  >Condition value<input
+                    id="condition-value"
+                    placeholder="e.g. repair, or comma-separated words"
+                    maxlength="256"
+                /></label>
+              </div>
+              <label
+                >Except when the request mentions<input
+                  id="except-words"
+                  placeholder="Comma-separated words; leave empty for no exception"
+                  maxlength="1000"
+              /></label>
+              <details>
+                <summary>
+                  Evidence that must be delivered
+                  <span
+                    class="lab-info-icon"
+                    data-lab-help="Required Evidence"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Help with Evidence that must be delivered"
+                    >?</span
+                  >
+                </summary>
+                <div class="evidence-targets">
+                  <label class="check"
+                    ><input
+                      type="checkbox"
+                      name="required-evidence"
+                      value="prior_intent"
+                    />Prior intent
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Prior Intent"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Prior intent evidence"
+                      >?</span
+                    ></label
+                  ><label class="check"
+                    ><input
+                      type="checkbox"
+                      name="required-evidence"
+                      value="current_source"
+                    />Current source
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Current Source"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Current source evidence"
+                      >?</span
+                    ></label
+                  ><label class="check"
+                    ><input
+                      type="checkbox"
+                      name="required-evidence"
+                      value="saved_settings"
+                    />Saved settings
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Saved Settings"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Saved settings evidence"
+                      >?</span
+                    ></label
+                  ><label class="check"
+                    ><input
+                      type="checkbox"
+                      name="required-evidence"
+                      value="runtime_adoption"
+                    />Live runtime
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Live Runtime"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Live runtime evidence"
+                      >?</span
+                    ></label
+                  ><label class="check"
+                    ><input
+                      type="checkbox"
+                      name="required-evidence"
+                      value="task_state"
+                    />Task state
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Task State"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Task state evidence"
+                      >?</span
+                    ></label
+                  ><label class="check"
+                    ><input
+                      type="checkbox"
+                      name="required-evidence"
+                      value="tests"
+                    />Tests
+                    <span
+                      class="lab-info-icon"
+                      data-lab-help="Evidence Tests"
+                      tabindex="0"
+                      role="button"
+                      aria-label="Help with Tests evidence"
+                      >?</span
+                    ></label
+                  >
+                </div>
+              </details>
+              <label
+                >Why this correction?
+                <span
+                  class="lab-info-icon"
+                  data-lab-help="Why Correction"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Help with Why this correction"
+                  >?</span
+                ><textarea
+                  id="correction-reason"
+                  rows="2"
+                  required
+                  maxlength="2000"
+                  placeholder="Write a short note explaining why you want AnisGuard to behave this way (e.g. investigate deeply, but keep the proposed edit small)."
+                ></textarea></label
+              ><button id="preview" class="primary" type="submit" disabled>
+                Preview actual changes
+              </button>
+            </form>
+            <div id="preview-panel" class="preview-panel" hidden>
+              <div class="preview-heading">
+                <span class="eyebrow">REVIEW EXACT VERSION</span>
+                <h3>Before activation</h3>
+              </div>
+              <p id="preview-source" class="muted small"></p>
+              <div class="preview-columns">
+                <div>
+                  <h4>Direct preference edits</h4>
+                  <pre id="preference-changes"></pre>
+                </div>
+                <div>
+                  <h4>Fitted model changes</h4>
+                  <pre id="model-changes"></pre>
+                </div>
+              </div>
+              <details open>
+                <summary>Score before learning from this correction</summary>
+                <pre id="before-learning"></pre>
+              </details>
+              <details>
+                <summary>Full version-bound preview</summary>
+                <pre id="preview-detail"></pre>
+              </details>
+              <label class="check"
+                ><input id="review-ack" type="checkbox" />I reviewed this exact
+                preview and its scope.</label
+              ><label
+                >Reviewer<input
+                  id="reviewer"
+                  value="owner"
+                  maxlength="160" /></label
+              ><label
+                >Review origin<select id="reviewer-kind">
+                  <option value="owner">Owner review</option>
+                  <option value="fixture">Authored test fixture</option>
+                  <option value="delegate">Delegated review</option>
+                </select></label
+              ><button id="activate" class="primary" type="button" disabled>
+                Activate reviewed preview
+              </button>
+            </div>
+          </section>
+          <section
+            id="verification"
+            class="panel"
+            aria-labelledby="verification-title"
+          >
+            <div class="panel-heading">
+              <span class="eyebrow">04 / REPLAY & TRANSFER</span>
+              <h2 id="verification-title">Does the change hold up?</h2>
+            </div>
+            <p class="muted">
+              Read both results to judge whether the correction helped. Use Undo
+              last activation to restore the previous reviewed state.
+            </p>
+            <details>
+              <summary>
+                Choose configurations to compare
+                <span
+                  class="lab-info-icon"
+                  data-lab-help="Compare Configurations"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Help with Choose configurations to compare"
+                  >?</span
+                >
+              </summary>
+              <div id="compare-profiles" class="evidence-targets"></div>
+              <p class="muted small">
+                Runs the same saved request side-by-side under separate handles
+                (for example Baseline vs Token Saver) without changing your
+                saved defaults.
+              </p>
+            </details>
+            <div class="action-row">
+              <button id="replay" type="button" disabled>
+                Replay corrected example</button
+              ><button id="compare" type="button" disabled>
+                Compare configurations</button
+              ><button id="reverse" type="button" class="quiet" disabled>
+                Undo last activation
+              </button>
+            </div>
+            <label for="transfer-text">Try a new situation</label
+            ><textarea
+              id="transfer-text"
+              rows="3"
+              maxlength="12000"
+              placeholder="Use different wording or a different task. This input has not been used to fit the correction."
+            ></textarea
+            ><button id="transfer" type="button" class="primary" disabled>
+              Run new situation
+            </button>
+            <div id="verification-result" class="result-area">
+              <p class="empty">
+                No replay, comparison or new-situation result yet.
+              </p>
+            </div>
+            <details>
+              <summary>Reviewed examples & forgetting</summary>
+              <p class="muted">
+                Forgetting removes a selected learned association through
+                preview and refitting. Original development episodes are
+                retained separately.
+              </p>
+              <label
+                >Reviewed example<select id="forget-example">
+                  <option value="">No reviewed examples</option>
+                </select></label
+              ><button id="forget-preview" type="button" disabled>
+                Preview forgetting
+              </button>
+            </details>
+          </section>
+          <section
+            id="skills-bench"
+            class="panel"
+            aria-labelledby="skills-bench-title"
+          >
+            <div class="panel-heading">
+              <h2 id="skills-bench-title">
+                SkillsBench &amp; verification schedules
+                <span
+                  class="lab-info-icon"
+                  data-lab-help="SkillsBench"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Help with SkillsBench and verification schedules"
+                  >?</span
+                >
+              </h2>
+            </div>
+            <p class="muted">
+              Inspect the size of repository skill packs. Compare the cost and
+              final checks of two verification schedules on identical local
+              exercises.
+            </p>
+            <div class="action-row">
+              <button id="skills-bench-inspect" type="button" disabled>
+                Inspect skill packs
+              </button>
+              <button id="skills-bench-compare" type="button" disabled>
+                Compare schedules
+              </button>
+            </div>
+            <p id="skills-bench-status" role="status"></p>
+            <div id="skills-bench-inventory"></div>
+            <div id="skills-bench-comparison"></div>
+            <p class="muted small">
+              Pack size and estimated tokens describe footprint. The local
+              comparison measures checks and log size.
+              <a
+                href="https://arxiv.org/html/2602.12670v4"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Read the SkillsBench paper</a
+              >.
+            </p>
+          </section>
+        </div>
+      </div>
+      <footer>
+        <span>ANISGUARD / LEARNING LAB</span>
+        <p>Scoped evidence. Explicit review. Recoverable change.</p>
+        <a href="#page-title">Back to top ↑</a>
+      </footer>
+    </main>
+    <div
+      id="lab-help-popout"
+      class="lab-help-popout"
+      role="dialog"
+      aria-labelledby="lab-help-popout-title"
+      aria-describedby="lab-help-popout-body"
+      inert
+      hidden
+    >
+      <div class="lab-help-popout-header">
+        <strong id="lab-help-popout-title"></strong>
+        <button
+          type="button"
+          id="lab-help-popout-close"
+          class="lab-help-popout-close"
+          aria-label="Close help"
+        >
+          &times;
+        </button>
+      </div>
+      <p id="lab-help-popout-body"></p>
+    </div>
+  </body>
+</html>

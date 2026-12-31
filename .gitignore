@@ -1,0 +1,84 @@
+# Ignore local agent state to prevent background commits from bloating histories.
+# Curated public agent/skill definitions are source; memory, indexes, config,
+# generated journals, and legacy local instructions remain private by default.
+.agents/*
+!.agents/agents/
+!.agents/agents/**
+!.agents/skills/
+!.agents/skills/**
+
+# Ignore compiled C++ binaries (shipped inside platform release archives, not Git source)
+gem-core
+gem-core.exe
+
+# Ignore Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore local temporary/backup settings
+*.bak
+settings.json.bak
+
+# Ignore build/packaging output (PyInstaller, releases)
+build/
+dist/
+release-bundle/
+*.spec.bak
+
+# Ignore Python virtual environments and tool caches
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+
+# Ignore Node tooling
+node_modules/
+
+# Reproducible Source Lens builds, public native runtimes and scoped graph caches.
+/tools/source-lens/dist/
+/tools/source-lens/engines/rea/.runtime/
+/.codex/cache/
+
+# Ignore editor/OS cruft
+.DS_Store
+*.swp
+.vscode/settings.json
+
+# Local continuity and browser-test artifacts are not public source
+.codex/recovery/
+docs/NEXT_CONVERSATION_HANDOFF.md
+test-results/
+playwright-report/
+blob-report/
+
+
+# Compiled test binaries
+tests/run_tests
+
+# Release artifact zips
+AnisGuard-Pro.zip
+AnisGuard-Windows.zip
+AnisGuard-Linux.tar.gz
+
+# Preserve local Codex and VS Code machine-specific MCP/client configs without indexing them in Git.
+/logs/
+/drafts/
+/.codex/worker-worktrees/
+/.codex/*.lock
+/.codex/hooks.json
+/.codex/config.toml
+/.vscode/mcp.json
+
+# Local conversation handoffs and scratch references
+/.handoffs/
+/docs/handoffs/
+/docs/research/reference-source-20261010/
+
+# Sealed local runtime releases and host plugin license drops
+/runtime/releases/
+/runtime/qualifications/
+/.licenses/

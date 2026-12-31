@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "package": "rea-agents",
+  "version": "7.1.0",
+  "source_url": "https://github.com/morluto/rea",
+  "registry_url": "https://registry.npmjs.org/rea-agents/7.1.0",
+  "resolved": "https://registry.npmjs.org/rea-agents/-/rea-agents-7.1.0.tgz",
+  "integrity": "sha512-hUVnKHWF5V2E6S8qFzNsCb80Zy4agVynuv1+4ZzHV0Wt8vVZx2M3OESjrOKORLi5fPYysCnWhAoz4mh+obBkFg==",
+  "source_commit_declared_by_registry_provenance": "57fb885602b99388366fd3a55d2c0dbf3ac12ac3",
+  "provenance_signature_independently_verified": false,
+  "install_policy": {
+    "lifecycle_scripts": false,
+    "optional_dependencies": false,
+    "global_install": false,
+    "agent_registration": false
+  },
+  "omitted_capabilities": [
+    "Frida native instrumentation",
+    "Platform node-pty binaries needed for PTY process capture"
+  ],
+  "external_engines": "Ghidra/Hopper/IDA/JEB and other tools are separately supplied and qualified; catalog presence is not backend readiness.",
+  "notices_sha256": {
+    "REA-MIT.txt": "798f9e4d18e49b30bf2f12696c8ced73dc4e1413da375a333d01281543a1ea8b",
+    "REA-THIRD-PARTY-NOTICES.md": "f1490a305e703cb06a9911fef3402db18385f4e74f252d994b986d9d5209217e"
+  },
+  "existing_static_extractor": "Unchanged separate pin e55ef7213515ba204c3d88a4487b4ee6a2773b06 in ../../UPSTREAM_PROVENANCE.json"
+}

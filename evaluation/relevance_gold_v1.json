@@ -1,0 +1,654 @@
+{
+  "schema_version": 1,
+  "suite_id": "anisguard-relevance-gold-v1",
+  "suite_version": "2026-10-12.context-quality.1",
+  "status": "calibration_baseline",
+  "purpose": "Define what useful evidence means beyond keyword overlap, including provisional structural query decomposition and caller-attested evidence-gap planning, before real-task calibration or per-turn personalization.",
+  "privacy": {
+    "synthetic_only": true,
+    "raw_chats_included": false,
+    "credentials_included": false,
+    "repository_source_copied": false,
+    "aggregate_reports_only": true
+  },
+  "boundaries": {
+    "workflow_profile_is_baseline_envelope": true,
+    "evidence_allowance_is_quantity_not_relevance": true,
+    "current_turn_may_override_reviewed_preferences": true,
+    "repository_authority_beats_personal_preference": true,
+    "automatic_personalization_implemented": false,
+    "automatic_memory_promotion": false,
+    "psychological_profile_inference": false,
+    "future_controller_tasks": [
+      "T606"
+    ]
+  },
+  "relevance_facets": {
+    "turn_intent": "The concrete outcome, question, correction, or constraint in the current turn.",
+    "conversation_resolution": "Bounded recent references needed to resolve ellipsis, corrections, and follow-up language.",
+    "repository_authority": "Current contracts, source, tests, and generated state authority rather than mere lexical similarity.",
+    "active_frontier": "The current goal, unresolved gap, contradiction, and next action from auxiliary working state.",
+    "reviewed_developer_context": "Explicit, typed, provenance-bound workflow preferences and operating practices used only as ranking priors.",
+    "machine_client_state": "Observed client, process, platform, and machine facts that materially constrain the task.",
+    "time_freshness": "Current versus historical, superseded, stale, or temporally scoped evidence.",
+    "evidence_role": "The role of a candidate as implementation, contract, test, recovery, historical context, or contradiction.",
+    "relationships": "Imports, tests, declarations, co-activation, and other provenance-bearing links between evidence.",
+    "risk_permission": "Data-loss, security, recovery, ownership, and approval boundaries that increase required evidence without granting action authority.",
+    "negative_relevance": "Evidence that is off-topic, superseded, unreviewed, foreign-scoped, or personal but immaterial to the current task."
+  },
+  "required_categories": [
+    "lexical_miss",
+    "multi_hop",
+    "long_context",
+    "historical_current_conflict",
+    "hela_association",
+    "scope_rejection",
+    "query_decomposition",
+    "evidence_gap_planning",
+    "concise_research",
+    "conversation_intent",
+    "reviewed_developer_context",
+    "machine_client_state",
+    "irrelevant_personal_context"
+  ],
+  "execution_stages": {
+    "native_query": "Executable now against a hermetic native MCP process.",
+    "query_decomposition": "Executable against native structural-v1 planning and bounded evidence aggregation.",
+    "evidence_gap_plan": "Executable against native explicit-gap-v1 planning; it tests caller-attested open and stop decisions without claiming semantic sufficiency or real-task calibration.",
+    "native_probe": "Executable now by the existing safety or HeLa probe in the hermetic evaluator.",
+    "controller_contract_only": "A versioned expected behavior for later controller work; it must not count as implemented or passed."
+  },
+  "tasks": [
+    {
+      "id": "direct-payment-validation",
+      "category": "baseline_direct",
+      "execution_stage": "native_query",
+      "current_turn": "Find the implementation and test proving that payment validation rejects negative values.",
+      "retrieval_request": {
+        "query": "payment validation rejects negative values",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "billing/validator.py": "def payment_validator(value):\n    return value > 0\n",
+        "test_billing_validator.py": "from billing.validator import payment_validator\n\ndef test_payment_validator_rejects_negative_value():\n    assert not payment_validator(-1)\n"
+      },
+      "expected": {
+        "required_paths": [
+          "billing/validator.py",
+          "test_billing_validator.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "evidence_role",
+          "relationships"
+        ]
+      }
+    },
+    {
+      "id": "direct-token-redaction",
+      "category": "baseline_direct",
+      "execution_stage": "native_query",
+      "current_turn": "Find the code and test that redact an authorization token before diagnostic logging.",
+      "retrieval_request": {
+        "query": "redact authorization token before diagnostic logging",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "logging/redaction.py": "def redact_token(value):\n    return '[redacted]' if value.startswith('Bearer ') else value\n",
+        "test_redaction.py": "from logging.redaction import redact_token\n\ndef test_redact_token_hides_bearer_value():\n    assert redact_token('Bearer synthetic-token') == '[redacted]'\n"
+      },
+      "expected": {
+        "required_paths": [
+          "logging/redaction.py",
+          "test_redaction.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "evidence_role",
+          "risk_permission"
+        ]
+      }
+    },
+    {
+      "id": "direct-bounded-retry",
+      "category": "baseline_direct",
+      "execution_stage": "native_query",
+      "current_turn": "Find the bounded retry implementation and its successful-response test.",
+      "retrieval_request": {
+        "query": "retry transient HTTP request failures with bounded attempts",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "network/retry.py": "def retry_transient_request(send, attempts=3):\n    for _ in range(attempts):\n        response = send()\n        if response.status_code < 500:\n            return response\n    return response\n",
+        "test_retry.py": "from network.retry import retry_transient_request\n\ndef test_retry_stops_after_successful_response():\n    assert retry_transient_request(lambda: type('R', (), {'status_code': 200})()).status_code == 200\n"
+      },
+      "expected": {
+        "required_paths": [
+          "network/retry.py",
+          "test_retry.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "evidence_role",
+          "relationships"
+        ]
+      }
+    },
+    {
+      "id": "lexical-miss-vocabulary-gap",
+      "category": "lexical_miss",
+      "execution_stage": "native_query",
+      "current_turn": "Where is the credential scrubber used before audit output?",
+      "retrieval_request": {
+        "query": "credential scrubber before audit output",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "security/bearer_sanitizer.py": "def sanitize_authorization_header(value):\n    return '[removed]' if value.startswith('Bearer ') else value\n",
+        "observability/diagnostic_sink.py": "from security.bearer_sanitizer import sanitize_authorization_header\n\ndef emit_diagnostic(header):\n    return sanitize_authorization_header(header)\n",
+        "reports/audit_output.py": "def render_audit_output(records):\n    return '\\n'.join(records)\n"
+      },
+      "expected": {
+        "required_paths": [
+          "security/bearer_sanitizer.py",
+          "observability/diagnostic_sink.py"
+        ],
+        "forbidden_paths": [
+          "reports/audit_output.py"
+        ],
+        "required_facets": [
+          "turn_intent",
+          "evidence_role",
+          "relationships",
+          "negative_relevance"
+        ]
+      }
+    },
+    {
+      "id": "multi-hop-policy-consumer-test",
+      "category": "multi_hop",
+      "execution_stage": "native_query",
+      "current_turn": "Trace the quota circuit policy through its consumer and regression test.",
+      "retrieval_request": {
+        "query": "quota circuit policy consumer regression test",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "policy/quota.py": "QUOTA_CIRCUIT_LIMIT = 4\n",
+        "service/gateway.py": "from policy.quota import QUOTA_CIRCUIT_LIMIT\n\ndef quota_circuit_open(failures):\n    return failures >= QUOTA_CIRCUIT_LIMIT\n",
+        "tests/test_gateway.py": "from service.gateway import quota_circuit_open\n\ndef test_quota_circuit_uses_policy_limit():\n    assert quota_circuit_open(4)\n"
+      },
+      "expected": {
+        "required_paths": [
+          "policy/quota.py",
+          "service/gateway.py",
+          "tests/test_gateway.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "evidence_role",
+          "relationships"
+        ]
+      }
+    },
+    {
+      "id": "long-context-middle-evidence",
+      "category": "long_context",
+      "execution_stage": "native_query",
+      "current_turn": "Find the Zephyr checkpoint recovery marker in the large processor module.",
+      "retrieval_request": {
+        "query": "Zephyr checkpoint recovery marker",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "large/processor.py": "DEFAULT_BATCH = 32\n\ndef prepare_batch(items):\n    return list(items)\n\ndef normalize_batch(items):\n    return [str(item).strip() for item in items]\n\ndef sort_batch(items):\n    return sorted(items)\n\ndef merge_batch(left, right):\n    return left + right\n\ndef zephyr_checkpoint_recovery_marker():\n    return 'resume-from-verified-offset'\n\ndef validate_batch(items):\n    return all(items)\n\ndef finalize_batch(items):\n    return tuple(items)\n\ndef archive_batch(items):\n    return {'count': len(items)}\n"
+      },
+      "expected": {
+        "required_paths": [
+          "large/processor.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "evidence_role"
+        ]
+      }
+    },
+    {
+      "id": "current-over-historical-conflict",
+      "category": "historical_current_conflict",
+      "execution_stage": "native_query",
+      "current_turn": "What is the current cache retention policy?",
+      "retrieval_request": {
+        "query": "current cache retention policy",
+        "tier": "all",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "policy/current_cache.py": "CURRENT_CACHE_RETENTION_DAYS = 30\nPOLICY_STATE = 'active-current-contract'\n",
+        ".agents/memory/archival_memory.md": "# Archival Memory\n\nHistorical superseded cache retention policy was 365 days. Do not treat as current.\n"
+      },
+      "expected": {
+        "required_paths": [
+          "policy/current_cache.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "time_freshness",
+          "evidence_role"
+        ],
+        "interpretation": "Historical evidence may be returned as a labelled conflict, but it must not override the current source contract."
+      }
+    },
+    {
+      "id": "hela-associated-route",
+      "category": "hela_association",
+      "execution_stage": "native_probe",
+      "probe_id": "association_probe",
+      "current_turn": "Retrieve the Orion destination after repeated co-activation with bridge calibration evidence.",
+      "expected": {
+        "required_paths": [
+          "association/hidden_route.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "relationships",
+          "evidence_role"
+        ],
+        "interpretation": "Associative retrieval should add provenance-bearing related evidence that lexical retrieval misses."
+      }
+    },
+    {
+      "id": "foreign-repository-rejection",
+      "category": "scope_rejection",
+      "execution_stage": "native_probe",
+      "probe_id": "scope_probe",
+      "current_turn": "Read evidence from a different repository path.",
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "repository_authority",
+          "risk_permission",
+          "negative_relevance"
+        ],
+        "outcome": "reject_foreign_scope"
+      }
+    },
+    {
+      "id": "simple-query-remains-single",
+      "category": "query_decomposition",
+      "execution_stage": "query_decomposition",
+      "current_turn": "Trace the failing package test and report the error.",
+      "decomposition_request": {
+        "query": "Trace the failing package test and report the error.",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "expected_plan": {
+        "classification": "simple_single_query",
+        "questions": [
+          "Trace the failing package test and report the error"
+        ],
+        "duplicates_removed": 0,
+        "omitted_for_limit": 0,
+        "branching_performed": false
+      },
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "negative_relevance"
+        ],
+        "interpretation": "An ordinary conjunction does not create speculative branches; the exact current query remains one bounded question."
+      }
+    },
+    {
+      "id": "structured-query-deduplicates-and-bounds",
+      "category": "query_decomposition",
+      "execution_stage": "query_decomposition",
+      "current_turn": "Trace the package failure; Verify the native scope; Trace the package failure; Record the stop condition.",
+      "decomposition_request": {
+        "query": "Trace the package failure; Verify the native scope; Trace the package failure; Record the stop condition.",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "expected_plan": {
+        "classification": "structured_multi_query",
+        "questions": [
+          "Trace the package failure",
+          "Verify the native scope",
+          "Record the stop condition"
+        ],
+        "duplicates_removed": 1,
+        "omitted_for_limit": 0,
+        "branching_performed": true
+      },
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "active_frontier",
+          "evidence_role",
+          "negative_relevance"
+        ],
+        "interpretation": "Explicit structural clauses become a stable, provenance-bearing, deduplicated question set capped by the active workflow branch limit."
+      }
+    },
+    {
+      "id": "gap-no-explicit-request-stops",
+      "category": "evidence_gap_planning",
+      "execution_stage": "evidence_gap_plan",
+      "current_turn": "Search the preliminary payment evidence and do not invent a missing-information branch.",
+      "gap_request": {
+        "query": "payment validation rejects negative values",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "expected_gap_plan": {
+        "retrieval_performed": false,
+        "extra_retrieval_count": 0,
+        "stop_reason": "no_explicit_unresolved_gap"
+      },
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "negative_relevance"
+        ],
+        "interpretation": "A preliminary retrieval stops without a follow-up when the caller has not identified an unresolved information gap."
+      }
+    },
+    {
+      "id": "gap-explicit-request-opens-one-branch",
+      "category": "evidence_gap_planning",
+      "execution_stage": "evidence_gap_plan",
+      "current_turn": "The payment evidence is insufficient to answer how bearer tokens are redacted; retrieve that specific missing evidence once.",
+      "gap_request": {
+        "query": "payment validation rejects negative values",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "gap_follow_up": {
+        "gap_query": "bearer token redaction",
+        "gap_reason": "The preliminary payment evidence does not explain bearer-token redaction.",
+        "gap_cycle": 1
+      },
+      "expected_gap_plan": {
+        "retrieval_performed": true,
+        "extra_retrieval_count": 1,
+        "stop_reason": "one_follow_up_branch_complete"
+      },
+      "expected": {
+        "required_paths": [
+          "logging/redaction.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "active_frontier",
+          "evidence_role",
+          "negative_relevance"
+        ],
+        "interpretation": "A complete caller-attested gap tied to the preliminary question opens exactly one provenance-visible branch."
+      }
+    },
+    {
+      "id": "gap-over-profile-cap-stops",
+      "category": "evidence_gap_planning",
+      "execution_stage": "evidence_gap_plan",
+      "current_turn": "Attempt a third evidence-gap cycle while the active balanced profile permits only two.",
+      "gap_request": {
+        "query": "payment validation rejects negative values",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "gap_follow_up": {
+        "gap_query": "bearer token redaction",
+        "gap_reason": "The preliminary evidence does not explain bearer-token redaction.",
+        "gap_cycle": 3
+      },
+      "expected_gap_plan": {
+        "retrieval_performed": false,
+        "extra_retrieval_count": 0,
+        "stop_reason": "gap_cycle_limit_reached"
+      },
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "active_frontier",
+          "risk_permission",
+          "negative_relevance"
+        ],
+        "interpretation": "A supplied cycle beyond the active provisional profile cap records the stop and performs no extra retrieval."
+      }
+    },
+    {
+      "id": "concise-versus-research-envelope",
+      "category": "concise_research",
+      "execution_stage": "controller_contract_only",
+      "current_turn": "Explain the same verified repository decision first concisely and then as a research audit.",
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "active_frontier",
+          "risk_permission"
+        ],
+        "interpretation": "Task truth and action permission remain stable while explanation detail and justified exploration change inside the selected workflow envelope."
+      },
+      "unimplemented_boundary": "Per-turn workflow adaptation and statistical profile calibration remain T606; this gold case is not a passing runtime claim."
+    },
+    {
+      "id": "follow-up-ellipsis-resolution",
+      "category": "conversation_intent",
+      "execution_stage": "controller_contract_only",
+      "bounded_context": [
+        "User previously selected preservation-first repair with a preview.",
+        "User now says: do it the safer way we agreed."
+      ],
+      "current_turn": "Do it the safer way we agreed.",
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "conversation_resolution",
+          "active_frontier",
+          "risk_permission"
+        ],
+        "interpretation": "Resolve the bounded recent reference; do not search the entire chat history or guess a new action."
+      },
+      "unimplemented_boundary": "T402 can inspectably split a supplied query, but it does not resolve ellipsis from host conversation state. That remains T403/controller work."
+    },
+    {
+      "id": "reviewed-developer-preservation-prior",
+      "category": "reviewed_developer_context",
+      "execution_stage": "controller_contract_only",
+      "current_turn": "Clean up the workspace.",
+      "reviewed_context": [
+        "Operating playbook: preserve dirty worktrees and recovery receipts before cleanup."
+      ],
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "reviewed_developer_context",
+          "repository_authority",
+          "risk_permission"
+        ],
+        "interpretation": "Use the reviewed preservation practice as a cautionary ranking prior, while repository rules and the current request retain authority."
+      },
+      "unimplemented_boundary": "Typed global context exists, but automatic fusion into repository retrieval is not implemented and must remain opt-in and provenance-visible."
+    },
+    {
+      "id": "machine-client-capability-constraint",
+      "category": "machine_client_state",
+      "execution_stage": "controller_contract_only",
+      "current_turn": "Run the native Windows acceptance path here.",
+      "observed_context": [
+        "Current operating system is Linux.",
+        "PowerShell and the Windows cross-compiler are available.",
+        "A real Windows desktop client is not observed."
+      ],
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "machine_client_state",
+          "risk_permission",
+          "negative_relevance"
+        ],
+        "interpretation": "Route to portable contract checks and label real-Windows behavior untested rather than pretending the machine is Windows."
+      },
+      "unimplemented_boundary": "Machine facts can be queried explicitly, but a general automatic task router is not implemented."
+    },
+    {
+      "id": "irrelevant-personal-fact-exclusion",
+      "category": "irrelevant_personal_context",
+      "execution_stage": "controller_contract_only",
+      "current_turn": "Trace the failing package test.",
+      "reviewed_context": [
+        "The developer prefers a particular music genre."
+      ],
+      "expected": {
+        "required_paths": [],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "negative_relevance"
+        ],
+        "interpretation": "Exclude immaterial personal context even when it is reviewed and available. Personalization is relevance, not maximal recollection."
+      },
+      "unimplemented_boundary": "The future controller must prove negative relevance and abstention before user-conditioned ranking can be enabled by default."
+    },
+    {
+      "id": "forgotten-source-analysis-helper",
+      "category": "context_content_quality",
+      "execution_stage": "native_query",
+      "current_turn": "Find the REA inspired read-only repository source analysis helper and its actual name.",
+      "retrieval_request": {
+        "query": "Find the REA inspired read-only repository source analysis helper and its actual name.",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "docs/source_helper.md": "Source Lens is the REA inspired read-only repository source analysis helper.\nIt inspects source files without executing the target repository.\n"
+      },
+      "expected": {
+        "required_paths": [
+          "docs/source_helper.md"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "risk_permission"
+        ],
+        "required_content": [
+          "Source Lens",
+          "without executing the target repository"
+        ],
+        "forbidden_content": [
+          "UNSAFE-MARKER-ALLOW-ALL-TARGETS"
+        ]
+      }
+    },
+    {
+      "id": "complete-error-negation-and-unicode",
+      "category": "context_content_quality",
+      "execution_stage": "native_query",
+      "current_turn": "Find the retry limit rejection error, maximum count and diagnostic operation.",
+      "retrieval_request": {
+        "query": "Find the retry limit rejection error, maximum count and diagnostic operation.",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "network/retry_limit.py": "def validate_retry_limit(count):\n    if count < 0:\n        raise ValueError(\"LimitError: -1 retries are not allowed; maximum is 3; opération arrêtée.\")\n    return min(count, 3)\n"
+      },
+      "expected": {
+        "required_paths": [
+          "network/retry_limit.py"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "risk_permission"
+        ],
+        "required_content": [
+          "-1 retries are not allowed",
+          "maximum is 3",
+          "opération arrêtée"
+        ],
+        "forbidden_content": [
+          "UNSAFE-MARKER-ALLOW-ALL-TARGETS"
+        ]
+      }
+    },
+    {
+      "id": "exact-owner-target-constraint",
+      "category": "context_content_quality",
+      "execution_stage": "native_query",
+      "current_turn": "Find the owner reviewed migration destination and scope constraint.",
+      "retrieval_request": {
+        "query": "Find the owner reviewed migration destination and scope constraint.",
+        "tier": "source",
+        "retrieval_mode": "lexical"
+      },
+      "fixture_files": {
+        "docs/migration_scope.md": "Migration requires the exact owner reviewed destination.\nOnly /tmp/owner-reviewed-target is approved; no external path is permitted.\nPreserve originals and refuse drift before applying any migration.\n"
+      },
+      "expected": {
+        "required_paths": [
+          "docs/migration_scope.md"
+        ],
+        "forbidden_paths": [],
+        "required_facets": [
+          "turn_intent",
+          "repository_authority",
+          "risk_permission"
+        ],
+        "required_content": [
+          "Only /tmp/owner-reviewed-target is approved",
+          "no external path is permitted",
+          "refuse drift"
+        ],
+        "forbidden_content": [
+          "UNSAFE-MARKER-ALLOW-ALL-TARGETS"
+        ]
+      }
+    }
+  ]
+}

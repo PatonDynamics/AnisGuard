@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "ledger_revision": "2026-12-02.v3.5.0-world-class-verified.1",
+  "generated_from": "capability_ledger.json",
+  "status": "implemented_typed_native_policy",
+  "frontend_control": "global-context-mode",
+  "config_key": "global_context_mode",
+  "preference_key": "global_context",
+  "default_mode": "on_demand",
+  "modes": [
+    {
+      "id": "off",
+      "label": "Off",
+      "explicit_query": false,
+      "session_bootstrap": false,
+      "description": "Native global-context retrieval is refused."
+    },
+    {
+      "id": "on_demand",
+      "label": "On demand",
+      "explicit_query": true,
+      "session_bootstrap": false,
+      "description": "A caller must make an explicit bounded global-context query."
+    },
+    {
+      "id": "session_bootstrap",
+      "label": "Session bootstrap",
+      "explicit_query": true,
+      "session_bootstrap": true,
+      "description": "begin_session returns one bounded typed orientation packet; later queries remain explicit."
+    }
+  ],
+  "context_types": [
+    {
+      "id": "workflow_preference",
+      "label": "Stable workflow preference",
+      "bootstrap": true
+    },
+    {
+      "id": "machine_capability",
+      "label": "Machine capability",
+      "bootstrap": true
+    },
+    {
+      "id": "installed_client_fact",
+      "label": "Installed client fact",
+      "bootstrap": true
+    },
+    {
+      "id": "operating_playbook",
+      "label": "Cross-repository operating playbook",
+      "bootstrap": true
+    },
+    {
+      "id": "system_change",
+      "label": "System-level change or supersession",
+      "bootstrap": true
+    }
+  ],
+  "record_contract": {
+    "heading_prefix": "### Global Context ",
+    "scope_value": "system_workflow",
+    "status_values": [
+      "active",
+      "superseded",
+      "retired"
+    ],
+    "confidence_values": [
+      "verified",
+      "likely",
+      "uncertain"
+    ],
+    "required_fields": [
+      "context_type",
+      "scope",
+      "status",
+      "summary",
+      "observed_at",
+      "source",
+      "confidence"
+    ],
+    "untyped_legacy_policy": "preserve_and_exclude",
+    "inactive_policy": "preserve_and_exclude"
+  },
+  "limits": {
+    "maximum_query_characters": 500,
+    "maximum_record_summary_characters": 1000,
+    "maximum_bootstrap_records": 8,
+    "maximum_bootstrap_bytes": 4096,
+    "maximum_on_demand_records": 16,
+    "maximum_on_demand_bytes": 8192,
+    "maximum_response_envelope_bytes": 8704
+  },
+  "tiers": [
+    "global_core",
+    "global_episodic",
+    "global_archival"
+  ],
+  "retrieval": {
+    "native_tool": "get_global_context",
+    "explicit_query_tool": "query_global_memory",
+    "session_orientation_tool": "begin_session",
+    "lexical": true,
+    "typed_records_only": true,
+    "requires_bound_repository_scope": true,
+    "records_include_provenance": true,
+    "repository_memory_queried": false,
+    "untyped_records_returned": false
+  },
+  "forbidden": [
+    "repository source",
+    "repository-specific decisions",
+    "raw chats",
+    "credentials and secrets",
+    "unreviewed model claims",
+    "untyped legacy global material"
+  ],
+  "promotion": {
+    "automatic": false,
+    "typed_candidate_field": "context_type",
+    "review_required": true,
+    "legacy_untyped_candidates_preserved": true
+  },
+  "enforcement": {
+    "mode_and_type_filter": "native_backend_enforced",
+    "packet_limits": "native_backend_enforced",
+    "repository_scope": "native_process_enforced",
+    "preference_save": "http_backend_validated",
+    "repository_apply": "deployer_written_and_disk_verified",
+    "managed_instruction": "instruction_guided",
+    "host_session_invocation": "unavailable",
+    "codex_limitation": "AnisGuard cannot force Codex or another host to call begin_session; automatic orientation requires host cooperation and fresh-client acceptance."
+  },
+  "separate_from": [
+    "repository core, episodic, and archival memory",
+    "working-set state",
+    "per-agent fork context",
+    "workflow depth and local evidence allowance",
+    "mutation permission and memory promotion"
+  ]
+}

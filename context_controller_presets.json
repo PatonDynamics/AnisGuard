@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "repository_default": "baseline",
+  "production_default_changed": false,
+  "profiles": {
+    "token_saver": {
+      "schema_version": 2,
+      "packet_profile": "token_saver",
+      "max_bytes": 16384
+    },
+    "baseline": {
+      "schema_version": 2,
+      "order": "interpret_first",
+      "max_bytes": 16384,
+      "max_candidates": 12,
+      "max_revisions": 2,
+      "deadline_ms": 10000,
+      "modules": {
+        "graph": {
+          "mode": "disabled",
+          "implementation": "typed_hypergraph",
+          "budget": {}
+        },
+        "recall": {
+          "mode": "disabled",
+          "implementation": "vsa",
+          "budget": {}
+        },
+        "categories": {
+          "mode": "disabled",
+          "implementation": "fuzzy_art",
+          "budget": {}
+        },
+        "policy": {
+          "mode": "active",
+          "implementation": "rules",
+          "budget": {}
+        },
+        "contrast": {
+          "mode": "disabled",
+          "implementation": "reviewed_conditions",
+          "budget": {}
+        },
+        "temporal": {
+          "mode": "disabled",
+          "implementation": "temporal_dirichlet",
+          "budget": {}
+        },
+        "compatibility": {
+          "mode": "disabled",
+          "implementation": "discrete",
+          "budget": {}
+        },
+        "compiled": {
+          "mode": "disabled",
+          "implementation": "guarded_plan",
+          "budget": {}
+        },
+        "feedback": {
+          "mode": "disabled",
+          "implementation": "record_only",
+          "budget": {}
+        }
+      }
+    }
+  }
+}

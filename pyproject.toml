@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anisguard"
+version = "3.5.0"
+description = "Fast, local-first C++17 and Python memory, retrieval, and safety guardrails for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = []
+
+[project.optional-dependencies]
+desktop = ["pywebview==6.2.1", "pycairo==1.25.1"]
+mcp = ["mcp==1.30.0"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "hypothesis>=6"]
+
+[tool.setuptools.packages.find]
+include = ["anisguard*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+extend-exclude = [
+    ".agents",
+    ".codex",
+    ".venv",
+    "build",
+    "dist",
+    "node_modules",
+    "release-bundle",
+    "logs",
+    "drafts",
+    "test-results",
+    ".handoffs",
+    "anisguard_contract.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "W", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+pythonpath = ["."]
+testpaths = ["tests"]
+norecursedirs = [".git", ".agents", ".codex", ".venv", "venv", "node_modules", "logs", "drafts", "release-bundle", "build", "dist", "test-results", ".handoffs"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.coverage.run]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+
+[tool.anisguard.dependency-guard.system-python-imports]
+# Optional Linux GTK/WebKit desktop support uses the OS-provided GI bindings.
+gi = "python3-gi"

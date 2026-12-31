@@ -1,0 +1,29 @@
+The new AnisGuard Windows candidate has passed the supplied acceptance checklist.
+Prepare an exact cleanup preview; do not delete anything yet.
+
+Use the original inventory and current accepted-install evidence. Separate:
+1. old AnisGuard app ZIPs;
+2. old extracted AnisGuard-Release folders;
+3. timestamped AnisGuard app backups;
+4. AnisGuard-managed modules inside explicitly named project paths.
+
+Never include %USERPROFILE%\.anisguard as a whole, any game or Blender project,
+Documents, Downloads, a client profile, conversation store, memory, receipt,
+hook, skill, unknown MCP entry, or non-AnisGuard process. Do not infer ownership
+from a similar filename.
+
+For app copies, print exact path, size, hash where applicable, why it is old,
+and whether the accepted app still has a separate rollback copy. For project
+modules, run Repair-Shield.ps1 in report-only mode against one user-supplied
+exact project path; do not use Repair-My-PC.bat or a broad parent scan. Preserve
+memory, instructions, skills, hooks, configurations, files, and folders.
+
+Wait for me to select exact numbered items and reply:
+DELETE EXACT ITEMS <numbers>
+or
+REVERSE EXACT PROJECT <absolute path>
+
+After an approved app cleanup, move selected items to the Recycle Bin when
+practical and report whether recovery remains possible. After an approved
+project reversal, require the hash-bound AnisGuard receipt and refuse on drift.
+Print every changed path and leave all unselected items untouched.

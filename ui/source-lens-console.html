@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Source Lens</title>
+    <link rel="stylesheet" href="theme-tokens.css" />
+    <link
+      rel="stylesheet"
+      href="vendor/decomp-anything/console-components.css"
+    />
+    <link rel="stylesheet" href="source-lens-console.css" />
+  </head>
+  <body>
+    <!-- Console structure adapted from decomp.anything, copyright 2026 Sam Wolfs (MIT). -->
+    <main id="consolePage" class="rc">
+      <header class="rc-top">
+        <a class="rc-btn small" id="rcBackProject" href="/">Workspace</a>
+        <h1 class="rc-brand">Local binary decompiler</h1>
+        <form class="rc-target" id="rcOpen" autocomplete="off">
+          <label for="rcPath" class="rc-visually-hidden"
+            >Artifact path in this workspace</label
+          >
+          <input
+            class="rc-input"
+            id="rcPath"
+            placeholder="File in this project, e.g. build/example.dll"
+            spellcheck="false"
+            required
+          />
+          <button
+            class="rc-btn"
+            id="rcBrowse"
+            type="button"
+            aria-haspopup="dialog"
+            disabled
+          >
+            BROWSE…
+          </button>
+          <label for="rcSymbol" class="rc-visually-hidden"
+            >Exact ELF function symbol (optional)</label
+          >
+          <input
+            class="rc-input"
+            id="rcSymbol"
+            placeholder="Linux function name (optional)"
+            maxlength="512"
+            spellcheck="false"
+          />
+          <button
+            class="rc-btn go"
+            id="rcOpenTarget"
+            type="submit"
+            title="Decompile and inspect this binary artifact (ELF, PE)"
+          >
+            Open artifact
+          </button>
+        </form>
+        <button class="rc-btn" id="rcCancel" type="button" disabled>
+          Cancel analysis
+        </button>
+        <button class="rc-btn" id="rcClose" type="button" disabled>
+          Close artifact
+        </button>
+      </header>
+      <section class="rc-context" aria-label="Analysis scope">
+        <p id="rcScope"></p>
+        <div class="rc-context-tools">
+          <button
+            class="rc-btn small"
+            id="rcLinearFlow"
+            type="button"
+            aria-pressed="false"
+          >
+            Linear Flow
+          </button>
+          <div class="rc-status" role="status">
+            <span class="rc-led" id="rcLed" aria-hidden="true"></span>
+            <span id="rcState">Checking local analysis runtime…</span>
+          </div>
+        </div>
+      </section>
+      <div class="rc-body">
+        <aside class="rc-side">
+          <nav class="rc-stabs" aria-label="Artifact lists">
+            <button type="button" data-side="functions" aria-pressed="true">
+              Functions
+            </button>
+            <button type="button" data-side="strings" aria-pressed="false">
+              Strings
+            </button>
+            <button type="button" data-side="segments" aria-pressed="false">
+              Memory
+            </button>
+          </nav>
+          <label for="rcFilter" class="rc-visually-hidden"
+            >Filter the current list</label
+          >
+          <input
+            class="rc-input rc-filter"
+            id="rcFilter"
+            placeholder="Filter functions"
+            disabled
+          />
+          <div
+            class="rc-list"
+            id="rcList"
+            aria-label="Analysis entries"
+            tabindex="0"
+          ></div>
+          <div class="rc-paging">
+            <button class="rc-btn small" id="rcPrev" type="button" disabled>
+              Previous
+            </button>
+            <span id="rcPage"></span>
+            <button class="rc-btn small" id="rcNext" type="button" disabled>
+              Next
+            </button>
+          </div>
+        </aside>
+        <section class="rc-stage" aria-label="Function evidence" tabindex="0">
+          <div id="rcNativeProtection" role="status"></div>
+          <div id="rcStage">
+            <h2>Native binary decompiler</h2>
+            <p>
+              Select or browse a compiled binary (ELF or PE) in this workspace
+              and click <strong>Open artifact</strong> to decompile functions
+              into C pseudocode, assembly, strings, and cross-references.
+            </p>
+          </div>
+          <details class="rc-reuse" id="rcChecks">
+            <summary>Protection checks and optional engines</summary>
+            <p>
+              Choose or enter the artifact path above. The protection check
+              reads a small sample.
+            </p>
+            <button class="rc-btn small" id="rcScan" type="button" disabled>
+              Check for protection markers
+            </button>
+            <div id="rcProtection" role="status"></div>
+            <form id="rcProviderForm" hidden>
+              <label
+                >Engine
+                <select class="rc-input" id="rcProvider"></select>
+              </label>
+              <label id="rcProviderSelectorLabel" hidden>
+                <span id="rcProviderSelectorName"></span>
+                <input
+                  class="rc-input"
+                  id="rcProviderSelector"
+                  maxlength="256"
+                  spellcheck="false"
+                />
+              </label>
+              <p id="rcProviderState" role="status"></p>
+              <button
+                class="rc-btn small"
+                id="rcRunProvider"
+                type="submit"
+                disabled
+              >
+                Run optional engine
+              </button>
+            </form>
+            <div id="rcProviderOutput"></div>
+          </details>
+          <details class="rc-reuse" id="rcReuse">
+            <summary>Review a source component for reuse</summary>
+            <div id="rcRecovered" hidden>
+              <p id="rcRecoveredLabel"></p>
+              <button class="rc-btn small" id="rcRemoveRecovered" type="button">
+                Remove recovered function
+              </button>
+            </div>
+            <form id="rcReuseForm">
+              <label
+                >Source files
+                <input
+                  class="rc-input"
+                  name="source_path"
+                  placeholder="Comma-separated workspace paths"
+                  required
+              /></label>
+              <label
+                >License name (optional)
+                <input class="rc-input" name="license_label"
+              /></label>
+              <label
+                >Upstream repository
+                <input class="rc-input" name="upstream_url" type="url" required
+              /></label>
+              <label
+                >Upstream revision
+                <input class="rc-input" name="upstream_revision" required
+              /></label>
+              <label
+                >Intended destination
+                <input class="rc-input" name="destination" required
+              /></label>
+              <label
+                >License and notice files (optional)
+                <input
+                  class="rc-input"
+                  name="notices"
+                  placeholder="Comma-separated workspace paths"
+              /></label>
+              <label
+                >Dependencies
+                <textarea
+                  class="rc-input"
+                  name="dependencies"
+                  required
+                ></textarea>
+              </label>
+              <label
+                >Assets
+                <textarea class="rc-input" name="assets" required></textarea>
+              </label>
+              <label
+                >Planned changes
+                <textarea
+                  class="rc-input"
+                  name="adaptation"
+                  required
+                ></textarea>
+              </label>
+              <label
+                >Verification plan
+                <textarea
+                  class="rc-input"
+                  name="verification"
+                  required
+                ></textarea>
+              </label>
+              <label class="rc-reuse-confirm">
+                <input name="permission" type="checkbox" />
+                I confirm permission to reuse the selected material.
+              </label>
+              <label
+                >Permission basis
+                <textarea class="rc-input" name="permission_basis"></textarea>
+              </label>
+              <button class="rc-btn" type="submit">Review export</button>
+            </form>
+            <div id="rcReusePreview" hidden></div>
+            <section
+              id="rcExportVerification"
+              class="rc-export-verification"
+              aria-label="Exported component behavior"
+              aria-live="polite"
+              hidden
+            ></section>
+            <div class="rc-reuse-actions">
+              <button class="rc-btn" id="rcVerifyExport" type="button" hidden>
+                Verify Exported Component Behavior
+              </button>
+              <button class="rc-btn go" id="rcExport" type="button" hidden>
+                Export reviewed component
+              </button>
+            </div>
+            <p id="rcReuseStatus" role="status"></p>
+          </details>
+        </section>
+      </div>
+      <section class="rc-term" aria-label="Analysis activity">
+        <header><span>Analysis activity</span></header>
+        <ol
+          class="rc-log"
+          id="rcLog"
+          tabindex="0"
+          aria-label="Analysis log"
+        ></ol>
+      </section>
+      <dialog
+        class="rc-file-picker"
+        id="rcFilePicker"
+        aria-labelledby="rcFilePickerTitle"
+      >
+        <header>
+          <h2 id="rcFilePickerTitle">Choose a workspace file</h2>
+          <p id="rcBrowseFolder"></p>
+        </header>
+        <div
+          class="rc-file-picker-list"
+          id="rcBrowseList"
+          role="region"
+          aria-label="Folder contents"
+          tabindex="0"
+        ></div>
+        <p id="rcBrowseStatus" role="status"></p>
+        <footer>
+          <button class="rc-btn small" id="rcBrowseUp" type="button" disabled>
+            Up a folder
+          </button>
+          <button class="rc-btn small" id="rcBrowsePrev" type="button" disabled>
+            Previous page
+          </button>
+          <button class="rc-btn small" id="rcBrowseNext" type="button" disabled>
+            Next page
+          </button>
+          <button class="rc-btn small" id="rcBrowseCancel" type="button">
+            Cancel
+          </button>
+        </footer>
+      </dialog>
+    </main>
+    <script src="vendor/decomp-anything/highlight.js"></script>
+    <script src="source-lens-console.js"></script>
+  </body>
+</html>

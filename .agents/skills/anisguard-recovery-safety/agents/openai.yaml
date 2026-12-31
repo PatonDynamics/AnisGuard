@@ -1,0 +1,4 @@
+interface:
+  display_name: "AnisGuard Recovery Safety"
+  short_description: "Design preservation-first reversible changes"
+  default_prompt: "Use $anisguard-recovery-safety to review this change for safe preview, receipts, reversal, and panic behavior."

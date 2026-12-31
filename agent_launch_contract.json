@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "ledger_revision": "2026-12-02.v3.5.0-world-class-verified.1",
+  "generated_from": "capability_ledger.json",
+  "status": "source_contract",
+  "frontend_control": "agent-launch-preview",
+  "default_fork_turns": "none",
+  "recent_turns": {
+    "minimum": 1,
+    "maximum": 8,
+    "default_value": 3
+  },
+  "host_capability_observation": {
+    "host": "Codex",
+    "tool": "spawn_agent",
+    "state": "observed_active_callable_tool_schema",
+    "supported_modes": [
+      "none",
+      "all"
+    ],
+    "scope": "current active host session; recheck after tooling schema changes",
+    "source": "active callable host tool schema exposed to this session",
+    "observed_on": "2026-10-20"
+  },
+  "fork_modes": [
+    {
+      "id": "none",
+      "label": "No parent turns",
+      "tool_value": "none",
+      "host_supported": true,
+      "requires_owner_approval": false,
+      "requires_context_cost_preview": false,
+      "requires_preview_ack": false
+    },
+    {
+      "id": "recent",
+      "label": "Bounded recent turns",
+      "tool_value": "positive_count_string",
+      "host_supported": false,
+      "host_support_reason": "Current active Codex spawn_agent schema accepts fork_turns only as none or all.",
+      "requires_owner_approval": false,
+      "requires_context_cost_preview": true,
+      "requires_preview_ack": false
+    },
+    {
+      "id": "all",
+      "label": "All parent turns",
+      "tool_value": "all",
+      "host_supported": true,
+      "requires_owner_approval": true,
+      "requires_context_cost_preview": true,
+      "requires_preview_ack": true
+    }
+  ],
+  "separate_from": [
+    "workflow depth and its question, gap, hypothesis, and reflection targets",
+    "local evidence packet allowance",
+    "action autonomy and permissions",
+    "durable repository and global memory"
+  ],
+  "manifest": {
+    "scope": "one canonical repository and one delegated agent",
+    "required_fields": [
+      "schema_version",
+      "manifest_id",
+      "repo_scope",
+      "agent_id",
+      "task",
+      "host_capability",
+      "fork_turns",
+      "context_cost_preview",
+      "owner_approval",
+      "workflow",
+      "evidence_allowance",
+      "working_frontier",
+      "memory_boundaries",
+      "enforcement"
+    ],
+    "preview_only": true,
+    "writes_repository_state": false
+  },
+  "working_frontier": {
+    "lifecycle": "temporary_launch_payload",
+    "persistence": "not_written_by_preview",
+    "expires": "agent_completion_or_host_session_end",
+    "durable_memory_tier": false,
+    "maximum_items_per_list": 16,
+    "maximum_item_characters": 512,
+    "fields": [
+      "goal",
+      "questions",
+      "hypotheses",
+      "evidence_requirements",
+      "evidence_pointers",
+      "gaps",
+      "contradictions",
+      "pending_choices",
+      "next_actions"
+    ]
+  },
+  "memory_boundaries": {
+    "repository_tiers": [
+      "core_memory.md",
+      "episodic_memory.md",
+      "archival_memory.md"
+    ],
+    "global_tiers": [
+      "global_core.md",
+      "global_episodic.md",
+      "global_archival.md"
+    ],
+    "global_allowed_context": [
+      "system_context",
+      "workflow_context"
+    ],
+    "frontier_is_memory_tier": false,
+    "automatic_promotion": false
+  },
+  "enforcement": {
+    "manifest_validation": "backend_enforced",
+    "caller_launch_behavior": "instruction_guided",
+    "host_spawn_interception": "unavailable",
+    "codex_limitation": "AnisGuard cannot intercept or rewrite Codex spawn_agent calls; the caller must use the validated manifest and pass fork_turns explicitly.",
+    "host_observation": "not_observed_by_http_backend",
+    "fork_mode_capability": "observed_session_schema_snapshot"
+  }
+}

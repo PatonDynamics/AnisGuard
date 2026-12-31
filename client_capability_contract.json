@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "ledger_revision": "2026-12-02.v3.5.0-world-class-verified.1",
+  "generated_from": "capability_ledger.json",
+  "status": "implemented_read_only_probe_contract",
+  "reviewed_at": "2026-09-06 UTC",
+  "read_only": true,
+  "evidence_ladder": [
+    "configured",
+    "process_observed",
+    "protocol_responsive",
+    "client_loaded",
+    "build_package_provenance",
+    "behavior_accepted"
+  ],
+  "fresh_client_acceptance_task": "T702",
+  "anisguard_build": {
+    "product_version": "3.5.0",
+    "native_version": "1.11.2",
+    "build_provenance": "generated_from_capability_ledger@2026-12-02.v3.5.0-world-class-verified.1"
+  },
+  "clients": [
+    {
+      "id": "antigravity",
+      "label": "Antigravity",
+      "advertised": true,
+      "adapter_state": "managed_project_and_user_host",
+      "configuration_paths": [
+        {
+          "scope": "project",
+          "path": "{repo}/.agents/mcp_config.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{home}/.gemini/config/mcp_config.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "alternate_user",
+          "path": "{home}/.gemini/antigravity/mcp_config.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        }
+      ],
+      "version_probes": [
+        {
+          "kind": "launcher_target_parent",
+          "executable": "antigravity",
+          "version_regex": "Antigravity-(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)",
+          "authority": "active_launcher_target",
+          "primary": true
+        },
+        {
+          "kind": "debian_package",
+          "package": "antigravity",
+          "version_regex": "(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)(?:-|$)",
+          "authority": "package_database_advisory",
+          "platforms": [
+            "linux"
+          ]
+        }
+      ],
+      "discovery_surfaces": [
+        "Settings > Customizations > MCP Servers > Refresh",
+        "project .agents/mcp_config.json",
+        "in-client AnisGuard tool namespace"
+      ],
+      "process_names": [
+        "antigravity",
+        "language_server"
+      ],
+      "protocol_probe": "Inspect the AnisGuard child process, then call begin_session and get_memory_status at the exact workspace scope.",
+      "client_loaded_probe": "Open a fresh Antigravity workspace, refresh MCP Servers, and verify the AnisGuard tools and reported build provenance.",
+      "behavior_acceptance_probe": "Complete one visible exact-workspace continuity task and one foreign-scope rejection in the fresh client.",
+      "official_sources": [
+        "https://developers.google.com/knowledge/mcp",
+        "https://codelabs.developers.google.com/getting-started-google-antigravity"
+      ]
+    },
+    {
+      "id": "codex",
+      "label": "Codex",
+      "advertised": true,
+      "adapter_state": "managed_project_and_user_host",
+      "configuration_paths": [
+        {
+          "scope": "project",
+          "path": "{repo}/.codex/config.toml",
+          "format": "toml",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{home}/.codex/config.toml",
+          "format": "toml",
+          "platforms": [
+            "all"
+          ]
+        }
+      ],
+      "version_probes": [
+        {
+          "kind": "command",
+          "argv": [
+            "codex",
+            "--version"
+          ],
+          "version_regex": "(?:codex-cli\\s+)?(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)",
+          "authority": "client_cli",
+          "primary": true
+        }
+      ],
+      "discovery_surfaces": [
+        "codex mcp list",
+        "codex mcp get anisguard --json",
+        "current conversation tool namespace"
+      ],
+      "process_names": [
+        "codex",
+        "codex-code-mode"
+      ],
+      "protocol_probe": "Call begin_session and get_memory_status through the client-loaded anisguard tool namespace at the exact repository scope.",
+      "client_loaded_probe": "Open a fresh trusted Codex session and verify callable AnisGuard tools plus reported build provenance.",
+      "behavior_acceptance_probe": "Complete one visible continuity task and one foreign-scope rejection in that fresh session.",
+      "official_sources": [
+        "https://developers.openai.com/codex/mcp/"
+      ]
+    },
+    {
+      "id": "vscode_copilot",
+      "label": "VS Code/Copilot",
+      "advertised": true,
+      "adapter_state": "project_binding_available_manual_and_rollout",
+      "configuration_paths": [
+        {
+          "scope": "project",
+          "path": "{repo}/.vscode/mcp.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "portable_project",
+          "path": "{repo}/.mcp.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{home}/.config/Code/User/mcp.json",
+          "format": "json",
+          "platforms": [
+            "linux"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{home}/Library/Application Support/Code/User/mcp.json",
+          "format": "json",
+          "platforms": [
+            "darwin"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{appdata}/Code/User/mcp.json",
+          "format": "json",
+          "platforms": [
+            "windows"
+          ]
+        },
+        {
+          "scope": "portable_user",
+          "path": "{home}/.copilot/mcp-config.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        }
+      ],
+      "version_probes": [
+        {
+          "kind": "command",
+          "argv": [
+            "code",
+            "--version"
+          ],
+          "version_regex": "^(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)",
+          "authority": "client_cli",
+          "primary": true
+        },
+        {
+          "kind": "extension_directory",
+          "root": "{home}/.vscode/extensions",
+          "extensions": [
+            "github.copilot",
+            "github.copilot-chat"
+          ],
+          "authority": "installed_extension_directory",
+          "platforms": [
+            "all"
+          ]
+        }
+      ],
+      "discovery_surfaces": [
+        "MCP: List Servers or MCP: Open User Configuration",
+        "Chat Configure Tools",
+        "workspace .vscode/mcp.json or portable .mcp.json"
+      ],
+      "process_names": [
+        "code"
+      ],
+      "protocol_probe": "Start the configured workspace server from VS Code and inspect its tools and exact-scope status.",
+      "client_loaded_probe": "Open a fresh VS Code workspace and verify AnisGuard under Chat Configure Tools.",
+      "behavior_acceptance_probe": "Run one chat task that invokes AnisGuard and verify foreign-scope refusal and restart persistence.",
+      "official_sources": [
+        "https://code.visualstudio.com/docs/agent-customization/mcp-servers"
+      ]
+    },
+    {
+      "id": "claude",
+      "label": "Claude Code",
+      "advertised": true,
+      "adapter_state": "managed_project_adapter",
+      "configuration_paths": [
+        {
+          "scope": "project",
+          "path": "{repo}/.mcp.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{home}/.claude.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        }
+      ],
+      "version_probes": [
+        {
+          "kind": "command",
+          "argv": [
+            "claude",
+            "--version"
+          ],
+          "version_regex": "(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)",
+          "authority": "client_cli",
+          "primary": true
+        }
+      ],
+      "discovery_surfaces": [
+        "claude mcp list",
+        "claude mcp get anisguard-memory",
+        "in-client /mcp panel"
+      ],
+      "process_names": [
+        "claude"
+      ],
+      "protocol_probe": "Run claude mcp get anisguard-memory in the repository, then make one exact-scope native call; .mcp.json alone does not prove protocol support.",
+      "client_loaded_probe": "Open a fresh Claude Code session in the repository, approve the project server, and confirm it is connected in the /mcp panel.",
+      "behavior_acceptance_probe": "Run one visible task, then verify foreign-scope refusal, the startup packet after a compaction, and restart persistence.",
+      "official_sources": [
+        "https://code.claude.com/docs/en/mcp",
+        "https://code.claude.com/docs/en/hooks"
+      ]
+    },
+    {
+      "id": "cursor",
+      "label": "Cursor",
+      "advertised": false,
+      "adapter_state": "client_support_verified_anisguard_adapter_not_implemented",
+      "configuration_paths": [
+        {
+          "scope": "project",
+          "path": "{repo}/.cursor/mcp.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        },
+        {
+          "scope": "user",
+          "path": "{home}/.cursor/mcp.json",
+          "format": "json",
+          "platforms": [
+            "all"
+          ]
+        }
+      ],
+      "version_probes": [
+        {
+          "kind": "command",
+          "argv": [
+            "cursor",
+            "--version"
+          ],
+          "version_regex": "(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)",
+          "authority": "editor_cli",
+          "primary": true
+        },
+        {
+          "kind": "command",
+          "argv": [
+            "cursor-agent",
+            "--version"
+          ],
+          "version_regex": "(?P<version>[0-9]+\\.[0-9]+\\.[0-9]+)",
+          "authority": "agent_cli",
+          "primary": true
+        }
+      ],
+      "discovery_surfaces": [
+        "Cursor Settings > Tools & MCP",
+        "cursor-agent mcp list",
+        "cursor-agent mcp list-tools anisguard"
+      ],
+      "process_names": [
+        "cursor",
+        "cursor-agent"
+      ],
+      "protocol_probe": "After a reviewed adapter exists, list its tools and call exact-scope status; do not infer protocol support from mcp.json alone.",
+      "client_loaded_probe": "Unavailable until an AnisGuard Cursor adapter is implemented and loaded in a fresh workspace.",
+      "behavior_acceptance_probe": "Unavailable until the adapter exists; later require one visible task, foreign-scope refusal, and restart persistence.",
+      "official_sources": [
+        "https://docs.cursor.com/context/model-context-protocol"
+      ]
+    }
+  ]
+}

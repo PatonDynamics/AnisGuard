@@ -1,0 +1,92 @@
+# Reusable Cross-App Windows + Linux CI Template
+#
+# Copy to `.github/workflows/ci-windows.yml` in any Python/Node/Electron/C++
+# repository. Runs strictly non-publishing checks with minimal read-only
+# repository permissions and uploads workflow test logs and candidate build
+# outputs as downloadable workflow artifacts.
+#
+# Before connecting any GitHub remote, run AnisGuard's read-only audit:
+#   python3 scripts/windows_testbed_preflight.py --repo /path/to/your-repo
+
+name: Cross-Platform Contract (Linux + Windows)
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-contract:
+    name: Linux contract checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Run repository Linux checks
+        run: |
+          # Replace with the target project's real checks, e.g.:
+          # npm ci && npm test
+          # pytest -q
+          echo "Configure project Linux checks here."
+
+  windows-native-contract:
+    name: Native Windows contract (PowerShell 5.1 + Node/Python)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Run native Windows checks and capture transcript
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force ci-artifacts | Out-Null
+          $logPath = Join-Path (Resolve-Path "ci-artifacts") "windows-contract.log"
+          Start-Transcript -Path $logPath -Force | Out-Null
+          try {
+            Write-Host "Windows OS:" ([System.Environment]::OSVersion.VersionString)
+            Write-Host "PowerShell:" ($PSVersionTable.PSVersion.ToString())
+            # Example project checks (uncomment and adapt for your repository):
+            # npm ci
+            # npm test
+            # python -m pytest -q
+            Write-Host "Configure project Windows checks here."
+          } finally {
+            try { Stop-Transcript | Out-Null } catch {}
+          }
+
+      - name: Upload non-publishing Windows artifacts
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-contract-artifacts
+          path: |
+            ci-artifacts/**
+          retention-days: 14
+          if-no-files-found: warn

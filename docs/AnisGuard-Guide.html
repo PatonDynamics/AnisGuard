@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>AnisGuard • Project guide</title>
+<style>
+*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#f4f8f8;color:#1c3341;font:17px/1.62 system-ui,sans-serif}header{background:#071925;color:white;padding:26px max(5vw,(100% - 1020px)/2);display:flex;align-items:center;gap:14px;flex-wrap:wrap}header strong{font-size:28px;letter-spacing:-1px}header span{color:#65f6bc}header label{font-size:14px;margin-left:auto;color:#bbd4d8}input{display:block;background:#133041;border:1px solid #527282;color:white;font:inherit;border-radius:7px;padding:9px 14px;width:100%}input::placeholder{color:#c4d8de}nav{display:flex;justify-content:center;gap:1vw;background:white;border-bottom:1px solid #cbdede;position:sticky;top:0;z-index:1}nav a{text-decoration:none;padding:16px 12px;font-size:16px;color:#344854;font-weight:600}nav small{color:#00715b;margin-right:5px}nav a.active{color:#00634e;box-shadow:inset 0 -4px #00bd91;background:#e9fbf5}main,footer{max-width:850px;margin:auto;padding:0 28px}article{padding:38px 0 10px;scroll-margin-top:75px}h2,h3,h4{line-height:1.2;color:#081e32;letter-spacing:-.025em}h2{font-size:clamp(32px,5vw,48px);margin:0}h2+p em{font-size:20px;color:#006b58;font-style:normal}h3{font-size:24px;margin-top:38px}h4{margin:24px 0 8px}a{color:#006656;text-underline-offset:3px}blockquote{background:#e1f6ef;border-left:4px solid #00b781;padding:1px 22px;margin:22px 0;border-radius:0 9px 9px 0}li{margin:10px 0}ol,ul{padding-left:22px}li::marker{color:#007660;font-weight:bold}pre{background:#0a2636;color:#aafce3;padding:15px;border-radius:7px;overflow:auto}code{overflow-wrap:anywhere;font-size:.91em}table{border-collapse:collapse;width:100%}td,th{padding:11px;text-align:left;border-bottom:1px solid #ccdedc;vertical-align:top}th{background:#103044;color:white}td:first-child{width:35%}aside{background:white;padding:22px;border:1px solid #d4e1df;border-radius:14px;margin:35px 0 20px;font-size:16px}aside b{color:#00745c}aside ul{list-style:none;padding:0}aside li{margin:0;padding:8px 0;border-bottom:1px solid #ebf1f0}aside a{font-weight:600}footer,#status{font-size:14px;color:#496573;padding-bottom:24px}#status:empty{display:none}#status{padding:20px 0 0}footer{margin-top:30px}#hits a{display:block;font-weight:600}#hits p{margin:8px 0 20px}button{background:#006553;color:white;font:inherit;padding:10px 17px;border:none;border-radius:7px;cursor:pointer}
+@media(max-width:790px){nav{display:grid;grid-template-columns:1fr 1fr;gap:0}nav a{font-size:13px;padding:11px 6px}nav small{margin:0}header{padding:14px 18px}header label{width:100%}main,footer{padding:0 17px}article{padding-top:25px}aside{padding:15px}body{font-size:16px}td,th{font-size:14px;padding:8px}h3{font-size:21px}}
+@media print{nav,header label,#hits,#status,button{display:none}article[hidden],article{display:block!important;break-before:page}article:first-of-type{break-before:auto}header,header span,th,pre{color:black}h2,h3,h4{break-after:avoid}li,blockquote,tr{break-inside:avoid}body{font-size:11pt}aside{font-size:10pt}}
+article :is(h2,h3,h4,p,li,tr,pre){scroll-margin-top:100px}
+article table{background:white;margin-bottom:1.5em;font-size:.94em}
+article td:first-child{font-weight:550}article td p,article th p{margin:0}
+article pre{white-space:pre-wrap}article code{font-family:ui-monospace,monospace}
+article p code,article td code,article li code{color:#123d47;background:#ddedee;border-radius:4px;padding:1px 3px}
+article pre code{color:inherit;background:none;padding:0}
+article a:hover{color:#06364e}
+#hits button{display:block;background:white;text-align:left;border:1px solid #d4e1df;color:#203540;margin-bottom:10px;width:100%;padding:14px 18px}
+#hits button:hover{border-color:#00715b}
+#hits button b{display:block;color:#006553;font-size:14px;margin-bottom:5px}
+article aside{margin-top:38px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #00b996;outline-offset:3px}
+@media(max-width:620px){
+  article table:first-of-type th,article table td{font-size:14px}
+  article table{table-layout:fixed}
+  article table:has(th:nth-child(3)),article table:has(th:nth-child(3)) tbody,article table:has(th:nth-child(3)) tr,article table:has(th:nth-child(3)) td{display:block;width:100%}
+  article table:has(th:nth-child(3)) thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  article table:has(th:nth-child(3)) td{padding:5px 12px;border:0}
+  article table:has(th:nth-child(3)) td:first-child{padding-top:12px;color:#00564b;font-weight:700}
+  article table:has(th:nth-child(3)) td:last-child{border-bottom:1px solid #ccdedc;padding-bottom:12px}
+  article table:has(th:nth-child(3)) td:last-child:before{content:'Check  ';font-weight:600}
+  article :is(h2,h3,h4,p,li,tr,pre){scroll-margin-top:115px}
+}
+@media print{header{background:white}article{padding:0}article aside{break-inside:auto}article pre code{color:black}nav{display:none}article td, article th{font-size:10pt}}
+</style>
+<header><svg width="42" height="50" viewBox="0 0 42 50" aria-hidden="true"><path fill="#54efbd" d="M1 11 21 0 41 11 21 23Z"/><path fill="#04b980" d="M1 14 21 26 41 14 38 27 21 37 4 27Z"/><path fill="#3fdef1" d="M5 31 21 41 37 31 21 50Z"/><path fill="#baffdf" d="M1 11 21 0 21 12Z"/></svg><strong>Anis<span>Guard</span></strong> 3.5.0<label>Search the guide<input id=q type=search placeholder="Try Save Choices, Linux or PDGD"></label></header>
+<nav aria-label="Guide sections"><a href="#page0"><small>01</small> Getting Started</a><a href="#page1"><small>02</small> Using AnisGuard</a><a href="#page2"><small>03</small> Learn How It Works</a><a href="#page3"><small>04</small> Developer Reference</a></nav><main><div id=status role=status></div><div id=hits></div>
+<article id="page0">
+<h2 id="getting-started">Getting Started</h2>
+<p>AnisGuard gives your AI coding assistant a way to search your project files and pick up earlier work. It runs the search locally and returns excerpts with source references. You still ask questions and review changes in your usual coding app.</p>
+<h3 id="install-anisguard">Install AnisGuard</h3>
+<table>
+<thead>
+<tr>
+<th>What you have</th>
+<th>How to start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows release ZIP</td>
+<td>Verify its SHA-256 against the release manifest. Extract it, run <code>Setup-AnisGuard.bat</code> in <code>AnisGuard-Release</code>, then open the AnisGuard shortcut. The full backend requires Python 3.11 or newer; the built-in PowerShell 5.1 backend supports a smaller set of operations. See <a href="WINDOWS_INSTALL_GUIDE.md">Windows installation and upgrades</a>.</td>
+</tr>
+<tr>
+<td>Linux release archive</td>
+<td>Extract <code>AnisGuard-Linux.tar.gz</code>, run <code>bash Setup-AnisGuard.sh</code> inside <code>AnisGuard-Release</code>, then open AnisGuard from the applications menu. Check the <a href="LINUX_INSTALL_GUIDE.md">Linux requirements and upgrade steps</a> before using a prebuilt binary.</td>
+</tr>
+<tr>
+<td>Linux source checkout</td>
+<td>Install Python 3.11 or newer, GNU Make, Bash and a C++17 compiler. From the checkout, run <code>make build</code>, then <code>./Workspace-Shield-Pro.sh --browser</code>. See <a href="LINUX_INSTALL_GUIDE.md">Linux source and desktop options</a>.</td>
+</tr>
+</tbody>
+</table>
+<p>On an existing installation, use the upgrade steps to preserve your settings and recovery records. macOS is not currently supported.</p>
+<h3 id="choose-your-project">Choose your project</h3>
+<ol>
+<li>Enter the exact project folder under <strong>Project Folder</strong>, then select <strong>Scan</strong>.</li>
+<li>Select only that project. Choose <strong>Deploy Shield</strong> to see proposed changes before anything is applied.</li>
+<li>Check the listed targets, apply the changes you approve, and keep the recovery receipt.</li>
+</ol>
+<h3 id="connect-your-ai-app">Connect your AI app</h3>
+<p>For Codex or Antigravity, use the separate <strong>MCP Client Adapter</strong> review for the selected project. VS Code with GitHub Copilot uses its project-level binding. See <a href="ANISGUARD_CLIENT_HOST_BINDING.md">client setup and compatibility</a> for instructions and which clients have managed setup.</p>
+<p>Open a fresh chat in the intended project after configuring the client. Ask it to call AnisGuard's <code>begin_session</code> and <code>get_memory_status</code> tools and show the exact project path they report. A saved client entry or a running dashboard does not establish that the chat loaded the connection.</p>
+</article>
+<article id="page1">
+<h2 id="using-anisguard">Using AnisGuard</h2>
+<h3 id="trace-a-change-before-you-make-it">Trace a change before you make it</h3>
+<p>Suppose you are changing how retries work. Start with a concrete question in your coding app:</p>
+<blockquote>
+<p>Find where <code>MAX_RETRIES</code> is set, where the retry loop uses it, and which test covers giving up. Show the file and line references before suggesting a change.</p>
+</blockquote>
+<p>Replace <code>MAX_RETRIES</code> with a name from your project. If a result stops at a definition, ask for the caller or test and read the cited code before relying on the answer. Use <strong>Focused</strong> when you know the file or symbol and <strong>Exploratory</strong> when you need more room to follow related evidence.</p>
+<h3 id="pick-up-an-earlier-decision">Pick up an earlier decision</h3>
+<p>Ask what was decided, where it was recorded, and whether the current code still agrees. An older record may explain why a previous approach was rejected without describing today's behavior.</p>
+<p>At a useful stopping point, record a checkpoint with the decision, the files or checks that support it, and what remains unresolved. Keep credentials and raw conversation dumps out of memory. Checkpoints, the activity used to adapt search, and reviewed durable project knowledge are separate: learning an association does not turn it into a project fact.</p>
+<h3 id="save-apply-and-check-settings">Save, apply and check settings</h3>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep preferences for later</td>
+<td><strong>Save Choices</strong> saves the workstation template.</td>
+</tr>
+<tr>
+<td>Change one project</td>
+<td>Review a deployment for that project, or use <strong>Live apply to this project</strong> for eligible settings when available.</td>
+</tr>
+<tr>
+<td>See what took effect</td>
+<td>With one project selected, open the saved/applied/running settings view and choose <strong>Refresh Settings State</strong>. Some changes, including the native worker's startup learning mode, require a new worker.</td>
+</tr>
+<tr>
+<td>Reverse a supported change</td>
+<td>Use its recovery receipt and review the proposed restoration. A changed target can require a fresh review rather than being overwritten.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="ANISGUARD_LIVE_SETTINGS.md">live settings</a> for coverage and backend limitations, and <a href="ANISGUARD_USER_PROCESSES.md">everyday workflows and recovery</a> for the exact controls.</p>
+<h3 id="use-the-dashboard-to-inspect-the-project">Use the dashboard to inspect the project</h3>
+<p>Use <a href="PROJECT_FLOW_GUIDE.md">Project Map</a> to orient yourself and the repository library to look up indexed source. <a href="../tools/source-lens/README.md">SourceLens</a> provides deeper static inspection of selected source and, with optional local tools, compiled artifacts. If you coordinate multiple assistants, the optional <a href="LIAISON_ACTIVITY_VIEWER.md">Liaison station and activity viewer</a> show their local coordination activity. These are separate from the basic search connection.</p>
+</article>
+<article id="page2">
+<h2 id="learn-how-it-works">Learn How It Works</h2>
+<h3 id="search-finds-excerpts-not-just-filenames">Search finds excerpts, not just filenames</h3>
+<p>AnisGuard checks the selected project's searchable files and the memory sources allowed by your settings. Exact words and file or symbol names are useful starting points. Depending on the search mode and the data available, the engine can also consider code relationships and learned file associations. Results are limited to an evidence budget; open the cited file when you need the surrounding code.</p>
+<h3 id="a-learned-connection-can-find-a-file-that-keywords-miss">A learned connection can find a file that keywords miss</h3>
+<p>In a controlled test project, a search for “orion destination” had a direct match in a resolver but did not return a separate route file. AnisGuard had seen the two files selected together in six training rounds using a different query, “bridge calibration.” After that, associative search returned the route file and reported the learned connection behind the result. Keyword-only search still did not return it.</p>
+<p>In everyday terms: if you keep opening a resolver and a route file together, AnisGuard can learn that they belong together and bring the second file forward the next time one of them matches. The link comes from recorded activity in your project, not from retraining the coding assistant and not from guessing what a phrase means. The test shows that one learned link; it is not a measure of how well search handles questions worded differently from the code.</p>
+<h3 id="keep-past-decisions-without-treating-them-as-current">Keep past decisions without treating them as current</h3>
+<p>A second controlled test asks for the current cache retention policy. The archive says the old policy was 365 days; the active source says 30 days. The current file ranks first. The older note still has a purpose: it explains the history rather than setting today's value.</p>
+<table>
+<thead>
+<tr>
+<th>Where knowledge lives</th>
+<th>What belongs there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project foundation</td>
+<td>The project's purpose and enduring constraints. This founding note is separate from the three memory tiers.</td>
+</tr>
+<tr>
+<td>Core memory</td>
+<td>Reviewed facts and standing project decisions.</td>
+</tr>
+<tr>
+<td>Episodic memory</td>
+<td>Recent investigations, decisions and checkpoints.</td>
+</tr>
+<tr>
+<td>Archive</td>
+<td>Older records that can be searched when the memory policy includes them.</td>
+</tr>
+<tr>
+<td>Shared workstation memory</td>
+<td>System and workflow guidance you choose to use across projects, not facts about another repository.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-stays-local">What stays local</h3>
+<p>AnisGuard's built-in indexing, retrieval and ranking updates run locally without calling a language model. The project's engine is bound to its repository; peer repositories require explicit read-only access. The coding assistant may send selected excerpts to its own provider according to that client's settings. Local retrieval is not a guarantee that the connected assistant works offline.</p>
+</article>
+<article id="page3">
+<h2 id="developer-reference">Developer Reference</h2>
+<h3 id="how-retrieval-is-implemented">How retrieval is implemented</h3>
+<p>The dashboard manages projects, settings and reviewed changes; the native <code>gem-core</code> process handles the main search and MCP connection. It binds operations to one repository scope and emits bounded evidence packets. A search can start with BM25 (ranking by term matches), augment candidates with indexed code relationships or HeLa file associations, and combine ranking signals. Learning can be off, read-only (use existing associations), or enabled for updates. The PDGD learner adjusts ranking weights from feedback; it does not train a language model.</p>
+<p>See <a href="../ARCHITECTURE.md">architecture and algorithms</a>, the <a href="REPO_LAYOUT.md">source map</a>, the <a href="ANISGUARD_RETRIEVAL_RELEVANCE.md">retrieval relevance contract</a>, and the <a href="ANISGUARD_CAPABILITIES.md">capability register</a> for current support and limits.</p>
+<h3 id="reproduce-the-examples">Reproduce the examples</h3>
+<p>From a Linux source checkout:</p>
+<pre><code class="language-bash">make build
+python3 scripts/evaluate_anisguard.py --binary ./gem-core
+</code></pre>
+<p>The <a href="../scripts/evaluate_anisguard.py">runner</a> creates temporary repositories and calls the compiled engine over standard-input/output MCP. In its JSON output, <code>association_probe</code> compares associative retrieval before training, keyword retrieval after training, and read-only associative retrieval after training. <code>current-over-historical-conflict</code> in <code>retrieval.task_results</code> is the cache-policy fixture; its inputs and expected source are in the <a href="../evaluation/relevance_gold_v1.json">gold set</a>.</p>
+<h3 id="read-the-benchmark-in-context">Read the benchmark in context</h3>
+<p>The <a href="../BENCHMARKS.md">benchmark report</a> separates file localization, code search, session recall and chronological learning. On a 60-issue SWE-bench Lite sample, the first result recovered an average of 40.0% of each issue's expected files with the tested V3 configuration (full-corpus FlyHash scan off), versus 26.7% for the BM25 baseline. An issue can have several expected files; this measures file retrieval, not whether an assistant solved the issues.</p>
+<p>In a separate 62-commit replay, the combined learning setup moved mean reciprocal rank (higher rewards putting a relevant file nearer the top) from 0.2602 to 0.3750. That comparison measures the combined setup, not the independent contribution of its association graph. The report includes reproduction commands, settings and quality trade-offs.</p>
+<p>A source trace explains what the implementation does. A fixture or benchmark measures behavior under its stated conditions. Neither establishes that a particular installed AI client loaded the correct engine or used the evidence in its answer. For those checks, see <a href="ANISGUARD_CLIENT_HOST_BINDING.md">client verification</a>, <a href="ANISGUARD_GROUNDEDNESS_EVAL.md">answer groundedness</a> and the <a href="ANISGUARD_VERIFICATION_HARNESS.md">verification harness</a>.</p>
+<h3 id="build-and-maintain">Build and maintain</h3>
+<ul>
+<li><a href="REPO_LAYOUT.md">Repository layout</a> maps the dashboard, engine, libraries, hooks, test suites and release tooling.</li>
+<li><a href="ANISGUARD_MEMORY_MAINTENANCE.md">Memory maintenance</a> explains review, promotion, rotation and recovery.</li>
+<li><a href="RELEASE_MODEL.md">Release model</a> distinguishes source validation, packaged builds and fresh-client acceptance.</li>
+</ul>
+</article>
+<button id=next hidden></button></main><footer><p>AnisGuard · Paton Dynamics</p></footer>
+<script>
+const pages=Array.from(document.querySelectorAll('article')),tabs=Array.from(document.querySelectorAll('nav a')),input=document.getElementById('q'),hits=document.getElementById('hits'),info=document.getElementById('status'),next=document.getElementById('next');
+const rows=pages.flatMap((page,i)=>Array.from(page.querySelectorAll('h3,h4,li,p,pre,tr')).filter(el=>!el.matches("li p,li pre")).map(el=>({el,i,text:el.textContent.trim().replace(/\s+/g,' ')})));
+function show(index,el){
+ input.value='';hits.replaceChildren();info.textContent='';
+ pages.forEach((page,j)=>{page.hidden=index!==j;tabs[j].classList.toggle('active',index===j);tabs[j].setAttribute('aria-current',index===j?'page':'false')});
+ next.hidden=false;
+ const n=(index+1)%pages.length;
+ next.textContent=(n?'Next → ':'Back to ')+tabs[n].textContent.trim().slice(3);
+ next.onclick=()=>visit(pages[n]);
+ if(el&&el!==pages[index]){
+  el.scrollIntoView({block:'start'});
+  if(el.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{background:'#aaeed9'},{background:'transparent'}],1600);
+ }else window.scrollTo(0,0);
+}
+function visit(el,push=true){
+ let target=el||pages[0],page=target.closest('article')||pages[0];
+ if(push){try{window.history.pushState(null,'','#'+(target.id||page.id))}catch(e){}}
+ show(pages.indexOf(page),target);
+}
+function fromLocation(){visit(document.getElementById(window.location.hash.slice(1)),false)}
+window.addEventListener('popstate',fromLocation);
+for(const a of document.querySelectorAll('a[href^="#"]')){
+ const dest=document.getElementById(a.hash.slice(1));if(dest)a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();visit(dest)}
+}
+input.oninput=()=>{
+ const term=input.value.trim().toLowerCase();if(!term)return fromLocation();
+ hits.replaceChildren();pages.forEach(p=>p.hidden=true);next.hidden=true;
+ const results=rows.filter(r=>r.text.toLowerCase().includes(term));
+ info.textContent=results.length?results.length+' matching passages. Choose one to see it in context.':'No matches. Try “project”, “Windows” or “memory”.';
+ for(let r of results){
+  let button=document.createElement('button'),label=document.createElement('b'),line=document.createElement('span');
+  label.textContent=tabs[r.i].textContent+' ↗';line.textContent=r.text;
+  button.append(label,line);button.onclick=()=>visit(r.el);hits.append(button);
+ }
+}
+fromLocation();
+</script></html>

@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AnisGuard Native Console</title>
+<style>
+  :root {
+    --bg: var(--color-background-primary, #10141c);
+    --surface: var(--color-background-secondary, #181f2c);
+    --surface2: var(--color-background-tertiary, #20293b);
+    --text: var(--color-text-primary, #e7edf7);
+    --muted: var(--color-text-secondary, #9aa7bd);
+    --border: var(--color-border-primary, rgba(148, 163, 184, 0.22));
+    --ok: var(--color-text-success, #34d399);
+    --warn: var(--color-text-warning, #fbbf24);
+    --err: var(--color-text-danger, #f87171);
+    --accent: var(--color-ring-primary, #60a5fa);
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px; background: var(--bg); color: var(--text); font-size: 13px; line-height: 1.45; }
+  .header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+  .title { font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--surface2); border: 1px solid var(--border); }
+  .pill.ok { color: var(--ok); }
+  .pill.warn { color: var(--warn); }
+  .pill.err { color: var(--err); }
+  .tabs { display: flex; gap: 6px; margin: 12px 0; flex-wrap: wrap; }
+  .tab { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 12px; font-weight: 600; }
+  .tab.active { color: var(--text); border-color: var(--accent); background: var(--surface2); }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 8px; font-size: 13px; color: var(--text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+  .stat { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .stat .label { font-size: 11px; color: var(--muted); }
+  .stat .val { font-size: 15px; font-weight: 700; margin-top: 2px; }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+  .row:last-child { border-bottom: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  input, button.action { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; }
+  button.action { cursor: pointer; font-weight: 600; }
+  button.action:hover { border-color: var(--accent); }
+  .hidden { display: none; }
+  pre { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; overflow: auto; white-space: pre-wrap; max-height: 260px; font-size: 11px; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="title">AnisGuard Native Console</div>
+      <div id="repoLabel" class="mono" style="color:var(--muted);font-size:11px;">Connecting to MCP host...</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span id="statusPill" class="pill">CHECKING</span>
+      <button class="action" id="btnRefresh" type="button">Refresh</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-panel="pulse" type="button">Live Truth Pulse</button>
+    <button class="tab" data-panel="brain" type="button">This Turn &amp; Learning</button>
+    <button class="tab" data-panel="budget" type="button">Token &amp; Skill Budget</button>
+    <button class="tab" data-panel="vault" type="button">Skill Vault (0-Tax)</button>
+    <button class="tab" data-panel="cold" type="button">Cold Archive &amp; Swarm</button>
+  </div>
+
+  <div id="panel-pulse">
+    <div class="card">
+      <h3>5-Gate Live Verification</h3>
+      <div id="pulseSummary" style="color:var(--muted);margin-bottom:8px;">Loading live gates...</div>
+      <div id="pulseGates"></div>
+    </div>
+    <div class="card">
+      <h3>Last Routed Turn (Proactive Router)</h3>
+      <div id="pulseRouteSummary" style="color:var(--muted);">Waiting for routed turn telemetry...</div>
+    </div>
+    <div class="card">
+      <h3>Linked Workspaces (Active Repo Default + Explicit Peers)</h3>
+      <div id="linkedList" style="color:var(--muted);">Loading...</div>
+    </div>
+  </div>
+
+  <div id="panel-brain" class="hidden">
+    <div class="card">
+      <h3>What Fired This Turn (Cognitive Router + Delta + Anti-Loop)</h3>
+      <div id="thisTurnMeta" style="color:var(--muted);margin-bottom:8px;">No routed turn recorded yet.</div>
+      <div class="grid" style="margin-bottom:8px;">
+        <div class="stat"><div class="label">Cognitive Gear</div><div class="val" id="rtGear">-</div></div>
+        <div class="stat"><div class="label">Router Latency</div><div class="val" id="rtLatency">-</div></div>
+        <div class="stat"><div class="label">Delta Repeated</div><div class="val" id="rtDelta">-</div></div>
+        <div class="stat"><div class="label">Anti-Loop Breaker</div><div class="val" id="rtLoop">-</div></div>
+      </div>
+      <div id="rtSkills" style="margin-bottom:6px;"></div>
+      <div id="rtCold"></div>
+    </div>
+    <div class="grid" style="margin-bottom:10px;">
+      <div class="stat"><div class="label">Unified Path Boosts</div><div class="val" id="ulPaths">-</div></div>
+      <div class="stat"><div class="label">Unified Tool Priors</div><div class="val" id="ulTools">-</div></div>
+      <div class="stat"><div class="label">Cold Archive Records</div><div class="val" id="coldCount">-</div></div>
+      <div class="stat"><div class="label">Zstd Compression</div><div class="val" id="coldRatio">-</div></div>
+    </div>
+    <div class="card">
+      <h3>Reversible Owner Feedback (1-Click +Helpful / -Noise / Undo)</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <input id="fbPath" placeholder="Relative path (e.g. server.py)" style="flex:1;min-width:160px;" />
+        <button class="action" id="btnHelpful" type="button">+ Helpful</button>
+        <button class="action" id="btnNoise" type="button">- Noise</button>
+        <button class="action" id="btnUndoFb" type="button">Undo Last</button>
+      </div>
+      <div id="ulTopPaths"></div>
+    </div>
+  </div>
+
+  <div id="panel-budget" class="hidden">
+    <div class="card">
+      <h3>Fixed Suitcase Overhead Per Turn (Zero-Token Audit)</h3>
+      <div id="budgetSummary" style="color:var(--muted);">Click tab to audit rules, skills, MCP servers, and disk iceberg...</div>
+      <div id="budgetRecs" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div id="panel-vault" class="hidden">
+    <div class="card">
+      <h3>On-Demand Skill Vault (Transient Load Even From Disabled Plugins)</h3>
+      <div id="vaultStats" style="color:var(--muted);margin-bottom:8px;">Click tab to load plugin token savings...</div>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input id="vaultQuery" placeholder="Search 150+ skills (e.g. rdkit, flutter, bigquery, firebase)..." style="flex:1;" />
+        <button class="action" id="btnVaultSearch" type="button">Search Vault</button>
+        <button class="action" id="btnVaultReindex" type="button">Reindex</button>
+      </div>
+      <div id="vaultMatches"></div>
+      <pre id="vaultPreview" class="hidden"></pre>
+    </div>
+    <div class="card">
+      <h3>Installed Plugins Ranked by Per-Turn Token Tax</h3>
+      <div id="vaultPlugins"></div>
+    </div>
+  </div>
+
+  <div id="panel-cold" class="hidden">
+    <div class="card">
+      <h3>Search Zstd Cold Archive (Unpacks Only Matches)</h3>
+      <div style="display:flex;gap:6px;margin-bottom:8px;">
+        <input id="coldQuery" placeholder="Search aged/superseded history..." style="flex:1;" />
+        <button class="action" id="btnColdSearch" type="button">Search</button>
+      </div>
+      <pre id="coldResults">Enter a query to search compressed historical memory.</pre>
+    </div>
+    <div class="card">
+      <h3>Antigravity Swarm Compact Worker Brief (&lt; 4 KB)</h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <input id="swarmWorker" value="worker-1" style="width:110px;" />
+        <input id="swarmGoal" placeholder="Worker goal..." style="flex:1;min-width:160px;" />
+        <button class="action" id="btnSwarmBrief" type="button">Generate Brief</button>
+      </div>
+      <pre id="swarmOutput">Generate a compact repo-scoped brief for a Swarm worker.</pre>
+    </div>
+  </div>
+
+<script>
+(() => {
+  let reqId = 1;
+  const pending = new Map();
+  let currentRepo = "";
+
+  function rpc(method, params) {
+    const id = reqId++;
+    return new Promise((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      window.parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+      setTimeout(() => {
+        if (pending.has(id)) {
+          pending.delete(id);
+          reject(new Error("Host RPC timeout"));
+        }
+      }, 12000);
+    });
+  }
+
+  function callAppTool(name, args) {
+    return rpc("tools/call", { name, arguments: { repo_scope: currentRepo, ...(args || {}) } })
+      .then((res) => (res && res.structuredContent) || res);
+  }
+
+  function applyTheme(ctx) {
+    if (!ctx || !ctx.styles || !ctx.styles.variables) return;
+    for (const [k, v] of Object.entries(ctx.styles.variables)) {
+      document.documentElement.style.setProperty(k, v);
+    }
+  }
+
+  function esc(val) {
+    return String(val ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  }
+
+  function renderDashboard(data) {
+    if (!data) return;
+    if (data.repo_scope) {
+      currentRepo = data.repo_scope;
+      document.getElementById("repoLabel").textContent = currentRepo;
+    }
+    const lp = data.live_pulse || {};
+    const pill = document.getElementById("statusPill");
+    const verdict = lp.verdict || "ok";
+    pill.textContent = lp.verdict_label || verdict.toUpperCase();
+    pill.className = "pill " + (verdict === "working" || verdict === "ok" ? "ok" : verdict === "degraded" || verdict === "warn" ? "warn" : "err");
+    document.getElementById("pulseSummary").textContent = lp.headline || lp.summary || "";
+    const gatesEl = document.getElementById("pulseGates");
+    gatesEl.innerHTML = "";
+    const gateEntries = Array.isArray(lp.gates)
+      ? lp.gates.map((g) => [g.label || g.id || "gate", g])
+      : Object.entries(lp.gates || {});
+    for (const [gName, g] of gateEntries) {
+      const div = document.createElement("div");
+      div.className = "row";
+      const st = (g && g.status) || "warn";
+      const badge = st === "ok" ? "ok" : st === "warn" ? "warn" : "err";
+      div.innerHTML = `<strong style="text-transform:uppercase;">${esc(gName)}</strong><span style="flex:1;color:var(--muted);">${esc((g && (g.summary || g.detail)) || "")}</span><span class="pill ${badge}">${esc(st.toUpperCase())}</span>`;
+      gatesEl.appendChild(div);
+    }
+
+    const rt = data.last_turn_route || {};
+    const rtSummary = document.getElementById("pulseRouteSummary");
+    if (rt.present) {
+      const cg = rt.cognitive_gear || {};
+      const lb = rt.loop_breaker || {};
+      const delta = rt.delta || {};
+      const skills = rt.recommended_skills || [];
+      const cold = rt.cold_archive_hits || [];
+      const loopClass = lb.loop_detected ? "err" : "ok";
+      const loopLabel = lb.loop_detected ? "LOOP ALERT" : "CLEAR";
+      rtSummary.innerHTML =
+        `<div class="row"><span>Gear: <strong class="mono">${esc(cg.gear || "unknown")}</strong> (${esc(rt.latency_ms ?? 0)} ms) · Skills: <strong>${skills.length}</strong> · Cold hits: <strong>${cold.length}</strong></span><span class="pill ${loopClass}">${loopLabel}</span></div>` +
+        `<div style="font-size:11px;color:var(--muted);margin-top:4px;">Last prompt: "${esc(rt.prompt_preview || "")}"</div>`;
+      document.getElementById("thisTurnMeta").textContent =
+        `${rt.timestamp || ""} · Prompt: "${rt.prompt_preview || ""}" (advisory_only: true)`;
+      document.getElementById("rtGear").textContent = cg.gear || "-";
+      document.getElementById("rtLatency").textContent = `${rt.latency_ms ?? 0} ms`;
+      document.getElementById("rtDelta").textContent = delta.est_repeated_bytes
+        ? `${Math.round(delta.est_repeated_bytes / 1024)} KB (T${delta.session_turn || 1})`
+        : `Fresh (T${delta.session_turn || 1})`;
+      const rtLoopEl = document.getElementById("rtLoop");
+      rtLoopEl.textContent = loopLabel;
+      rtLoopEl.style.color = lb.loop_detected ? "var(--err)" : "var(--ok)";
+
+      const skillsEl = document.getElementById("rtSkills");
+      skillsEl.innerHTML = skills.length
+        ? skills.map((s) =>
+            `<div class="row"><span class="mono">${esc(s.skill_id)}</span><span style="color:var(--muted);">score ${esc(s.score)}</span>` +
+            `<button class="action" data-fb-tool="${esc(s.skill_id)}" data-fb-out="helpful" type="button">+Helpful</button>` +
+            `<button class="action" data-fb-tool="${esc(s.skill_id)}" data-fb-out="noise" type="button">-Noise</button></div>`
+          ).join("")
+        : `<div style="color:var(--muted);font-size:12px;">No vault skills awakened on this turn (0-byte skill noise).</div>`;
+
+      const coldEl = document.getElementById("rtCold");
+      coldEl.innerHTML = cold.length
+        ? cold.map((c) => `<div class="row"><strong class="mono">${esc(c.heading || c.id)}</strong><span style="color:var(--muted);font-size:11px;">${esc(c.observed_at || "")}</span></div>`).join("")
+        : (lb.loop_detected ? `<div style="color:var(--err);margin-top:6px;">${esc(lb.reason)} ${esc(lb.recovery_hint)}</div>` : "");
+    } else {
+      rtSummary.textContent = rt.message || "No routed turn recorded yet in this repository.";
+      document.getElementById("thisTurnMeta").textContent = rt.message || "No routed turn recorded yet.";
+    }
+
+    const lw = data.linked_workspaces || {};
+    const linked = lw.linked_workspaces || [];
+    document.getElementById("linkedList").innerHTML = linked.length
+      ? linked.map((p) => `<div class="row"><span class="mono">${esc(p.name)}</span><span style="color:var(--muted);">${esc(p.access)}</span><span class="pill ${p.exists ? "ok" : "warn"}">${p.exists ? "LINKED" : "MISSING"}</span></div>`).join("")
+      : "Active repo isolated by default. Add linked_workspaces or read_only_peer_repos in .agents/shield_config.json to link sibling apps.";
+
+    const ul = data.unified_learning || {};
+    const ca = data.cold_archive || {};
+    document.getElementById("ulPaths").textContent = String(ul.active_path_boosts ?? 0);
+    document.getElementById("ulTools").textContent = String(ul.active_tool_priors ?? 0);
+    document.getElementById("coldCount").textContent = String(ca.record_count ?? 0);
+    document.getElementById("coldRatio").textContent = ca.present ? `${ca.compression_ratio}x (${ca.codec})` : "None";
+    const topEl = document.getElementById("ulTopPaths");
+    topEl.innerHTML = (ul.top_paths || []).map((x) =>
+      `<div class="row"><span class="mono" style="flex:1;">${esc(x.path)}</span><span class="pill ok">+${esc(x.boost)}</span>` +
+      `<button class="action" data-fb-path="${esc(x.path)}" data-fb-out="helpful" type="button">+</button>` +
+      `<button class="action" data-fb-path="${esc(x.path)}" data-fb-out="noise" type="button">-</button></div>`
+    ).join("") || "<div style='color:var(--muted);'>No path boosts yet.</div>";
+
+    document.querySelectorAll("[data-fb-path]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await callAppTool("app_learning_feedback", { action: "record", path: btn.dataset.fbPath, outcome: btn.dataset.fbOut });
+        await refreshAll();
+      });
+    });
+    document.querySelectorAll("[data-fb-tool]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        await callAppTool("app_learning_feedback", { action: "record", tool: btn.dataset.fbTool, outcome: btn.dataset.fbOut });
+        await refreshAll();
+      });
+    });
+  }
+
+  async function refreshAll() {
+    const data = await callAppTool("app_live_dashboard", {});
+    renderDashboard(data);
+  }
+
+  async function loadBudget() {
+    const b = await callAppTool("app_context_overhead", {});
+    const s = (b && b.summary) || {};
+    document.getElementById("budgetSummary").innerHTML =
+      `<div class="grid">
+        <div class="stat"><div class="label">Est. Fixed Tokens/Turn</div><div class="val">~${(s.est_total_fixed_turn_tokens||0).toLocaleString()}</div></div>
+        <div class="stat"><div class="label">Rules Bytes</div><div class="val">${(s.rule_bytes||0).toLocaleString()} B</div></div>
+        <div class="stat"><div class="label">Skills Indexed</div><div class="val">${s.skill_count||0}</div></div>
+        <div class="stat"><div class="label">Global MCP Servers</div><div class="val">${s.global_mcp_server_count||0}</div></div>
+      </div>`;
+    document.getElementById("budgetRecs").innerHTML = ((b && b.recommendations) || [])
+      .map((r) => `<div class="row"><span>${r}</span></div>`).join("") || "<div style='color:var(--ok);'>No major bloat detected.</div>";
+  }
+
+  window.addEventListener("message", (ev) => {
+    const msg = ev.data;
+    if (!msg || typeof msg !== "object") return;
+    if (msg.id && pending.has(msg.id)) {
+      const h = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) h.reject(new Error(msg.error.message || "RPC error"));
+      else h.resolve(msg.result);
+      return;
+    }
+    if (msg.method === "ui/notifications/tool-result" && msg.params && msg.params.structuredContent) {
+      renderDashboard(msg.params.structuredContent);
+    } else if (msg.method === "ui/notifications/host-context-changed") {
+      applyTheme(msg.params);
+    }
+  });
+
+  async function loadVault() {
+    const v = await callAppTool("app_skill_vault", { action: "plugins" });
+    document.getElementById("vaultStats").innerHTML =
+      `<div class="grid">
+        <div class="stat"><div class="label">Unique Vault Skills</div><div class="val">${v.unique_skills || 0}</div></div>
+        <div class="stat"><div class="label">Pure-Skill Savings</div><div class="val">~${(v.est_savings_disabling_pure_skill_plugins_tokens||0).toLocaleString()} tok/turn</div></div>
+        <div class="stat"><div class="label">Idle MCP Savings</div><div class="val">~${(v.est_savings_disabling_idle_mcp_plugins_tokens||0).toLocaleString()} tok/turn</div></div>
+        <div class="stat"><div class="label">Total Reclaimable</div><div class="val" style="color:var(--ok);">~${(v.est_total_reclaimable_tokens_per_turn||0).toLocaleString()} tok/turn</div></div>
+      </div>`;
+    document.getElementById("vaultPlugins").innerHTML = (v.plugins || []).map((p) => {
+      const badge = p.vault_mode === "SAFE_TO_DISABLE_PURE_SKILLS" ? "ok" : "warn";
+      const label = p.vault_mode === "SAFE_TO_DISABLE_PURE_SKILLS" ? "PURE SKILLS (0-LOSS DISABLE)" : `HAS ${p.mcp_server_count} MCP`;
+      return `<div class="row"><strong class="mono">${p.plugin}</strong><span style="color:var(--muted);">${p.skill_count} skills · ~${p.est_tokens_per_turn_when_enabled.toLocaleString()} tok/turn</span><span class="pill ${badge}">${label}</span></div>`;
+    }).join("");
+  }
+
+  document.querySelectorAll(".tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const target = btn.dataset.panel;
+      ["pulse", "brain", "budget", "vault", "cold"].forEach((p) => {
+        document.getElementById("panel-" + p).classList.toggle("hidden", p !== target);
+      });
+      if (target === "budget") loadBudget().catch(() => {});
+      if (target === "vault") loadVault().catch(() => {});
+    });
+  });
+
+  document.getElementById("btnVaultSearch").addEventListener("click", async () => {
+    const q = document.getElementById("vaultQuery").value.trim();
+    const res = await callAppTool("app_skill_vault", { action: "search", query: q });
+    const el = document.getElementById("vaultMatches");
+    el.innerHTML = (res.matches || []).map((m) =>
+      `<div class="row"><span class="mono">${m.skill_id}</span><span style="flex:1;color:var(--muted);">${(m.description||"").slice(0,95)}</span><button class="action" data-load-skill="${m.skill_id}" type="button">Preview</button></div>`
+    ).join("") || "<div style='color:var(--muted);'>No matching vault skills.</div>";
+    el.querySelectorAll("[data-load-skill]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        const loaded = await callAppTool("app_skill_vault", { action: "load", skill_id: b.dataset.loadSkill });
+        const pre = document.getElementById("vaultPreview");
+        pre.classList.remove("hidden");
+        pre.textContent = (loaded && loaded.instructions) || JSON.stringify(loaded, null, 2);
+      });
+    });
+  });
+  document.getElementById("btnVaultReindex").addEventListener("click", async () => {
+    await callAppTool("app_skill_vault", { action: "reindex" });
+    await loadVault();
+  });
+
+  document.getElementById("btnRefresh").addEventListener("click", () => refreshAll().catch(() => {}));
+  document.getElementById("btnHelpful").addEventListener("click", async () => {
+    const path = document.getElementById("fbPath").value.trim();
+    if (!path) return;
+    await callAppTool("app_learning_feedback", { action: "record", path, outcome: "helpful" });
+    await refreshAll();
+  });
+  document.getElementById("btnNoise").addEventListener("click", async () => {
+    const path = document.getElementById("fbPath").value.trim();
+    if (!path) return;
+    await callAppTool("app_learning_feedback", { action: "record", path, outcome: "noise" });
+    await refreshAll();
+  });
+  document.getElementById("btnUndoFb").addEventListener("click", async () => {
+    await callAppTool("app_learning_feedback", { action: "reverse" });
+    await refreshAll();
+  });
+  document.getElementById("btnColdSearch").addEventListener("click", async () => {
+    const q = document.getElementById("coldQuery").value.trim();
+    const res = await callAppTool("app_search_cold_archive", { query: q, limit: 5 });
+    document.getElementById("coldResults").textContent = JSON.stringify(res, null, 2);
+  });
+  document.getElementById("btnSwarmBrief").addEventListener("click", async () => {
+    const res = await callAppTool("app_build_swarm_brief", {
+      worker_name: document.getElementById("swarmWorker").value.trim() || "worker-1",
+      goal: document.getElementById("swarmGoal").value.trim() || "Inspect assigned files."
+    });
+    document.getElementById("swarmOutput").textContent = (res && res.brief_markdown) || JSON.stringify(res, null, 2);
+  });
+
+  rpc("ui/initialize", { appInfo: { name: "AnisGuard", version: "1.8.0" }, appCapabilities: {} })
+    .then((res) => {
+      if (res && res.hostContext) applyTheme(res.hostContext);
+      window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized", params: {} }, "*");
+      return refreshAll();
+    })
+    .catch(() => {});
+})();
+</script>
+</body>
+</html>

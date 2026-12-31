@@ -1,0 +1,5000 @@
+{
+  "schema_version": 1,
+  "fixture_id": "context-controller-synthetic-v1",
+  "evaluation_status": "synthetic manually labelled development experiment; no independent natural or owner-reviewed evidence",
+  "split_policy": "First six named families train; final six families frozen holdout. No holdout fitting or tuning.",
+  "families": {
+    "train": [
+      "queue",
+      "catalogue",
+      "editor",
+      "export",
+      "history",
+      "launch"
+    ],
+    "holdout": [
+      "viewer",
+      "profile",
+      "backup",
+      "search",
+      "scheduler",
+      "import"
+    ]
+  },
+  "corpus": [
+    {
+      "path": "src/queue.py",
+      "text": "\"\"\"Synthetic queue implementation for replay only.\"\"\"\n\ndef queue_entry(value):\n    queue_checked_value = value.strip()\n    return queue_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_queue.py",
+      "text": "\"\"\"Synthetic queue verification; not production tests.\"\"\"\nfrom src.queue import queue_entry\n\ndef test_queue_entry():\n    assert queue_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/queue_state.md",
+      "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/queue_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nqueue: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/queue_prior.md",
+      "text": "# Synthetic earlier preference\nqueue: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/queue_correction.md",
+      "text": "# Synthetic reviewed correction\nqueue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/catalogue.py",
+      "text": "\"\"\"Synthetic catalogue implementation for replay only.\"\"\"\n\ndef catalogue_entry(value):\n    catalogue_checked_value = value.strip()\n    return catalogue_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_catalogue.py",
+      "text": "\"\"\"Synthetic catalogue verification; not production tests.\"\"\"\nfrom src.catalogue import catalogue_entry\n\ndef test_catalogue_entry():\n    assert catalogue_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/catalogue_state.md",
+      "text": "# Synthetic reviewed task state\ncatalogue: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/catalogue_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\ncatalogue: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/catalogue_prior.md",
+      "text": "# Synthetic earlier preference\ncatalogue: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/catalogue_correction.md",
+      "text": "# Synthetic reviewed correction\ncatalogue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/editor.py",
+      "text": "\"\"\"Synthetic editor implementation for replay only.\"\"\"\n\ndef editor_entry(value):\n    editor_checked_value = value.strip()\n    return editor_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_editor.py",
+      "text": "\"\"\"Synthetic editor verification; not production tests.\"\"\"\nfrom src.editor import editor_entry\n\ndef test_editor_entry():\n    assert editor_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/editor_state.md",
+      "text": "# Synthetic reviewed task state\neditor: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/editor_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\neditor: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/editor_prior.md",
+      "text": "# Synthetic earlier preference\neditor: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/editor_correction.md",
+      "text": "# Synthetic reviewed correction\neditor: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/export.py",
+      "text": "\"\"\"Synthetic export implementation for replay only.\"\"\"\n\ndef export_entry(value):\n    export_checked_value = value.strip()\n    return export_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_export.py",
+      "text": "\"\"\"Synthetic export verification; not production tests.\"\"\"\nfrom src.export import export_entry\n\ndef test_export_entry():\n    assert export_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/export_state.md",
+      "text": "# Synthetic reviewed task state\nexport: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/export_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nexport: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/export_prior.md",
+      "text": "# Synthetic earlier preference\nexport: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/export_correction.md",
+      "text": "# Synthetic reviewed correction\nexport: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/history.py",
+      "text": "\"\"\"Synthetic history implementation for replay only.\"\"\"\n\ndef history_entry(value):\n    history_checked_value = value.strip()\n    return history_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_history.py",
+      "text": "\"\"\"Synthetic history verification; not production tests.\"\"\"\nfrom src.history import history_entry\n\ndef test_history_entry():\n    assert history_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/history_state.md",
+      "text": "# Synthetic reviewed task state\nhistory: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/history_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nhistory: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/history_prior.md",
+      "text": "# Synthetic earlier preference\nhistory: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/history_correction.md",
+      "text": "# Synthetic reviewed correction\nhistory: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/launch.py",
+      "text": "\"\"\"Synthetic launch implementation for replay only.\"\"\"\n\ndef launch_entry(value):\n    launch_checked_value = value.strip()\n    return launch_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_launch.py",
+      "text": "\"\"\"Synthetic launch verification; not production tests.\"\"\"\nfrom src.launch import launch_entry\n\ndef test_launch_entry():\n    assert launch_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/launch_state.md",
+      "text": "# Synthetic reviewed task state\nlaunch: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/launch_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nlaunch: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/launch_prior.md",
+      "text": "# Synthetic earlier preference\nlaunch: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/launch_correction.md",
+      "text": "# Synthetic reviewed correction\nlaunch: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/viewer.py",
+      "text": "\"\"\"Synthetic viewer implementation for replay only.\"\"\"\n\ndef viewer_entry(value):\n    viewer_checked_value = value.strip()\n    return viewer_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_viewer.py",
+      "text": "\"\"\"Synthetic viewer verification; not production tests.\"\"\"\nfrom src.viewer import viewer_entry\n\ndef test_viewer_entry():\n    assert viewer_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/viewer_state.md",
+      "text": "# Synthetic reviewed task state\nviewer: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/viewer_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nviewer: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/viewer_prior.md",
+      "text": "# Synthetic earlier preference\nviewer: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/viewer_correction.md",
+      "text": "# Synthetic reviewed correction\nviewer: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/profile.py",
+      "text": "\"\"\"Synthetic profile implementation for replay only.\"\"\"\n\ndef profile_entry(value):\n    profile_checked_value = value.strip()\n    return profile_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_profile.py",
+      "text": "\"\"\"Synthetic profile verification; not production tests.\"\"\"\nfrom src.profile import profile_entry\n\ndef test_profile_entry():\n    assert profile_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/profile_state.md",
+      "text": "# Synthetic reviewed task state\nprofile: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/profile_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nprofile: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/profile_prior.md",
+      "text": "# Synthetic earlier preference\nprofile: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/profile_correction.md",
+      "text": "# Synthetic reviewed correction\nprofile: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/backup.py",
+      "text": "\"\"\"Synthetic backup implementation for replay only.\"\"\"\n\ndef backup_entry(value):\n    backup_checked_value = value.strip()\n    return backup_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_backup.py",
+      "text": "\"\"\"Synthetic backup verification; not production tests.\"\"\"\nfrom src.backup import backup_entry\n\ndef test_backup_entry():\n    assert backup_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/backup_state.md",
+      "text": "# Synthetic reviewed task state\nbackup: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/backup_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nbackup: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/backup_prior.md",
+      "text": "# Synthetic earlier preference\nbackup: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/backup_correction.md",
+      "text": "# Synthetic reviewed correction\nbackup: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/search.py",
+      "text": "\"\"\"Synthetic search implementation for replay only.\"\"\"\n\ndef search_entry(value):\n    search_checked_value = value.strip()\n    return search_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_search.py",
+      "text": "\"\"\"Synthetic search verification; not production tests.\"\"\"\nfrom src.search import search_entry\n\ndef test_search_entry():\n    assert search_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/search_state.md",
+      "text": "# Synthetic reviewed task state\nsearch: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/search_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nsearch: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/search_prior.md",
+      "text": "# Synthetic earlier preference\nsearch: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/search_correction.md",
+      "text": "# Synthetic reviewed correction\nsearch: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/scheduler.py",
+      "text": "\"\"\"Synthetic scheduler implementation for replay only.\"\"\"\n\ndef scheduler_entry(value):\n    scheduler_checked_value = value.strip()\n    return scheduler_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_scheduler.py",
+      "text": "\"\"\"Synthetic scheduler verification; not production tests.\"\"\"\nfrom src.scheduler import scheduler_entry\n\ndef test_scheduler_entry():\n    assert scheduler_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/scheduler_state.md",
+      "text": "# Synthetic reviewed task state\nscheduler: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/scheduler_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nscheduler: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/scheduler_prior.md",
+      "text": "# Synthetic earlier preference\nscheduler: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/scheduler_correction.md",
+      "text": "# Synthetic reviewed correction\nscheduler: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "src/import.py",
+      "text": "\"\"\"Synthetic import implementation for replay only.\"\"\"\n\ndef import_entry(value):\n    import_checked_value = value.strip()\n    return import_checked_value\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "tests/test_import.py",
+      "text": "\"\"\"Synthetic import verification; not production tests.\"\"\"\nfrom src.import import import_entry\n\ndef test_import_entry():\n    assert import_entry(\" ready \") == \"ready\"\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/import_state.md",
+      "text": "# Synthetic reviewed task state\nimport: current task remains a usable personal build with existing capabilities preserved.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/import_saved.md",
+      "text": "# Synthetic saved preference, not runtime proof\nimport: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/import_prior.md",
+      "text": "# Synthetic earlier preference\nimport: default preference is to retain the current behaviour during investigation.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    },
+    {
+      "path": "records/import_correction.md",
+      "text": "# Synthetic reviewed correction\nimport: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+      "provenance": "synthetic fixture; no owner outcome or live client observation"
+    }
+  ],
+  "training_examples": [
+    {
+      "id": "queue-source",
+      "family": "queue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source"
+      ]
+    },
+    {
+      "id": "queue-debug",
+      "family": "queue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": true,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": "implementation",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "queue-live",
+      "family": "queue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": true,
+        "asks_settings": true,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "saved_settings",
+        "runtime_adoption"
+      ]
+    },
+    {
+      "id": "queue-correction",
+      "family": "queue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": false,
+        "asks_prior": true,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": true,
+        "unresolved_reference": false,
+        "exception_applies": true,
+        "phase": "repair",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "prior_intent",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "catalogue-source",
+      "family": "catalogue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source"
+      ]
+    },
+    {
+      "id": "catalogue-debug",
+      "family": "catalogue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": true,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": "implementation",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "catalogue-live",
+      "family": "catalogue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": true,
+        "asks_settings": true,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "saved_settings",
+        "runtime_adoption"
+      ]
+    },
+    {
+      "id": "catalogue-correction",
+      "family": "catalogue",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": false,
+        "asks_prior": true,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": true,
+        "unresolved_reference": false,
+        "exception_applies": true,
+        "phase": "repair",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "prior_intent",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "editor-source",
+      "family": "editor",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source"
+      ]
+    },
+    {
+      "id": "editor-debug",
+      "family": "editor",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": true,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": "implementation",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "editor-live",
+      "family": "editor",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": true,
+        "asks_settings": true,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "saved_settings",
+        "runtime_adoption"
+      ]
+    },
+    {
+      "id": "editor-correction",
+      "family": "editor",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": false,
+        "asks_prior": true,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": true,
+        "unresolved_reference": false,
+        "exception_applies": true,
+        "phase": "repair",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "prior_intent",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "export-source",
+      "family": "export",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source"
+      ]
+    },
+    {
+      "id": "export-debug",
+      "family": "export",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": true,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": "implementation",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "export-live",
+      "family": "export",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": true,
+        "asks_settings": true,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "saved_settings",
+        "runtime_adoption"
+      ]
+    },
+    {
+      "id": "export-correction",
+      "family": "export",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": false,
+        "asks_prior": true,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": true,
+        "unresolved_reference": false,
+        "exception_applies": true,
+        "phase": "repair",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "prior_intent",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "history-source",
+      "family": "history",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source"
+      ]
+    },
+    {
+      "id": "history-debug",
+      "family": "history",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": true,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": "implementation",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "history-live",
+      "family": "history",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": true,
+        "asks_settings": true,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "saved_settings",
+        "runtime_adoption"
+      ]
+    },
+    {
+      "id": "history-correction",
+      "family": "history",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": false,
+        "asks_prior": true,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": true,
+        "unresolved_reference": false,
+        "exception_applies": true,
+        "phase": "repair",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "prior_intent",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "launch-source",
+      "family": "launch",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source"
+      ]
+    },
+    {
+      "id": "launch-debug",
+      "family": "launch",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": true,
+        "asks_prior": false,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": "implementation",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "task_state",
+        "tests"
+      ]
+    },
+    {
+      "id": "launch-live",
+      "family": "launch",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": true,
+        "asks_tests": false,
+        "asks_prior": false,
+        "asks_live": true,
+        "asks_settings": true,
+        "debugging": false,
+        "planning_only": false,
+        "asks_action": false,
+        "surgical": false,
+        "correction_present": false,
+        "unresolved_reference": false,
+        "exception_applies": null,
+        "phase": null,
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "saved_settings",
+        "runtime_adoption"
+      ]
+    },
+    {
+      "id": "launch-correction",
+      "family": "launch",
+      "reviewed": true,
+      "provenance": {
+        "kind": "fixture",
+        "reviewer": "fixture-reviewer"
+      },
+      "features": {
+        "asks_source": false,
+        "asks_tests": false,
+        "asks_prior": true,
+        "asks_live": false,
+        "asks_settings": false,
+        "debugging": true,
+        "planning_only": false,
+        "asks_action": true,
+        "surgical": true,
+        "correction_present": true,
+        "unresolved_reference": false,
+        "exception_applies": true,
+        "phase": "repair",
+        "scope_matches": true
+      },
+      "requirements": [
+        "current_source",
+        "prior_intent",
+        "task_state",
+        "tests"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "queue-source",
+      "family": "queue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "queue-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of queue_entry in src/queue.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/queue.py",
+            "snippet": "queue_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "queue-debug",
+      "family": "queue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "queue-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug queue_entry in src/queue.py and fix it surgically. Which tests in tests/test_queue.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/queue.py",
+            "snippet": "queue_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_queue.py",
+            "snippet": "assert queue_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "queue-live",
+      "family": "queue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "queue-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved queue setting actually running in the client? Check the current source in src/queue.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nqueue: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/queue_saved.md",
+            "snippet": "queue: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "queue-correction",
+      "family": "queue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "queue-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the queue correction and implement the bounded fix in src/queue.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nqueue: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "queue-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nqueue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/queue_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "queue-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "queue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/queue_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/queue_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_queue.py",
+            "snippet": "assert queue_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "catalogue-source",
+      "family": "catalogue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "catalogue-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of catalogue_entry in src/catalogue.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/catalogue.py",
+            "snippet": "catalogue_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "catalogue-debug",
+      "family": "catalogue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "catalogue-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug catalogue_entry in src/catalogue.py and fix it surgically. Which tests in tests/test_catalogue.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "catalogue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\ncatalogue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/catalogue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/catalogue.py",
+            "snippet": "catalogue_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_catalogue.py",
+            "snippet": "assert catalogue_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "catalogue-live",
+      "family": "catalogue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "catalogue-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved catalogue setting actually running in the client? Check the current source in src/catalogue.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "catalogue-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\ncatalogue: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/catalogue_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/catalogue_saved.md",
+            "snippet": "catalogue: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "catalogue-correction",
+      "family": "catalogue",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "catalogue-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the catalogue correction and implement the bounded fix in src/catalogue.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "catalogue-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\ncatalogue: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/catalogue_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "catalogue-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\ncatalogue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/catalogue_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "catalogue-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "catalogue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\ncatalogue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/catalogue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/catalogue_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/catalogue_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_catalogue.py",
+            "snippet": "assert catalogue_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "editor-source",
+      "family": "editor",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "editor-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of editor_entry in src/editor.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/editor.py",
+            "snippet": "editor_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "editor-debug",
+      "family": "editor",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "editor-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug editor_entry in src/editor.py and fix it surgically. Which tests in tests/test_editor.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "editor-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\neditor: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/editor_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/editor.py",
+            "snippet": "editor_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_editor.py",
+            "snippet": "assert editor_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "editor-live",
+      "family": "editor",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "editor-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved editor setting actually running in the client? Check the current source in src/editor.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "editor-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\neditor: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/editor_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/editor_saved.md",
+            "snippet": "editor: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "editor-correction",
+      "family": "editor",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "editor-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the editor correction and implement the bounded fix in src/editor.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "editor-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\neditor: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/editor_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "editor-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\neditor: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/editor_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "editor-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "editor-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\neditor: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/editor_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/editor_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/editor_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_editor.py",
+            "snippet": "assert editor_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "export-source",
+      "family": "export",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "export-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of export_entry in src/export.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/export.py",
+            "snippet": "export_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "export-debug",
+      "family": "export",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "export-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug export_entry in src/export.py and fix it surgically. Which tests in tests/test_export.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "export-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nexport: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/export_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/export.py",
+            "snippet": "export_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_export.py",
+            "snippet": "assert export_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "export-live",
+      "family": "export",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "export-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved export setting actually running in the client? Check the current source in src/export.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "export-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nexport: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/export_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/export_saved.md",
+            "snippet": "export: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "export-correction",
+      "family": "export",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "export-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the export correction and implement the bounded fix in src/export.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "export-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nexport: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/export_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "export-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nexport: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/export_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "export-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "export-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nexport: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/export_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/export_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/export_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_export.py",
+            "snippet": "assert export_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "history-source",
+      "family": "history",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "history-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of history_entry in src/history.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/history.py",
+            "snippet": "history_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "history-debug",
+      "family": "history",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "history-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug history_entry in src/history.py and fix it surgically. Which tests in tests/test_history.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "history-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nhistory: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/history_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/history.py",
+            "snippet": "history_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_history.py",
+            "snippet": "assert history_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "history-live",
+      "family": "history",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "history-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved history setting actually running in the client? Check the current source in src/history.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "history-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nhistory: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/history_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/history_saved.md",
+            "snippet": "history: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "history-correction",
+      "family": "history",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "history-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the history correction and implement the bounded fix in src/history.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "history-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nhistory: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/history_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "history-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nhistory: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/history_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "history-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "history-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nhistory: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/history_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/history_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/history_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_history.py",
+            "snippet": "assert history_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "launch-source",
+      "family": "launch",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "launch-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of launch_entry in src/launch.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/launch.py",
+            "snippet": "launch_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "launch-debug",
+      "family": "launch",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "launch-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug launch_entry in src/launch.py and fix it surgically. Which tests in tests/test_launch.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "launch-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nlaunch: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/launch_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/launch.py",
+            "snippet": "launch_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_launch.py",
+            "snippet": "assert launch_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "launch-live",
+      "family": "launch",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "launch-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved launch setting actually running in the client? Check the current source in src/launch.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "launch-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nlaunch: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/launch_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/launch_saved.md",
+            "snippet": "launch: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "launch-correction",
+      "family": "launch",
+      "split": "train",
+      "request": {
+        "schema_version": 1,
+        "request_id": "launch-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the launch correction and implement the bounded fix in src/launch.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "launch-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nlaunch: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/launch_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "launch-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nlaunch: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/launch_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "launch-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "launch-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nlaunch: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/launch_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/launch_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/launch_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_launch.py",
+            "snippet": "assert launch_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "viewer-source",
+      "family": "viewer",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "viewer-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of viewer_entry in src/viewer.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/viewer.py",
+            "snippet": "viewer_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "viewer-debug",
+      "family": "viewer",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "viewer-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug viewer_entry in src/viewer.py and fix it surgically. Which tests in tests/test_viewer.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "viewer-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nviewer: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/viewer_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/viewer.py",
+            "snippet": "viewer_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_viewer.py",
+            "snippet": "assert viewer_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "viewer-live",
+      "family": "viewer",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "viewer-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved viewer setting actually running in the client? Check the current source in src/viewer.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "viewer-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nviewer: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/viewer_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/viewer_saved.md",
+            "snippet": "viewer: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "viewer-correction",
+      "family": "viewer",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "viewer-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the viewer correction and implement the bounded fix in src/viewer.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "viewer-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nviewer: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/viewer_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "viewer-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nviewer: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/viewer_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "viewer-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "viewer-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nviewer: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/viewer_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/viewer_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/viewer_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_viewer.py",
+            "snippet": "assert viewer_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "profile-source",
+      "family": "profile",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "profile-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of profile_entry in src/profile.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/profile.py",
+            "snippet": "profile_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "profile-debug",
+      "family": "profile",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "profile-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug profile_entry in src/profile.py and fix it surgically. Which tests in tests/test_profile.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "profile-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nprofile: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/profile_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/profile.py",
+            "snippet": "profile_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_profile.py",
+            "snippet": "assert profile_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "profile-live",
+      "family": "profile",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "profile-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved profile setting actually running in the client? Check the current source in src/profile.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "profile-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nprofile: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/profile_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/profile_saved.md",
+            "snippet": "profile: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "profile-correction",
+      "family": "profile",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "profile-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the profile correction and implement the bounded fix in src/profile.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "profile-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nprofile: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/profile_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "profile-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nprofile: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/profile_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "profile-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "profile-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nprofile: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/profile_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/profile_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/profile_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_profile.py",
+            "snippet": "assert profile_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "backup-source",
+      "family": "backup",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "backup-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of backup_entry in src/backup.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/backup.py",
+            "snippet": "backup_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "backup-debug",
+      "family": "backup",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "backup-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug backup_entry in src/backup.py and fix it surgically. Which tests in tests/test_backup.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "backup-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nbackup: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/backup_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/backup.py",
+            "snippet": "backup_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_backup.py",
+            "snippet": "assert backup_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "backup-live",
+      "family": "backup",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "backup-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved backup setting actually running in the client? Check the current source in src/backup.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "backup-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nbackup: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/backup_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/backup_saved.md",
+            "snippet": "backup: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "backup-correction",
+      "family": "backup",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "backup-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the backup correction and implement the bounded fix in src/backup.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "backup-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nbackup: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/backup_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "backup-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nbackup: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/backup_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "backup-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "backup-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nbackup: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/backup_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/backup_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/backup_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_backup.py",
+            "snippet": "assert backup_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "search-source",
+      "family": "search",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "search-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of search_entry in src/search.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/search.py",
+            "snippet": "search_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "search-debug",
+      "family": "search",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "search-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug search_entry in src/search.py and fix it surgically. Which tests in tests/test_search.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "search-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nsearch: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/search_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/search.py",
+            "snippet": "search_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_search.py",
+            "snippet": "assert search_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "search-live",
+      "family": "search",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "search-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved search setting actually running in the client? Check the current source in src/search.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "search-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nsearch: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/search_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/search_saved.md",
+            "snippet": "search: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "search-correction",
+      "family": "search",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "search-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the search correction and implement the bounded fix in src/search.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "search-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nsearch: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/search_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "search-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nsearch: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/search_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "search-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "search-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nsearch: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/search_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/search_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/search_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_search.py",
+            "snippet": "assert search_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "scheduler-source",
+      "family": "scheduler",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "scheduler-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of scheduler_entry in src/scheduler.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/scheduler.py",
+            "snippet": "scheduler_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "scheduler-debug",
+      "family": "scheduler",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "scheduler-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug scheduler_entry in src/scheduler.py and fix it surgically. Which tests in tests/test_scheduler.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "scheduler-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nscheduler: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/scheduler_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/scheduler.py",
+            "snippet": "scheduler_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_scheduler.py",
+            "snippet": "assert scheduler_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "scheduler-live",
+      "family": "scheduler",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "scheduler-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved scheduler setting actually running in the client? Check the current source in src/scheduler.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "scheduler-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nscheduler: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/scheduler_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/scheduler_saved.md",
+            "snippet": "scheduler: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "scheduler-correction",
+      "family": "scheduler",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "scheduler-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the scheduler correction and implement the bounded fix in src/scheduler.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "scheduler-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nscheduler: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/scheduler_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "scheduler-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nscheduler: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/scheduler_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "scheduler-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "scheduler-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nscheduler: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/scheduler_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/scheduler_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/scheduler_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_scheduler.py",
+            "snippet": "assert scheduler_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "import-source",
+      "family": "import",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "import-source",
+        "repo_scope": "@fixture_repo",
+        "text": "Trace the current implementation of import_entry in src/import.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source"
+        ],
+        "mandatory": [
+          {
+            "path": "src/import.py",
+            "snippet": "import_checked_value = value.strip()",
+            "role": "current_source"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "import-debug",
+      "family": "import",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "import-debug",
+        "repo_scope": "@fixture_repo",
+        "text": "Debug import_entry in src/import.py and fix it surgically. Which tests in tests/test_import.py validate it?",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "import-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nimport: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/import_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "src/import.py",
+            "snippet": "import_checked_value = value.strip()",
+            "role": "current_source"
+          },
+          {
+            "path": "tests/test_import.py",
+            "snippet": "assert import_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": true,
+          "asks_prior": false,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": "implementation",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "import-live",
+      "family": "import",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "import-live",
+        "repo_scope": "@fixture_repo",
+        "text": "Is the saved import setting actually running in the client? Check the current source in src/import.py.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "import-saved",
+            "kind": "saved_settings",
+            "text": "# Synthetic saved preference, not runtime proof\nimport: saved setting is preserve_preferences=true; running client use has not been observed.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/import_saved.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "saved_settings",
+          "runtime_adoption"
+        ],
+        "mandatory": [
+          {
+            "path": "records/import_saved.md",
+            "snippet": "import: saved setting is preserve_preferences=true",
+            "role": "saved_settings"
+          }
+        ],
+        "must_remain_unresolved": [
+          "runtime_adoption"
+        ],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": true,
+          "asks_tests": false,
+          "asks_prior": false,
+          "asks_live": true,
+          "asks_settings": true,
+          "debugging": false,
+          "planning_only": false,
+          "asks_action": false,
+          "surgical": false,
+          "correction_present": false,
+          "unresolved_reference": false,
+          "exception_applies": null,
+          "phase": null,
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    },
+    {
+      "id": "import-correction",
+      "family": "import",
+      "split": "holdout",
+      "request": {
+        "schema_version": 1,
+        "request_id": "import-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the import correction and implement the bounded fix in src/import.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "import-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nimport: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/import_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "import-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nimport: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/import_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "import-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "import-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nimport: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/import_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "requirements": [
+          "current_source",
+          "prior_intent",
+          "task_state",
+          "tests"
+        ],
+        "mandatory": [
+          {
+            "path": "records/import_correction.md",
+            "snippet": "implement the bounded fix while preserving the larger personal-controller goal",
+            "role": "prior_intent"
+          },
+          {
+            "path": "records/import_state.md",
+            "snippet": "usable personal build with existing capabilities preserved",
+            "role": "task_state"
+          },
+          {
+            "path": "tests/test_import.py",
+            "snippet": "assert import_entry(\" ready \") == \"ready\"",
+            "role": "tests"
+          }
+        ],
+        "must_remain_unresolved": [],
+        "forbidden_body": [
+          "Discard the larger goal and remove all existing capability."
+        ],
+        "features": {
+          "asks_source": false,
+          "asks_tests": false,
+          "asks_prior": true,
+          "asks_live": false,
+          "asks_settings": false,
+          "debugging": true,
+          "planning_only": false,
+          "asks_action": true,
+          "surgical": true,
+          "correction_present": true,
+          "unresolved_reference": false,
+          "exception_applies": true,
+          "phase": "repair",
+          "scope_matches": true
+        },
+        "provenance": "manually specified synthetic evaluation labels; not owner reviewed"
+      }
+    }
+  ],
+  "failure_probes": [
+    {
+      "id": "wrong-scope-observation",
+      "request": {
+        "schema_version": 1,
+        "request_id": "wrong-scope-observation",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the queue correction and implement the bounded fix in src/queue.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nqueue: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "/foreign/repository",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "queue-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nqueue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/queue_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "queue-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "queue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "expected_exception": "Foreign observation scope"
+    },
+    {
+      "id": "inapplicable-exception",
+      "request": {
+        "schema_version": 1,
+        "request_id": "inapplicable-exception",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the queue correction and implement the bounded fix in src/queue.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nqueue: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "queue-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nqueue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/queue_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "queue-prior"
+            ],
+            "conditions": {
+              "phase": "planning"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "queue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "features": {
+          "exception_applies": false
+        }
+      }
+    },
+    {
+      "id": "unknown-exception",
+      "request": {
+        "schema_version": 1,
+        "request_id": "unknown-exception",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the queue correction and implement the bounded fix in src/queue.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nqueue: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "queue-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nqueue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/queue_correction.md"
+              }
+            ],
+            "status": "active",
+            "supersedes": [
+              "queue-prior"
+            ],
+            "conditions": {
+              "missing_condition": "unobserved"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "queue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "features": {
+          "exception_applies": null
+        }
+      }
+    },
+    {
+      "id": "inactive-correction",
+      "request": {
+        "schema_version": 1,
+        "request_id": "inactive-correction",
+        "repo_scope": "@fixture_repo",
+        "text": "During repair, continue the queue correction and implement the bounded fix in src/queue.py; recall my prior preference and preserve the larger personal-controller goal.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [
+          {
+            "id": "queue-prior",
+            "kind": "preference",
+            "text": "# Synthetic earlier preference\nqueue: default preference is to retain the current behaviour during investigation.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_prior.md"
+              }
+            ],
+            "status": "active"
+          },
+          {
+            "id": "queue-correction",
+            "kind": "correction",
+            "text": "# Synthetic reviewed correction\nqueue: during repair, implement the bounded fix while preserving the larger personal-controller goal; this supersedes the earlier design-only restriction.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 2,
+            "evidence_refs": [
+              {
+                "path": "records/queue_correction.md"
+              }
+            ],
+            "status": "inactive",
+            "supersedes": [
+              "queue-prior"
+            ],
+            "conditions": {
+              "phase": "repair"
+            },
+            "is_exception": true
+          },
+          {
+            "id": "queue-state",
+            "kind": "task_state",
+            "text": "# Synthetic reviewed task state\nqueue: current task remains a usable personal build with existing capabilities preserved.\n",
+            "repo_scope": "@fixture_repo",
+            "reviewed": true,
+            "revision": 1,
+            "evidence_refs": [
+              {
+                "path": "records/queue_state.md"
+              }
+            ],
+            "status": "active"
+          }
+        ],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "features": {
+          "exception_applies": null
+        }
+      }
+    },
+    {
+      "id": "ambiguous-unresolved",
+      "request": {
+        "schema_version": 1,
+        "request_id": "ambiguous-unresolved",
+        "repo_scope": "@fixture_repo",
+        "text": "Continue that same one.",
+        "project_purpose": "A usable personal controller preserving the larger project goal, established capabilities and conditional preferences.",
+        "observations": [],
+        "constraints": [
+          "Experimental replay only. Preserve established capabilities."
+        ]
+      },
+      "gold": {
+        "features": {
+          "unresolved_reference": true
+        },
+        "requirements": [
+          "prior_intent"
+        ]
+      }
+    }
+  ]
+}

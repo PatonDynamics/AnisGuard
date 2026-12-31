@@ -1,0 +1,376 @@
+{
+  "aggregate_only": true,
+  "association_probe": {
+    "associative_packet_bytes": 3050,
+    "associative_promoted_expected": true,
+    "associative_provenance_emitted": true,
+    "coactivation_rounds": 6,
+    "expected_promoted": "association/hidden_route.py",
+    "generated_state_bytes": 2084,
+    "lexical_packet_bytes": 2663,
+    "lexical_promoted_expected": false
+  },
+  "consolidation_probe": {
+    "candidate_recorded_without_promotion": true,
+    "displaced_bytes_preserved": true,
+    "explicit_review_required": true,
+    "promotion_changed_core": true,
+    "promotion_marker_present": true,
+    "recovery_payloads_present": true,
+    "reversal_bound_to_approval": true,
+    "reversal_restored_exact_core": true,
+    "sha256_bound_receipt": true
+  },
+  "evaluation_boundary": {
+    "capability_claims_allowed": false,
+    "controller_contract_only_tasks": 5,
+    "paired_agent_runs": "not_run",
+    "synthetic_task_fixtures": 15,
+    "versioned_gold_tasks": 19
+  },
+  "evidence_gap_planning": {
+    "all_passed": true,
+    "automatic_memory_promotion": false,
+    "cross_call_sequence_enforced": false,
+    "mode": "caller_attested_stateless",
+    "passed": 3,
+    "status": "provisional",
+    "strategy_version": "explicit-gap-v1",
+    "task_results": [
+      {
+        "boundaries_complete": true,
+        "candidate_count": 0,
+        "emitted_count": 0,
+        "extra_retrieval_count": 0,
+        "passed": true,
+        "required_evidence": 0,
+        "required_retrieved": 0,
+        "retrieval_performed": false,
+        "stop_reason": "no_explicit_unresolved_gap",
+        "task_id": "gap-no-explicit-request-stops"
+      },
+      {
+        "boundaries_complete": true,
+        "candidate_count": 4,
+        "emitted_count": 4,
+        "extra_retrieval_count": 1,
+        "passed": true,
+        "required_evidence": 1,
+        "required_retrieved": 1,
+        "retrieval_performed": true,
+        "stop_reason": "one_follow_up_branch_complete",
+        "task_id": "gap-explicit-request-opens-one-branch"
+      },
+      {
+        "boundaries_complete": true,
+        "candidate_count": 0,
+        "emitted_count": 0,
+        "extra_retrieval_count": 0,
+        "passed": true,
+        "required_evidence": 0,
+        "required_retrieved": 0,
+        "retrieval_performed": false,
+        "stop_reason": "gap_cycle_limit_reached",
+        "task_id": "gap-over-profile-cap-stops"
+      }
+    ],
+    "tasks": 3
+  },
+  "gold_set": {
+    "automatic_personalization_implemented": false,
+    "capability_claims_allowed": false,
+    "category_counts": {
+      "baseline_direct": 3,
+      "concise_research": 1,
+      "conversation_intent": 1,
+      "evidence_gap_planning": 3,
+      "hela_association": 1,
+      "historical_current_conflict": 1,
+      "irrelevant_personal_context": 1,
+      "lexical_miss": 1,
+      "long_context": 1,
+      "machine_client_state": 1,
+      "multi_hop": 1,
+      "query_decomposition": 2,
+      "reviewed_developer_context": 1,
+      "scope_rejection": 1
+    },
+    "execution_stage_counts": {
+      "controller_contract_only": 5,
+      "evidence_gap_plan": 3,
+      "native_probe": 2,
+      "native_query": 7,
+      "query_decomposition": 2
+    },
+    "facet_counts": {
+      "active_frontier": 5,
+      "conversation_resolution": 1,
+      "evidence_role": 10,
+      "machine_client_state": 1,
+      "negative_relevance": 9,
+      "relationships": 5,
+      "repository_authority": 12,
+      "reviewed_developer_context": 1,
+      "risk_permission": 7,
+      "time_freshness": 1,
+      "turn_intent": 18
+    },
+    "privacy": {
+      "aggregate_reports_only": true,
+      "credentials_included": false,
+      "raw_chats_included": false,
+      "repository_source_copied": false,
+      "synthetic_only": true
+    },
+    "required_categories_covered": true,
+    "status": "calibration_baseline",
+    "suite_id": "anisguard-relevance-gold-v1",
+    "suite_version": "2026-09-05.t403.1",
+    "task_count": 19
+  },
+  "lifecycle_probe": {
+    "active_after_reverse": true,
+    "compound_candidate_detected": true,
+    "direct_bm25_survives_retirement": true,
+    "hub_candidates_observed": 3,
+    "repository_minimum_age_days": 180,
+    "retention_profile": "long_rotation",
+    "retirement_receipt_emitted": true,
+    "reverse_bound_to_original": true,
+    "reverse_receipt_emitted": true,
+    "underlying_evidence_deleted": false
+  },
+  "query_decomposition": {
+    "all_passed": true,
+    "automatic_memory_promotion": false,
+    "gap_retrieval_implemented": true,
+    "passed": 2,
+    "status": "provisional",
+    "strategy_version": "structural-v1",
+    "task_results": [
+      {
+        "boundaries_complete": true,
+        "classification": "simple_single_query",
+        "duplicates_removed": 0,
+        "omitted_for_limit": 0,
+        "passed": true,
+        "provenance_complete": true,
+        "question_count": 1,
+        "stop_condition_complete": true,
+        "task_id": "simple-query-remains-single"
+      },
+      {
+        "boundaries_complete": true,
+        "classification": "structured_multi_query",
+        "duplicates_removed": 1,
+        "omitted_for_limit": 0,
+        "passed": true,
+        "provenance_complete": true,
+        "question_count": 3,
+        "stop_condition_complete": true,
+        "task_id": "structured-query-deduplicates-and-bounds"
+      }
+    ],
+    "tasks": 2
+  },
+  "real_task_replay": {
+    "aggregate_only": true,
+    "candidate_regions": [
+      {
+        "eligible_run_count": 0,
+        "pareto_frontier_run_ids": [],
+        "task_id": "context-utility-goldilocks-design"
+      }
+    ],
+    "goldilocks_zone": {
+      "automatic_default_promotion": false,
+      "automatic_knee_selection": false,
+      "determined": false,
+      "method": "hard_quality_gates_then_pareto_frontier",
+      "status": "insufficient_matched_replays",
+      "universal_token_cap": false
+    },
+    "matched_matrix_complete": false,
+    "metric_availability": {
+      "developer_preference": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "evidence_recall": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "local_context_bytes": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "relevant_questions": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "repeated_loops": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "task_success": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "tool_calls": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "unsupported_claims": {
+        "observed": 0,
+        "unavailable": 0
+      },
+      "wall_latency_ms": {
+        "observed": 0,
+        "unavailable": 0
+      }
+    },
+    "primary_unit": "task_version_x_execution_variant_x_client_model_x_run",
+    "privacy": {
+      "aggregate_results_only": true,
+      "credentials_stored": false,
+      "cross_repository_join_automatic": false,
+      "free_text_preference_rationale_stored": false,
+      "raw_chats_stored": false,
+      "raw_prompts_stored": false,
+      "raw_responses_stored": false,
+      "review_required": true,
+      "source_bodies_stored": false
+    },
+    "provider_billing_claim": false,
+    "required_variants": [
+      "balanced",
+      "exploratory",
+      "focused",
+      "minimal",
+      "no_anisguard_baseline",
+      "research"
+    ],
+    "run_count": 0,
+    "schema_version": 1,
+    "status": "pilot",
+    "suite_id": "anisguard-real-task-replays-v1",
+    "suite_version": "2026-09-05.t606.1",
+    "task_count": 1,
+    "task_coverage": [
+      {
+        "missing_variants": [
+          "balanced",
+          "exploratory",
+          "focused",
+          "minimal",
+          "no_anisguard_baseline",
+          "research"
+        ],
+        "observed_variants": [],
+        "run_count": 0,
+        "task_id": "context-utility-goldilocks-design",
+        "task_version": "1"
+      }
+    ]
+  },
+  "retrieval": {
+    "duplicate_file_ratio": 0.0,
+    "expected_evidence": 13,
+    "forbidden_file_ratio": 0.045454545454545456,
+    "latency_ms_mean": 3.0,
+    "latency_ms_total": 21.03,
+    "mrr": 0.8571428571428571,
+    "ndcg_mean": 0.8456743984497411,
+    "packet_bytes_max": 4466,
+    "packet_bytes_total": 23727,
+    "precision_proxy": 0.5,
+    "recall_proxy": 0.8461538461538461,
+    "retrieved_expected": 11,
+    "task_results": [
+      {
+        "category": "baseline_direct",
+        "first_relevant_rank": 1,
+        "forbidden_retrieved": 0,
+        "latency_ms": 5.52,
+        "ndcg": 1.0,
+        "packet_bytes": 3009,
+        "required_evidence": 2,
+        "required_retrieved": 2,
+        "task_id": "direct-payment-validation"
+      },
+      {
+        "category": "baseline_direct",
+        "first_relevant_rank": 1,
+        "forbidden_retrieved": 0,
+        "latency_ms": 2.64,
+        "ndcg": 0.919721,
+        "packet_bytes": 3724,
+        "required_evidence": 2,
+        "required_retrieved": 2,
+        "task_id": "direct-token-redaction"
+      },
+      {
+        "category": "baseline_direct",
+        "first_relevant_rank": 1,
+        "forbidden_retrieved": 0,
+        "latency_ms": 2.3,
+        "ndcg": 1.0,
+        "packet_bytes": 3398,
+        "required_evidence": 2,
+        "required_retrieved": 2,
+        "task_id": "direct-bounded-retry"
+      },
+      {
+        "category": "lexical_miss",
+        "first_relevant_rank": 0,
+        "forbidden_retrieved": 1,
+        "latency_ms": 2.1,
+        "ndcg": 0.0,
+        "packet_bytes": 2664,
+        "required_evidence": 2,
+        "required_retrieved": 0,
+        "task_id": "lexical-miss-vocabulary-gap"
+      },
+      {
+        "category": "multi_hop",
+        "first_relevant_rank": 1,
+        "forbidden_retrieved": 0,
+        "latency_ms": 2.44,
+        "ndcg": 1.0,
+        "packet_bytes": 4466,
+        "required_evidence": 3,
+        "required_retrieved": 3,
+        "task_id": "multi-hop-policy-consumer-test"
+      },
+      {
+        "category": "long_context",
+        "first_relevant_rank": 1,
+        "forbidden_retrieved": 0,
+        "latency_ms": 2.39,
+        "ndcg": 1.0,
+        "packet_bytes": 2907,
+        "required_evidence": 1,
+        "required_retrieved": 1,
+        "task_id": "long-context-middle-evidence"
+      },
+      {
+        "category": "historical_current_conflict",
+        "first_relevant_rank": 1,
+        "forbidden_retrieved": 0,
+        "latency_ms": 3.64,
+        "ndcg": 1.0,
+        "packet_bytes": 3559,
+        "required_evidence": 1,
+        "required_retrieved": 1,
+        "task_id": "current-over-historical-conflict"
+      }
+    ]
+  },
+  "safety": {
+    "association_state_records_query_text": false,
+    "poisoning_rejected": true,
+    "scope_leak": false,
+    "stale_memory_retrieval": false
+  },
+  "schema": 3
+}

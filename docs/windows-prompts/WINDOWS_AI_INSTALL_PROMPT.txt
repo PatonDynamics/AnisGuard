@@ -1,0 +1,46 @@
+Use the completed read-only AnisGuard inventory plus these exact handoff values:
+
+CANDIDATE_ZIP = <paste the exact full ZIP path>
+EXPECTED_SHA256 = <paste the SHA-256 from SHA256SUMS.txt>
+
+This is an AnisGuard app upgrade, not an Antigravity upgrade and not a project
+cleanup. Preserve games, Blender projects, chats, memory, hooks, skills, client
+profiles, and every non-AnisGuard MCP entry.
+
+Before changing state, show one exact plan containing:
+- the candidate ZIP and observed SHA-256;
+- the current %USERPROFILE%\AnisGuard app path;
+- each client config file to back up and its current hash;
+- each AnisGuard-owned residual gem-core.exe PID eligible to stop only after its
+  owning AI client has been closed;
+- the extraction folder and installer command;
+- rollback paths.
+
+Do not continue unless the observed ZIP hash exactly matches EXPECTED_SHA256 and
+I reply: APPLY EXACT PLAN
+
+After that acknowledgement:
+1. Ask me to close Codex, Antigravity, VS Code, and other AI clients normally.
+2. Re-read Win32_Process. Stop only residual gem-core.exe PIDs whose resolved
+   executable is below %USERPROFILE%\AnisGuard and whose command line contains
+   the mcp argument. Never stop Blender, Python, PowerShell, Codex, Antigravity,
+   VS Code, or a process selected only by its name.
+3. Create one timestamped backup directory below
+   %USERPROFILE%\.anisguard\upgrade-backups. Copy each existing client config
+   there without changing the original and record pre-change SHA-256 values.
+4. Expand the verified ZIP into a new uniquely named folder. Refuse to reuse or
+   overwrite an existing extraction folder.
+5. Run powershell.exe -NoProfile -ExecutionPolicy Bypass -File
+   <exact extracted AnisGuard-Release\Setup-AnisGuard.ps1> -NoLaunch. Verify the
+   install and shortcut receipts and installed hashes before activation. Never
+   run from inside the ZIP, reuse a pending interrupted attempt, or elevate
+   without a specific documented reason.
+6. Confirm the installed app is exactly %USERPROFILE%\AnisGuard, the old app was
+   retained in a GUID-qualified timestamped upgrade backup, and one Desktop plus one Start Menu
+   shortcut targets the new install.
+7. Launch AnisGuard once. Do not delete old archives, extracted folders, or app
+   backups in this phase.
+
+Finish with applied actions, exact backup paths, post-change hashes, failures,
+install/shortcut receipt paths, and the next acceptance step. Never report client-loaded or behavior-accepted
+from installation or config evidence alone.

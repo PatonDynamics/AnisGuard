@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/ahmedkhaleel2004/gitdiagram",
+    "commit": "310e2e696b1953cec0e76560cad5e9cd7ca5d964",
+    "archive_sha256": "cc282ee74697e3081eaf6a4ea04fe1cb0edd46d8f08a51948d709d9a03d5084a",
+    "license": "MIT",
+    "license_file": "ui/vendor/gitdiagram/LICENSE",
+    "license_sha256": "1f4d0e04838dd51ef52d70211fd17f86bad26b2f6518497098524bc05f61af15"
+  },
+  "copied_files": [
+    {
+      "upstream_path": "src/mcp-app/viewport.ts",
+      "local_path": "ui/vendor/gitdiagram/viewport.ts",
+      "sha256": "82b589cf36d2e7bf7289b29e29911b22f231443e0b8e90413e717fea836b619c"
+    },
+    {
+      "upstream_path": "src/components/mermaid-diagram-helpers.ts",
+      "local_path": "ui/vendor/gitdiagram/mermaid-diagram-helpers.ts",
+      "sha256": "6026c80cc714e98f66c11c6065473d4d7cdaf553c7fe38e131865d82d8b5fb04"
+    },
+    {
+      "upstream_path": "src/features/diagram/mermaid-security.ts",
+      "local_path": "ui/vendor/gitdiagram/mermaid-security.ts",
+      "sha256": "70bffd43d27410c07a678fb42ece5c4bf4c694eae87adf33891e244808c1844e"
+    },
+    {
+      "upstream_path": "src/features/diagram/mermaid-config.ts",
+      "local_path": "ui/vendor/gitdiagram/mermaid-config.ts",
+      "sha256": "c0f65e10e4cd8cfb1702e69e42c2a13af8cf03ea811dc05e4516dc9df61bc6a3"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_path": "ui/vendor/gitdiagram/LICENSE",
+      "sha256": "1f4d0e04838dd51ef52d70211fd17f86bad26b2f6518497098524bc05f61af15"
+    }
+  ],
+  "adapted_files": [
+    {
+      "upstream_path": "src/mcp-app/diagram-view.ts",
+      "upstream_sha256": "1fedff22afaa46e4d05fb92ac6c61532cef261388069cc4e0f69b65e28d6f3a6",
+      "local_path": "ui/source-map-viewer.js",
+      "changes": [
+        "Uses the validated, bounded Source Lens snapshot supplied by the existing Source Map instead of MCP host resources.",
+        "Entity-escapes bounded source labels for Mermaid layout and export, retains full labels as accessible SVG text, and prevents source names from adding Mermaid directives.",
+        "Keeps node selection connected to the existing SHA-256-checked source inspector.",
+        "Adapts the viewer palette to AnisGuard charcoal and green and adds explicit omission and stale-source labels.",
+        "Adds keyboard node selection and maintains accessible fullscreen controls at narrow widths.",
+        "Exposes the copied diagram/viewport as the primary independent Source Map entry while retaining the original Source Lens explorer.",
+        "Adds bounded local Mermaid draft rendering, generated-label Mermaid export and sanitized SVG export. Drafts carry no source/runtime proof; external resource syntax and node metadata are refused before rendering."
+      ]
+    },
+    {
+      "local_path": "ui/source-map-viewer.css",
+      "changes": [
+        "Adapts upstream viewer layout and controls to AnisGuard's approved charcoal and green theme.",
+        "Keeps expand and source-graph controls reachable on narrow screens."
+      ]
+    }
+  ],
+  "reference_only": [
+    {
+      "upstream_path": "src/server/mcp/app.ts",
+      "sha256": "5363d1997330fdea8636d190e0c6365f523289bd5440a485135b495e5ca9013d",
+      "reason": "Inspected for the upstream viewer toolbar presentation; not copied."
+    },
+    {
+      "upstream_path": "src/components/mermaid-diagram.tsx",
+      "sha256": "7226d98f8455352f5a41026806ce32e66df02fd57d0c30c596f9064dc8fa4e0c",
+      "reason": "Re-read pinned site viewer/toolbar for comparison with copied framework-free MCP viewer; not executed or represented as a copied React application."
+    },
+    {
+      "upstream_path": "src/components/mermaid-diagram-toolbar.tsx",
+      "sha256": "8321952d15d17d67ac667ceb94069991a3a3d2b7fffdc071692bb98dd2ceda0d",
+      "reason": "Re-read pinned site viewer/toolbar for comparison with copied framework-free MCP viewer; not executed or represented as a copied React application."
+    }
+  ],
+  "dependencies": {
+    "mermaid": "12.1.0",
+    "dompurify": "3.4.16",
+    "esbuild": "0.28.2"
+  },
+  "generated_assets": [
+    "ui/vendor/gitdiagram/source-map-viewer.js",
+    "ui/vendor/gitdiagram/source-map-viewer.js.LEGAL.txt"
+  ],
+  "runtime_boundary": {
+    "network_requests": "none",
+    "generation_service_included": false,
+    "host_data": "Exact-scope local Source Lens graph and bounded source excerpts, or an explicitly edited/imported local Mermaid draft (24,000 characters maximum) labeled separately from source evidence.",
+    "source_evidence": "Node selection returns to the existing inspector, which performs its repository, selection, path, and SHA-256 checks.",
+    "bounds": {
+      "nodes": 34,
+      "relations": 48
+    },
+    "draft_restrictions": [
+      "No external resources, URL schemes, image syntax, front matter, or node metadata (@{...}); Mermaid init directives stripped and SVG sanitized.",
+      "Draft changes do not update source analysis; draft state is in-memory and must be exported for durable retention."
+    ]
+  },
+  "anisguard_extension_files": [
+    {
+      "path": "ui/source-map-tool.js",
+      "purpose": "Standalone cached source-map consumer, module/file/symbol navigation, hash-bound source inspection and local Mermaid authoring/import/export; AnisGuard extension, not a verbatim upstream file."
+    },
+    {
+      "path": "ui/source-map-tool.css",
+      "purpose": "Independent primary tool layout using canonical AnisGuard theme tokens."
+    }
+  ],
+  "local_modifications": [
+    {
+      "path": "ui/vendor/gitdiagram/viewport.ts",
+      "upstream_sha256": "82b589cf36d2e7bf7289b29e29911b22f231443e0b8e90413e717fea836b619c",
+      "reason": "Readable mode starts at actual source nodes when cycle routing produces a large blank top margin. Pan/zoom/fit controls and helper algorithms preserved."
+    }
+  ]
+}

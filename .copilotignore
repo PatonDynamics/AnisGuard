@@ -1,0 +1,28 @@
+# Neutral Workspace Protocol - Anti-Bloat Guardrails
+CLAUDE.md
+.copilot_rules.md
+.git/
+.vscode-test/
+node_modules/
+.venv/
+dist/
+.build/
+build/
+.bak/
+diff.txt
+*.log
+*.zip
+*.tar.gz
+MISSING_CODE_SWEEP.txt
+.agents/BOOT_SEQUENCE.md
+SESSION_HANDOFF.md
+
+# Keep the concise contract/core memory visible; hide long histories.
+.agents/memory/episodic_memory.md
+.agents/memory/archival_memory.md
+.agents/memory/work_journal.md
+.agents/memory/dev_vault.md
+
+FULL_BUILD_SOURCE_OF_TRUTH.txt
+workspace_shield_source_of_truth.txt
+MASTER_MANIFEST.md

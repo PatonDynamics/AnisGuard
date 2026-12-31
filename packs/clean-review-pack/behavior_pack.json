@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "pack_id": "anisguard.portable.clean-review",
+  "name": "Clean Context and Rigorous Review Behavior Pack",
+  "version": "1.0.0",
+  "description": "Portable AnisGuard behavior pack combining plain-English communication, finite context boundaries, and verification-first code reviews.",
+  "origin": "AnisGuard Core adapted from owner finite-context doctrine and verified engineering practices",
+  "license": "MIT",
+  "license_notice": "Copyright 2026 AnisGuard Contributors. Released under the MIT License.",
+  "target_clients": ["antigravity", "codex", "claude"],
+  "trigger": "Triggered explicitly on code review, verification audits, or user request for /review or /verify.",
+  "permissions": [
+    "read_only_source",
+    "bounded_command",
+    "no_network",
+    "no_auto_delete"
+  ],
+  "stop_conditions": "Stop once the review findings, evidence citations, and verification status are delivered to the user.",
+  "components": [
+    {
+      "id": "clean-review",
+      "type": "skill",
+      "title": "Clean Review & Verification Loop",
+      "description": "Perform evidence-backed verification and concise plain-English reviews without jargon or unverified claims.",
+      "trigger": "Invoked when reviewing code changes, testing PRs, or verifying bug fixes.",
+      "body": "# Clean Review & Verification Loop\n\nWhen performing code review or verification in {{PROJECT_NAME}}:\n\n1. Lead with the plain-English bottom line: does it work, what was checked, and what remains.\n2. Cite verified evidence: test output, exit codes, and exact file spans.\n3. Distinguish observed facts from assumptions: never claim code works without running it.\n4. Refuse destructive operations: no automatic deletes or irreversible file rewrites.\n5. Keep all operations within {{WORKSPACE_ROOT}}."
+    },
+    {
+      "id": "bounded-safety",
+      "type": "rule",
+      "title": "Bounded Safety & Anti-Leakage Rule",
+      "description": "Preserve workspace boundaries and refuse cross-project identity pollution.",
+      "trigger": "Active during code modification or environment inspection.",
+      "body": "# Bounded Safety & Anti-Leakage Rule\n\n1. Target boundaries: edits and inspections must remain strictly within {{WORKSPACE_ROOT}}.\n2. No cross-project leakage: never copy this project's configuration, IDs, or memories into unrelated workspaces.\n3. Subordination: this rule is subordinate to system rules and direct user instructions."
+    }
+  ]
+}
