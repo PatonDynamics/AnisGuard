@@ -215,11 +215,14 @@ def test_1c_rank_space_rrf_is_scale_invariant_and_suppresses_noisy_tail() -> Non
 
 def test_1d_45_pattern_secret_guard_and_zero_false_positive_sha256() -> None:
     assert len(secret_guard.SECRET_RULES) == 45
+    dummy_gh = "".join(("ghp_", "1234567890abcdef", "1234567890abcdef1234"))
+    dummy_gcp = "".join(("AIza", "SyA1234567890abcdef", "1234567890abcdef"))
+    dummy_stripe = "".join(("sk_live_", "51H7abc1234567890", "abcdef1234"))
     sample = (
         "aws=AKIAIOSFODNN7EXAMPLE "
-        "gh=ghp_1234567890abcdef1234567890abcdef1234 "
-        "gcp=AIzaSyA1234567890abcdef1234567890abcdef "
-        "stripe=sk_live_51H7abc1234567890abcdef1234 "
+        f"gh={dummy_gh} "
+        f"gcp={dummy_gcp} "
+        f"stripe={dummy_stripe} "
         "db=postgresql://admin:SuperSecretPass123@db.internal:5432/app "
         "jwt=eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c "
         "iban=DE89370400440532013000"
@@ -227,7 +230,9 @@ def test_1d_45_pattern_secret_guard_and_zero_false_positive_sha256() -> None:
     cleaned, hits = secret_guard.redact_secrets(sample, include_pii=False)
     for raw_secret in (
         "AKIAIOSFODNN7EXAMPLE",
-        "ghp_1234567890abcdef1234567890abcdef1234",
+        dummy_gh,
+        dummy_gcp,
+        dummy_stripe,
         "SuperSecretPass123",
         "DE89370400440532013000",
     ):
