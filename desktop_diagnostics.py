@@ -656,7 +656,7 @@ class _BoundedThreadingHTTPServer(http.server.ThreadingHTTPServer):
         return request, client_address
 
     def process_request(self, request, client_address):
-        if not self._request_slots.acquire(blocking=False):
+        if not self._request_slots.acquire(timeout=0.25):
             self.shutdown_request(request)
             return
         try:
