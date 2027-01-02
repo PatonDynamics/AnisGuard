@@ -1452,13 +1452,28 @@ _ANISGUARD_AREA_NAMES = {
 }
 
 
+_ANISGUARD_PATH_PREFIXES = (
+    (
+        "ui/vendor/",
+        ("interface/vendor", "Vendored Renderers", "interface", "Interface"),
+    ),
+    ("ui/", ("interface", "Interface", None, None)),
+    (
+        "scripts/linux/",
+        ("installation-recovery", "Installation / recovery", None, None),
+    ),
+    (
+        "scripts/windows/",
+        ("installation-recovery", "Installation / recovery", None, None),
+    ),
+    ("scripts/", ("scripts-tooling", "Scripts & Verification", None, None)),
+)
+
+
 def _anisguard_area(path):
-    if path.startswith("ui/vendor/"):
-        return "interface/vendor", "Vendored Renderers", "interface", "Interface"
-    if path.startswith("ui/"):
-        return "interface", "Interface", None, None
-    if path.startswith("scripts/"):
-        return "scripts-tooling", "Scripts & Verification", None, None
+    for prefix, result in _ANISGUARD_PATH_PREFIXES:
+        if path.startswith(prefix):
+            return result
     name = PurePosixPath(path).name
     for prefix, area in _ANISGUARD_AREA_PREFIXES:
         if name.startswith(prefix):

@@ -151,7 +151,7 @@ try {
 Expand-Archive -LiteralPath $UpgradeZip -DestinationPath $UpgradeStage
 $UpgradeRelease = Join-Path $UpgradeStage 'AnisGuard-Release'
 $UpgradeRequired = @(
-    'Setup-AnisGuard.bat', 'Setup-AnisGuard.ps1', 'START_HERE_WINDOWS.vbs',
+    'Setup-AnisGuard.bat', 'Setup-AnisGuard.ps1',
     'START_HERE_WINDOWS.bat', 'Create-Desktop-Shortcuts.ps1',
     'Workspace-Shield-Pro.bat', 'server.py', 'server.ps1', 'gem-core.exe',
     'capability_ledger.json', 'runtime_resolver.py', 'client_binding.py',
@@ -310,7 +310,7 @@ Temporarily retain the exact old AnisGuard application directory and candidate
 ZIP through replacement and rollback verification. They need not remain after
 acceptance. Cleanup must list exact ownership-proven old AnisGuard binaries,
 archives and modules separately from user settings, memory, conversations and
-recovery receipts. Do not use Remove-Shield.ps1, Repair-My-PC.bat or repair
+recovery receipts. Do not use Remove-Shield.ps1 or repair
 -Execute as generic pre-install cleanup. For a specifically reported
 wrong-folder problem, this bounded command is report-only:
 
@@ -449,7 +449,7 @@ conversations and recovery receipts are not old application modules and remain.
 ## Source basis & verification
 
 Verified against `Setup-AnisGuard.ps1`, `Create-Desktop-Shortcuts.ps1`,
-`START_HERE_WINDOWS.vbs`, `Enable-AutoShield.ps1`, `Repair-Shield.ps1`,
+`START_HERE_WINDOWS.bat`, `Enable-AutoShield.ps1`, `Repair-Shield.ps1`,
 `runtime_resolver.py`, `client_binding.py`, `scripts/manage_client_binding.py`,
 `scripts/local_acceptance.py`, `tests/windows/Test-AnisGuardWindows.ps1`,
 `scripts/package_release.py`, `server.py`, `server.ps1`, and `ui/app.js`.

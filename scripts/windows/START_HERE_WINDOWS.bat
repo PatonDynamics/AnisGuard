@@ -10,18 +10,23 @@ echo =====================================================
 echo.
 
 :: --- PRE-FLIGHT: catch "still inside the ZIP" --------------------------------
-if not exist "%~dp0server.ps1" (
-    echo [ERROR] server.ps1 not found next to this file.
-    echo.
-    echo  You are probably running this from INSIDE the ZIP.
-    echo  Close this window, right-click the ZIP and choose
-    echo  "Extract All...", then open the extracted folder and
-    echo  double-click START_HERE_WINDOWS.bat again.
-    echo.
-    pause
-    exit /b 1
+set "APP_ROOT=%~dp0"
+if not exist "%APP_ROOT%server.ps1" (
+    if exist "%~dp0..\..\server.ps1" (
+        for %%I in ("%~dp0..\..") do set "APP_ROOT=%%~fI\"
+    ) else (
+        echo [ERROR] server.ps1 not found next to this file.
+        echo.
+        echo  You are probably running this from INSIDE the ZIP.
+        echo  Close this window, right-click the ZIP and choose
+        echo  "Extract All...", then open the extracted folder and
+        echo  double-click START_HERE_WINDOWS.bat again.
+        echo.
+        pause
+        exit /b 1
+    )
 )
-if not exist "%~dp0ui\index.html" (
+if not exist "%APP_ROOT%ui\index.html" (
     echo [ERROR] ui\index.html is missing. The ZIP may be incomplete.
     echo  Re-download or re-extract and try again.
     echo.
@@ -62,9 +67,9 @@ if not defined PYTHON_EXE (
 if defined PYTHON_EXE (
     echo [+] Python detected. Launching full desktop app...
     if defined PYTHON_ARGS (
-        "%PYTHON_EXE%" %PYTHON_ARGS% "%~dp0server.py"
+        "%PYTHON_EXE%" %PYTHON_ARGS% "%APP_ROOT%server.py"
     ) else (
-        "%PYTHON_EXE%" "%~dp0server.py"
+        "%PYTHON_EXE%" "%APP_ROOT%server.py"
     )
     goto :done
 )
@@ -81,11 +86,11 @@ echo.
 ::   - errors in server.ps1 are visible
 ::   - the server survives after this launcher window closes
 echo Starting server window (keep it open while using the app)...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%~dp0." -Port 8488 >nul 2>&1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%APP_ROOT%scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%APP_ROOT%." -Port 8488 >nul 2>&1
 set "BACKEND_STATE=!errorlevel!"
 if "!BACKEND_STATE!"=="3" (
     set "ANISGUARD_NO_BROWSER=1"
-    start "AnisGuard Server" powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0server.ps1"
+    start "AnisGuard Server" powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%APP_ROOT%server.ps1"
 ) else if not "!BACKEND_STATE!"=="0" (
     echo [ERROR] Port 8488 is occupied or backend identity is unverified. Launch refused.
     goto :done
@@ -98,7 +103,7 @@ if "!BACKEND_STATE!"=="0" set "READY=1"
 for /l %%i in (1,1,20) do (
     if not defined READY (
         timeout /t 1 /nobreak >nul 2>&1
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%~dp0." -Port 8488 >nul 2>&1
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%APP_ROOT%scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%APP_ROOT%." -Port 8488 >nul 2>&1
         if !errorlevel!==0 set "READY=1"
     )
 )

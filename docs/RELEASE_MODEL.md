@@ -57,8 +57,8 @@ installer guides describe the platform-specific runtime paths.
 Build both public artifacts with:
 
 ```bash
-bash Package-Linux.sh
-bash Package-Release.sh
+bash scripts/linux/Package-Linux.sh
+bash scripts/linux/Package-Release.sh
 ```
 
 Then validate them with:

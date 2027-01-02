@@ -12,7 +12,7 @@ AnisGuard gives your AI coding assistant a way to search your project files and 
 |---|---|
 | Windows release ZIP | Verify its SHA-256 against the release manifest. Extract it, run `Setup-AnisGuard.bat` in `AnisGuard-Release`, then open the AnisGuard shortcut. The full backend requires Python 3.11 or newer; the built-in PowerShell 5.1 backend supports a smaller set of operations. See [Windows installation and upgrades](WINDOWS_INSTALL_GUIDE.md). |
 | Linux release archive | Extract `AnisGuard-Linux.tar.gz`, run `bash Setup-AnisGuard.sh` inside `AnisGuard-Release`, then open AnisGuard from the applications menu. Check the [Linux requirements and upgrade steps](LINUX_INSTALL_GUIDE.md) before using a prebuilt binary. |
-| Linux source checkout | Install Python 3.11 or newer, GNU Make, Bash and a C++17 compiler. From the checkout, run `make build`, then `./Workspace-Shield-Pro.sh --browser`. See [Linux source and desktop options](LINUX_INSTALL_GUIDE.md). |
+| Linux source checkout | Install Python 3.11 or newer, GNU Make, Bash and a C++17 compiler. From the checkout, run `make build`, then `./scripts/linux/Workspace-Shield-Pro.sh --browser`. See [Linux source and desktop options](LINUX_INSTALL_GUIDE.md). |
 
 On an existing installation, use the upgrade steps to preserve your settings and recovery records. macOS is not currently supported.
 

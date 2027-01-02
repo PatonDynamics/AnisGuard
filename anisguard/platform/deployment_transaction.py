@@ -170,7 +170,9 @@ def source_identity(runtime):
         "server.py",
         "scripts/compress_memory.py",
     )
-    paths = [runtime / name for name in names]
+    from anisguard.paths import resolve_runtime_script
+
+    paths = [resolve_runtime_script(runtime, name) for name in names]
     paths.extend(sorted(runtime.glob("*_contract.json")))
     return {p.name: digest(p.read_bytes()) for p in paths if p.is_file()}
 

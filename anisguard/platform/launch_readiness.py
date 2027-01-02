@@ -121,7 +121,9 @@ def _runtime_fingerprint_names(root):
 
 
 def _fingerprint_runtime_member(root, name, result, remaining):
-    path = root / name
+    from anisguard.paths import resolve_runtime_script
+
+    path = resolve_runtime_script(root, name)
     parent = path.parent
     while parent != root:
         if parent.is_symlink():

@@ -19,7 +19,7 @@ gem-core.exe: gem-core.cpp $(CORE_HEADERS)
 	nice -n 10 $(WIN_CXX) $(CXXFLAGS) -static gem-core.cpp -o gem-core.exe
 
 test-core:
-	bash test-core.sh
+	bash scripts/linux/test-core.sh
 
 test-source-lens:
 	cd tools/source-lens && npm test

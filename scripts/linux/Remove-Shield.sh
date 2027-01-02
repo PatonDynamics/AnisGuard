@@ -2,6 +2,9 @@
 # Original reviewed plans bind file removal and a separate scheduler receipt.
 set -eu
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+if [ "$(basename "$SCRIPT_DIR")" = "linux" ] && [ "$(basename "$(dirname "$SCRIPT_DIR")")" = "scripts" ] && [ -f "$SCRIPT_DIR/../../server.py" ]; then
+  SCRIPT_DIR="$(cd -- "$SCRIPT_DIR/../.." && pwd -P)"
+fi
 read -r -d '' PYTHON_SOURCE <<'PY_DRIVER' || true
 import argparse
 import hashlib
@@ -240,8 +243,14 @@ def save_receipt(directory, receipt, expected):
 
 
 def sources():
+    from anisguard.paths import resolve_runtime_script
+
     return {
-        name: sha(scheduler._read(RUNTIME / name, scheduler.MAX_SOURCE_BYTES))
+        name: sha(
+            scheduler._read(
+                resolve_runtime_script(RUNTIME, name), scheduler.MAX_SOURCE_BYTES
+            )
+        )
         for name in (
             "Enable-AutoShield.sh",
             "Remove-Shield.sh",

@@ -28,12 +28,19 @@ if not defined PYTHON_EXE (
         )
     )
 )
+set "APP_ROOT=%~dp0"
+if not exist "%APP_ROOT%server.ps1" (
+    if exist "%~dp0..\..\server.ps1" (
+        for %%I in ("%~dp0..\..") do set "APP_ROOT=%%~fI\"
+    )
+)
+
 if defined PYTHON_EXE (
     echo Launching AnisGuard in a native desktop window...
     if defined PYTHON_ARGS (
-        "%PYTHON_EXE%" %PYTHON_ARGS% "%~dp0server.py"
+        "%PYTHON_EXE%" %PYTHON_ARGS% "%APP_ROOT%server.py"
     ) else (
-        "%PYTHON_EXE%" "%~dp0server.py"
+        "%PYTHON_EXE%" "%APP_ROOT%server.py"
     )
     goto :end
 )
@@ -41,11 +48,11 @@ if defined PYTHON_EXE (
 :: Fallback: no Python installed - use the zero-dependency PowerShell server.
 :: Start server first, wait for it to be ready, THEN open browser.
 echo Starting AnisGuard server (PowerShell mode)...
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%~dp0." -Port 8488 >nul 2>&1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%APP_ROOT%scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%APP_ROOT%." -Port 8488 >nul 2>&1
 set "BACKEND_STATE=!errorlevel!"
 if "!BACKEND_STATE!"=="3" (
     set "ANISGUARD_NO_BROWSER=1"
-    start /b powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0server.ps1"
+    start /b powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%APP_ROOT%server.ps1"
 ) else if not "!BACKEND_STATE!"=="0" (
     echo [ERROR] Port 8488 is occupied or backend identity is unverified. Launch refused.
     goto :end
@@ -57,7 +64,7 @@ if "!BACKEND_STATE!"=="0" set "READY=1"
 for /l %%i in (1,1,16) do (
     if not defined READY (
         timeout /t 1 /nobreak >nul 2>&1
-        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%~dp0." -Port 8488 >nul 2>&1
+        powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%APP_ROOT%scripts\launch_readiness.ps1" -ProbeOnly -RuntimeRoot "%APP_ROOT%." -Port 8488 >nul 2>&1
         if !errorlevel! == 0 set "READY=1"
     )
 )

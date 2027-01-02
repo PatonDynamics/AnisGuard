@@ -17,9 +17,12 @@ param(
 # reviewed immutable settings snapshot; invocation never reloads saved choices.
 $ErrorActionPreference='Stop'
 $autoArguments=@{library=[bool]$LibraryOnly;manifest=$RunManifest;job=$JobId}
-. (Join-Path $PSScriptRoot 'scripts/scheduler_transaction.ps1') -LibraryOnly
-$LibraryOnly=$autoArguments.library;$RunManifest=$autoArguments.manifest;$JobId=$autoArguments.job
 $script:autoRuntime=$PSScriptRoot
+if ((Split-Path -Leaf $PSScriptRoot) -ieq 'windows' -and (Split-Path -Leaf (Split-Path -Parent $PSScriptRoot)) -ieq 'scripts' -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\server.ps1') -PathType Leaf)) {
+    $script:autoRuntime=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+}
+. (Join-Path $script:autoRuntime 'scripts/scheduler_transaction.ps1') -LibraryOnly
+$LibraryOnly=$autoArguments.library;$RunManifest=$autoArguments.manifest;$JobId=$autoArguments.job
 [Console]::InputEncoding=$script:schedulerUtf8
 [Console]::OutputEncoding=$script:schedulerUtf8
 

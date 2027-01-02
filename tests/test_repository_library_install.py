@@ -40,7 +40,7 @@ def test_linux_deployer_sets_library_mode_only_on_the_selected_repo(tmp_path):
     result = subprocess.run(
         [
             "bash",
-            str(ROOT / "Deploy-Shield.sh"),
+            str(ROOT / "scripts" / "linux" / "Deploy-Shield.sh"),
             "-t",
             str(target),
             "-n",
@@ -81,7 +81,7 @@ def test_windows_deployer_sets_mode_for_exact_selected_repo_in_noninteractive_ru
             "-NoLogo",
             "-NoProfile",
             "-File",
-            str(ROOT / "Deploy-Shield.ps1"),
+            str(ROOT / "scripts" / "windows" / "Deploy-Shield.ps1"),
             "-TargetDirectory",
             str(target),
             "-RepoListFile",

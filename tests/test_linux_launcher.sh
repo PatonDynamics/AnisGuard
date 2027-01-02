@@ -33,7 +33,7 @@ ANISGUARD_TEST_LOG="$TEST_ROOT/launch.log" \
 ANISGUARD_STATE_DIR="$TEST_ROOT/state" \
 ANISGUARD_PYTHON="$FAKE_PYTHON" \
 PATH="$MOCK_BIN:$PATH" \
-  "$ROOT/Workspace-Shield-Pro.sh"
+  "$ROOT/scripts/linux/Workspace-Shield-Pro.sh"
 
 EXPECTED="$ROOT/server.py --app --reuse-server"
 ACTUAL="$(cat "$TEST_ROOT/launch.log")"
@@ -54,7 +54,7 @@ ANISGUARD_TEST_WINDOW_STATE=0 \
 ANISGUARD_STATE_DIR="$TEST_ROOT/state" \
 ANISGUARD_PYTHON="$FAKE_PYTHON" \
 PATH="$MOCK_BIN:$PATH" \
-  "$ROOT/Workspace-Shield-Pro.sh"
+  "$ROOT/scripts/linux/Workspace-Shield-Pro.sh"
 
 [ ! -e "$TEST_ROOT/launch.log" ] || {
   echo "Launcher started a duplicate app despite a live native owner." >&2
@@ -71,7 +71,7 @@ ANISGUARD_BROWSER_LOG="$TEST_ROOT/browser.log" \
 ANISGUARD_STATE_DIR="$TEST_ROOT/state" \
 ANISGUARD_PYTHON="$FAKE_PYTHON" \
 PATH="$MOCK_BIN:$PATH" \
-  "$ROOT/Workspace-Shield-Pro.sh"
+  "$ROOT/scripts/linux/Workspace-Shield-Pro.sh"
 
 for _attempt in 1 2 3 4 5; do
   [ -e "$TEST_ROOT/browser.log" ] && break
@@ -89,7 +89,7 @@ if ANISGUARD_TEST_WINDOW_STATE=4 \
    ANISGUARD_STATE_DIR="$TEST_ROOT/state" \
    ANISGUARD_PYTHON="$FAKE_PYTHON" \
    PATH="$MOCK_BIN:$PATH" \
-     "$ROOT/Workspace-Shield-Pro.sh"; then
+     "$ROOT/scripts/linux/Workspace-Shield-Pro.sh"; then
   echo "Unverified window owner unexpectedly accepted" >&2
   exit 1
 fi
@@ -102,7 +102,7 @@ ANISGUARD_TEST_LOG="$TEST_ROOT/launch.log" \
 ANISGUARD_STATE_DIR="$TEST_ROOT/state" \
 ANISGUARD_PYTHON="$FAKE_PYTHON" \
 PATH="$MOCK_BIN:$PATH" \
-  "$ROOT/Workspace-Shield-Pro.sh" --app
+  "$ROOT/scripts/linux/Workspace-Shield-Pro.sh" --app
 [ "$(cat "$TEST_ROOT/launch.log")" = "$ROOT/server.py --app" ]
 rm -f "$TEST_ROOT/launch.log"
 for probe_status in 4 5 1 127; do
@@ -112,7 +112,7 @@ for probe_status in 4 5 1 127; do
      ANISGUARD_STATE_DIR="$TEST_ROOT/state" \
      ANISGUARD_PYTHON="$FAKE_PYTHON" \
      PATH="$MOCK_BIN:$PATH" \
-       "$ROOT/Workspace-Shield-Pro.sh" --browser; then
+       "$ROOT/scripts/linux/Workspace-Shield-Pro.sh" --browser; then
     echo "Unverified probe unexpectedly accepted" >&2
     exit 1
   fi

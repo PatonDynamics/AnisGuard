@@ -146,8 +146,10 @@ def workspace(tmp_path):
     runtime.mkdir()
     home = tmp_path / "home"
     home.mkdir()
+    from anisguard.paths import resolve_runtime_script
+
     for name in scheduler.SOURCE_NAMES:
-        source = scheduler.ROOT / name
+        source = resolve_runtime_script(scheduler.ROOT, name)
         if source.is_file() and name != "gem-core":
             target = runtime / name
             target.parent.mkdir(parents=True, exist_ok=True)

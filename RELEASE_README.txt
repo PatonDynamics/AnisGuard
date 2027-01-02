@@ -28,7 +28,7 @@ CODEX TOKEN/CONTEXT READOUT
 The installer safely moves the previous app install to a recovery backup before
 replacing it. It does NOT delete projects, schoolwork, Documents, or Downloads.
 
-Do not use Repair-My-PC.bat as routine upgrade cleanup. Old app copies and
+Do not run routine project repair as part of an app upgrade. Old app copies and
 project modules are different operations. Use the packaged AI prompts to inspect
 exact paths first; Repair-Shield.ps1 remains report-only by default.
 

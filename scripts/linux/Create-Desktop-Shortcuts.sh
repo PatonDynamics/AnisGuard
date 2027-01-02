@@ -11,6 +11,11 @@ while getopts "r" opt; do
 done
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ "$(basename "$SCRIPT_DIR")" = "linux" ] && [ "$(basename "$(dirname "$SCRIPT_DIR")")" = "scripts" ] && [ -f "$SCRIPT_DIR/../../server.py" ]; then
+  APP_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+else
+  APP_ROOT="$SCRIPT_DIR"
+fi
 APPS_DIR="$HOME/.local/share/applications"
 DESKTOP_DIR="$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")"
 ENTRY_NAME="anisguard.desktop"
@@ -24,8 +29,8 @@ fi
 mkdir -p "$APPS_DIR"
 
 ICON_LINE=""
-if [ -f "$SCRIPT_DIR/ui/logo.png" ]; then
-  ICON_LINE="Icon=$SCRIPT_DIR/ui/logo.png"
+if [ -f "$APP_ROOT/ui/logo.png" ]; then
+  ICON_LINE="Icon=$APP_ROOT/ui/logo.png"
 fi
 
 cat > "$APPS_DIR/$ENTRY_NAME" <<EOF
@@ -34,7 +39,7 @@ Type=Application
 Name=AnisGuard
 Comment=Workspace Shield - token-saving desktop app
 Exec=$SCRIPT_DIR/Workspace-Shield-Pro.sh
-Path=$SCRIPT_DIR
+Path=$APP_ROOT
 Terminal=false
 Categories=Development;Utility;
 $ICON_LINE

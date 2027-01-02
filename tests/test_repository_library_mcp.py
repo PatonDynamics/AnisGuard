@@ -79,6 +79,7 @@ def test_native_library_discovery_off_gate_exact_scope_and_real_query(
         home,
         tmp_path / "index.db",
         runtime_root=_SHARED.REPO_ROOT,
+        mcp_profile="full",
     )
     try:
         listed = _SHARED._request(

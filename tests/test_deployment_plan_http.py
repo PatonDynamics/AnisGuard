@@ -21,6 +21,8 @@ COMMAND_BUILDER = srv._deployment_command
 @pytest.fixture
 def transaction_backend(backend, monkeypatch):
     platform, _, _, runtime, _, _ = backend
+    from anisguard.paths import resolve_runtime_script
+
     for name in (
         "anisguard/__init__.py",
         "anisguard/paths.py",
@@ -42,7 +44,7 @@ def transaction_backend(backend, monkeypatch):
     ):
         dest = runtime / name
         dest.parent.mkdir(exist_ok=True, parents=True)
-        shutil.copy2(ROOT / name, dest)
+        shutil.copy2(resolve_runtime_script(ROOT, name), dest)
     for path in ROOT.glob("*_contract.json"):
         shutil.copy2(path, runtime / path.name)
     binary = runtime / ("gem-core.exe" if platform == "powershell" else "gem-core")

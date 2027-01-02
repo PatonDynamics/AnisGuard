@@ -15,8 +15,8 @@ AnisGuard is **one canonical application**, not separate Linux, Windows, Communi
 
 - Canonical repository: `.`
 - Shared application source: `capability_ledger.json`, `ui/`, `server.py`, `gem-core.cpp`, `mcp_server.py`, `anisguard/platform/runtime_resolver.py`, `scripts/package_release.py`
-- Linux adapter sources: `Workspace-Shield-Pro.sh`, `Setup-AnisGuard.sh`, `Deploy-Shield.sh`, `Remove-Shield.sh`, `Enable-AutoShield.sh`
-- Windows adapter sources: `Workspace-Shield-Pro.bat`, `Setup-AnisGuard.ps1`, `server.ps1`, `Deploy-Shield.ps1`, `Remove-Shield.ps1`, `Enable-AutoShield.ps1`
+- Linux adapter sources: `scripts/linux/Workspace-Shield-Pro.sh`, `scripts/linux/Setup-AnisGuard.sh`, `scripts/linux/Deploy-Shield.sh`, `scripts/linux/Remove-Shield.sh`, `scripts/linux/Enable-AutoShield.sh`
+- Windows adapter sources: `scripts/windows/Workspace-Shield-Pro.bat`, `scripts/windows/Setup-AnisGuard.ps1`, `server.ps1`, `scripts/windows/Deploy-Shield.ps1`, `scripts/windows/Remove-Shield.ps1`, `scripts/windows/Enable-AutoShield.ps1`
 - Single allowlisted packager: `scripts/package_release.py`
 - Generated outputs, never source: `anisguard_contract.py`, `anisguard_contract.hpp`, `docs/ANISGUARD_CAPABILITIES.md`, `docs/ANISGUARD_MASTER_TODO.md`, `docs/ANISGUARD_DOCUMENT_REGISTER.md`, `gem-core`, `gem-core.exe`, `AnisGuard-Linux.tar.gz`, `AnisGuard-Windows.zip`
 - Private state, never product source: `.agents/`, `.codex/recovery/`, `.pytest_cache/`, `.ruff_cache/`, `.mypy_cache/`, `test-results/`, `release-bundle/`

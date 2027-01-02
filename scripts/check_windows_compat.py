@@ -860,15 +860,21 @@ def check_stat_uid_gid_usage():
 def check_windows_release_payload_contract():
     """The distributable must retain the Windows indexer and safe upgrade path."""
     all_ok = True
-    package_sh = (REPO_ROOT / "Package-Release.sh").read_text(encoding="utf-8")
-    package_ps = (REPO_ROOT / "Package-Release.ps1").read_text(encoding="utf-8")
+    package_sh = (REPO_ROOT / "scripts" / "linux" / "Package-Release.sh").read_text(
+        encoding="utf-8"
+    )
+    package_ps = (REPO_ROOT / "scripts" / "windows" / "Package-Release.ps1").read_text(
+        encoding="utf-8"
+    )
     packager = (REPO_ROOT / "scripts" / "package_release.py").read_text(
         encoding="utf-8"
     )
     workflow = (REPO_ROOT / ".github" / "workflows" / "ci.yml").read_text(
         encoding="utf-8"
     )
-    launcher = (REPO_ROOT / "START_HERE_WINDOWS.bat").read_text(encoding="utf-8")
+    launcher = (REPO_ROOT / "scripts" / "windows" / "START_HERE_WINDOWS.bat").read_text(
+        encoding="utf-8"
+    )
 
     if "gem-core.exe" not in packager:
         print("[FAIL] Windows release package does not include gem-core.exe.")
@@ -915,9 +921,9 @@ def check_windows_release_payload_contract():
 
 def _check_windows_shortcut_and_upgrade_contract():
     all_ok = True
-    shortcut_script = (REPO_ROOT / "Create-Desktop-Shortcuts.ps1").read_text(
-        encoding="utf-8"
-    )
+    shortcut_script = (
+        REPO_ROOT / "scripts" / "windows" / "Create-Desktop-Shortcuts.ps1"
+    ).read_text(encoding="utf-8")
     if (
         "AnisGuard - Remove Shield" not in shortcut_script
         or "AnisGuard - Visual Work Tree" not in shortcut_script
@@ -936,7 +942,9 @@ def _check_windows_shortcut_and_upgrade_contract():
             "from releases."
         )
         all_ok = False
-    installer = (REPO_ROOT / "Setup-AnisGuard.ps1").read_text(encoding="utf-8")
+    installer = (REPO_ROOT / "scripts" / "windows" / "Setup-AnisGuard.ps1").read_text(
+        encoding="utf-8"
+    )
     if (
         "upgrade-backups" not in installer
         or "[IO.Directory]::Move(" not in installer

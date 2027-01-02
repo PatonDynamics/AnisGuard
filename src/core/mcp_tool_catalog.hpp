@@ -111,10 +111,10 @@ inline McpToolProfile resolveMcpToolProfile(int argc, char* argv[]) {
         if (envVal && *envVal) raw = envVal;
     }
     const std::string norm = toLowerAscii(raw);
-    if (norm == "discover" || norm == "slim") {
-        return McpToolProfile::Discover;
+    if (norm == "full" || norm == "all") {
+        return McpToolProfile::Full;
     }
-    return McpToolProfile::Full;
+    return McpToolProfile::Discover;
 }
 
 inline std::string classifyMcpToolCategory(const std::string& name) {

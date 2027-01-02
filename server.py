@@ -728,11 +728,16 @@ def _exe_dir():
 
 def find_script_path(name):
     """Locate a deploy/remove script, checking the frozen bundle first,
-    then next to the running executable, then dev-mode source layout."""
+    then next to the running executable (packaged release), then source
+    scripts/linux/ or scripts/windows/."""
+    subdir = "linux" if name.endswith(".sh") else "windows"
     for base in (_base_dir(), _exe_dir()):
         candidate = os.path.join(base, name)
         if os.path.exists(candidate):
             return candidate
+        nested = os.path.join(base, "scripts", subdir, name)
+        if os.path.exists(nested):
+            return nested
     return os.path.join(_base_dir(), name)
 
 

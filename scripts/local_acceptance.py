@@ -895,6 +895,7 @@ def _native_probe(repo_root: Path) -> dict[str, Any]:
                 "ANISGUARD_HELA_STATE_PATH": str(hela_state_path),
                 "ANISGUARD_HELA_MODE": "learn",
                 "ANISGUARD_HELA_RETENTION_PROFILE": "long_rotation",
+                "ANISGUARD_MCP_PROFILE": "full",
             }
         )
         process: subprocess.Popen[str] | None = None

@@ -22,8 +22,10 @@ def deployer(request, tmp_path):
         pytest.skip("PowerShell unavailable")
     runtime = tmp_path / "runtime"
     runtime.mkdir()
+    from anisguard.paths import resolve_runtime_script
+
     name = "Deploy-Shield.ps1" if windows else "Deploy-Shield.sh"
-    shutil.copy2(ROOT / name, runtime / name)
+    shutil.copy2(resolve_runtime_script(ROOT, name), runtime / name)
     powershell_driver = runtime / "Deploy-Shield.ps1"
     if windows and os.name != "nt":
         # Linux pwsh lacks Get-Acl and WindowsIdentity. Replace only the SID

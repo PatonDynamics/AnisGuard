@@ -34,7 +34,7 @@ class InstallerFixture:
         self.backups = self.profile / ".anisguard" / "upgrade-backups"
         self.stage.mkdir(parents=True)
         self.profile.mkdir()
-        shutil.copy2(ROOT / "Setup-AnisGuard.ps1", self.stage)
+        shutil.copy2(ROOT / "scripts" / "windows" / "Setup-AnisGuard.ps1", self.stage)
         # Installation IO is real, while OS detection, COM and app activation
         # are replaced with inert fixture implementations below.
         (self.stage / "Create-Desktop-Shortcuts.ps1").write_text(
@@ -93,7 +93,9 @@ if ($fixture.fake_helper) { [pscustomobject]@{status='applied'}; return }
         if real_helper:
             self.desktop.mkdir()
             self.appdata.mkdir()
-            helper = (ROOT / "Create-Desktop-Shortcuts.ps1").read_text()
+            helper = (
+                ROOT / "scripts" / "windows" / "Create-Desktop-Shortcuts.ps1"
+            ).read_text()
 
             def literal(path):
                 return "'" + str(path).replace("'", "''") + "'"
@@ -116,7 +118,7 @@ if ($fixture.fake_helper) { [pscustomobject]@{status='applied'}; return }
                 "$shortcutDesktop = " + literal(self.desktop),
             )
             (self.stage / "Setup-AnisGuard.ps1").write_text(setup)
-        (self.stage / "START_HERE_WINDOWS.vbs").write_bytes(b"inert; never execute")
+        (self.stage / "server.ps1").write_bytes(b"# inert fixture; never execute\n")
         (self.stage / "new [data].bin").write_bytes(b"new app\x00\xff")
         folder = self.stage / "module [one]"
         folder.mkdir()
@@ -656,8 +658,11 @@ def seed_real_shortcuts(fixture):
             (folder / f"{name}.lnk").write_text(
                 json.dumps(
                     {
-                        "TargetPath": "wscript.exe",
-                        "Arguments": f'"{fixture.install / "START_HERE_WINDOWS.vbs"}"',
+                        "TargetPath": "powershell.exe",
+                        "Arguments": (
+                            "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden "
+                            f'-File "{fixture.install / "server.ps1"}"'
+                        ),
                         "WorkingDirectory": str(fixture.install),
                         "Description": "owner bytes retained exactly",
                     }

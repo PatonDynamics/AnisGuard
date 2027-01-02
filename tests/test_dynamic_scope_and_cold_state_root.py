@@ -44,6 +44,7 @@ def test_liaison_inspect_schema_documents_operation_modes_in_python_and_native()
         **os.environ,
         "ANISGUARD_REPO_ROOT": str(ROOT),
         "ANISGUARD_OBSERVER_MODE": "1",
+        "ANISGUARD_MCP_PROFILE": "full",
     }
     req = (
         json.dumps(

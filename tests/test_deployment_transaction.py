@@ -331,7 +331,7 @@ def test_powershell_renderer_uses_actual_logical_paths(workspace):
             "pwsh",
             "-NoProfile",
             "-File",
-            str(ROOT / "Deploy-Shield.ps1"),
+            str(ROOT / "scripts" / "windows" / "Deploy-Shield.ps1"),
             "-TargetDirectory",
             target,
             "-NonInteractive",

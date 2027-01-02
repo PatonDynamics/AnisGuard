@@ -108,14 +108,17 @@ def test_antigravity_and_vscode_bindings_use_native_repo_local_indexes():
 
 def test_runtime_entrypoints_keep_native_indexes_inside_each_repository():
     for script in (
-        ROOT / "Deploy-Shield.sh",
-        ROOT / "Deploy-Shield.ps1",
+        ROOT / "scripts" / "linux" / "Deploy-Shield.sh",
+        ROOT / "scripts" / "windows" / "Deploy-Shield.ps1",
         ROOT / "mcp_server.py",
     ):
         content = script.read_text(encoding="utf-8")
         assert "gem_indexes" not in content
         assert "anisguard-index.bin" in content
-    for script in (ROOT / "Deploy-Shield.sh", ROOT / "Deploy-Shield.ps1"):
+    for script in (
+        ROOT / "scripts" / "linux" / "Deploy-Shield.sh",
+        ROOT / "scripts" / "windows" / "Deploy-Shield.ps1",
+    ):
         content = script.read_text(encoding="utf-8")
         assert "anisguard-hela-state-v2.txt" in content
         assert "ANISGUARD_HELA_MODE" in content
@@ -124,7 +127,9 @@ def test_runtime_entrypoints_keep_native_indexes_inside_each_repository():
 
 def test_antigravity_workspace_plugin_and_tool_names_fit_64_char_limit():
     name_re = re.compile(r"^[a-zA-Z0-9_-]{1,64}$")
-    memory_tools = [tool.name for tool in mcp_server.get_registered_tools()]
+    memory_tools = [
+        tool.name for tool in mcp_server.get_registered_tools(profile="full")
+    ]
     controller_tools = [tool["name"] for tool in context_controller_host.TOOLS]
     assert memory_tools
     assert controller_tools

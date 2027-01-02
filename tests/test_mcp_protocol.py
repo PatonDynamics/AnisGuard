@@ -120,13 +120,14 @@ class TestToolSchemaConformance:
             "list_tools handler not registered — MCP capability negotiation will fail"
         )
 
-    def test_all_tool_names_declared(self):
+    def test_all_tool_names_declared(self, monkeypatch):
         """The complete generated reference tool surface must be declared."""
         from mcp.types import ListToolsRequest
 
         assert ListToolsRequest in mcp_mod.app.request_handlers
         import asyncio
 
+        monkeypatch.setenv("ANISGUARD_MCP_PROFILE", "full")
         tools = asyncio.run(mcp_mod.list_tools())
         assert {tool.name for tool in tools} == TOOL_NAMES
         query_memory = next(tool for tool in tools if tool.name == "query_memory")
@@ -140,9 +141,12 @@ class TestToolSchemaConformance:
         } <= set(properties)
         assert properties["gap_cycle"]["maximum"] == 12
 
-    def test_library_database_restore_requires_explicit_scope_preview_and_ack(self):
+    def test_library_database_restore_requires_explicit_scope_preview_and_ack(
+        self, monkeypatch
+    ):
         import asyncio
 
+        monkeypatch.setenv("ANISGUARD_MCP_PROFILE", "full")
         tools = {tool.name: tool for tool in asyncio.run(mcp_mod.list_tools())}
         apply = tools["apply_repository_library_database_restore"]
         assert apply.inputSchema["required"] == ["repo_scope", "preview", "preview_ack"]
@@ -183,7 +187,7 @@ class TestToolSchemaConformance:
 
         tool = next(
             item
-            for item in mcp_mod.get_registered_tools(compact=True)
+            for item in mcp_mod.get_registered_tools(compact=True, profile="full")
             if item.name == "metadata_probe"
         )
 
@@ -214,6 +218,7 @@ class TestToolSchemaConformance:
         }
         monkeypatch.setattr(mcp_mod, "_library_tool_definitions", lambda: [definition])
         monkeypatch.setenv("ANISGUARD_COMPACT_SCHEMAS", "yes")
+        monkeypatch.setenv("ANISGUARD_MCP_PROFILE", "full")
         handler = mcp_mod.app.request_handlers[ListToolsRequest]
         listed = asyncio.run(handler(ListToolsRequest())).root.tools
         compact = next(tool for tool in listed if tool.name == definition["name"])

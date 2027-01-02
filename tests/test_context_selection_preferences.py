@@ -147,7 +147,7 @@ def test_reviewed_policy_apply_clear_and_reverse(workspace, platform):
             shutil.which("pwsh"),
             "-NoProfile",
             "-File",
-            str(ROOT / "Deploy-Shield.ps1"),
+            str(ROOT / "scripts" / "windows" / "Deploy-Shield.ps1"),
             "-TargetDirectory",
             target,
             "-NonInteractive",

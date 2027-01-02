@@ -371,6 +371,7 @@ function Test-AnisGuardNativeMcp([string]$root, [string]$testRoot, [string]$labe
     $psi.EnvironmentVariables["ANISGUARD_HELA_STATE_PATH"] = (Join-Path $repo ".agents\anisguard-hela-state-v2.txt")
     $psi.EnvironmentVariables["ANISGUARD_HELA_MODE"] = "learn"
     $psi.EnvironmentVariables["ANISGUARD_HELA_RETENTION_PROFILE"] = "long_rotation"
+    $psi.EnvironmentVariables["ANISGUARD_MCP_PROFILE"] = "full"
     $process = New-Object System.Diagnostics.Process
     $process.StartInfo = $psi
     try {

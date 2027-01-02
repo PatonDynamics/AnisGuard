@@ -41,7 +41,7 @@ new build passes the acceptance checklist.
   reversal only after its exact-path preview is reviewed.
 
 Do not point repair at a drive, `%USERPROFILE%`, Documents, Downloads, or a
-generic Projects parent. Do not use `Repair-My-PC.bat` as routine install or
+generic Projects parent, and do not run repair scripts as routine install or
 upgrade cleanup.
 
 ## Connect a project

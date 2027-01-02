@@ -3128,6 +3128,8 @@ class TestDeployShieldEndToEnd:
     def _run_deploy(self, tmp_path, extra_args):
         script = os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            "scripts",
+            "linux",
             "Deploy-Shield.sh",
         )
         env = dict(os.environ, HOME=str(tmp_path))
@@ -3513,9 +3515,15 @@ class TestDeployShieldEndToEnd:
 
     def test_deploy_and_repair_scripts_have_no_user_data_deletion_paths(self):
         root = Path(__file__).resolve().parents[1]
-        windows_deploy = (root / "Deploy-Shield.ps1").read_text(encoding="utf-8")
-        linux_deploy = (root / "Deploy-Shield.sh").read_text(encoding="utf-8")
-        repair = (root / "Repair-Shield.ps1").read_text(encoding="utf-8")
+        windows_deploy = (root / "scripts" / "windows" / "Deploy-Shield.ps1").read_text(
+            encoding="utf-8"
+        )
+        linux_deploy = (root / "scripts" / "linux" / "Deploy-Shield.sh").read_text(
+            encoding="utf-8"
+        )
+        repair = (root / "scripts" / "windows" / "Repair-Shield.ps1").read_text(
+            encoding="utf-8"
+        )
         html = (root / "ui" / "index.html").read_text(encoding="utf-8")
 
         assert "Remove-Item" not in windows_deploy
@@ -3625,7 +3633,12 @@ class TestDeployShieldEndToEnd:
             encoding="utf-8",
         )
 
-        script = Path(__file__).resolve().parents[1] / "Repair-Shield.ps1"
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "windows"
+            / "Repair-Shield.ps1"
+        )
         original_agents = root_agents.read_bytes()
         receipt_root = tmp_path / "repair-receipts"
         result = subprocess.run(
@@ -3689,7 +3702,12 @@ class TestDeployShieldEndToEnd:
 
     @pytest.mark.skipif(shutil.which("pwsh") is None, reason="pwsh is unavailable")
     def test_repair_json_reports_and_reverses_partial_apply_receipt(self, tmp_path):
-        script = Path(__file__).resolve().parents[1] / "Repair-Shield.ps1"
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "windows"
+            / "Repair-Shield.ps1"
+        )
         project = tmp_path / "repair-partial-project"
         project.mkdir()
         (project / ".agents").mkdir()
@@ -3773,7 +3791,12 @@ class TestDeployShieldEndToEnd:
 
     @pytest.mark.skipif(shutil.which("pwsh") is None, reason="pwsh is unavailable")
     def test_repair_receipts_empty_result_without_deleting_file(self, tmp_path):
-        script = Path(__file__).resolve().parents[1] / "Repair-Shield.ps1"
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "windows"
+            / "Repair-Shield.ps1"
+        )
         project = tmp_path / "repair-empty-result-project"
         project.mkdir()
         managed_file = project / ".gitignore"
@@ -3834,7 +3857,12 @@ class TestDeployShieldEndToEnd:
     def test_repair_preserves_jsonc_owner_values_and_refuses_link_targets(
         self, tmp_path
     ):
-        script = Path(__file__).resolve().parents[1] / "Repair-Shield.ps1"
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "windows"
+            / "Repair-Shield.ps1"
+        )
         project = tmp_path / "repair-settings-project"
         vscode = project / ".vscode"
         vscode.mkdir(parents=True)
@@ -3943,7 +3971,12 @@ class TestDeployShieldEndToEnd:
             encoding="utf-8",
         )
 
-        script = Path(__file__).resolve().parents[1] / "Deploy-Shield.ps1"
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "windows"
+            / "Deploy-Shield.ps1"
+        )
         env = dict(
             os.environ,
             HOME=str(tmp_path),
@@ -4004,7 +4037,12 @@ class TestDeployShieldEndToEnd:
             )
             projects.append(project)
 
-        script = Path(__file__).resolve().parents[1] / "Deploy-Shield.ps1"
+        script = (
+            Path(__file__).resolve().parents[1]
+            / "scripts"
+            / "windows"
+            / "Deploy-Shield.ps1"
+        )
         env = dict(os.environ, HOME=str(tmp_path), USERPROFILE=str(tmp_path))
         preferences = (
             (projects[0], 30, "focused", "off", "25"),
@@ -4112,6 +4150,8 @@ class TestDeployShieldEndToEnd:
         source = Path(__file__).resolve().parents[1]
         release = tmp_path / "release"
         (release / "scripts").mkdir(parents=True)
+        from anisguard.paths import resolve_runtime_script
+
         for name in (
             "Setup-AnisGuard.sh",
             "scripts/linux_install_transaction.py",
@@ -4119,7 +4159,7 @@ class TestDeployShieldEndToEnd:
             "Workspace-Shield-Pro.sh",
             "scripts/librarian.py",
         ):
-            shutil.copy2(source / name, release / name)
+            shutil.copy2(resolve_runtime_script(source, name), release / name)
         script = release / "Setup-AnisGuard.sh"
         desktop = fake_home / "Desktop"
         desktop.mkdir()
@@ -4275,7 +4315,9 @@ class TestDeployShieldEndToEnd:
 
     def test_windows_panic_script_has_no_recursive_agents_deletion(self):
         root = Path(__file__).resolve().parents[1]
-        script = (root / "Remove-Shield.ps1").read_text(encoding="utf-8")
+        script = (root / "scripts" / "windows" / "Remove-Shield.ps1").read_text(
+            encoding="utf-8"
+        )
 
         assert "Remove-Item $agentsDir -Recurse" not in script
         assert "Remove-Item $copilotPath" not in script
@@ -4444,7 +4486,9 @@ class TestDeployShieldEndToEnd:
     ):
         root = Path(__file__).resolve().parents[1]
         backend = (root / "server.py").read_text(encoding="utf-8")
-        windows_deployer = (root / "Deploy-Shield.ps1").read_text(encoding="utf-8")
+        windows_deployer = (
+            root / "scripts" / "windows" / "Deploy-Shield.ps1"
+        ).read_text(encoding="utf-8")
         from anisguard.core.workflow_profiles import (
             managed_instruction_block,
             resolve_config,
@@ -4469,10 +4513,10 @@ class TestDeployShieldEndToEnd:
         assert checkpoint_contract in managed_instruction_block(resolved)
         assert checkpoint_contract in windows_deployer
         assert 'agent_launch.py" managed-instructions' in (
-            root / "Deploy-Shield.sh"
+            root / "scripts" / "linux" / "Deploy-Shield.sh"
         ).read_text(encoding="utf-8")
         assert 'global_context.py" managed-instructions' in (
-            root / "Deploy-Shield.sh"
+            root / "scripts" / "linux" / "Deploy-Shield.sh"
         ).read_text(encoding="utf-8")
         assert "$agentLaunchInstructionContent = Get-AgentLaunchInstructionBlock" in (
             windows_deployer

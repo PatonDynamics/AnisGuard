@@ -9,13 +9,13 @@ the running search process has loaded it.
 | Source | Responsibility |
 |---|---|
 | `server.py`, `server.ps1`, `ui/` | Local dashboard and HTTP API. The Python server exposes the full backend; Windows PowerShell 5.1 provides a reduced fallback. `ui/index.html` and `ui/app.js` are the main console. Separate screens and modules cover onboarding, settings, project flow, memory records and maps, the repository library, diagnostics, Liaison and SourceLens. |
-| `launcher.py`, `Workspace-Shield-Pro.*`, `Setup-AnisGuard.*` | Start the dashboard in a browser or desktop window, or install the packaged application. |
+| `launcher.py`, `scripts/linux/Workspace-Shield-Pro.sh`, `scripts/windows/Workspace-Shield-Pro.bat`, `scripts/linux/Setup-AnisGuard.sh`, `scripts/windows/Setup-AnisGuard.*` | Start the dashboard in a browser or desktop window, or install the packaged application. Packaged releases place these launchers at the archive root for one-click access. |
 | `gem-core.cpp`, `src/core/` | Native C++17 engine and stdio MCP server. The main file handles process scope, indexing and tool dispatch; the headers hold ranking, graph walks, query preparation, packet assembly, index access and tool definitions. |
 | `mcp_server.py` | Python reference MCP gateway. It also provides dispatchers imported by the native Context Flow sidecar; it is not the same transport or feature set as native MCP. |
 | `context_flow.py`, `repository_library_mcp.py`, `capability_broker.py`, `desktop_diagnostics.py`, `liaison.py` | Entry points the native engine can call for composed retrieval, the optional source library, capability metadata, local diagnostics and Liaison. |
 | `cold_archive.py`, `memory_lifecycle.py`, `conversation_insights.py`, `working_set.py` | Query compressed history, review memory lifecycle transitions, propose reviewed conversation insights and manage temporary task continuity, respectively. |
 | `unified_learning.py`, `agent_launch.py` | Record, inspect and reverse supported learning updates; prepare scoped launch context separately from durable memory. |
-| `Deploy-Shield.*`, `Remove-Shield.*`, `Repair-Shield.*`, `Enable-AutoShield.*` | Apply managed project setup, deactivate managed behavior, repair legacy artifacts and manage optional scheduling. These are distinct from installed-app setup and removal. |
+| `scripts/linux/{Deploy,Remove,Enable-Auto}Shield.sh`, `scripts/windows/{Deploy,Remove,Repair,Enable-Auto}Shield.ps1` | Apply managed project setup, deactivate managed behavior, repair legacy artifacts and manage optional scheduling. These are distinct from installed-app setup and removal. |
 
 ## Python and native libraries
 

@@ -47,6 +47,11 @@ Write-Host " 3. One deterministic BM25 index per repository."
 Write-Host " 4. Optional three-tier repository memory plus three-tier shared workstation memory."
 Write-Host ""
 
+$script:AnisGuardRuntimeRoot = $PSScriptRoot
+if ((Split-Path -Leaf $PSScriptRoot) -ieq 'windows' -and (Split-Path -Leaf (Split-Path -Parent $PSScriptRoot)) -ieq 'scripts' -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\server.ps1') -PathType Leaf)) {
+    $script:AnisGuardRuntimeRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
+}
+
 $targetDir = ""
 $keywordsArray = @()
 $gemIndexTargets = @()
@@ -59,7 +64,8 @@ function Get-WorkflowProperty($object, [string]$name) {
 }
 
 function Resolve-WorkflowPreference([string]$ConfigFile) {
-    $contractPath = Join-Path $PSScriptRoot "workflow_contract.json"
+    $runtimeRoot = if ($script:AnisGuardRuntimeRoot) { $script:AnisGuardRuntimeRoot } else { $PSScriptRoot }
+    $contractPath = Join-Path $runtimeRoot "workflow_contract.json"
     if (-not (Test-Path -LiteralPath $contractPath -PathType Leaf)) {
         throw "Generated workflow contract is unavailable: $contractPath"
     }
@@ -160,7 +166,8 @@ function Get-WorkflowInstructionBlock($resolved) {
 }
 
 function Get-AgentLaunchInstructionBlock {
-    $contractPath = Join-Path $PSScriptRoot "agent_launch_contract.json"
+    $runtimeRoot = if ($script:AnisGuardRuntimeRoot) { $script:AnisGuardRuntimeRoot } else { $PSScriptRoot }
+    $contractPath = Join-Path $runtimeRoot "agent_launch_contract.json"
     try {
         $contract = Get-Content -LiteralPath $contractPath -Raw -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop
     } catch {
@@ -186,7 +193,8 @@ function Get-AgentLaunchInstructionBlock {
 }
 
 function Resolve-GlobalContextPreference([string]$ConfigFile) {
-    $contractPath = Join-Path $PSScriptRoot "global_context_contract.json"
+    $runtimeRoot = if ($script:AnisGuardRuntimeRoot) { $script:AnisGuardRuntimeRoot } else { $PSScriptRoot }
+    $contractPath = Join-Path $runtimeRoot "global_context_contract.json"
     if (-not (Test-Path -LiteralPath $contractPath -PathType Leaf)) {
         throw "Generated global-context contract is unavailable: $contractPath"
     }
@@ -282,7 +290,7 @@ $globalContextResolved = $null
 $globalContextInstructionContent = ""
 if (-not [string]::IsNullOrWhiteSpace($WorkflowConfigFile)) {
     try {
-        $evidenceContract = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'workflow_contract.json') -Raw | ConvertFrom-Json -ErrorAction Stop
+        $evidenceContract = Get-Content -LiteralPath (Join-Path $script:AnisGuardRuntimeRoot 'workflow_contract.json') -Raw | ConvertFrom-Json -ErrorAction Stop
         $evidenceConfig = Get-Content -LiteralPath $WorkflowConfigFile -Raw | ConvertFrom-Json -ErrorAction Stop
         $evidenceResolved = Resolve-EvidencePreference $evidenceConfig $evidenceContract
         $workflowResolved = Resolve-WorkflowPreference $WorkflowConfigFile
@@ -829,9 +837,9 @@ if ($NonInteractive) {
 
 Write-Host "`n[3/4] Deploying Guardrails & Cognitive Memory...`n" -ForegroundColor Cyan
 
-$gemCoreBin = Join-Path $PSScriptRoot "gem-core.exe"
+$gemCoreBin = Join-Path $script:AnisGuardRuntimeRoot "gem-core.exe"
 if (-not ($env:OS -eq 'Windows_NT') -and -not (Test-Path -LiteralPath $gemCoreBin -PathType Leaf)) {
-    $posixGemCore = Join-Path $PSScriptRoot "gem-core"
+    $posixGemCore = Join-Path $script:AnisGuardRuntimeRoot "gem-core"
     if (Test-Path -LiteralPath $posixGemCore -PathType Leaf) { $gemCoreBin = $posixGemCore }
 }
 

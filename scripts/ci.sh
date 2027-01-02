@@ -202,7 +202,7 @@ run_native() (
     local help_output
     help_output="$("$native_binary" 2>&1 || true)"
     grep -q "Commands:" <<<"$help_output"
-    bash test-core.sh
+    bash scripts/linux/test-core.sh
 )
 
 run_portable() {

@@ -64,8 +64,10 @@ class Harness:
             "Remove-Shield.sh",
             "anisguard/platform/hook_harnesses.py",
         }
+        from anisguard.paths import resolve_runtime_script
+
         for name in names:
-            source = ROOT / name
+            source = resolve_runtime_script(ROOT, name)
             if source.is_file() and name != "gem-core":
                 target = self.runtime / name
                 target.parent.mkdir(parents=True, exist_ok=True)
@@ -855,7 +857,7 @@ def test_existing_recovery_directory_requires_the_invoking_owner(h):
     # Execute the actual embedded validator with another caller UID. Creating
     # another user's directory is neither required nor authorized by this test.
     source = (
-        (ROOT / "Remove-Shield.sh")
+        (ROOT / "scripts" / "linux" / "Remove-Shield.sh")
         .read_text()
         .split("<<'PY_DRIVER' || true\n", 1)[1]
         .split("\nPY_DRIVER\n", 1)[0]

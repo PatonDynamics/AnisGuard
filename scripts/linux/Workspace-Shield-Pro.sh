@@ -16,7 +16,12 @@
 
 set -u
 
-DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ "$(basename "$SCRIPT_DIR")" = "linux" ] && [ "$(basename "$(dirname "$SCRIPT_DIR")")" = "scripts" ] && [ -f "$SCRIPT_DIR/../../server.py" ]; then
+  DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+else
+  DIR="$SCRIPT_DIR"
+fi
 cd "$DIR" || exit 1
 PORT=8488
 STATE_DIR="${ANISGUARD_STATE_DIR:-${ANISGUARD_USER_HOME:-$HOME}/.anisguard}"

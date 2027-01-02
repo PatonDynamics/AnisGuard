@@ -108,7 +108,7 @@ def fetch_native_tools(
         "ANISGUARD_REPO_ROOT": str(repo),
         "ANISGUARD_HELA_MODE": "read_only",
     }
-    if profile and profile != "full":
+    if profile:
         env["ANISGUARD_MCP_PROFILE"] = profile
     requests = (
         json.dumps(

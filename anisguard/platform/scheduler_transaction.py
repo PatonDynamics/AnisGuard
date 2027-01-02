@@ -400,6 +400,8 @@ def _identity():
 
 
 def source_identity(runtime):
+    from anisguard.paths import resolve_runtime_script
+
     runtime = _path(runtime, directory=True)
     names = set(SOURCE_NAMES)
     names.update(
@@ -411,12 +413,12 @@ def source_identity(runtime):
         "workflow_contract.json",
         "global_context_contract.json",
     }
-    if any(not (runtime / name).is_file() for name in required):
+    if any(not resolve_runtime_script(runtime, name).is_file() for name in required):
         raise SchedulerError("Required scheduler source is unavailable")
     result = {}
     total = 0
     for name in sorted(names):
-        path = _path(runtime / name)
+        path = _path(resolve_runtime_script(runtime, name))
         if path.exists():
             raw = _read(path, MAX_SOURCE_BYTES)
             total += len(raw)
@@ -2508,9 +2510,11 @@ def run_manifest(manifest_path, job_id, *, transport=None):
     config = manifest["config"]
     transport = transport or LinuxTransport()
     if job_id == "autosweep":
+        from anisguard.paths import resolve_runtime_script
+
         argv = [
             manifest["bash_executable"],
-            str(runtime / "Deploy-Shield.sh"),
+            str(resolve_runtime_script(runtime, "Deploy-Shield.sh")),
             "-n",
             "-o",
             "-t",

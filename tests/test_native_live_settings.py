@@ -66,6 +66,7 @@ def live_native(native_mcp_binary, tmp_path):
         agents / "index.bin",
         hela_process_mode="off",
         runtime_root=REPO_ROOT,
+        mcp_profile="full",
     )
     try:
         yield process, repo, config

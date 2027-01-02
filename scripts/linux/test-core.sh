@@ -1,6 +1,9 @@
 #!/bin/bash
 set -e
 
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$ROOT"
+
 echo "Building test suite..."
 test_build_dir=""
 test_binary="${ANISGUARD_CORE_TEST_BINARY:-}"

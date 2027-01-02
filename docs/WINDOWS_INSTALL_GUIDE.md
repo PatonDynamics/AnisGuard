@@ -101,8 +101,7 @@ project modules. They may be reviewed for deletion only after acceptance.
 Project modules require their own exact-path reversal. `Repair-Shield.ps1` is
 report-only unless `-Execute` is supplied; even then, it removes only known
 managed fragments and does not delete files, folders, memory, instructions,
-skills, hooks, or configuration. `Repair-My-PC.bat` is not part of the routine
-installation path.
+skills, hooks, or configuration. It is not part of the routine installation path.
 
 ## Runtime and HeLa lifecycle
 

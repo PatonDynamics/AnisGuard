@@ -29,8 +29,10 @@ def backend(tmp_path, monkeypatch):
         "scripts/compress_memory.py",
         "global_context_contract.json",
     }
+    from anisguard.paths import resolve_runtime_script
+
     for name in names:
-        source = ROOT / name
+        source = resolve_runtime_script(ROOT, name)
         if name != "gem-core" and source.is_file():
             destination = runtime / name
             destination.parent.mkdir(parents=True, exist_ok=True)

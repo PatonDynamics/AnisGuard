@@ -24,7 +24,7 @@ $ErrorActionPreference = "Stop"
 $removeArguments=@{target=$TargetDirectory;home=$UserRoot;library=[bool]$LibraryOnly;dry=[bool]$DryRun;expected=$ExpectedPreviewId;plan=$PlanFile;json=[bool]$ReviewJsonStdin;reverse=$ReverseReceipt}
 . (Join-Path $PSScriptRoot 'Enable-AutoShield.ps1') -LibraryOnly
 $TargetDirectory=$removeArguments.target;$UserRoot=$removeArguments.home;$LibraryOnly=$removeArguments.library;$DryRun=$removeArguments.dry;$ExpectedPreviewId=$removeArguments.expected;$PlanFile=$removeArguments.plan;$ReviewJsonStdin=$removeArguments.json;$ReverseReceipt=$removeArguments.reverse
-$script:removeRuntime=$PSScriptRoot
+$script:removeRuntime=$script:autoRuntime
 $script:removeRecentReceipt=$null
 $script:removeReceiptHashes=@{}
 $recoveryName = ".anisguard-deactivation-recovery"
@@ -161,7 +161,7 @@ function Remove-AnisGuardMcpEntry([byte[]]$Bytes, [string]$Project, [string]$Pat
     if(-not (Test-SchedulerObject $servers)){Stop-Scheduler 'invalid_mcp_servers'}
     $entry=Get-SchedulerProperty $servers 'anisguard-memory'
     if($null -eq $entry){return ,$Bytes}
-    $expected=Join-Path $PSScriptRoot 'gem-core.exe'
+    $expected=Join-Path $script:removeRuntime 'gem-core.exe'
     if(-not (Test-SchedulerObject $entry) -or $entry.command -cne $expected -or $entry.args -isnot [Array] -or $entry.args.Count -ne 1 -or $entry.args[0] -cne 'mcp' -or $entry.cwd -cne $Project -or $entry.env.ANISGUARD_REPO_ROOT -cne $Project){Stop-Scheduler 'unowned_mcp_binding'}
     Remove-SchedulerProperty $servers 'anisguard-memory'
     return ,(ConvertTo-SchedulerBytes $config)
@@ -205,7 +205,8 @@ function Get-DeactivationMode([string]$Path) {
 }
 function Get-DeactivationSources {
     $sources=Get-SchedulerSourceHashes $script:removeRuntime
-    $sources['Remove-Shield.ps1']=Get-Hash (Read-SchedulerBytes (Join-Path $script:removeRuntime 'Remove-Shield.ps1'))
+    $removeScriptPath = Resolve-SchedulerScriptPath $script:removeRuntime 'Remove-Shield.ps1'
+    $sources['Remove-Shield.ps1']=Get-Hash (Read-SchedulerBytes $removeScriptPath)
     return $sources
 }
 function Get-DeactivationRepos([string]$Root,$Repos=$null) {

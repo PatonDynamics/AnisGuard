@@ -91,7 +91,12 @@ if [ -n "$REPOSITORY_LIBRARY_MODE" ] && [[ ! "$REPOSITORY_LIBRARY_MODE" =~ ^(off
   exit 2
 fi
 
-RUNTIME_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [ "$(basename "$SCRIPT_DIR")" = "linux" ] && [ "$(basename "$(dirname "$SCRIPT_DIR")")" = "scripts" ] && [ -f "$SCRIPT_DIR/../../server.py" ]; then
+  RUNTIME_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+else
+  RUNTIME_ROOT="$SCRIPT_DIR"
+fi
 if [ -n "$WORKFLOW_CONFIG_FILE" ]; then
   if [ ! -f "$WORKFLOW_CONFIG_FILE" ]; then
     echo -e "${RED}[ERROR] Workflow config is not a regular file: $WORKFLOW_CONFIG_FILE${NC}"

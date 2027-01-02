@@ -6,7 +6,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PIPELINE = (ROOT / ".gitlab-ci.yml").read_text(encoding="utf-8")
 CI_SCRIPT = (ROOT / "scripts/ci.sh").read_text(encoding="utf-8")
-CORE_TEST_SCRIPT = (ROOT / "test-core.sh").read_text(encoding="utf-8")
+CORE_TEST_SCRIPT = (ROOT / "scripts" / "linux" / "test-core.sh").read_text(
+    encoding="utf-8"
+)
 
 
 def job_block(name):

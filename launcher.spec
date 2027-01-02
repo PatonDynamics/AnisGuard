@@ -17,14 +17,14 @@ block_cipher = None
 ui_datas = [
     ('ui', 'ui'),
     ('desktop_diagnostics.py', '.'),
-    ('Deploy-Shield.sh', '.'),
-    ('Deploy-Shield.ps1', '.'),
-    ('Remove-Shield.sh', '.'),
-    ('Remove-Shield.ps1', '.'),
-    ('Enable-AutoShield.sh', '.'),
-    ('Enable-AutoShield.ps1', '.'),
-    ('Create-Desktop-Shortcuts.sh', '.'),
-    ('Create-Desktop-Shortcuts.ps1', '.'),
+    ('scripts/linux/Deploy-Shield.sh', '.'),
+    ('scripts/windows/Deploy-Shield.ps1', '.'),
+    ('scripts/linux/Remove-Shield.sh', '.'),
+    ('scripts/windows/Remove-Shield.ps1', '.'),
+    ('scripts/linux/Enable-AutoShield.sh', '.'),
+    ('scripts/windows/Enable-AutoShield.ps1', '.'),
+    ('scripts/linux/Create-Desktop-Shortcuts.sh', '.'),
+    ('scripts/windows/Create-Desktop-Shortcuts.ps1', '.'),
 ]
 
 a = Analysis(

@@ -15,7 +15,7 @@ from a similar filename.
 For app copies, print exact path, size, hash where applicable, why it is old,
 and whether the accepted app still has a separate rollback copy. For project
 modules, run Repair-Shield.ps1 in report-only mode against one user-supplied
-exact project path; do not use Repair-My-PC.bat or a broad parent scan. Preserve
+exact project path; never run a broad parent scan. Preserve
 memory, instructions, skills, hooks, configurations, files, and folders.
 
 Wait for me to select exact numbered items and reply:

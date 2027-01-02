@@ -225,13 +225,20 @@ function Read-SchedulerOwnership($Snapshot,[string]$UserRoot,$Identity) {
     if ($value.task_hash -ne (Get-SchedulerTaskBindingHash $Snapshot.task) -or [bool]$value.enabled -ne [bool]$Snapshot.task.enabled) {Stop-Scheduler 'owned_task_drift'}
     return $value
 }
+function Resolve-SchedulerScriptPath([string]$Runtime,[string]$Name) {
+    $direct=Join-Path $Runtime $Name
+    if ([IO.File]::Exists($direct) -or $Name.Contains('/') -or $Name.Contains('\')) {return $direct}
+    $nested=Join-Path $Runtime ('scripts/windows/'+$Name)
+    if ([IO.File]::Exists($nested)) {return $nested}
+    return $direct
+}
 function Get-SchedulerSourceHashes([string]$Runtime) {
     $required=@('scripts/scheduler_transaction.ps1','scripts/deployment_transaction.ps1','Enable-AutoShield.ps1','Deploy-Shield.ps1','workflow_contract.json','global_context_contract.json')
     $names=@($required)+@(Get-ChildItem -LiteralPath $Runtime -Filter '*_contract.json' -File | ForEach-Object {$_.Name})
     if ([IO.File]::Exists((Join-Path $Runtime 'gem-core.exe'))) {$names+='gem-core.exe'}
     $result=[ordered]@{}
     foreach ($name in @($names | Sort-Object -Unique)) {
-        $path=Assert-SchedulerPath (Join-Path $Runtime $name) $Runtime
+        $path=Assert-SchedulerPath (Resolve-SchedulerScriptPath $Runtime $name) $Runtime
         if (-not [IO.File]::Exists($path) -or (Get-Item -LiteralPath $path -Force).Length -gt 134217728) {Stop-Scheduler 'source_unavailable'}
         $result[$name]=Get-SchedulerHash ([IO.File]::ReadAllBytes($path))
     }
@@ -572,7 +579,8 @@ function Invoke-SchedulerRunManifest([string]$Path,[string]$JobId,$Transport=$nu
     if ($owner.workflow_hash -ne (Get-SchedulerHash $workflowBytes) -or (Get-SchedulerJsonHash (Read-SchedulerJson ($script:schedulerUtf8.GetString($workflowBytes)))) -ne (Get-SchedulerJsonHash $config) -or (Get-SchedulerJsonHash $config) -ne (Get-SchedulerJsonHash $manifest.config) -or @($manifest.jobs).Count -ne 1 -or $manifest.jobs[0].job_id -ne $JobId -or $manifest.jobs[0].kind -ne 'only_new_deploy' -or $manifest.jobs[0].scope -ne $manifest.root) {Stop-Scheduler 'run_payload_mismatch'}
     $arguments=@('-NonInteractive','-OnlyNew','-TargetDirectory',$manifest.root,'-ContextLimitPercent',[string]$config.'slider-context','-WorkflowConfigFile',$workflowPath)
     foreach ($pair in @(@('cb-aiexclude','-DropAiExclude'),@('cb-copilotignore','-DropCopilotIgnore'),@('cb-claudemd','-DropClaudeMd'),@('cb-repomemory','-DeployCognitiveMemory'),@('cb-globalmemory','-EnableGlobalMemory'))) {if (Get-SchedulerProperty $config $pair[0]) {$arguments+=$pair[1]}}
-    $code=Invoke-SchedulerTransport $Transport 'run' @([ordered]@{command=(Join-Path $manifest.runtime 'Deploy-Shield.ps1');arguments=$arguments;working_directory=$manifest.runtime;user_root=$manifest.user_root})
+    $deployPath=Resolve-SchedulerScriptPath $manifest.runtime 'Deploy-Shield.ps1'
+    $code=Invoke-SchedulerTransport $Transport 'run' @([ordered]@{command=$deployPath;arguments=$arguments;working_directory=$manifest.runtime;user_root=$manifest.user_root})
     if ($code -isnot [int] -or $code -ne 0) {Stop-Scheduler 'scheduled_job_failed'}
     return @{success=$true;job_id='autosweep';run_id=$manifest.run_id;settings_source='reviewed_run_manifest';exit_code=$code}
 }

@@ -18393,7 +18393,7 @@ bool mcpOperationSucceeded(const std::string& payload, bool operationFailed);
 void runMcpServer(
     const fs::path& executablePath,
     char* const* processArgv = nullptr,
-    anisguard_mcp::McpToolProfile toolProfile = anisguard_mcp::McpToolProfile::Full
+    anisguard_mcp::McpToolProfile toolProfile = anisguard_mcp::McpToolProfile::Discover
 ) {
     (void)processArgv;
     std::string cachedFullToolsArrayJson;

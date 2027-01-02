@@ -14,7 +14,9 @@ from typing import Any
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-GEM_CORE = REPO_ROOT / "gem-core"
+GEM_CORE = Path(
+    os.environ.get("ANISGUARD_EXPERIMENTAL_CORE", str(REPO_ROOT / "gem-core"))
+)
 
 PINNED_DISCOVER_NAMES = [
     "query_memory",
@@ -111,16 +113,24 @@ def isolated_repo(tmp_path: Path) -> Path:
 
 
 class TestNativeDiscoverMcpProfile:
-    def test_full_profile_default_serves_38_tools_and_discover_cuts_over_60pct(
+    def test_discover_profile_default_cuts_over_60pct_and_full_opt_in_serves_38_tools(
         self, isolated_repo: Path
     ) -> None:
         list_req = [{"jsonrpc": "2.0", "id": 2, "method": "tools/list", "params": {}}]
-        full_resp = _run_native_mcp(isolated_repo, list_req)[2]
-        full_tools = full_resp["result"]["tools"]
-        assert len(full_tools) == 38
+        for full_label, full_env, full_cli in [
+            ("env_full", {"ANISGUARD_MCP_PROFILE": "full"}, None),
+            ("cli_full", None, ["--mcp-profile", "full"]),
+            ("cli_full_eq", None, ["--mcp-profile=full"]),
+        ]:
+            full_resp = _run_native_mcp(
+                isolated_repo, list_req, extra_env=full_env, cli_args=full_cli
+            )[2]
+            full_tools = full_resp["result"]["tools"]
+            assert len(full_tools) == 38, f"{full_label}: {len(full_tools)}"
         full_bytes = len(json.dumps(full_tools, separators=(",", ":")))
 
         for label, env_extra, cli in [
+            ("default_unset", None, None),
             ("env_discover", {"ANISGUARD_MCP_PROFILE": "discover"}, None),
             ("env_slim", {"ANISGUARD_MCP_PROFILE": "slim"}, None),
             ("cli_flag", None, ["--mcp-profile", "discover"]),
@@ -310,6 +320,14 @@ class TestPythonDiscoverMcpParity:
         assert "execute_context_flow" in disc_names
         assert "discover_anisguard_tools" in disc_names
         assert "invoke_anisguard_tool" in disc_names
+
+        monkeypatch.delenv("ANISGUARD_MCP_PROFILE", raising=False)
+        default_tools = mcp_mod.get_registered_tools()
+        assert [t.name for t in default_tools] == disc_names
+
+        monkeypatch.setenv("ANISGUARD_MCP_PROFILE", "full")
+        env_full_tools = mcp_mod.get_registered_tools()
+        assert len(env_full_tools) == len(full_tools)
 
         monkeypatch.setenv("ANISGUARD_MCP_PROFILE", "discover")
         env_tools = mcp_mod.get_registered_tools()

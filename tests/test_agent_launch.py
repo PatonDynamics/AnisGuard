@@ -284,7 +284,7 @@ $renderBody = $rendererAst.Extent.Text + "`n" +
             "-NonInteractive",
             "-File",
             str(driver),
-            str(root / "Deploy-Shield.ps1"),
+            str(root / "scripts" / "windows" / "Deploy-Shield.ps1"),
             str(tmp_path),
         ],
         check=False,

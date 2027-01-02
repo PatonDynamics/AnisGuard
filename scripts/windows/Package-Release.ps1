@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 
-$repoRoot = [IO.Path]::GetFullPath($PSScriptRoot)
+$repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\.."))
 $packager = Join-Path $repoRoot "scripts\package_release.py"
 
 $python = Get-Command py -ErrorAction SilentlyContinue

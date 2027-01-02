@@ -982,8 +982,16 @@ function Test-AnisGuardSchedulerCompletion([string]$Stdout, [int]$ExitCode) {
         ($result.no_change -is [bool] -and $result.no_change -eq $true -and $result.state -ceq 'unchanged')))
 }
 
+function Resolve-AnisGuardWindowsScript([string]$Name) {
+    $direct = Join-Path $PSScriptRoot $Name
+    if ([IO.File]::Exists($direct) -or $Name.Contains('/') -or $Name.Contains('\')) { return $direct }
+    $nested = Join-Path $PSScriptRoot ('scripts\windows\' + $Name)
+    if ([IO.File]::Exists($nested)) { return $nested }
+    return $direct
+}
+
 function Invoke-AnisGuardAutoShieldSync([string]$targetDirectory, [bool]$enable) {
-    $scriptPath = Join-Path $PSScriptRoot "Enable-AutoShield.ps1"
+    $scriptPath = Resolve-AnisGuardWindowsScript "Enable-AutoShield.ps1"
     if (-not (Test-Path -LiteralPath $scriptPath -PathType Leaf)) {
         return @{ success = $false; output = "[WARN] Auto-Shield task sync unavailable: $scriptPath is missing." }
     }
@@ -5754,7 +5762,7 @@ function Invoke-AnisGuardDeploymentPlan($Params) {
             $null=Set-AnisGuardDeploymentSchedulerLink $target $result.receipt_dir (New-AnisGuardSchedulerLink $target $schedulerPlan 'pending') $scratch
             $list=Join-Path $scratch 'repositories.txt'
             [IO.File]::WriteAllLines($list,[string[]]$selected,(New-Object Text.UTF8Encoding($false)))
-            $indexed=Invoke-AnisGuardDeploymentChild (Join-Path $PSScriptRoot 'Deploy-Shield.ps1') @{TargetDirectory=$target;NonInteractive=$true;RepoListFile=$list;IndexOnly=$true} $scratch
+            $indexed=Invoke-AnisGuardDeploymentChild (Resolve-AnisGuardWindowsScript 'Deploy-Shield.ps1') @{TargetDirectory=$target;NonInteractive=$true;RepoListFile=$list;IndexOnly=$true} $scratch
             $outcome.script_exit_code=$indexed.exit_code;$outcome.log=if($indexed.exit_code -eq 0){$indexed.stdout}else{'Index child failed; file receipt remains available.'}
             if ($indexed.exit_code -eq 0) {
                 # Apply the original retained plan: expiry is never regenerated.
@@ -5819,7 +5827,7 @@ function Invoke-AnisGuardDeactivationReview($Request) {
     $utf8=New-Object Text.UTF8Encoding($false,$true)
     $payload=$utf8.GetBytes((ConvertTo-SchedulerCanonical $Request))
     if ($payload.Length -gt 524288) { throw (New-AnisGuardChildFailure 'deactivation_request_too_large' $false) }
-    $helper=Join-Path $PSScriptRoot 'Remove-Shield.ps1'
+    $helper=Resolve-AnisGuardWindowsScript 'Remove-Shield.ps1'
     $command="[Console]::InputEncoding=New-Object Text.UTF8Encoding(`$false,`$true);[Console]::OutputEncoding=New-Object Text.UTF8Encoding(`$false,`$true);& '"+$helper.Replace("'","''")+"' -ReviewJsonStdin"
     $info=New-Object Diagnostics.ProcessStartInfo
     $info.FileName=if ([Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT) {
@@ -8057,7 +8065,7 @@ while ($listener.IsListening) {
             $response.Headers.Add("Connection", "keep-alive")
 
             $scriptName = "Deploy-Shield.ps1"
-            $scriptPath = Join-Path $PSScriptRoot $scriptName
+            $scriptPath = Resolve-AnisGuardWindowsScript $scriptName
 
             $argsStr = "-ExecutionPolicy Bypass -NoProfile -File " + (Format-AnisGuardQuotedCliArg $scriptPath) + " -TargetDirectory " + (Format-AnisGuardQuotedCliArg ([string]$targetDir)) + " -NonInteractive"
 

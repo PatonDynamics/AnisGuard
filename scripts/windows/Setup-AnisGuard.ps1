@@ -5,7 +5,11 @@
 param([switch]$NoLaunch)
 
 $ErrorActionPreference = "Stop"
-$sourceDir = [IO.Path]::GetFullPath($PSScriptRoot)
+$scriptDir = [IO.Path]::GetFullPath($PSScriptRoot)
+$sourceDir = $scriptDir
+if ((Split-Path -Leaf $scriptDir) -ieq 'windows' -and (Split-Path -Leaf (Split-Path -Parent $scriptDir)) -ieq 'scripts' -and (Test-Path -LiteralPath (Join-Path $scriptDir '..\..\server.ps1') -PathType Leaf)) {
+    $sourceDir = [IO.Path]::GetFullPath((Join-Path $scriptDir '..\..'))
+}
 $installDir = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE "AnisGuard"))
 $backupRoot = [IO.Path]::GetFullPath((Join-Path $env:USERPROFILE ".anisguard\upgrade-backups"))
 $shortcutApplicationData = [Environment]::GetFolderPath('ApplicationData')
@@ -503,9 +507,9 @@ Write-Host " From now on: double-click 'AnisGuard' on your Desktop."
 Write-Host "====================================================="
 if (-not $NoLaunch) {
     Start-Sleep -Milliseconds 800
-    $vbsTarget = Join-Path $installDir 'START_HERE_WINDOWS.vbs'
-    if (Test-Path -LiteralPath $vbsTarget) {
-        Start-Process 'wscript.exe' -ArgumentList "`"$vbsTarget`""
+    $serverTarget = Join-Path $installDir 'server.ps1'
+    if (Test-Path -LiteralPath $serverTarget) {
+        Start-Process 'powershell.exe' -WindowStyle Hidden -ArgumentList @('-ExecutionPolicy', 'Bypass', '-NoProfile', '-WindowStyle', 'Hidden', '-File', "`"$serverTarget`"")
     } else {
         Write-Host '[!] Could not auto-launch - open AnisGuard from your Desktop manually.'
     }

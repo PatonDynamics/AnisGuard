@@ -2,6 +2,9 @@
 # Owned schedules require an original expiring review and explicit acknowledgement.
 set -eu
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
+if [ "$(basename "$SCRIPT_DIR")" = "linux" ] && [ "$(basename "$(dirname "$SCRIPT_DIR")")" = "scripts" ] && [ -f "$SCRIPT_DIR/../../server.py" ]; then
+  SCRIPT_DIR="$(cd -- "$SCRIPT_DIR/../.." && pwd -P)"
+fi
 read -r -d '' PYTHON_SOURCE <<'PY_DRIVER' || true
 import argparse
 import hashlib
@@ -61,9 +64,13 @@ def encoded(value):
 
 
 def sources():
+    from anisguard.paths import resolve_runtime_script
+
     return {
         name: hashlib.sha256(
-            scheduler._read(RUNTIME / name, scheduler.MAX_SOURCE_BYTES)
+            scheduler._read(
+                resolve_runtime_script(RUNTIME, name), scheduler.MAX_SOURCE_BYTES
+            )
         ).hexdigest()
         for name in (
             "Enable-AutoShield.sh",

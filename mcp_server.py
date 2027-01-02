@@ -2629,12 +2629,12 @@ def get_registered_tools(
         (
             profile
             if profile is not None
-            else os.environ.get("ANISGUARD_MCP_PROFILE", "full")
+            else os.environ.get("ANISGUARD_MCP_PROFILE", "discover")
         )
         .strip()
         .lower()
     )
-    if active_profile in ("discover", "slim"):
+    if active_profile not in ("full", "all"):
         by_name = {tool.name: tool for tool in tools}
         missing = [n for n in _PINNED_DISCOVER_TOOLS if n not in by_name]
         if missing:

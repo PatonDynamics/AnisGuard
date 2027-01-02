@@ -79,8 +79,8 @@ def profile(tmp_path):
         path.mkdir(parents=True)
     start_menu = appdata / "Microsoft/Windows/Start Menu/Programs/AnisGuard"
     start_menu.parent.mkdir(parents=True)
-    (runtime / "START_HERE_WINDOWS.vbs").write_text("' inert fixture\n")
-    source = (REPO / "Create-Desktop-Shortcuts.ps1").read_text()
+    (runtime / "server.ps1").write_text("# inert fixture\n")
+    source = (REPO / "scripts" / "windows" / "Create-Desktop-Shortcuts.ps1").read_text()
     source = source.replace(
         "$desktop = [Environment]::GetFolderPath('Desktop')",
         "$desktop = " + ps_literal(desktop),
@@ -130,9 +130,13 @@ def link_bytes(
 ):
     return json.dumps(
         {
-            "TargetPath": target or ("wscript.exe" if managed else "owner-editor.exe"),
+            "TargetPath": target
+            or ("powershell.exe" if managed else "owner-editor.exe"),
             "Arguments": arguments
-            or f'"{profile["runtime"] / "START_HERE_WINDOWS.vbs"}"',
+            or (
+                "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden "
+                f'-File "{profile["runtime"] / "server.ps1"}"'
+            ),
             "WorkingDirectory": working_directory or str(profile["runtime"]),
             "Description": "AnisGuard Workspace Shield",
             "owner_extra": "preserve these exact original bytes",
@@ -257,8 +261,8 @@ def test_unknown_named_collision_refuses_before_any_link_change(profile, index):
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("target", "evil/wscript.exe"),
-        ("arguments", '"other/runtime.vbs"'),
+        ("target", "evil/powershell.exe"),
+        ("arguments", '-File "other/server.ps1"'),
         ("working_directory", "other/runtime"),
     ],
 )

@@ -160,10 +160,12 @@ def workspace(tmp_path):
         "workflow_contract.json",
         "global_context_contract.json",
     ]
+    from anisguard.paths import resolve_runtime_script
+
     for name in names:
         target = runtime / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / name, target)
+        shutil.copy2(resolve_runtime_script(ROOT, name), target)
     return {
         "root": str(root),
         "repos": [str(repo)],

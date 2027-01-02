@@ -59,19 +59,19 @@
       "scripts/package_release.py"
     ],
     "linux_adapters": [
-      "Workspace-Shield-Pro.sh",
-      "Setup-AnisGuard.sh",
-      "Deploy-Shield.sh",
-      "Remove-Shield.sh",
-      "Enable-AutoShield.sh"
+      "scripts/linux/Workspace-Shield-Pro.sh",
+      "scripts/linux/Setup-AnisGuard.sh",
+      "scripts/linux/Deploy-Shield.sh",
+      "scripts/linux/Remove-Shield.sh",
+      "scripts/linux/Enable-AutoShield.sh"
     ],
     "windows_adapters": [
-      "Workspace-Shield-Pro.bat",
-      "Setup-AnisGuard.ps1",
+      "scripts/windows/Workspace-Shield-Pro.bat",
+      "scripts/windows/Setup-AnisGuard.ps1",
       "server.ps1",
-      "Deploy-Shield.ps1",
-      "Remove-Shield.ps1",
-      "Enable-AutoShield.ps1"
+      "scripts/windows/Deploy-Shield.ps1",
+      "scripts/windows/Remove-Shield.ps1",
+      "scripts/windows/Enable-AutoShield.ps1"
     ],
     "generated_outputs": [
       "anisguard_contract.py",
@@ -4717,6 +4717,6 @@
     "kind": "developer_source",
     "owner_programme": "omitted_private",
     "acceptance_evidence": "not_distributed",
-    "source_commit": "fbf875e5366c8e039c1156f1b4cb401d0aa66267"
+    "source_commit": "c3eafcb12e413b063634807ccfc5c7078aa76e74"
   }
 }

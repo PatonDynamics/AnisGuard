@@ -45,6 +45,8 @@ def windows_scope(tmp_path):
     repo = root / "selected"
     for path in (runtime, home, repo):
         path.mkdir(parents=True)
+    from anisguard.paths import resolve_runtime_script
+
     for name in (
         "scripts/launch_readiness.ps1",
         "scripts/scheduler_transaction.ps1",
@@ -59,7 +61,7 @@ def windows_scope(tmp_path):
     ):
         target = runtime / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, target)
+        shutil.copyfile(resolve_runtime_script(ROOT, name), target)
     config = home / "config.json"
     config.write_text('{"cb-autosweep":true}')
     return dict(

@@ -23,7 +23,10 @@ class Workspace:
         self.home = tmp_path / "home"
         for path in (self.root, self.runtime, self.home):
             path.mkdir()
-        shutil.copy2(ROOT / "Deploy-Shield.ps1", self.runtime / "Deploy-Shield.ps1")
+        shutil.copy2(
+            ROOT / "scripts" / "windows" / "Deploy-Shield.ps1",
+            self.runtime / "Deploy-Shield.ps1",
+        )
         # File presence exercises MCP generation; RenderMap prevents execution
         # on every host, including Windows. No real native engine is called.
         (self.runtime / "gem-core.exe").write_bytes(b"inert fixture; never execute")

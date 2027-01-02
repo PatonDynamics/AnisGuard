@@ -28,7 +28,7 @@ then run:
 
 ```bash
 make build
-./Workspace-Shield-Pro.sh --browser
+./scripts/linux/Workspace-Shield-Pro.sh --browser
 ```
 
 For Clang, use `make build CXX=clang++`.
@@ -58,7 +58,7 @@ AnisGuard uses a native pywebview window when the required GTK/WebKit packages
 are available. Otherwise it opens the same local interface in the system
 browser. Both modes use the loopback-only backend.
 
-Force a mode from the installed directory with:
+Force a mode from the installed directory (or `./scripts/linux/Workspace-Shield-Pro.sh` in a source checkout) with:
 
 ```bash
 ./Workspace-Shield-Pro.sh --app
@@ -68,14 +68,14 @@ Force a mode from the installed directory with:
 ## Remove the launcher vs. deactivate a project
 
 Removing the desktop launcher only removes shortcuts and leaves projects and
-`~/.anisguard` untouched:
+`~/.anisguard` untouched (use `./scripts/linux/Create-Desktop-Shortcuts.sh -r` in a source checkout):
 
 ```bash
 ./Create-Desktop-Shortcuts.sh -r
 ```
 
 To deactivate managed AnisGuard files and schedules for a specific repository,
-use **PANIC DEACTIVATE** in the UI or run `./Remove-Shield.sh` with a reviewed
+use **PANIC DEACTIVATE** in the UI or run `./Remove-Shield.sh` (or `./scripts/linux/Remove-Shield.sh` in a source checkout) with a reviewed
 preview plan (see [Using AnisGuard](ANISGUARD_USER_PROCESSES.md)).
 
 ## Optional Antigravity owner-control hook

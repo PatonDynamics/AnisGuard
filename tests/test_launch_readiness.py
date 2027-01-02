@@ -372,10 +372,10 @@ def test_new_runtime_files_are_in_package_allowlist():
 
 def test_windows_fallback_launchers_probe_before_start_and_open_once():
     for name in ("Workspace-Shield-Pro.bat", "START_HERE_WINDOWS.bat"):
-        source = (ROOT / name).read_text()
+        source = (ROOT / "scripts" / "windows" / name).read_text()
         assert "Invoke-WebRequest" not in source
         assert source.index("-ProbeOnly") < source.index(
-            'powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0server.ps1"'
+            'powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%APP_ROOT%server.ps1"'
         )
         assert 'if "!BACKEND_STATE!"=="3" (' in source
         assert 'set "ANISGUARD_NO_BROWSER=1"' in source

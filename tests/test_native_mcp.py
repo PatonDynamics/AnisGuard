@@ -118,7 +118,14 @@ def _extract_evidence_gap_plan(payload):
 
 
 def _start_bound_native_process(
-    binary, repo, home, index_path, *, hela_process_mode=None, runtime_root=None
+    binary,
+    repo,
+    home,
+    index_path,
+    *,
+    hela_process_mode=None,
+    runtime_root=None,
+    mcp_profile=None,
 ):
     env = dict(
         os.environ,
@@ -130,6 +137,8 @@ def _start_bound_native_process(
     )
     if hela_process_mode is not None:
         env["ANISGUARD_HELA_MODE"] = hela_process_mode
+    if mcp_profile is not None:
+        env["ANISGUARD_MCP_PROFILE"] = mcp_profile
     env.pop("ANISGUARD_RUNTIME_ROOT", None)
     if runtime_root is not None:
         env["ANISGUARD_RUNTIME_ROOT"] = str(runtime_root)
@@ -1151,6 +1160,7 @@ def test_native_mcp_contract_checkpoint_and_isolation(
         ANISGUARD_REPO_ROOT=str(repo),
         ANISGUARD_GLOBAL_MEMORY_ROOT=str(global_memory),
         GEM_CORE_INDEX_PATH=str(tmp_path / "repo-index.bin"),
+        ANISGUARD_MCP_PROFILE="full",
     )
     # This scenario intentionally has no runtime helper, regardless of the host.
     env.pop("ANISGUARD_RUNTIME_ROOT", None)

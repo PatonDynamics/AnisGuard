@@ -152,7 +152,7 @@ windows-build:
     # controller modules use POSIX file locks. Native Windows is qualified below.
     - python -m pytest -q tests/test_package_release.py tests/test_windows_compat.py
     - python -m PyInstaller launcher.spec --noconfirm
-    - pwsh -NoProfile -File Package-Release.ps1
+    - pwsh -NoProfile -File scripts/windows/Package-Release.ps1
     - python scripts/package_release.py windows --native-binary gem-core.exe --output release-bundle/AnisGuard-Windows-candidate.zip
     - pwsh -NoProfile -File tests/windows/Test-AnisGuardWindows.ps1 -RequireNativeMcp -NativeBinaryPath .\gem-core.exe -PackagePath .\release-bundle\AnisGuard-Windows-candidate.zip
   artifacts:

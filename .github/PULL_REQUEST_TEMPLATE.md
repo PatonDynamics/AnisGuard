@@ -22,5 +22,5 @@ List exact commands executed after your final edit and their observed outcomes:
 - [ ] `python3 scripts/check_release_metadata.py`
 - [ ] `python3 scripts/check_mcp_schema_safety.py`
 - [ ] `pytest` (specify exact test files or full suite)
-- [ ] `bash test-core.sh` (if C++ touched)
+- [ ] `bash scripts/linux/test-core.sh` (if C++ touched)
 - [ ] `npm run lint && npm run format:check` (if JS/CSS/HTML touched)

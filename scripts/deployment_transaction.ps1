@@ -90,11 +90,18 @@ function Get-FileState([string]$Path) {
 }
 function Test-SameState($A, $B) { return $A.sha256 -eq $B.sha256 -and [bool]$A.readonly -eq [bool]$B.readonly }
 function Get-JsonHash($Value) { return Get-Hash ($utf8.GetBytes((ConvertTo-Json -InputObject $Value -Depth 50 -Compress))) }
+function Resolve-DeploymentScriptPath([string]$Name) {
+    $direct = Join-Path $runtime $Name
+    if ([IO.File]::Exists($direct) -or $Name.Contains('/') -or $Name.Contains('\')) { return $direct }
+    $nested = Join-Path $runtime ('scripts/windows/' + $Name)
+    if ([IO.File]::Exists($nested)) { return $nested }
+    return $direct
+}
 function Get-SourceIdentity {
     $names = @('Deploy-Shield.ps1','scripts/deployment_transaction.ps1','gem-core.exe')
     $names += @(Get-ChildItem -LiteralPath $runtime -Filter '*_contract.json' | Sort-Object Name | ForEach-Object { $_.Name })
     $result = [ordered]@{}
-    foreach ($name in $names) { $p = Join-Path $runtime $name; if ([IO.File]::Exists($p)) { $result[$name] = Get-Hash ([IO.File]::ReadAllBytes($p)) } }
+    foreach ($name in $names) { $p = Resolve-DeploymentScriptPath $name; if ([IO.File]::Exists($p)) { $result[$name] = Get-Hash ([IO.File]::ReadAllBytes($p)) } }
     return $result
 }
 function Copy-PlanInput([string]$Source, [string]$Staged, [string]$Scope) {
@@ -110,7 +117,7 @@ function Invoke-Renderer($Arguments, [string]$transactionUserRoot, [string]$Scra
     $argsPath = Join-Path $Scratch 'arguments.json'
     Write-TransactionFile $argsPath ($utf8.GetBytes((ConvertTo-Json -InputObject @($Arguments))))
     $quotedArgs = $argsPath.Replace("'", "''")
-    $quotedScript = (Join-Path $runtime 'Deploy-Shield.ps1').Replace("'", "''")
+    $quotedScript = (Resolve-DeploymentScriptPath 'Deploy-Shield.ps1').Replace("'", "''")
     $code = "try { `$v = @(Get-Content -LiteralPath '$quotedArgs' -Raw | ConvertFrom-Json); `$a = @{}; for (`$i=0; `$i -lt `$v.Count; `$i++) { `$key = `$v[`$i].TrimStart('-'); if (`$i+1 -lt `$v.Count -and -not `$v[`$i+1].StartsWith('-')) { `$i++; `$a[`$key]=`$v[`$i] } else { `$a[`$key]=`$true } }; & '$quotedScript' @a; if (`$LASTEXITCODE) { exit `$LASTEXITCODE } } catch { [Console]::Error.WriteLine(`$_); exit 1 }"
     $info = New-Object Diagnostics.ProcessStartInfo
     $info.FileName = (Get-Process -Id $PID).Path

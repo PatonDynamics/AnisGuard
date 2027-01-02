@@ -14,14 +14,17 @@ Exact displaced bytes and transaction receipts are retained under AppData.
 
 $ErrorActionPreference = 'Stop'
 $scriptDir = $PSScriptRoot
+if ((Split-Path -Leaf $scriptDir) -ieq 'windows' -and (Split-Path -Leaf (Split-Path -Parent $scriptDir)) -ieq 'scripts' -and (Test-Path -LiteralPath (Join-Path $scriptDir '..\..\server.ps1') -PathType Leaf)) {
+    $scriptDir = [IO.Path]::GetFullPath((Join-Path $scriptDir '..\..'))
+}
 $desktop = [Environment]::GetFolderPath('Desktop')
 $applicationData = [Environment]::GetFolderPath('ApplicationData')
 $startMenu = Join-Path $applicationData 'Microsoft\Windows\Start Menu\Programs\AnisGuard'
 $recoveryRoot = Join-Path $applicationData 'AnisGuard\shortcut-recovery'
 $launcher = @{
     Name = 'AnisGuard'
-    Target = 'wscript.exe'
-    Args = "`"$(Join-Path $scriptDir 'START_HERE_WINDOWS.vbs')`""
+    Target = 'powershell.exe'
+    Args = "-ExecutionPolicy Bypass -NoProfile -WindowStyle Hidden -File `"$(Join-Path $scriptDir 'server.ps1')`""
     Desc = 'AnisGuard Workspace Shield'
 }
 $legacyLauncherNames = @('AnisGuard - Remove Shield', 'AnisGuard - Visual Work Tree')
@@ -57,8 +60,8 @@ function Assert-ShortcutDirectories([string]$Path) {
 
 function Test-ManagedShortcut($Link) {
     $systemFolder = [Environment]::GetFolderPath('System')
-    $systemWscript = if ($systemFolder) { Join-Path $systemFolder 'wscript.exe' } else { $null }
-    $targetMatches = $Link.TargetPath -ieq $launcher.Target -or ($systemWscript -and $Link.TargetPath -ieq $systemWscript)
+    $systemPowerShell = if ($systemFolder) { Join-Path $systemFolder 'WindowsPowerShell\v1.0\powershell.exe' } else { $null }
+    $targetMatches = $Link.TargetPath -ieq $launcher.Target -or ($systemPowerShell -and $Link.TargetPath -ieq $systemPowerShell)
     return ($targetMatches -and $Link.Arguments -ceq $launcher.Args -and
         $Link.WorkingDirectory -ieq $scriptDir)
 }
@@ -256,8 +259,8 @@ if ($RecoverReceipt) {
     Write-Host "[LAUNCHERS] Prior shortcut bytes restored; receipt retained: $RecoverReceipt"
     return [pscustomobject]@{ receipt_path = $RecoverReceipt; status = $receipt.status }
 }
-if (-not $Remove -and -not (Test-Path -LiteralPath (Join-Path $scriptDir 'START_HERE_WINDOWS.vbs') -PathType Leaf)) {
-    throw 'START_HERE_WINDOWS.vbs is missing. Extract the complete AnisGuard release first.'
+if (-not $Remove -and -not (Test-Path -LiteralPath (Join-Path $scriptDir 'server.ps1') -PathType Leaf)) {
+    throw 'server.ps1 is missing. Extract the complete AnisGuard release first.'
 }
 
 # COM and every existing link are inspected before displacing any shortcut.

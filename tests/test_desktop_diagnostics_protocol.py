@@ -85,6 +85,7 @@ def _start(
         home,
         tmp_path / "index.bin",
         runtime_root=runtime,
+        mcp_profile="full",
     )
 
 
